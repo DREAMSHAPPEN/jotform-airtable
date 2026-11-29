@@ -903,8 +903,11 @@ JotForm.paymentExtrasOnTheFly([{"name":"clickTo","qid":"1","text":"AGENCIA AL IN
     var ref = (q.get("ref") || "").replace(/\s+/g, "").toUpperCase();
     var refEl = document.getElementById("input_414");
     if (refEl && ref && !refEl.value) {
-      refEl.value = ref;
-      refEl.dispatchEvent(new Event("input", { bubbles: true }));
+      setTimeout(function() {
+        refEl.focus();
+        refEl.value = ref;
+        refEl.dispatchEvent(new Event("input", { bubbles: true }));
+      }, 600);
     }
   });
 })();
