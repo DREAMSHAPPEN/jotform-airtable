@@ -902,7 +902,7 @@ JotForm.paymentExtrasOnTheFly([{"name":"clickTo","qid":"1","text":"AGENCIA AL IN
     }
     var ref = (q.get("ref") || "").replace(/\s+/g, "").toUpperCase();
     var refEl = document.getElementById("input_414");
-    if (refEl && ref && !refEl.value) {
+    if (refEl && ref) {
       setTimeout(function() {
         refEl.focus();
         refEl.value = ref;
