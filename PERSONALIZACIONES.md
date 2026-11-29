@@ -78,7 +78,7 @@ La columna «Excepciones» indica lo que se sale de eso.
 | ENVIAR_INCIDENCIA | 253332405677357 | `input_411` | 8 | — |
 | ENVIO_SUMINISTROS | 253313682276358 | `input_407` | 9 | — |
 | FINALIZAR_INCIDENCIA | 253337261889367 | `input_410` | 9 | — |
-| INFORMAR_INQUILINO | 253396425090358 | `input_417` | 10 | — |
+| INFORMAR_INQUILINO | 253396425090358 | `input_417` | 10 | desplegable «¿QUIÉN ENVÍA ESTE MENSAJE?» (`input_421`, PROPIETARIO por defecto): con AGENCIA no salen las copias al propietario (condición de email en JotForm) |
 | INFORMAR_PROPIETARIO | 260036857117356 | `input_416` | 8 | — |
 | INQUILINO_A_LA_AGENCIA | 260466528141355 | `input_416` | 8 | — |
 | LIQUIDACION | 253404784219359 | `input_368` | 8 | — |
