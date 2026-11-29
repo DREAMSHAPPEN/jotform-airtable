@@ -7,7 +7,7 @@ rehacer la versión de GitHub sin perder nada.
 ## 1. Qué se añade a mano (no es configurable en JotForm)
 
 JotForm no permite meter código propio en sus formularios, así que todo esto vive **solo** en GitHub.
-En los 32 formularios son bloques `<script>` pegados **al final del HTML, después del formulario**.
+En los 34 formularios son bloques `<script>` pegados **al final del HTML, después del formulario**.
 El contenido del formulario (campos, textos, diseño, lógica condicional) **no se ha tocado**: eso sigue
 saliendo tal cual de JotForm.
 
@@ -58,6 +58,7 @@ La columna «Excepciones» indica lo que se sale de eso.
 | AGENCIA_AL_PROPIETARIO | 260747140199360 | `input_416` | 8 | — |
 | ALBARAN_FINALIZACION_ALQUILER | 261296771911362 | `input_486` | 8 | — |
 | ALTA_PROPIEDAD | 253353585653363 | `input_135` | 0 | NO bloquea el envío (solo limpia la referencia) |
+| APROBAR_PRESUPUESTO | 260155708263355 | `input_406` | 8 | sin webhook a Make (solo email de JotForm); el widget de referencia antiguo (input_125) queda oculto |
 | AUTORIZACION_COMERCIALIZACION | 263225564982061 | `input_2` | 14 | botón de JotForm Sign; el autorrelleno localiza los campos por ETIQUETA (no por input_XXX); oculta Propietario 2/3 si no existen; lee `?ref=` del enlace; diseño y orden en el CSS personalizado de JotForm (bloque «DH DISEÑO») |
 | VERIFICACION_PERFIL_SOLVENCIA | 262793349901062 | `input_3` | 0 | lo rellena Juan; autorrelleno por número de pregunta (Q en el script) desde DOCUMENTACION INQUILINOS (tblDEOgGd0gJ1sFGb, alimentada por el escenario Make «12.JF-AT. DOCUMENTACIÓN CONTRATO…») + DIRECCIÓN de CARTERA; pone Nº de inquilinos y dispara las condiciones; lee `?ref=` |
 | CALCULAR_DEVOLUCION_FIANZA | 261166944755366 | `input_440` | 9 | — |
@@ -73,6 +74,7 @@ La columna «Excepciones» indica lo que se sale de eso.
 | DATOS_SUMINISTROS | 260874819333364 | `input_317` | 1 | — |
 | DEVOLUCION_DE_FIANZA | 261116538998369 | `input_455` | 10 | fechas de Airtable convertidas a DD/MM/AAAA |
 | DOCUMENTACION_CONTRATO | 253184377345362 | `input_345` | 1 | — |
+| ENVIAR_PRESUPUESTO | 260155622830350 | `input_415` | 8 | Make 09 lee `q415_referencia`; el widget de referencia antiguo (input_125) queda oculto |
 | ENVIAR_INCIDENCIA | 253332405677357 | `input_411` | 8 | — |
 | ENVIO_SUMINISTROS | 253313682276358 | `input_407` | 9 | — |
 | FINALIZAR_INCIDENCIA | 253337261889367 | `input_410` | 9 | — |
@@ -144,6 +146,19 @@ La columna «Excepciones» indica lo que se sale de eso.
 ### ALTA_PROPIEDAD
 
 No rellena datos desde Airtable.
+
+### APROBAR_PRESUPUESTO
+
+| Columna de Airtable | Campo JotForm | Etiqueta en JotForm |
+|---|---|---|
+| DIRECCIÓN | `input_135` | DIRECCIÓN |
+| EMAIL P1 | `input_354` | EMAIL P1 |
+| NAME P1 | `input_355` | NAME P1 |
+| EMAIL P2 | `input_356` | EMAIL P2 |
+| NAME P2 | `input_357` | NAME P2 |
+| EMAIL P3 | `input_358` | EMAIL P3 |
+| NAME P3 | `input_359` | NAME P3 |
+| NOMBRE AGENTE | `input_360` | NOMBRE AGENTE |
 
 ### AUTORIZACION_COMERCIALIZACION
 
@@ -357,6 +372,19 @@ Si no hay documentación recibida solo carga la dirección y lo avisa. Todo qued
 | Columna de Airtable | Campo JotForm | Etiqueta en JotForm |
 |---|---|---|
 | DIRECCIÓN | `input_135` | DIRECCIÓN |
+
+### ENVIAR_PRESUPUESTO
+
+| Columna de Airtable | Campo JotForm | Etiqueta en JotForm |
+|---|---|---|
+| DIRECCIÓN | `input_135` | DIRECCIÓN |
+| EMAIL P1 | `input_354` | EMAIL P1 |
+| NAME P1 | `input_355` | NAME P1 |
+| EMAIL P2 | `input_356` | EMAIL P2 |
+| NAME P2 | `input_357` | NAME P2 |
+| EMAIL P3 | `input_358` | EMAIL P3 |
+| NAME P3 | `input_359` | NAME P3 |
+| NOMBRE AGENTE | `input_360` | NOMBRE AGENTE |
 
 ### ENVIAR_INCIDENCIA
 
