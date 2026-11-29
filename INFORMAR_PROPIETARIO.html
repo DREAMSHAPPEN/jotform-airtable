@@ -884,12 +884,12 @@ JotForm.paymentExtrasOnTheFly([{"name":"clickTo","qid":"1","text":"INFORMAR o CO
 })();
 </script>
 <script>
-/* DH EXTRA MAIL ANTIGUO INQUILINO: pone en el asunto del email a info@ la referencia y la dirección del piso */
+/* DH EXTRA MAIL ANTIGUO INQUILINO: pone en el asunto del email a info@ «REFERENCIA - ANTIGUO INQUILINO» */
 (function() {
   function txt(id) { var e = document.getElementById(id); return e && e.value ? e.value.replace(/\s+/g, " ").trim() : ""; }
   function actualizar() {
-    var ref = txt("input_416").replace(/\s+/g, "").toUpperCase(), dir = txt("input_135");
-    var asunto = "ANTIGUO INQUILINO" + (ref ? " - " + ref : "") + (dir ? " - " + dir : "");
+    var ref = txt("input_416").replace(/\s+/g, "").toUpperCase();
+    var asunto = (ref ? ref + " - " : "") + "ANTIGUO INQUILINO";
     var links = document.querySelectorAll("a.dh-mail-antiguo");
     for (var i = 0; i < links.length; i++) links[i].href = "mailto:info@dreamshappen.es?subject=" + encodeURIComponent(asunto);
   }
