@@ -54,7 +54,7 @@ La columna «Excepciones» indica lo que se sale de eso.
 
 | Formulario | ID JotForm | Campo REFERENCIA | Campos que rellena | Excepciones |
 |---|---|---|---|---|
-| AGENCIA_AL_INQUILINO | 260466908725365 | `input_414` | 10 | — |
+| AGENCIA_AL_INQUILINO | 260466908725365 | `input_414` | 10 | desplegable «¿ENVIAR TAMBIÉN AL PROPIETARIO?» (`input_418`, NO por defecto) y campo oculto ID INCIDENCIA (`input_419`); bloque DH EXTRA INQUILINO Y PROPIETARIO lee `?ref=`, `?propietario=1` e `?incidencia=` (botón «INQUILINO Y PROPIETARIO» del email de COMUNICAR INCIDENCIA) |
 | AGENCIA_AL_PROPIETARIO | 260747140199360 | `input_416` | 8 | — |
 | ALBARAN_FINALIZACION_ALQUILER | 261296771911362 | `input_486` | 8 | — |
 | ALTA_PROPIEDAD | 253353585653363 | `input_135` | 0 | NO bloquea el envío (solo limpia la referencia) |
