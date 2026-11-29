@@ -79,7 +79,7 @@ La columna «Excepciones» indica lo que se sale de eso.
 | ENVIO_SUMINISTROS | 253313682276358 | `input_407` | 9 | — |
 | FINALIZAR_INCIDENCIA | 253337261889367 | `input_410` | 9 | — |
 | INFORMAR_INQUILINO | 253396425090358 | `input_417` | 10 | desplegable «¿QUIÉN ENVÍA ESTE MENSAJE?» (`input_421`, PROPIETARIO por defecto): con AGENCIA no salen las copias al propietario (condición de email en JotForm) |
-| INFORMAR_PROPIETARIO | 260036857117356 | `input_416` | 8 | desplegable «¿ERES EL INQUILINO ACTUAL?» (`input_419`, SÍ por defecto): con «NO, YA HE SALIDO DEL PISO» se oculta el formulario y el botón y aparece aviso con enlace a info@dreamshappen.es (condición de JotForm) |
+| INFORMAR_PROPIETARIO | 260036857117356 | `input_416` | 8 | desplegable «CONFIRMA QUE ERES EL INQUILINO ACTUAL» (`input_419`, SÍ por defecto): con «NO, YA HE SALIDO DEL PISO» se oculta el formulario y el botón y aparece aviso con enlace a info@dreamshappen.es (condición de JotForm) |
 | INQUILINO_A_LA_AGENCIA | 260466528141355 | `input_416` | 8 | — |
 | LIQUIDACION | 253404784219359 | `input_368` | 8 | — |
 | MODIFICAR_DATOS | 260076834888370 | `input_135` | 0 | NO bloquea el envío (solo limpia la referencia) |
@@ -89,7 +89,7 @@ La columna «Excepciones» indica lo que se sale de eso.
 | RESOLVER_INCIDENCIA | 253336812383357 | `input_405` | 8 | — |
 | RESUELVE_TUS_DUDAS | 261755390907364 | `input_416` | 2 | — |
 | REVISION_Y_LIMPIEZA | 253404965104353 | `input_399` | 8 | — |
-| SOLICITUD_SUMINISTROS | 253294271940358 | `input_387` | 8 | desplegable «¿ERES EL INQUILINO ACTUAL?» (`input_389`, SÍ por defecto): con «NO, YA HE SALIDO DEL PISO» se oculta el formulario y el botón y aparece aviso con enlace a info@dreamshappen.es (condición de JotForm) |
+| SOLICITUD_SUMINISTROS | 253294271940358 | `input_387` | 8 | desplegable «CONFIRMA QUE ERES EL INQUILINO ACTUAL» (`input_389`, SÍ por defecto): con «NO, YA HE SALIDO DEL PISO» se oculta el formulario y el botón y aparece aviso con enlace a info@dreamshappen.es (condición de JotForm) |
 
 ## 4. Problemas encontrados en la revisión (no afectan al envío)
 
