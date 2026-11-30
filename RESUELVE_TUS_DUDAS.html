@@ -796,7 +796,8 @@ JotForm.paymentExtrasOnTheFly([{"name":"clickTo","qid":"1","text":"RESUELVE TUS 
 <script>
 /* DH EXTRA MYHOME (DH): Resuelve tus dudas es solo hasta el CHECK-IN.
    - Si el piso no tiene un inquilino pendiente de entrar (EMAIL HASTA CHECK IN vacío, o check-in ya hecho
-     según DATOS INQUILINOS), oculta el formulario y deriva a MYHOME.
+     según DATOS INQUILINOS), oculta el formulario: «Si ya vives en el piso → MYHOME» o «No vivo en el piso,
+     continuar» (interesados antes de reservar); en ese caso deben escribir su email en input_423.
    - Si hay check-in pendiente, muestra enmascarado el EMAIL HASTA CHECK IN. Si escriben otro email en
      «¿NO ES TU EMAIL?» (input_423), avisa con dos opciones y no deja enviar.
    Si Airtable falla, no bloquea (mejor dejar pasar a un inquilino nuevo que bloquearlo). */
@@ -806,8 +807,9 @@ JotForm.paymentExtrasOnTheFly([{"name":"clickTo","qid":"1","text":"RESUELVE TUS 
   var REF_ID = "input_416", OTRO_ID = "input_423", FORM_ID = "261755390907364";
   var MOSTRAR_SIEMPRE = ["id_1", "id_420", "id_416"];
   var estado = "libre"; // libre | sinpendiente | otroemail
+  var modoSinPendiente = false; // eligió «No vivo en el piso, continuar»
   var hasta = "", peticion = 0, timeout = null;
-  var refInput, otroInput, form, cajaEmail, avisoOtro, panelMyhome;
+  var refInput, otroInput, form, cajaEmail, avisoOtro, panelMyhome, ayudaSin;
 
   function airtable(tabla, formula, campos) {
     var url = "https://api.airtable.com/v0/" + BASE + "/" + encodeURIComponent(tabla)
@@ -852,11 +854,11 @@ JotForm.paymentExtrasOnTheFly([{"name":"clickTo","qid":"1","text":"RESUELVE TUS 
     aplicarBloqueo();
   }
   function reiniciar() {
-    hasta = ""; cajaEmail.style.display = "none"; otroInput.value = "";
+    hasta = ""; modoSinPendiente = false; cajaEmail.style.display = "none"; ayudaSin.style.display = "none"; otroInput.value = "";
     setEstado("libre");
   }
   function comprobarOtro() {
-    if (estado === "sinpendiente") return;
+    if (estado === "sinpendiente" || modoSinPendiente) return;
     var v = (otroInput.value || "").trim().toLowerCase();
     setEstado(v && hasta && v !== hasta ? "otroemail" : "libre");
   }
@@ -903,9 +905,15 @@ JotForm.paymentExtrasOnTheFly([{"name":"clickTo","qid":"1","text":"RESUELVE TUS 
     avisoOtro = caja('<strong>Este no es el email que tenemos registrado.</strong><br>• <strong>Si ya vives en el piso</strong>, escríbenos por MYHOME:<br>' + boton +
       '<br><br>• <strong>Si eres uno de los nuevos inquilinos y aún no has entrado</strong>, borra el email que has escrito y envía tu duda: te responderemos al email que nos proporcionasteis.',
       base + "display:none;background:#fff4f2;border:1.5px solid #f3c2b8;color:#7a1f12;");
-    panelMyhome = caja('<strong>Este formulario es solo para dudas antes de la llegada al piso.</strong><br>En este piso ya se ha hecho el check-in: para cualquier duda, gestión o incidencia escríbenos por el Portal del Inquilino MYHOME.<br>' + boton,
+    panelMyhome = caja('<strong>Este formulario es solo para dudas antes de la llegada al piso.</strong><br>• <strong>Si ya vives en este piso</strong>, escríbenos por el Portal del Inquilino MYHOME:<br>' + boton +
+      '<br><br>• <strong>Si no vives en el piso</strong> (estás interesado o vas a reservar):<br><a href="#" class="dh-continuar" style="display:inline-block;margin-top:8px;background:#bd4b31;color:#fff;font-weight:bold;text-decoration:none;padding:9px 18px;border-radius:999px;">NO VIVO EN EL PISO, CONTINUAR</a>',
       base + "display:none;background:#f4f7fb;border:1.5px solid #c9d6ea;color:#16284a;text-align:center;");
-    if (liOtro) { liOtro.parentNode.insertBefore(cajaEmail, liOtro); liOtro.parentNode.insertBefore(avisoOtro, liOtro.nextSibling); }
+    ayudaSin = caja('Escribe tu email en el campo de abajo para que podamos responderte.',
+      base + "display:none;background:#f4f7fb;border:1.5px solid #c9d6ea;color:#16284a;");
+    panelMyhome.querySelector(".dh-continuar").addEventListener("click", function(e) {
+      e.preventDefault(); modoSinPendiente = true; ayudaSin.style.display = "block"; setEstado("libre");
+    });
+    if (liOtro) { liOtro.parentNode.insertBefore(ayudaSin, liOtro); liOtro.parentNode.insertBefore(cajaEmail, liOtro); liOtro.parentNode.insertBefore(avisoOtro, liOtro.nextSibling); }
     var liRef = document.getElementById("id_416");
     if (liRef) liRef.parentNode.insertBefore(panelMyhome, liRef.nextSibling);
 
