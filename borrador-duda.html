@@ -43,7 +43,7 @@ a.btn.ghost{background:#fff;color:#bd4b31;border:2px solid #bd4b31}
   .then(function(r){ if(!r.ok) throw new Error("Make respondió "+r.status); return r.text(); })
   .then(function(txt){
     clearTimeout(t);
-    var l=txt.split("\n"), url=(l[0]||"").trim(), est=(l[1]||"").trim().toUpperCase(), mot=(l.slice(2).join(" ")||"").trim();
+    var l=txt.split("\n"), url=(l[0]||"").trim(), est=(l[1]||"").trim().toUpperCase(), mot=(l[2]||"").trim(); try{window.__raw=decodeURIComponent((l[3]||"").trim())}catch(e){window.__raw=l[3]||""}
     if(url.indexOf(BASE)!==0) throw new Error(txt.slice(0,200)||"Respuesta vacía");
     if(["LISTA","REVISAR","MYHOME"].indexOf(est)<0) est="REVISAR";
     var et={LISTA:"✅ Lista para enviar",REVISAR:"⚠️ Revisar antes de enviar",MYHOME:"➡️ Derivar a MYHOME"}[est];
