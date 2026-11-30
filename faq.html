@@ -626,6 +626,7 @@ const goHash=()=>{let h=location.hash.slice(1);if(!h)return;const l=document.doc
 btns.forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.l,true)));
 let l=null;try{l=localStorage.getItem('dh-faq-lang')}catch(e){}
 const p=new URLSearchParams(location.search).get('lang');if(p==='en'||p==='es')l=p;
+if(/^#en-/.test(location.hash))l='en';
 if(!l)l=(navigator.language||'es').toLowerCase().startsWith('es')?'es':'en';
 setLang(l,false);goHash();window.addEventListener('hashchange',goHash);
 }
