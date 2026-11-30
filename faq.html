@@ -308,8 +308,16 @@ header .wrap{padding-top:28px}
   <div class="note"><strong>No des de baja la luz ni el gas</strong>: los gastos que se generen se descontarían de la fianza.</div>
  </div></details>
 
- <details><summary>¿Cuándo me devolvéis la fianza?</summary><div class="a">
-  <p>Tras la salida revisamos el estado del piso y los importes pendientes (suministros, desperfectos o limpieza, si los hubiera). El propietario devuelve la fianza por transferencia en un plazo máximo de <strong>30 días, por ley</strong>, descontando en su caso esos importes.</p>
+ <details id="fianza"><summary>¿Cuándo me devolvéis la fianza?</summary><div class="a">
+  <p>El propietario tiene <strong>hasta 30 días desde tu salida</strong> (por ley) para devolverte la fianza. Así funciona, paso a paso:</p>
+  <ol>
+   <li><strong>Antes de salir:</strong> rellena el <strong>check-out</strong> (fotos de los contadores y últimos recibos) y firma el <strong>acuerdo de rescisión</strong>, donde indicas el IBAN y el titular de la cuenta para la devolución. Sin estos dos pasos no podemos tramitar la devolución.</li>
+   <li><strong>El día de salida:</strong> sal dentro de tu franja horaria, deja todas las llaves sobre la mesa y <strong>no des de baja ningún suministro</strong>.</li>
+   <li><strong>Tras tu salida:</strong> revisamos el piso (estado, desperfectos y limpieza) y enviamos al propietario la rescisión firmada y el resultado de la revisión.</li>
+   <li><strong>Consumos reales:</strong> el propietario espera a recibir las últimas facturas de luz, gas y agua para descontar solo lo que realmente se ha consumido hasta tu salida. Por eso la devolución no es inmediata.</li>
+   <li><strong>Liquidación y pago:</strong> dentro del plazo recibirás un email «LIQUIDACIÓN Y PAGO» con el detalle (fianza, suministros pendientes y, si los hubiera, limpieza extra, desperfectos u otros gastos), el importe a devolver y el justificante de la transferencia.</li>
+  </ol>
+  <div class="note">No hace falta que nos escribas antes de que pasen esos 30 días: el email de liquidación te llegará solo. Revisa también la carpeta de correo no deseado.</div>
  </div></details>
 </div></section>
 
@@ -549,8 +557,16 @@ header .wrap{padding-top:28px}
   <div class="note"><strong>Do not cancel the electricity or gas</strong>: any resulting costs would be deducted from the deposit.</div>
  </div></details>
 
- <details><summary>When will I get my deposit back?</summary><div class="a">
-  <p>After you leave, we check the condition of the flat and any outstanding amounts (utilities, damage or cleaning, if any). The owner refunds the deposit by bank transfer within <strong>30 days, as required by law</strong>, minus those amounts where applicable.</p>
+ <details id="en-fianza"><summary>When will I get my deposit back?</summary><div class="a">
+  <p>By law, the owner has <strong>up to 30 days from your move-out</strong> to refund your deposit. This is how it works, step by step:</p>
+  <ol>
+   <li><strong>Before leaving:</strong> fill in the <strong>check-out</strong> (meter photos and latest bills) and sign the <strong>termination agreement</strong>, where you give the IBAN and account holder for the refund. Without these two steps we cannot process the refund.</li>
+   <li><strong>On your move-out day:</strong> leave within your time slot, leave all keys on the table and <strong>do not cancel any utility</strong>.</li>
+   <li><strong>After you leave:</strong> we check the flat (condition, damage and cleaning) and send the owner the signed termination agreement and the results of the check.</li>
+   <li><strong>Actual consumption:</strong> the owner waits for the last electricity, gas and water bills so that only what was actually used up to your move-out is deducted. That is why the refund is not immediate.</li>
+   <li><strong>Settlement and payment:</strong> within that period you will receive a «LIQUIDACIÓN Y PAGO» email with the breakdown (deposit, outstanding utilities and, if any, extra cleaning, damage or other costs), the amount refunded and the bank transfer receipt.</li>
+  </ol>
+  <div class="note">There is no need to write to us before those 30 days have passed: the settlement email will reach you automatically. Please also check your spam folder.</div>
  </div></details>
 </div></section>
 
@@ -590,7 +606,7 @@ const setLang=(l,scroll)=>{document.documentElement.dataset.lang=l;document.docu
  try{localStorage.setItem('dh-faq-lang',l)}catch(e){}
  if(scroll)goHash();};
 const goHash=()=>{let h=location.hash.slice(1);if(!h)return;const l=document.documentElement.dataset.lang;
- h=h.replace(/^en-/,'');const id=l==='en'?'en-'+h:h;const el=document.getElementById(id);if(el)el.scrollIntoView();};
+ h=h.replace(/^en-/,'');const id=l==='en'?'en-'+h:h;const el=document.getElementById(id);if(el){if(el.tagName==='DETAILS')el.open=true;el.scrollIntoView();}};
 btns.forEach(b=>b.addEventListener('click',()=>setLang(b.dataset.l,true)));
 let l=null;try{l=localStorage.getItem('dh-faq-lang')}catch(e){}
 const p=new URLSearchParams(location.search).get('lang');if(p==='en'||p==='es')l=p;
