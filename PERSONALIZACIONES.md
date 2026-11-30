@@ -85,7 +85,7 @@ La columna «Excepciones» indica lo que se sale de eso.
 | MODIFICAR_DATOS | 260076834888370 | `input_135` | 0 | NO bloquea el envío (solo limpia la referencia) |
 | PAGO_RESERVA | 253172214183349 | `input_296` | 18 | bloque DH EXTRA (no deja enviar si faltan campos obligatorios visibles; el adjunto lo valida JotForm); bloque DH EXTRA CONFIANZA (pasos, ficha del piso con FOTO ANUNCIO y URL ANUNCIO de Airtable, a quién pagas, botones Copiar, aviso antiestafa, qué pasa después, contacto y pie; textos editables en el objeto `TXT` al principio del bloque); diseño en el CSS personalizado de JotForm (bloque «DH DISEÑO PAGO RESERVA», copia en `herramientas/css/PAGO_RESERVA.css`) |
 | RESCISION | 253421851530349 | `input_408` | 14 | botón de JotForm Sign |
-| RESOLVEMOS_TUS_DUDAS | 261755783472367 | `input_416` | 2 | admite enlace prellenado `?referencia=XXX&emailHasta=EMAIL&resolvemosTus=…&resolvemosTus418=…&resolvemosTus419=…` (RESPUESTA 1/2/3; el emailHasta del enlace manda sobre el de Airtable); bloque DH EXTRA lanza el autorrelleno al llegar la referencia en el enlace |
+| RESOLVEMOS_TUS_DUDAS | 261755783472367 | `input_416` | 2 | admite enlace prellenado `?referencia=XXX&emailHasta=EMAIL&resolvemosTus=…&resolvemosTus418=…&resolvemosTus419=…` (RESPUESTA 1/2/3; el email del enlace —otroEmail si viene relleno, si no emailHasta— manda sobre el de Airtable); bloque DH EXTRA lanza el autorrelleno al llegar la referencia en el enlace |
 | RESOLVER_INCIDENCIA | 253336812383357 | `input_405` | 8 | — |
 | RESUELVE_TUS_DUDAS | 261755390907364 | `input_416` | 2 | — |
 | REVISION_Y_LIMPIEZA | 253404965104353 | `input_399` | 8 | — |
@@ -609,3 +609,8 @@ El PDF que guarda Make (getSubmissionPDF) sale del documento del Editor de PDF d
 
 ### DH EXTRA — referencia desde la URL (DATOS, PAGO, AUTORIZACION)
 JotForm rellena la REFERENCIA desde la URL (?referencia=XXX) después de que carguen nuestros scripts, así que un pequeño DH EXTRA lanza el evento input sobre el campo REFERENCIA durante los primeros segundos para que GUARDA REFERENCIA y el autorrelleno funcionen. La redirección de DATOS RESERVA a PAGO RESERVA (JotForm → Ajustes → Página de agradecimiento → URL) incluye `&referencia={referencia}`.
+
+### Botón FAQ (borrador automático de RESOLVEMOS TUS DUDAS)
+- El email de JotForm de RESUELVE TUS DUDAS («{referencia} - RESOLVER DUDA») tiene dos botones: CONTESTAR AL CLIENTE (RESOLVEMOS con referencia y email) y FAQ.
+- FAQ abre `borrador-duda.html?sid={id}&ref={referencia}`: llama al webhook del escenario de Make «04.- FAQ. Borrador automático de RESOLVEMOS TUS DUDAS con Claude» (id 10263097), que lee el envío, Airtable (CARTERA INMUEBLES, DATOS INQUILINOS, prompt /RESOLVEMOS-TUS-DUDAS de PROMPTS CLAUDE), `faq.html` y `fuentes/quiero-reservar.txt`, redacta con Claude (módulo Anthropic de Make, sin clave propia) y devuelve el enlace a RESOLVEMOS ya relleno + estado + motivo.
+- `fuentes/quiero-reservar.txt` es copia en texto de la página Quiero reservar de IONOS (Make no puede leerla porque se pinta con JavaScript): si cambia la página, hay que actualizar este fichero.

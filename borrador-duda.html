@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>FAQ · Borrador de respuesta · DreamsHappen</title>
+<style>
+body{margin:0;font-family:Figtree,system-ui,-apple-system,"Segoe UI",sans-serif;background:#f6f1ec;color:#2c3344;display:flex;min-height:100vh;align-items:center;justify-content:center}
+.card{background:#fff;max-width:560px;width:calc(100% - 32px);border-radius:14px;box-shadow:0 6px 24px rgba(0,0,0,.08);padding:28px 26px;text-align:center}
+h1{font-size:20px;margin:0 0 6px}
+.sub{color:#56607a;font-size:14px;margin:0 0 18px}
+.spin{width:42px;height:42px;border:4px solid #f3d3c6;border-top-color:#bd4b31;border-radius:50%;margin:10px auto 16px;animation:s 1s linear infinite}
+@keyframes s{to{transform:rotate(360deg)}}
+.estado{display:inline-block;font-weight:700;border-radius:999px;padding:6px 14px;font-size:14px;margin-bottom:10px}
+.LISTA{background:#e3f6e8;color:#1d7a3a}.REVISAR{background:#fff2d6;color:#8a5a00}.MYHOME{background:#e3ecf8;color:#2c5f8a}.ERROR{background:#fdecea;color:#8a1f11}
+.motivo{font-size:15px;line-height:1.45;margin:0 0 20px}
+a.btn{display:inline-block;background:#bd4b31;color:#fff;font-weight:700;text-decoration:none;padding:12px 22px;border-radius:999px;font-size:15px;margin:4px}
+a.btn.ghost{background:#fff;color:#bd4b31;border:2px solid #bd4b31}
+.small{font-size:12px;color:#8a90a2;margin-top:16px}
+</style></head><body>
+<div class="card" id="c">
+  <div class="spin"></div>
+  <h1>Preparando la respuesta…</h1>
+  <p class="sub">Claude está leyendo la duda, las FAQ y «Quiero reservar». Tarda unos 20–40 segundos.</p>
+</div>
+<script>
+/* Botón FAQ del email RESUELVE TUS DUDAS (JotForm): ?sid=ID del envío &ref=REFERENCIA
+   Llama al escenario de Make «04.- FAQ. Borrador automático de RESOLVEMOS TUS DUDAS con Claude»,
+   que devuelve en texto: línea 1 = enlace a RESOLVEMOS TUS DUDAS ya relleno; línea 2 = ESTADO; línea 3 = MOTIVO. */
+(function(){
+  var HOOK="https://hook.eu2.make.com/aqexgblba31gh6kjkab59svcsuat2h1p";
+  var BASE="https://dreamshappen.github.io/jotform-airtable/RESOLVEMOS_TUS_DUDAS.html";
+  var q=new URLSearchParams(location.search), sid=(q.get("sid")||"").trim(), ref=(q.get("ref")||"").trim();
+  var c=document.getElementById("c");
+  var manual=BASE+(ref?"?referencia="+encodeURIComponent(ref):"");
+  function esc(t){return String(t).replace(/[&<>"]/g,function(x){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[x]})}
+  function error(msg){
+    c.innerHTML='<span class="estado ERROR">No se pudo preparar el borrador</span><p class="motivo">'+esc(msg)+'</p>'+
+      '<a class="btn" href="'+esc(manual)+'">Contestar a mano</a> <a class="btn ghost" href="'+esc(location.href)+'">Reintentar</a>';
+  }
+  if(!/^\d{10,}$/.test(sid)){ error("Falta el número de envío en el enlace."); return; }
+  var ctl=new AbortController(), t=setTimeout(function(){ctl.abort()},170000);
+  fetch(HOOK+"?sid="+encodeURIComponent(sid),{signal:ctl.signal})
+  .then(function(r){ if(!r.ok) throw new Error("Make respondió "+r.status); return r.text(); })
+  .then(function(txt){
+    clearTimeout(t);
+    var l=txt.split("\n"), url=(l[0]||"").trim(), est=(l[1]||"").trim().toUpperCase(), mot=(l.slice(2).join(" ")||"").trim();
+    if(url.indexOf(BASE)!==0) throw new Error(txt.slice(0,200)||"Respuesta vacía");
+    if(["LISTA","REVISAR","MYHOME"].indexOf(est)<0) est="REVISAR";
+    var et={LISTA:"✅ Lista para enviar",REVISAR:"⚠️ Revisar antes de enviar",MYHOME:"➡️ Derivar a MYHOME"}[est];
+    c.innerHTML='<h1>Borrador preparado</h1><span class="estado '+est+'">'+et+'</span>'+
+      '<p class="motivo">'+esc(mot)+'</p>'+
+      '<a class="btn" id="go" href="'+esc(url)+'">Abrir RESOLVEMOS TUS DUDAS (relleno)</a>'+
+      '<p class="small">Revisa el texto y pulsa Enviar en el formulario. Nada se envía al inquilino hasta que tú lo hagas.</p>';
+  })
+  .catch(function(e){ clearTimeout(t); error(e.name==="AbortError"?"Ha tardado demasiado.":(e.message||"Error de conexión")); });
+})();
+</script>
+</body></html>

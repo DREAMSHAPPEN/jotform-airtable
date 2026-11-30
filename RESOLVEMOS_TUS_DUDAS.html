@@ -659,7 +659,7 @@ JotForm.paymentExtrasOnTheFly([{"name":"clickTo","qid":"1","text":"RESOLVEMOS TU
       var inputId = FIELD_MAP[columna];
       var valor = fields[columna] || "";
       /* DH: si el enlace trae el email (?emailHasta=...), manda ese (p. ej. el de «¿NO ES TU EMAIL?») */
-      var emailUrl = new URLSearchParams(location.search).get("emailHasta");
+      var qsDH = new URLSearchParams(location.search); var emailUrl = (qsDH.get("otroEmail") || "").trim() || (qsDH.get("emailHasta") || "").trim();
       if (inputId === "input_360" && emailUrl) valor = emailUrl;
       var el = document.getElementById(inputId);
       if (el) {
