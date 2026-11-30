@@ -85,7 +85,7 @@ La columna «Excepciones» indica lo que se sale de eso.
 | MODIFICAR_DATOS | 260076834888370 | `input_135` | 0 | NO bloquea el envío (solo limpia la referencia) |
 | PAGO_RESERVA | 253172214183349 | `input_296` | 18 | bloque DH EXTRA (no deja enviar si faltan campos obligatorios visibles; el adjunto lo valida JotForm); bloque DH EXTRA CONFIANZA (pasos, ficha del piso con FOTO ANUNCIO y URL ANUNCIO de Airtable, a quién pagas, botones Copiar, aviso antiestafa, qué pasa después, contacto y pie; textos editables en el objeto `TXT` al principio del bloque); diseño en el CSS personalizado de JotForm (bloque «DH DISEÑO PAGO RESERVA», copia en `herramientas/css/PAGO_RESERVA.css`) |
 | RESCISION | 253421851530349 | `input_408` | 14 | botón de JotForm Sign |
-| RESOLVEMOS_TUS_DUDAS | 261755783472367 | `input_416` | 2 | admite enlace prellenado `?referencia=XXX&resolvemosTus=…&resolvemosTus418=…&resolvemosTus419=…` (RESPUESTA 1/2/3); bloque DH EXTRA lanza el autorrelleno al llegar la referencia en el enlace |
+| RESOLVEMOS_TUS_DUDAS | 261755783472367 | `input_416` | 2 | admite enlace prellenado `?referencia=XXX&emailHasta=EMAIL&resolvemosTus=…&resolvemosTus418=…&resolvemosTus419=…` (RESPUESTA 1/2/3; el emailHasta del enlace manda sobre el de Airtable); bloque DH EXTRA lanza el autorrelleno al llegar la referencia en el enlace |
 | RESOLVER_INCIDENCIA | 253336812383357 | `input_405` | 8 | — |
 | RESUELVE_TUS_DUDAS | 261755390907364 | `input_416` | 2 | — |
 | REVISION_Y_LIMPIEZA | 253404965104353 | `input_399` | 8 | — |
