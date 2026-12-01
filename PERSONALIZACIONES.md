@@ -56,7 +56,7 @@ La columna «Excepciones» indica lo que se sale de eso.
 |---|---|---|---|---|
 | AGENCIA_AL_INQUILINO | 260466908725365 | `input_414` | 10 | desplegable «¿ENVIAR TAMBIÉN AL PROPIETARIO?» (`input_418`, NO por defecto) y campo oculto ID INCIDENCIA (`input_419`); bloque DH EXTRA INQUILINO Y PROPIETARIO lee `?ref=`, `?propietario=1` e `?incidencia=` (botón «INQUILINO Y PROPIETARIO» del email de COMUNICAR INCIDENCIA) |
 | AGENCIA_AL_PROPIETARIO | 260747140199360 | `input_416` | 8 | — |
-| ALBARAN_FINALIZACION_ALQUILER | 261296771911362 | `input_486` | 8 | — |
+| REVISION_LIMPIEZA_ALBARAN (antes ALBARAN_FINALIZACION_ALQUILER; la ruta antigua redirige aquí) | 261296771911362 | `input_486` | 8 | — |
 | ALTA_PROPIEDAD | 253353585653363 | `input_135` | 0 | NO bloquea el envío (solo limpia la referencia) |
 | APROBAR_PRESUPUESTO | 260155708263355 | `input_406` | 8 | sin webhook a Make (solo email de JotForm); el widget de referencia antiguo (input_125) queda oculto |
 | AUTORIZACION_COMERCIALIZACION | 263225564982061 | `input_2` | 14 | botón de JotForm Sign; el autorrelleno localiza los campos por ETIQUETA (no por input_XXX); oculta Propietario 2/3 si no existen; lee `?ref=` del enlace; diseño y orden en el CSS personalizado de JotForm (bloque «DH DISEÑO») |
@@ -130,7 +130,7 @@ La columna «Excepciones» indica lo que se sale de eso.
 | NAME P3 | `input_359` | NAME P3 |
 | NOMBRE AGENTE | `input_360` | NOMBRE AGENTE |
 
-### ALBARAN_FINALIZACION_ALQUILER
+### REVISION_LIMPIEZA_ALBARAN
 
 | Columna de Airtable | Campo JotForm | Etiqueta en JotForm |
 |---|---|---|
