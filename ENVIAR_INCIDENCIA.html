@@ -873,5 +873,15 @@ JotForm.paymentExtrasOnTheFly([{"name":"clickTo","qid":"1","text":"ENVIAR A PROP
   });
 })();
 </script>
+<script>
+/* DH EXTRA - ENVIAR_INCIDENCIA: al abrir desde el enlace de la notificacion de COMUNICAR INCIDENCIA
+   (?referencia=...&sidIncidencia=...) la REFERENCIA llega ya escrita; se lanza el autorrelleno de Airtable. */
+window.addEventListener("load", function () {
+  setTimeout(function () {
+    var r = document.getElementById("input_411");
+    if (r && r.value.trim().length >= 2) r.dispatchEvent(new Event("input", { bubbles: true }));
+  }, 300);
+});
+</script>
 </body>
 </html><script type="text/javascript">JotForm.forwardToEu=true;</script><script type="text/javascript">JotForm.isNewSACL=true;</script>
