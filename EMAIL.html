@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Email DreamsHappen</title>
+<style>
+:root{--acc:#C84E16;--ink:#14213d;--mut:#5b6479;--line:#dfe3ec;--bg:#f6f7fb}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+.wrap{max-width:720px;margin:0 auto;padding:20px 16px 40px}
+h1{font-size:22px;margin:0 0 4px}
+.sub{color:var(--mut);margin:0 0 16px;font-size:15px}
+.card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:16px;margin-bottom:14px}
+label{display:block;font-size:13px;color:var(--mut);margin:10px 0 4px}
+textarea,input{width:100%;font:16px/1.4 inherit;padding:8px 10px;border:1px solid var(--line);border-radius:8px;color:var(--ink);background:#fff}
+.subj{font-weight:700}
+.big{display:block;width:100%;text-align:center;background:var(--acc);color:#fff;font-weight:700;font-size:18px;padding:16px;border:0;border-radius:12px;text-decoration:none;margin:14px 0 8px;cursor:pointer}
+.sec{display:inline-block;background:#fff;color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:10px 14px;font-size:15px;cursor:pointer;margin:4px 6px 0 0}
+.prev{border:1px solid var(--line);border-radius:10px;padding:14px;margin-top:8px}
+.msg{font-size:15px;color:#1e7a46;min-height:1.5em}
+.err{color:#a2470f}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1 id="t">Email DreamsHappen</h1>
+  <p class="sub" id="ref"></p>
+  <div class="card" id="box" hidden>
+    <label for="to">Para</label>
+    <textarea id="to" rows="2"></textarea>
+    <label>Asunto</label>
+    <div class="subj" id="subj"></div>
+    <a class="big" id="open" href="#">Abrir email</a>
+    <p class="msg" id="msg">Al pulsar se copia el texto con los botones y se abre el correo con destinatarios y asunto. En el cuerpo del email pega (Cmd+V o mantener pulsado › Pegar).</p>
+    <button class="sec" type="button" id="copy">Copiar texto con botones</button>
+    <button class="sec" type="button" id="plain">Abrir con el texto sin botones</button>
+    <label>Así quedará el email</label>
+    <div class="prev" id="prev"></div>
+  </div>
+  <p class="err" id="err" hidden>Enlace incompleto: falta qué email es (id).</p>
+</div>
+<script>
+(function(){
+const PIE="ESTE CORREO NO RECIBE RESPUESTAS. ";
+const GH="https://dreamshappen.github.io/jotform-airtable/";
+const RTD=["RESUELVE TUS DUDAS",GH+"RESUELVE_TUS_DUDAS.html"];
+const MH=["PORTAL DEL INQUILINO. MYHOME","https://eu.jotform.com/app/dreams-happen_INQUILINOS/myhome"];
+const E={
+ reserva:{t:"Reserva pendiente de formalizar el contrato",
+  s:"REF – TU RESERVA ESTA PENDIENTE DE FORMALIZAR EL CONTRATO. Revisa por favor tu correo de confirmación.",
+  b:PIE+"Para resolver tus dudas, utiliza el enlace más abajo RESUELVE TUS DUDAS.\n\nHola,\n\nTe escribimos desde DreamsHappen para informarte de que la reserva de la propiedad \"REF\" está pendiente de formalizar el contrato, ya que no se ha enviado la información requerida en el email de confirmación de la reserva. Por favor, revísalo y envíalo lo antes posible. Revisa también tu correo no deseado.\n\nTambién puedes rellenarlo en el link más abajo.\n\nGracias por tu colaboración.\n\nEquipo DreamsHappen",
+  l:[["DATOS CONTRATO",GH+"DATOS_CONTRATO.html"],RTD]},
+ doc:{t:"Documentación pendiente",
+  s:"REF - NO SE PUEDE FORMALIZAR EL CONTRATO. Documentación pendiente de envío.",
+  b:PIE+"Para resolver tus dudas, utiliza el enlace más abajo RESUELVE TUS DUDAS.\n\nHola,\n\nTe escribimos desde DreamsHappen para informarte de que el contrato de arrendamiento de la propiedad \"REF\" no puede ser formalizado, ya que uno o varios inquilinos no han enviado la DOCUMENTACIÓN requerida. Recibiste un enlace al enviar los datos de contrato para enviarla.\n\nTambién puedes utilizar este enlace para hacerlo lo antes posible.\n\nGracias por tu colaboración.\n\nEquipo DreamsHappen",
+  l:[["DOCUMENTACIÓN CONTRATO",GH+"DOCUMENTACION_CONTRATO.html"],RTD]},
+ recibiras:{t:"Recibirás el contrato para firmar",
+  s:"REF - RECIBIRÁS EL CONTRATO PARA FIRMAR DESDE JOTFORM SIGN. Documentación conforme",
+  b:PIE+"Para resolver tus dudas, utiliza el enlace más abajo RESUELVE TUS DUDAS.\n\nHola,\n\nTe escribimos desde DreamsHappen para informarte que recibirás desde nuestra plataforma de firmas JOTFORM SIGN el contrato de arrendamiento de la propiedad \"REF\" para tu firma. Revisa que tu dirección del email es correcta:\n\nFIRMANTES\n\nIMPORTANTE: Revisa tu correo no deseado.\n\nGracias por tu colaboración.\n\nEquipo DreamsHappen",
+  l:[RTD]},
+ firma:{t:"Contrato pendiente de firma",
+  s:"REF - EL CONTRATO ESTA PENDIENTE DE FIRMA. Revisa por favor tu correo no deseado.",
+  b:PIE+"Para resolver tus dudas, utiliza el enlace más abajo RESUELVE TUS DUDAS.\n\nHola,\n\nTe escribimos desde DreamsHappen para informarte de que el contrato de arrendamiento de la propiedad \"REF\" está pendiente de firma, ya que uno o varios inquilinos y/o avalistas no han firmado y están bloqueando la cadena de firmas al resto.\n\nSi no has firmado aún, recibiste un enlace por email desde nuestra plataforma de firmas JOTFORM SIGN para su firma. Por favor, revísalo y firma lo antes posible. Revisa también tu correo no deseado.\n\nGracias por tu colaboración.\n\nEquipo DreamsHappen",
+  l:[RTD]},
+ llaves:{t:"Confirmar la fecha de entrega de llaves",
+  s:"REF - DEBES CONFIRMAR LA FECHA DE ENTREGA DE LLAVES.",
+  b:PIE+"Para resolver tus dudas, utiliza el enlace más abajo RESUELVE TUS DUDAS.\n\nHola,\n\nTe escribimos desde DreamsHappen. Por favor debes indicarnos la fecha de entrega de llaves en el link más abajo.\n\nGracias por tu colaboración.\n\nEquipo DreamsHappen",
+  l:[["CONFIRMAR FECHA ENTRADA",GH+"CONFIRMAR_FECHA_ENTRADA.html"],RTD]},
+ sumin:{t:"Último aviso: cambiar el titular de los suministros",
+  s:"REF - ULTIMO AVISO. DEBES CAMBIAR EL TITULAR DE LOS SUMINISTROS",
+  b:PIE+"Para resolver tus dudas, utiliza el enlace más abajo PORTAL DEL INQUILINO. MYHOME.\n\nHola,\n\nTe escribimos desde DreamsHappen. Te recordamos que según se establece en contrato debes cambiar URGENTEMENTE la titularidad de los suministros y comunicarlo a través del enlace más abajo. Tienes los datos necesarios en el contrato o en el email que recibiste al realizar tu check in.\n\nGracias por tu colaboración.\n\nEquipo DreamsHappen",
+  l:[["CAMBIO SUMINISTROS",GH+"CAMBIO_SUMINISTROS.html"],MH]},
+ salida:{t:"Confirmar la fecha de salida",
+  s:"REF - DEBES CONFIRMAR LA FECHA DE SALIDA",
+  b:PIE+"Para resolver tus dudas, utiliza el PORTAL DEL INQUILINO.\n\nHola,\n\nTe escribimos desde DreamsHappen. Por favor debes confirmarnos la fecha de salida en el link más abajo.\n\nGracias por tu colaboración.\n\nEquipo DreamsHappen",
+  l:[["CONFIRMAR FECHA SALIDA",GH+"CONFIRMAR_FECHA_SALIDA.html"],MH]},
+ fianza:{t:"Rellenar DEVOLUCIÓN FIANZA",
+  s:"REF - DEBES RELLENAR DEVOLUCIÓN FIANZA",
+  b:PIE+"Para resolver tus dudas, utiliza el PORTAL DEL INQUILINO.\n\nHola,\n\nTe escribimos desde DreamsHappen. Por favor debes confirmarnos la fecha de salida en el link más abajo.\n\nGracias por tu colaboración.\n\nEquipo DreamsHappen",
+  l:[["DEVOLUCIÓN DE FIANZA",GH+"DEVOLUCION_DE_FIANZA.html"],MH]}
+};
+// Datos del enlace: #id=...&ref=...&to=a@x,b@y&firmantes=...
+const q=new URLSearchParams((location.hash||"").replace(/^#/,"")||location.search.replace(/^\?/,""));
+const id=(q.get("id")||"").trim(), ref=(q.get("ref")||"").trim().toUpperCase();
+const firm=(q.get("firmantes")||"").trim();
+const $=x=>document.getElementById(x);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const e=E[id];
+if(!e){$("err").hidden=false;return}
+const fill=s=>s.split("REF").join(ref||"REF");
+const text=fill(e.b).replace("FIRMANTES",firm||"(nombres y emails de los firmantes)");
+const subj=fill(e.s);
+const btn=(n,u)=>'<table role="presentation" cellspacing="0" cellpadding="0" border="0" style="margin:8px 0"><tr><td bgcolor="#982b14" style="background:#982b14;border-radius:6px"><a href="'+u+'" target="_blank" style="display:inline-block;padding:12px 22px;font-family:Arial,Helvetica,sans-serif;font-size:15px;font-weight:bold;color:#ffffff;text-decoration:none">'+esc(n)+'</a></td></tr></table>';
+const html='<div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5;color:#222222">'+text.split(/\n\n+/).map(p=>'<p style="margin:0 0 12px">'+esc(p).replace(/\n/g,'<br>')+'</p>').join('')+e.l.map(([n,u])=>btn(n,u)).join('')+'</div>';
+const plain=text+"\n\n"+e.l.map(([n,u])=>n+": "+u).join("\n");
+document.title=(ref?ref+" · ":"")+e.t;
+$("t").textContent=e.t; $("ref").textContent=ref?("Referencia "+ref):"";
+$("to").value=(q.get("to")||"").split(/[,;\s]+/).filter(Boolean).join(", ");
+$("subj").textContent=subj; $("prev").innerHTML=html; $("box").hidden=false;
+function mailto(withBody){
+  const to=$("to").value.split(/[,;\s]+/).filter(Boolean).join(",");
+  return "mailto:"+encodeURI(to)+"?subject="+encodeURIComponent(subj)+(withBody?"&body="+encodeURIComponent(plain.replace(/\n/g,"\r\n")):"");
+}
+function copyRich(){
+  let ok=false;
+  const h=ev=>{try{ev.clipboardData.setData("text/html",html);ev.clipboardData.setData("text/plain",plain);ev.preventDefault();ok=true}catch(_){}};
+  document.addEventListener("copy",h,true);
+  const ta=document.createElement("textarea");ta.value=plain;ta.setAttribute("readonly","");ta.style.cssText="position:fixed;left:-9999px;top:0;font-size:16px";
+  document.body.appendChild(ta);ta.select();try{ta.setSelectionRange(0,plain.length)}catch(_){}
+  try{document.execCommand("copy")}catch(_){}
+  document.removeEventListener("copy",h,true);ta.remove();try{getSelection().removeAllRanges()}catch(_){}
+  return ok;
+}
+function say(t,bad){$("msg").textContent=t;$("msg").className="msg"+(bad?" err":"")}
+$("open").addEventListener("click",ev=>{
+  ev.preventDefault();
+  const ok=copyRich();
+  say(ok?"Texto con botones copiado. En el email pulsa en el cuerpo y pega (Cmd+V o mantener pulsado › Pegar).":"No se pudo copiar con botones: el email se abre con el texto sin botones.",!ok);
+  location.href=mailto(!ok);
+});
+$("copy").addEventListener("click",()=>say(copyRich()?"Texto con botones copiado.":"No se pudo copiar.",false));
+$("plain").addEventListener("click",()=>{location.href=mailto(true)});
+})();
+</script>
+</body>
+</html>
