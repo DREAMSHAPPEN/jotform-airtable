@@ -1034,7 +1034,7 @@ JotForm.paymentExtrasOnTheFly([null,{"name":"clickTo","qid":"1","text":"CONFIRMA
   window.addEventListener("load", function() {
     aplicar();
     setTimeout(aplicar, 600); setTimeout(aplicar, 1500);
-    document.addEventListener("submit", function(ev) {
+    function bloquear(ev) {
       var cambio = document.getElementById("input_372");
       if (!fin || !cambio || !/NUEVA FECHA/i.test(cambio.value || "")) return;
       var f = fechaNueva();
@@ -1043,6 +1043,12 @@ JotForm.paymentExtrasOnTheFly([null,{"name":"clickTo","qid":"1","text":"CONFIRMA
         aviso("❌ La nueva fecha no puede ser posterior al " + finTxt + ", fecha de fin de tu contrato.");
         return false;
       }
+      aviso("");
+    }
+    document.addEventListener("submit", bloquear, true);
+    document.addEventListener("click", function(ev) {
+      var b = ev.target && ev.target.closest && ev.target.closest('button[type="submit"], input[type="submit"], button.submit-button');
+      if (b) bloquear(ev);
     }, true);
   });
 })();
