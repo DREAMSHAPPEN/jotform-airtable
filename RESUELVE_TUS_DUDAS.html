@@ -568,8 +568,12 @@ JotForm.paymentExtrasOnTheFly([{"name":"clickTo","qid":"1","text":"RESUELVE TUS 
   </script>
 </form>
 <div id="sr-status-message" class="sr-only" role="status" aria-live="polite" style="font-size: 0;"></div><script>
+/* DH EXTRA PROXY: los datos se piden al intermediario DH-DATOS (Cloudflare), no a Airtable. Sin token en la página. */
+window.DH_PROXY="https://dh-datos.curly-math-056c.workers.dev/f/RESUELVE_TUS_DUDAS/";
+</script>
+<script>
 (function() {
-  var AIRTABLE_TOKEN = "patO4oUqCcfTLFuRm.c66b68adb436d3d2b7038ebda60664f9a5b964ce4d778f6fceebf0e886e85482";
+  var AIRTABLE_TOKEN = "";
   var AIRTABLE_BASE  = "appmY7jVeBehY5Mz7";
   var AIRTABLE_TABLE = "CARTERA INMUEBLES";
 
@@ -647,7 +651,7 @@ JotForm.paymentExtrasOnTheFly([{"name":"clickTo","qid":"1","text":"RESUELVE TUS 
   });
 
   function buscarReferencia(referencia) {
-    var url = "https://api.airtable.com/v0/"
+    var url = window.DH_PROXY+"v0/"
             + AIRTABLE_BASE + "/"
             + encodeURIComponent(AIRTABLE_TABLE)
             + "?filterByFormula=" + encodeURIComponent("REFERENCIA='" + referencia + "'")
@@ -703,7 +707,7 @@ JotForm.paymentExtrasOnTheFly([{"name":"clickTo","qid":"1","text":"RESUELVE TUS 
 <script>
 /* GUARDA REFERENCIA (DH): limpia espacios, exige coincidencia EXACTA en Airtable y bloquea el envío si no */
 (function() {
-  var CFG = {"refId": "input_416", "formId": "261755390907364", "validar": true, "base": "appmY7jVeBehY5Mz7", "token": "patO4oUqCcfTLFuRm.c66b68adb436d3d2b7038ebda60664f9a5b964ce4d778f6fceebf0e886e85482", "limpiarCampos": ["input_135", "input_360"]};
+  var CFG = {"refId": "input_416", "formId": "261755390907364", "validar": true, "base": "appmY7jVeBehY5Mz7", "token": "", "limpiarCampos": ["input_135", "input_360"]};
   var refConfirmada = "", peticion = 0, timeout = null, refInput, form, estado;
 
   function limpiar(v) { return (v || "").replace(/\s+/g, "").toUpperCase(); }
@@ -739,7 +743,7 @@ JotForm.paymentExtrasOnTheFly([{"name":"clickTo","qid":"1","text":"RESUELVE TUS 
 
   function comprobar(ref) {
     var mia = ++peticion;
-    fetch("https://api.airtable.com/v0/" + CFG.base + "/" + encodeURIComponent("CARTERA INMUEBLES")
+    fetch(window.DH_PROXY+"v0/" + CFG.base + "/" + encodeURIComponent("CARTERA INMUEBLES")
         + "?filterByFormula=" + encodeURIComponent("{REFERENCIA}='" + ref.replace(/'/g, "") + "'")
         + "&maxRecords=1&fields%5B%5D=REFERENCIA",
       { headers: { "Authorization": "Bearer " + CFG.token } })
@@ -802,7 +806,7 @@ JotForm.paymentExtrasOnTheFly([{"name":"clickTo","qid":"1","text":"RESUELVE TUS 
      «¿NO ES TU EMAIL?» (input_423), avisa con dos opciones y no deja enviar.
    Si Airtable falla, no bloquea (mejor dejar pasar a un inquilino nuevo que bloquearlo). */
 (function() {
-  var TOKEN = "patO4oUqCcfTLFuRm.c66b68adb436d3d2b7038ebda60664f9a5b964ce4d778f6fceebf0e886e85482", BASE = "appmY7jVeBehY5Mz7";
+  var TOKEN = "", BASE = "appmY7jVeBehY5Mz7";
   var MYHOME = "https://eu.jotform.com/app/dreams-happen_INQUILINOS/myhome";
   var REF_ID = "input_416", OTRO_ID = "input_423", FORM_ID = "261755390907364";
   var MOSTRAR_SIEMPRE = ["id_1", "id_420", "id_416"];
@@ -812,7 +816,7 @@ JotForm.paymentExtrasOnTheFly([{"name":"clickTo","qid":"1","text":"RESUELVE TUS 
   var refInput, otroInput, form, cajaEmail, avisoOtro, panelMyhome, ayudaSin;
 
   function airtable(tabla, formula, campos) {
-    var url = "https://api.airtable.com/v0/" + BASE + "/" + encodeURIComponent(tabla)
+    var url = window.DH_PROXY+"v0/" + BASE + "/" + encodeURIComponent(tabla)
       + "?filterByFormula=" + encodeURIComponent(formula)
       + campos.map(function(c) { return "&fields%5B%5D=" + encodeURIComponent(c); }).join("");
     return fetch(url, { headers: { "Authorization": "Bearer " + TOKEN } })

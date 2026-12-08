@@ -622,8 +622,12 @@ JotForm.paymentExtrasOnTheFly([{"name":"clickTo","qid":"1","text":"Instrucciones
   </script>
 </form>
 <div id="sr-status-message" class="sr-only" role="status" aria-live="polite" style="font-size: 0;"></div><script>
+/* DH EXTRA PROXY: los datos se piden al intermediario DH-DATOS (Cloudflare), no a Airtable. Sin token en la página. */
+window.DH_PROXY="https://dh-datos.curly-math-056c.workers.dev/f/DEVOLUCION_DE_FIANZA/";
+</script>
+<script>
 (function() {
-  var AIRTABLE_TOKEN = "patO4oUqCcfTLFuRm.c66b68adb436d3d2b7038ebda60664f9a5b964ce4d778f6fceebf0e886e85482";
+  var AIRTABLE_TOKEN = "";
   var AIRTABLE_BASE  = "appmY7jVeBehY5Mz7";
   var AIRTABLE_TABLE = "CARTERA INMUEBLES";
 
@@ -652,7 +656,7 @@ JotForm.paymentExtrasOnTheFly([{"name":"clickTo","qid":"1","text":"Instrucciones
   });
 
   function buscarReferencia(referencia) {
-    var url = "https://api.airtable.com/v0/"
+    var url = window.DH_PROXY+"v0/"
             + AIRTABLE_BASE + "/"
             + encodeURIComponent(AIRTABLE_TABLE)
             + "?filterByFormula=" + encodeURIComponent("REFERENCIA='" + referencia + "'")
@@ -685,7 +689,7 @@ JotForm.paymentExtrasOnTheFly([{"name":"clickTo","qid":"1","text":"Instrucciones
 </script>
 <script>
 (function() {
-  var AIRTABLE_TOKEN = "patO4oUqCcfTLFuRm.c66b68adb436d3d2b7038ebda60664f9a5b964ce4d778f6fceebf0e886e85482";
+  var AIRTABLE_TOKEN = "";
   var AIRTABLE_BASE  = "appmY7jVeBehY5Mz7";
   var AIRTABLE_TABLE = "CARTERA INMUEBLES";
   var REF_ID    = "input_455";
@@ -770,7 +774,7 @@ JotForm.paymentExtrasOnTheFly([{"name":"clickTo","qid":"1","text":"Instrucciones
 
   function buscarReferencia(referencia) {
     var miPeticion = ++peticion;
-    var url = "https://api.airtable.com/v0/"
+    var url = window.DH_PROXY+"v0/"
             + AIRTABLE_BASE + "/"
             + encodeURIComponent(AIRTABLE_TABLE)
             + "?filterByFormula=" + encodeURIComponent("{REFERENCIA}='" + referencia.replace(/'/g, "") + "'")

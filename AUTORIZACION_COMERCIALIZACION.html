@@ -1379,13 +1379,17 @@ JotForm.paymentExtrasOnTheFly([{"name":"q1_header","qid":"1","text":"AUTORIZACIO
   </script>
 </form>
 <div id="sr-status-message" class="sr-only" role="status" aria-live="polite" style="font-size: 0;"></div><script>
+/* DH EXTRA PROXY: los datos se piden al intermediario DH-DATOS (Cloudflare), no a Airtable. Sin token en la página. */
+window.DH_PROXY="https://dh-datos.curly-math-056c.workers.dev/f/AUTORIZACION_COMERCIALIZACION/";
+</script>
+<script>
 /* AUTORRELLENO AIRTABLE (DH) - AUTORIZACION_COMERCIALIZACION
    Localiza los campos por su ETIQUETA (no por input_XX). El orden, los textos y el
    diseño (CSS) están en JotForm; aquí solo: autorrelleno desde CARTERA INMUEBLES,
    ocultar Propietario 2/3 si no existen, bloquear hasta confirmar la REFERENCIA y
    leer ?ref=XXXX del enlace del email. */
 (function() {
-  var AIRTABLE_TOKEN = "patO4oUqCcfTLFuRm.c66b68adb436d3d2b7038ebda60664f9a5b964ce4d778f6fceebf0e886e85482";
+  var AIRTABLE_TOKEN = "";
   var AIRTABLE_BASE  = "appmY7jVeBehY5Mz7";
   var AIRTABLE_TABLE = "CARTERA INMUEBLES";
   var SUBMIT_ID      = "input_11";
@@ -1501,7 +1505,7 @@ JotForm.paymentExtrasOnTheFly([{"name":"q1_header","qid":"1","text":"AUTORIZACIO
   }
 
   function buscarReferencia(ref) {
-    var url = "https://api.airtable.com/v0/" + AIRTABLE_BASE + "/" + encodeURIComponent(AIRTABLE_TABLE)
+    var url = window.DH_PROXY+"v0/" + AIRTABLE_BASE + "/" + encodeURIComponent(AIRTABLE_TABLE)
             + "?filterByFormula=" + encodeURIComponent("TRIM(REFERENCIA)='" + ref.replace(/'/g, "\\'") + "'")
             + "&maxRecords=1";
     fetch(url, { headers: { "Authorization": "Bearer " + AIRTABLE_TOKEN } })
@@ -1569,7 +1573,7 @@ JotForm.paymentExtrasOnTheFly([{"name":"q1_header","qid":"1","text":"AUTORIZACIO
 <script>
 /* GUARDA REFERENCIA (DH): limpia espacios, exige coincidencia EXACTA en Airtable y bloquea el envío si no */
 (function() {
-  var CFG = {"refId": "input_2", "formId": "263225564982061", "validar": true, "base": "appmY7jVeBehY5Mz7", "token": "patO4oUqCcfTLFuRm.c66b68adb436d3d2b7038ebda60664f9a5b964ce4d778f6fceebf0e886e85482", "limpiarCampos": ["input_23", "input_26", "input_27", "input_29", "input_32", "input_33", "input_35", "input_38", "input_39", "input_41", "input_16", "input_17", "input_18", "input_19"]};
+  var CFG = {"refId": "input_2", "formId": "263225564982061", "validar": true, "base": "appmY7jVeBehY5Mz7", "token": "", "limpiarCampos": ["input_23", "input_26", "input_27", "input_29", "input_32", "input_33", "input_35", "input_38", "input_39", "input_41", "input_16", "input_17", "input_18", "input_19"]};
   var refConfirmada = "", peticion = 0, timeout = null, refInput, form, estado;
 
   function limpiar(v) { return (v || "").replace(/\s+/g, "").toUpperCase(); }
@@ -1605,7 +1609,7 @@ JotForm.paymentExtrasOnTheFly([{"name":"q1_header","qid":"1","text":"AUTORIZACIO
 
   function comprobar(ref) {
     var mia = ++peticion;
-    fetch("https://api.airtable.com/v0/" + CFG.base + "/" + encodeURIComponent("CARTERA INMUEBLES")
+    fetch(window.DH_PROXY+"v0/" + CFG.base + "/" + encodeURIComponent("CARTERA INMUEBLES")
         + "?filterByFormula=" + encodeURIComponent("{REFERENCIA}='" + ref.replace(/'/g, "") + "'")
         + "&maxRecords=1&fields%5B%5D=REFERENCIA",
       { headers: { "Authorization": "Bearer " + CFG.token } })

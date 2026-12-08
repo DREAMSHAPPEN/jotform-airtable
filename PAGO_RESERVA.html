@@ -1057,8 +1057,12 @@ JotForm.paymentExtrasOnTheFly([{"name":"clickTo","qid":"1","text":"Envianos just
   </script>
 </form>
 <div id="sr-status-message" class="sr-only" role="status" aria-live="polite" style="font-size: 0;"></div><script>
+/* DH EXTRA PROXY: los datos se piden al intermediario DH-DATOS (Cloudflare), no a Airtable. Sin token en la página. */
+window.DH_PROXY="https://dh-datos.curly-math-056c.workers.dev/f/PAGO_RESERVA/";
+</script>
+<script>
 (function() {
-  var AIRTABLE_TOKEN = "patO4oUqCcfTLFuRm.c66b68adb436d3d2b7038ebda60664f9a5b964ce4d778f6fceebf0e886e85482";
+  var AIRTABLE_TOKEN = "";
   var AIRTABLE_BASE  = "appmY7jVeBehY5Mz7";
   var AIRTABLE_TABLE = "CARTERA INMUEBLES";
 
@@ -1170,7 +1174,7 @@ JotForm.paymentExtrasOnTheFly([{"name":"clickTo","qid":"1","text":"Envianos just
 
   function buscarReferencia(referencia) {
     var mia = ++peticionActual;
-    var url = "https://api.airtable.com/v0/"
+    var url = window.DH_PROXY+"v0/"
             + AIRTABLE_BASE + "/"
             + encodeURIComponent(AIRTABLE_TABLE)
             + "?filterByFormula=" + encodeURIComponent("REFERENCIA='" + referencia + "'")
@@ -1231,7 +1235,7 @@ JotForm.paymentExtrasOnTheFly([{"name":"clickTo","qid":"1","text":"Envianos just
 <script>
 /* GUARDA REFERENCIA (DH): limpia espacios, exige coincidencia EXACTA en Airtable y bloquea el envío si no */
 (function() {
-  var CFG = {"refId": "input_296", "formId": "253172214183349", "validar": true, "base": "appmY7jVeBehY5Mz7", "token": "patO4oUqCcfTLFuRm.c66b68adb436d3d2b7038ebda60664f9a5b964ce4d778f6fceebf0e886e85482", "limpiarCampos": ["input_135", "input_136", "input_138", "input_139", "input_262", "input_278", "input_279", "input_280", "input_281", "input_282", "input_283", "input_284", "input_285", "input_289", "input_290", "input_291", "input_292", "input_308"]};
+  var CFG = {"refId": "input_296", "formId": "253172214183349", "validar": true, "base": "appmY7jVeBehY5Mz7", "token": "", "limpiarCampos": ["input_135", "input_136", "input_138", "input_139", "input_262", "input_278", "input_279", "input_280", "input_281", "input_282", "input_283", "input_284", "input_285", "input_289", "input_290", "input_291", "input_292", "input_308"]};
   var refConfirmada = "", peticion = 0, timeout = null, refInput, form, estado;
 
   function limpiar(v) { return (v || "").replace(/\s+/g, "").toUpperCase(); }
@@ -1267,7 +1271,7 @@ JotForm.paymentExtrasOnTheFly([{"name":"clickTo","qid":"1","text":"Envianos just
 
   function comprobar(ref) {
     var mia = ++peticion;
-    fetch("https://api.airtable.com/v0/" + CFG.base + "/" + encodeURIComponent("CARTERA INMUEBLES")
+    fetch(window.DH_PROXY+"v0/" + CFG.base + "/" + encodeURIComponent("CARTERA INMUEBLES")
         + "?filterByFormula=" + encodeURIComponent("{REFERENCIA}='" + ref.replace(/'/g, "") + "'")
         + "&maxRecords=1&fields%5B%5D=REFERENCIA",
       { headers: { "Authorization": "Bearer " + CFG.token } })
@@ -1562,7 +1566,7 @@ JotForm.paymentExtrasOnTheFly([{"name":"clickTo","qid":"1","text":"Envianos just
   function cargarFoto(ui, ref) {
     if (!token || !ref) return;
     if (cacheFicha[ref]) return pintarFoto(ui, cacheFicha[ref]);
-    fetch("https://api.airtable.com/v0/appmY7jVeBehY5Mz7/" + encodeURIComponent("CARTERA INMUEBLES")
+    fetch(window.DH_PROXY+"v0/appmY7jVeBehY5Mz7/" + encodeURIComponent("CARTERA INMUEBLES")
       + "?filterByFormula=" + encodeURIComponent("{REFERENCIA}='" + ref.replace(/'/g, "") + "'")
       + "&maxRecords=1&fields%5B%5D=FOTO%20ANUNCIO&fields%5B%5D=URL%20ANUNCIO&fields%5B%5D=CERTIFICADO%20TITULARIDAD&fields%5B%5D=AUTORIZACION%20FIRMADA&fields%5B%5D=FIRMANTE%20AUTORIZACION", { headers: { "Authorization": "Bearer " + token } })
       .then(function(r) { return r.json(); })
