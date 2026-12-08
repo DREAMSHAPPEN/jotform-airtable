@@ -1,4 +1,4 @@
-QUIERO RESERVAR (copia en texto de https://www.dreamshappen.es/viviendas-de-alquiler/quiero-reservar/ para el borrador automático de RESOLVEMOS TUS DUDAS. Si cambias esa página, actualiza también este fichero.)
+QUIERO RESERVAR (copia en texto de https://www.dreamshappen.es/viviendas-de-alquiler/quiero-reservar/ para el borrador automático de RESOLVEMOS TUS DUDAS, la skill /resolvemos-tus-dudas y la tarea semanal de la FAQ: la página monta su contenido con JavaScript y desde la nube solo se ve el título. Comprobada con la web el 08/12/2026. Si cambias esa página, actualiza también este fichero.)
 
 Reserva tu piso en 4 pasos
 Todo online, claro y sin sorpresas. Te acompañamos desde la reserva hasta la entrega de llaves… y durante toda tu estancia.
