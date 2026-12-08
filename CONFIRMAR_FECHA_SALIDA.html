@@ -983,5 +983,69 @@ JotForm.paymentExtrasOnTheFly([null,{"name":"clickTo","qid":"1","text":"CONFIRMA
   });
 })();
 </script>
+<script>
+/* SIN RENOVACIÓN (DH, 08/12/2026): si el enlace lleva ?norenovar=1 (emails 00-03.DL cuando CARTERA INMUEBLES tiene marcado NO RENOVAR),
+   se oculta la pregunta de renovar y el botón RENOVAR CONTRATO, se responde NO, se muestra el aviso de fin de contrato
+   y no se deja indicar una nueva fecha de salida posterior al fin del contrato (&fin=AAAA-MM-DD). */
+(function() {
+  var q = new URLSearchParams(location.search);
+  if (q.get("norenovar") !== "1") return;
+  var fin = (q.get("fin") || "").trim();          // AAAA-MM-DD
+  var finTxt = "";
+  if (/^\d{4}-\d{2}-\d{2}$/.test(fin)) { var p = fin.split("-"); finTxt = p[2] + "/" + p[1] + "/" + p[0]; }
+
+  function ocultar(id) { var li = document.getElementById(id); if (li) { li.style.display = "none"; li.classList.add("dh-oculto"); } }
+
+  function aplicar() {
+    var sel = document.getElementById("input_389");
+    if (sel && sel.value !== "NO") {
+      sel.value = "NO";
+      sel.dispatchEvent(new Event("change", { bubbles: true }));
+      sel.dispatchEvent(new Event("input", { bubbles: true }));
+    }
+    ocultar("id_389"); ocultar("id_397");
+    if (!document.getElementById("dh-norenovar")) {
+      var box = document.createElement("li");
+      box.id = "dh-norenovar"; box.className = "form-line";
+      box.innerHTML = '<div style="border:2px solid #b3261e;background:#fdecea;border-radius:10px;padding:14px 16px;font-family:Arial,Helvetica,sans-serif;color:#5c1410;text-align:center">'
+        + '<div style="font-size:18px;font-weight:bold;margin-bottom:6px">Tu contrato finaliza el ' + (finTxt || "día indicado en tu contrato") + '. No es posible renovarlo.</div>'
+        + '<div style="font-size:15px">Confirma tu fecha de salida, o indícanos una anterior si vas a dejar el piso antes.</div></div>';
+      var ref = document.getElementById("id_389");
+      if (ref && ref.parentNode) ref.parentNode.insertBefore(box, ref);
+    }
+  }
+
+  function fechaNueva() {
+    var m = document.getElementById("month_376"), d = document.getElementById("day_376"), y = document.getElementById("year_376");
+    if (!m || !d || !y || !m.value || !d.value || !y.value) return "";
+    return y.value + "-" + ("0" + m.value).slice(-2) + "-" + ("0" + d.value).slice(-2);
+  }
+
+  function aviso(t) {
+    var e = document.getElementById("dh-norenovar-err");
+    if (!e) {
+      e = document.createElement("div"); e.id = "dh-norenovar-err";
+      e.style.cssText = "margin-top:8px;font-weight:bold;font-size:14px;color:#b3261e";
+      var c = document.getElementById("cid_376"); if (c) c.appendChild(e);
+    }
+    e.textContent = t;
+  }
+
+  window.addEventListener("load", function() {
+    aplicar();
+    setTimeout(aplicar, 600); setTimeout(aplicar, 1500);
+    document.addEventListener("submit", function(ev) {
+      var cambio = document.getElementById("input_372");
+      if (!fin || !cambio || !/NUEVA FECHA/i.test(cambio.value || "")) return;
+      var f = fechaNueva();
+      if (f && f > fin) {
+        ev.preventDefault(); ev.stopImmediatePropagation();
+        aviso("❌ La nueva fecha no puede ser posterior al " + finTxt + ", fecha de fin de tu contrato.");
+        return false;
+      }
+    }, true);
+  });
+})();
+</script>
 </body>
 </html><script type="text/javascript">JotForm.ownerView=true;</script><script type="text/javascript">JotForm.forwardToEu=true;</script><script type="text/javascript">JotForm.isNewSACL=true;</script>
