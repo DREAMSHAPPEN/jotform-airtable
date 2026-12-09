@@ -60,7 +60,7 @@ solo al HTML nuevo cuando se reexporta un formulario.
 
 ### Protección de datos (desde 09/12/2026)
 
-ALTA_PROPIEDAD, DATOS_RESERVA, DATOS_CONTRATO y AUTORIZACION_COMERCIALIZACION llevan, justo antes del botón
+ALTA_PROPIEDAD, DATOS_RESERVA, DATOS_CONTRATO, DOCUMENTACION_CONTRATO y AUTORIZACION_COMERCIALIZACION llevan, justo antes del botón
 de envío, el texto «INFORMACIÓN BÁSICA SOBRE PROTECCIÓN DE DATOS» y la casilla **obligatoria**
 «Protección de datos» → «He leído la información sobre protección de datos». Son campos normales de JotForm
 (no código propio), así que salen solos en cada exportación:
@@ -70,11 +70,12 @@ de envío, el texto «INFORMACIÓN BÁSICA SOBRE PROTECCIÓN DE DATOS» y la cas
 | ALTA_PROPIEDAD | `id_375` | `q376_proteccionDe` |
 | DATOS_CONTRATO | `id_372` | `q373_proteccionDe` |
 | DATOS_RESERVA | `id_304` | `q303_proteccionDe` |
+| DOCUMENTACION_CONTRATO | `id_363` | `q362_proteccionDe` |
 | AUTORIZACION_COMERCIALIZACION | `id_49` | `q21_aceptoQue` (la casilla que ya existía, con el texto nuevo) |
 
 Al ser obligatoria, JotForm no deja enviar el formulario sin marcarla.
 
-En los cuatro el texto es corto (para que sean rápidos de rellenar) y enlaza con «Más información» a la información completa en `faq.html#privacidad` (sección «Documentación y contrato», en español e inglés). Inquilinos (DATOS_RESERVA, DATOS_CONTRATO) de tú; propietarios (ALTA_PROPIEDAD, AUTORIZACION) de usted.
+En todos el texto es corto (para que sean rápidos de rellenar) y enlaza con «Más información» a la información completa en `faq.html#privacidad` (sección «Documentación y contrato», en español e inglés). Inquilinos (DATOS_RESERVA, DATOS_CONTRATO, DOCUMENTACION_CONTRATO) de tú; propietarios (ALTA_PROPIEDAD, AUTORIZACION) de usted.
 
 ## 2. Cómo actualizar un formulario después de cambiarlo en JotForm
 
