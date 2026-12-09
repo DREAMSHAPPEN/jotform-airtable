@@ -72,7 +72,7 @@ de envío, el texto «INFORMACIÓN BÁSICA SOBRE PROTECCIÓN DE DATOS» y la cas
 | DATOS_RESERVA | `id_304` | `q303_proteccionDe` |
 | AUTORIZACION_COMERCIALIZACION | `id_49` | `q21_aceptoQue` (la casilla que ya existía, con el texto nuevo) |
 
-En DATOS_RESERVA el bloque DH EXTRA no deja pasar a PAGO RESERVA sin marcarla (es un obligatorio visible).
+Al ser obligatoria, JotForm no deja enviar el formulario sin marcarla.
 
 ## 2. Cómo actualizar un formulario después de cambiarlo en JotForm
 
