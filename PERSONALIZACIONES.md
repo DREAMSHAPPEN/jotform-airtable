@@ -645,6 +645,8 @@ No es un formulario de JotForm: es la página que ve el propietario con el infor
 - Lee las respuestas por número de pregunta (`q17_`, `q34_`…): si se cambian textos en JotForm no pasa nada;
   si se borra y se recrea una pregunta, cambia su número y hay que actualizar la tabla `Q` del script.
 - `INFORME_SOLVENCIA.html?ejemplo` muestra el diseño con datos de muestra.
+- Tras la CONCLUSIÓN lleva un recuadro fijo «Causa de temporalidad: acreditada y archivada» (verificamos, archivamos y
+  aportamos la documentación de la causa si se solicita). Es texto fijo en la página: no depende de JotForm (09/12/2026).
 
 
 ### DATOS_RESERVA — DH EXTRA CONFIANZA
