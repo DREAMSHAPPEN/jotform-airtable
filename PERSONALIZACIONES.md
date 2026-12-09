@@ -90,10 +90,10 @@ En todos el texto es corto (para que sean rápidos de rellenar) y enlaza con «M
 
 ## 2. Cómo actualizar un formulario después de cambiarlo en JotForm
 
-1. En JotForm: **Publicar → Plataformas → Código fuente → descargar HTML**.
+1. En JotForm: **Publicar → Plataformas → Código fuente → descargar HTML**. Si esa opción ya no aparece (así estaba el 09/12/2026), sirve igual el HTML de la página publicada `https://eu.jotform.com/ID_FORMULARIO`: Claude lo descarga desde Chrome como `NOMBRE_export.html` (probado el 09/12/2026 con DOCUMENTACIÓN CONTRATO: mismo formato que el código fuente).
 2. Pásame ese HTML y dime de qué formulario es (y si quieres, qué has cambiado).
 3. Yo ejecuto `herramientas/reconstruir.py`, que:
-   - copia los bloques personalizados del HTML actual del repo al HTML nuevo;
+   - copia los bloques personalizados del HTML actual del repo al HTML nuevo, y también los `<script src="…">` propios del repo (p. ej. `i18n.js`, el botón ES | EN; antes del 09/12/2026 se perdía al reexportar);
    - comprueba que el ID del formulario y el campo REFERENCIA son los mismos;
    - comprueba que **todos** los campos que usa el autorrelleno siguen existiendo;
    - si algo no cuadra, **no escribe nada** y dice exactamente qué campo falta.
@@ -707,3 +707,10 @@ Solo en **DATOS_RESERVA** y **PAGO_RESERVA** (decisión de Juan: hasta el pago; 
 - Nada pasa por JotForm ni Make hasta que se envía.
 - Se descartó «Guardar y continuar después» de JotForm: probado el 09/12/2026 en una copia en GitHub, falla («Your submission couldn't be saved») porque JotForm no guarda borradores desde páginas fuera de su web, y además obliga a crear cuenta de JotForm.
 - `reconstruir.py` lo copia solo al reexportar (es un bloque `DH EXTRA`).
+
+## Referencia de pruebas TEST1 (09/12/2026)
+
+- Fila **TEST1** en CARTERA INMUEBLES: dirección «PISO DE PRUEBAS», todos los emails (P1, P2, P3, EMAIL INQUILINO, EMAIL INQUILINO ANTERIOR, EMAIL HASTA CHECK IN) = info@dreamshappen.es, sin fechas, importes ni datos bancarios. Así ningún deadline la coge y /sistemas no la marca como incoherencia.
+- No está en ENVÍOS MASIVOS (nunca recibe envíos masivos).
+- Para probar un formulario de GitHub: REFERENCIA `TEST1` y, en los campos de email del formulario, también info@. Si la prueba llega a enviarse, borrar después el envío en JotForm.
+

@@ -10,7 +10,8 @@ Ejemplo:
 
 Qué hace:
   1. Lee el HTML actual del repo (NOMBRE_FORMULARIO.html) y saca SOLO los bloques
-     añadidos a mano (autorrelleno de Airtable, GUARDA REFERENCIA y DH EXTRA).
+     añadidos a mano (autorrelleno de Airtable, GUARDA REFERENCIA y DH EXTRA) y los
+     <script src="…"> propios del repo (p. ej. i18n.js).
   2. Los pega al final del HTML nuevo de JotForm (justo antes de </body>).
   3. Comprueba que el ID del formulario coincide y que todos los campos (input_XXX)
      que usan esos bloques siguen existiendo en el HTML nuevo. Si alguno falta,
@@ -24,6 +25,9 @@ from pathlib import Path
 
 REPO = Path(__file__).resolve().parent.parent
 CUSTOM = re.compile(r'<script>(?:(?!</script>).)*?(?:AIRTABLE_TOKEN|GUARDA REFERENCIA|DH EXTRA)(?:(?!</script>).)*?</script>\r?\n?', re.S)
+
+
+LOCAL_JS = re.compile(r'<script src="(?!https?:|//)[^"]+\.js[^"]*"></script>')
 
 
 def form_id(html):
@@ -48,6 +52,8 @@ def main():
     actual = open(actual_path, encoding="utf-8", newline="").read()
     nuevo = open(nuevo_path, encoding="utf-8", newline="").read()
     bloques = [m.group(0) for m in CUSTOM.finditer(actual)]
+    # Scripts propios del repo cargados por fichero (p. ej. i18n.js del botón ES | EN): también se conservan
+    bloques += [m.group(0) + "\n" for m in LOCAL_JS.finditer(actual)]
     if not bloques:
         sys.exit("ERROR: el HTML actual no tiene bloques personalizados que copiar.")
 
