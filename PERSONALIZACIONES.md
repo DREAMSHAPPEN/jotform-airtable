@@ -424,6 +424,8 @@ Si no hay documentación recibida solo carga la dirección y lo avisa. Todo qued
 
 ### DOCUMENTACION_CONTRATO
 
+(09/12/2026) Temporalidad: «Motivo del alquiler» (`q354`) obligatorio; nuevo campo obligatorio «Domicilio habitual» (`q364_domicilioHabitual`) debajo; obligatorios según el motivo la carta de admisión/matrícula (`q314`), el documento justificativo (`q355`) y «Especificar motivo» (`q361`). Hecho en JotForm (sale solo al reexportar).
+
 | Columna de Airtable | Campo JotForm | Etiqueta en JotForm |
 |---|---|---|
 | DIRECCIÓN | `input_135` | DIRECCIÓN |

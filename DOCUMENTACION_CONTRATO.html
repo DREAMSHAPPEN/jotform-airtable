@@ -989,13 +989,16 @@ JotForm.paymentExtrasOnTheFly([{"name":"clickTo","qid":"1","text":"Documentacion
       <li class="form-line jf-required" data-type="control_textbox" id="id_347"><label class="form-label form-label-top form-label-auto" id="label_347" for="input_347"> Nombre y Apellidos INQUILINO<span class="form-required" aria-hidden="true">*</span> </label>
         <div id="cid_347" class="form-input-wide jf-required" data-layout="half"> <input type="text" id="input_347" name="q347_nombreY" data-type="input-textbox" class="form-textbox validate[required]" data-defaultvalue="" autoComplete="off" style="width:310px" size="310" data-component="textbox" aria-labelledby="label_347" required="" value="" /> </div>
       </li>
-      <li class="form-line" data-type="control_dropdown" id="id_354"><label class="form-label form-label-top form-label-auto" id="label_354" for="input_354"> Motivo del alquiler </label>
-        <div id="cid_354" class="form-input-wide" data-layout="half"> <select class="form-dropdown" id="input_354" name="q354_motivoDel354" style="width:310px" data-component="dropdown" aria-label="Motivo del alquiler">
+      <li class="form-line jf-required" data-type="control_dropdown" id="id_354"><label class="form-label form-label-top form-label-auto" id="label_354" for="input_354"> Motivo del alquiler<span class="form-required" aria-hidden="true">*</span> </label>
+        <div id="cid_354" class="form-input-wide jf-required" data-layout="half"> <select class="form-dropdown validate[required]" id="input_354" name="q354_motivoDel354" style="width:310px" data-component="dropdown" required="" aria-label="Motivo del alquiler">
             <option value="">Seleccione</option>
             <option value="Estudios">Estudios</option>
             <option value="Trabajo o traslado profesional">Trabajo o traslado profesional</option>
             <option value="Otro">Otro</option>
           </select> </div>
+      </li>
+      <li class="form-line jf-required" data-type="control_textbox" id="id_364"><label class="form-label form-label-top form-label-auto" id="label_364" for="input_364"> Domicilio habitual<span class="form-required" aria-hidden="true">*</span> </label>
+        <div id="cid_364" class="form-input-wide jf-required" data-layout="half"> <span class="form-sub-label-container" style="vertical-align:top"><input type="text" id="input_364" name="q364_domicilioHabitual" data-type="input-textbox" class="form-textbox validate[required]" data-defaultvalue="" autoComplete="off" style="width:310px" size="310" data-component="textbox" aria-labelledby="label_364 sublabel_input_364" required="" value="" /><label class="form-sub-label" for="input_364" id="sublabel_input_364" style="min-height:13px">Dirección completa de tu vivienda habitual (calle, número, ciudad, país), distinta del piso que alquilas. Si vives fuera de España, pon tu dirección en tu país.</label></span> </div>
       </li>
       <li class="form-line always-hidden form-field-hidden" style="display:none;" data-type="control_textbox" id="id_358"><label class="form-label form-label-top form-label-auto" id="label_358" for="input_358"> Centro de estudios </label>
         <div id="cid_358" class="form-input-wide always-hidden" data-layout="half"> <input type="text" id="input_358" name="q358_centroDe" data-type="input-textbox" class="form-textbox" data-defaultvalue="" autoComplete="off" style="width:310px" size="310" placeholder="Universidad o escuela" data-component="textbox" aria-labelledby="label_358" value="" /> </div>
@@ -1003,8 +1006,8 @@ JotForm.paymentExtrasOnTheFly([{"name":"clickTo","qid":"1","text":"Documentacion
       <li class="form-line always-hidden form-field-hidden" style="display:none;" data-type="control_textbox" id="id_360"><label class="form-label form-label-top form-label-auto" id="label_360" for="input_360"> Nombre de empresa </label>
         <div id="cid_360" class="form-input-wide always-hidden" data-layout="half"> <input type="text" id="input_360" name="q360_nombreDe" data-type="input-textbox" class="form-textbox" data-defaultvalue="" autoComplete="off" style="width:310px" size="310" data-component="textbox" aria-labelledby="label_360" value="" /> </div>
       </li>
-      <li class="form-line always-hidden form-field-hidden" style="display:none;" data-type="control_textbox" id="id_361"><label class="form-label form-label-top form-label-auto" id="label_361" for="input_361"> Especificar motivo </label>
-        <div id="cid_361" class="form-input-wide always-hidden" data-layout="half"> <input type="text" id="input_361" name="q361_especificarMotivo" data-type="input-textbox" class="form-textbox" data-defaultvalue="" autoComplete="off" style="width:310px" size="310" data-component="textbox" aria-labelledby="label_361" value="" /> </div>
+      <li class="form-line jf-required always-hidden form-field-hidden" style="display:none;" data-type="control_textbox" id="id_361"><label class="form-label form-label-top form-label-auto" id="label_361" for="input_361"> Especificar motivo<span class="form-required" aria-hidden="true">*</span> </label>
+        <div id="cid_361" class="form-input-wide jf-required always-hidden" data-layout="half"> <input type="text" id="input_361" name="q361_especificarMotivo" data-type="input-textbox" required="" class="form-textbox validate[required]" data-defaultvalue="" autoComplete="off" style="width:310px" size="310" data-component="textbox" aria-labelledby="label_361" value="" /> </div>
       </li>
       <li class="form-line form-field-hidden" style="display:none;" data-type="control_dropdown" id="id_359"><label class="form-label form-label-top form-label-auto" id="label_359" for="input_359"> Documento aportado </label>
         <div id="cid_359" class="form-input-wide" data-layout="half"> <select class="form-dropdown" id="input_359" name="q359_documentoAportado" style="width:310px" data-component="dropdown" aria-label="Documento aportado">
@@ -1036,8 +1039,8 @@ JotForm.paymentExtrasOnTheFly([{"name":"clickTo","qid":"1","text":"Documentacion
           </div>
         </div>
       </li>
-      <li class="form-line always-hidden form-field-hidden" style="display:none;" data-type="control_fileupload" id="id_314"><label class="form-label form-label-top" id="label_314" for="input_314"> CARTA ACEPTACIÓN ó MATRÍCULA DE LA UNIVERSIDAD O ESCUELA (por estudios) </label>
-        <div id="cid_314" class="form-input-wide always-hidden" data-layout="full">
+      <li class="form-line jf-required always-hidden form-field-hidden" style="display:none;" data-type="control_fileupload" id="id_314"><label class="form-label form-label-top" id="label_314" for="input_314"> CARTA ACEPTACIÓN ó MATRÍCULA DE LA UNIVERSIDAD O ESCUELA (por estudios)<span class="form-required" aria-hidden="true">*</span> </label>
+        <div id="cid_314" class="form-input-wide jf-required always-hidden" data-layout="full">
           <div class="jfQuestion-fields" data-wrapper-react="true">
             <div class="jfField isFilled">
               <div class="jfUpload-wrapper">
@@ -1049,7 +1052,7 @@ JotForm.paymentExtrasOnTheFly([{"name":"clickTo","qid":"1","text":"Documentacion
                   </div>
                 </div>
                 <div class="jfUpload-files-container">
-                  <div class="validate[multipleUpload]"><input type="file" id="input_314" name="q314_cargaDe314[]" multiple="" class="form-upload-multiple" data-imagevalidate="yes" data-file-accept="pdf, doc, docx, xls, xlsx, csv, txt, rtf, html, zip, mp3, wma, mpg, flv, avi, jpg, jpeg, png, gif" data-limit-file-size="Yes" data-file-maxsize="10854" data-file-minsize="0" data-file-limit="" data-component="fileupload" aria-label="Buscar archivos" /></div>
+                  <div class="validate[multipleUpload]"><input type="file" id="input_314" name="q314_cargaDe314[]" multiple="" class="form-upload-multiple validate[required]" data-imagevalidate="yes" data-file-accept="pdf, doc, docx, xls, xlsx, csv, txt, rtf, html, zip, mp3, wma, mpg, flv, avi, jpg, jpeg, png, gif" data-limit-file-size="Yes" data-file-maxsize="10854" data-file-minsize="0" data-file-limit="" data-component="fileupload" aria-label="Buscar archivos" /></div>
                 </div>
               </div>
               <div data-wrapper-react="true"></div>
@@ -1057,8 +1060,8 @@ JotForm.paymentExtrasOnTheFly([{"name":"clickTo","qid":"1","text":"Documentacion
           </div>
         </div>
       </li>
-      <li class="form-line always-hidden form-field-hidden" style="display:none;" data-type="control_fileupload" id="id_355"><label class="form-label form-label-top" id="label_355" for="input_355"> DOCUMENTO JUSTIFICATIVO MOTIVO (por trabajo u otros) </label>
-        <div id="cid_355" class="form-input-wide always-hidden" data-layout="full">
+      <li class="form-line jf-required always-hidden form-field-hidden" style="display:none;" data-type="control_fileupload" id="id_355"><label class="form-label form-label-top" id="label_355" for="input_355"> DOCUMENTO JUSTIFICATIVO MOTIVO (por trabajo u otros)<span class="form-required" aria-hidden="true">*</span> </label>
+        <div id="cid_355" class="form-input-wide jf-required always-hidden" data-layout="full">
           <div class="jfQuestion-fields" data-wrapper-react="true">
             <div class="jfField isFilled">
               <div class="jfUpload-wrapper">
@@ -1070,7 +1073,7 @@ JotForm.paymentExtrasOnTheFly([{"name":"clickTo","qid":"1","text":"Documentacion
                   </div>
                 </div>
                 <div class="jfUpload-files-container">
-                  <div class="validate[multipleUpload]"><input type="file" id="input_355" name="q355_documentoJustificativo355[]" multiple="" class="form-upload-multiple" data-imagevalidate="yes" data-file-accept="pdf, doc, docx, xls, xlsx, csv, txt, rtf, html, zip, mp3, wma, mpg, flv, avi, jpg, jpeg, png, gif" data-limit-file-size="Yes" data-file-maxsize="10854" data-file-minsize="0" data-file-limit="1" data-component="fileupload" aria-label="Buscar archivos" /></div>
+                  <div class="validate[multipleUpload]"><input type="file" id="input_355" name="q355_documentoJustificativo355[]" multiple="" class="form-upload-multiple validate[required]" data-imagevalidate="yes" data-file-accept="pdf, doc, docx, xls, xlsx, csv, txt, rtf, html, zip, mp3, wma, mpg, flv, avi, jpg, jpeg, png, gif" data-limit-file-size="Yes" data-file-maxsize="10854" data-file-minsize="0" data-file-limit="1" data-component="fileupload" aria-label="Buscar archivos" /></div>
                 </div>
               </div>
               <div data-wrapper-react="true"></div>
