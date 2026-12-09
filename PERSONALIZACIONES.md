@@ -74,6 +74,8 @@ de envío, el texto «INFORMACIÓN BÁSICA SOBRE PROTECCIÓN DE DATOS» y la cas
 
 Al ser obligatoria, JotForm no deja enviar el formulario sin marcarla.
 
+En **DATOS_RESERVA** el texto es corto (para que sea rápido de rellenar) y enlaza a la información completa en `faq.html#privacidad` (sección «Documentación y contrato», en español e inglés). En los otros tres va el texto completo.
+
 ## 2. Cómo actualizar un formulario después de cambiarlo en JotForm
 
 1. En JotForm: **Publicar → Plataformas → Código fuente → descargar HTML**.
