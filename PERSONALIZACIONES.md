@@ -73,6 +73,8 @@ de envío, el texto «INFORMACIÓN BÁSICA SOBRE PROTECCIÓN DE DATOS» y la cas
 | DOCUMENTACION_CONTRATO | `id_363` | `q362_proteccionDe` |
 | AUTORIZACION_COMERCIALIZACION | `id_49` | `q21_aceptoQue` (la casilla que ya existía, con el texto nuevo) |
 
+AUTORIZACION_COMERCIALIZACION incluye además el **anexo de encargo del tratamiento** (v1, diciembre 2026): una frase y el enlace «Ver anexo» en `id_49`, y la casilla dice «He leído la información sobre protección de datos y acepto el anexo de encargo del tratamiento». El anexo está en `encargo-tratamiento.html`; si se cambia su contenido, subir la versión (v2, fecha) para poder saber qué texto aceptó cada propietario.
+
 Al ser obligatoria, JotForm no deja enviar el formulario sin marcarla.
 
 En todos el texto es corto (para que sean rápidos de rellenar) y enlaza con «Más información» a la información completa en `faq.html#privacidad` (sección «Documentación y contrato», en español e inglés). Inquilinos (DATOS_RESERVA, DATOS_CONTRATO, DOCUMENTACION_CONTRATO) de tú; propietarios (ALTA_PROPIEDAD, AUTORIZACION) de usted.
