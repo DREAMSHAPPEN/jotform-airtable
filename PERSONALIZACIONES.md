@@ -7,13 +7,14 @@ rehacer la versión de GitHub sin perder nada.
 ## 1. Qué se añade a mano (no es configurable en JotForm)
 
 JotForm no permite meter código propio en sus formularios, así que todo esto vive **solo** en GitHub.
-En los 34 formularios son bloques `<script>` pegados **al final del HTML, después del formulario**.
+En los 37 formularios son bloques `<script>` pegados **al final del HTML, después del formulario**.
 El contenido del formulario (campos, textos, diseño, lógica condicional) **no se ha tocado**: eso sigue
 saliendo tal cual de JotForm.
 
 | Bloque | Qué hace | Dónde está |
 |---|---|---|
-| **Autorrelleno Airtable** | Al escribir la REFERENCIA, busca en Airtable (base DH, tabla CARTERA INMUEBLES) y rellena los campos del formulario según una tabla «columna de Airtable → campo de JotForm» (sección 4). En la mayoría también bloquea el botón y los campos hasta confirmar la referencia y muestra ✅/❌. | Bloque con `AIRTABLE_TOKEN` |
+| **Autorrelleno Airtable** | Al escribir la REFERENCIA, busca en Airtable (base DH, tabla CARTERA INMUEBLES) y rellena los campos del formulario según una tabla «columna de Airtable → campo de JotForm» (sección 5). En la mayoría también bloquea el botón y los campos hasta confirmar la referencia y muestra ✅/❌. **Desde el 09/12/2026 no lleva token:** pregunta al intermediario de Cloudflare (ver «Intermediario Cloudflare» abajo). | Bloque con `FIELD_MAP` |
+| **DH EXTRA PROXY** | Una sola línea que dice a qué dirección del intermediario debe preguntar ese formulario: `window.DH_PROXY="https://dh-datos.curly-math-056c.workers.dev/f/<FORMULARIO>/"`. Va justo antes del primer bloque personalizado. | Bloque que empieza por `/* DH EXTRA PROXY` |
 | **DH EXTRA** (solo algunos formularios) | Lógica propia de un formulario concreto (DATOS_RESERVA, PAGO_RESERVA y CONFIRMAR_FECHA_SALIDA). En CONFIRMAR_FECHA_SALIDA (desde 08/12/2026), con `?norenovar=1&fin=AAAA-MM-DD` en el enlace (emails 00–03.DL cuando CARTERA INMUEBLES tiene marcado NO RENOVAR): oculta la pregunta ¿QUIERES RENOVAR? (`id_389`, la responde NO) y el botón RENOVAR CONTRATO (`id_397`), muestra el aviso de fin de contrato y no deja enviar una nueva fecha de salida (`input_372` + fecha `376`) posterior a `fin`; una anterior sí. Si en JotForm se borran o recrean los campos 389, 397, 372 o 376, hay que ajustar este bloque. En DATOS_RESERVA: no deja pulsar «IR A PAGO RESERVA» si falta algún campo obligatorio visible (excepto la firma, que se hace después en JotForm Sign) y lista lo que falta; y ajusta la altura de los textos 1)–5) para que se lean enteros sin scroll. | Bloque que empieza por `/* DH EXTRA` |
 | **GUARDA REFERENCIA** | Quita todos los espacios y pone MAYÚSCULAS en la REFERENCIA mientras se escribe. Si no coincide **exactamente** con Airtable: vacía los datos rellenados, bloquea el envío y muestra ❌. Repite la comprobación al pulsar enviar. | Último bloque, empieza por `/* GUARDA REFERENCIA (DH)` |
 
@@ -23,6 +24,39 @@ que **no** estén en la tabla de autorrelleno, cambiar condiciones, notificacion
 Lo que **rompe** la versión de GitHub si lo haces en JotForm: borrar o volver a crear un campo que aparece en
 la sección 4 (su `input_XXX` cambia), borrar o recrear el campo REFERENCIA, o duplicar el formulario
 (cambia el ID del formulario).
+
+### Intermediario Cloudflare (dh-datos) — desde el 09/12/2026
+
+Los formularios **ya no hablan con Airtable directamente ni llevan ningún token**. Preguntan a un
+intermediario («worker») de Cloudflare, que es quien tiene el token y consulta Airtable.
+
+```
+Formulario (GitHub)  →  dh-datos.curly-math-056c.workers.dev/f/<FORMULARIO>/...  →  Airtable (base DH)
+```
+
+- **Dónde está:** Cloudflare, cuenta info@dreamshappen.es → Workers & Pages → **dh-datos**.
+  Copia del código en `herramientas/cloudflare/worker.js`.
+- **Token:** «DH-DATOS Cloudflare», de **solo lectura** (`data.records:read`, solo base DH), guardado como
+  secreto `AIRTABLE_TOKEN` en dh-datos → Settings → Variables and Secrets. No está en ningún HTML ni manual.
+- **Qué protege:** solo responde a páginas de `https://dreamshappen.github.io`; solo busca **por REFERENCIA**
+  (una ficha cada vez, nunca listados); cada formulario recibe **solo los campos de su lista** (`REGLAS` en
+  `worker.js`); limita las consultas por persona (60 por minuto y 40 referencias distintas por hora).
+- **Tablas permitidas:** CARTERA INMUEBLES, DATOS INQUILINOS (solo con CHECK IN HECHO) y DOCUMENTACION INQUILINOS
+  (solo para VERIFICACION_PERFIL_SOLVENCIA).
+- **VERIFICACION_PERFIL_SOLVENCIA** (uso interno): además pide la clave secreta `CLAVE_SOLVENCIA`. Se abre una vez
+  con `?clave=TU_FRASE` al final del enlace; el navegador la recuerda después.
+
+**Cuándo hay que tocar el intermediario:**
+- Si a un formulario se le añade un campo que debe rellenarse desde Airtable, además de añadirlo a su `FIELD_MAP`
+  hay que añadir la columna de Airtable a la lista de ese formulario en `REGLAS` (`worker.js`) y volver a
+  desplegar dh-datos (Cloudflare → dh-datos → Edit code → pegar → Deploy). Si no, el campo llega vacío.
+- Si se crea un formulario nuevo con autorrelleno: añadirlo a `REGLAS` y ponerle su bloque DH EXTRA PROXY.
+- Si se cambia el nombre de una columna en Airtable: cambiarlo también en `REGLAS`.
+- Si Airtable da error 401 en dh-datos: el token se ha revocado o caducado → crear otro de solo lectura y
+  sustituir el secreto `AIRTABLE_TOKEN` en Cloudflare. **No hay que tocar ningún HTML.**
+
+`reconstruir.py` no necesita cambios: el bloque DH EXTRA PROXY lleva la marca «DH EXTRA», así que se copia
+solo al HTML nuevo cuando se reexporta un formulario.
 
 ## 2. Cómo actualizar un formulario después de cambiarlo en JotForm
 
