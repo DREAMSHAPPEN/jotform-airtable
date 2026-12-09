@@ -74,7 +74,7 @@ de envío, el texto «INFORMACIÓN BÁSICA SOBRE PROTECCIÓN DE DATOS» y la cas
 
 Al ser obligatoria, JotForm no deja enviar el formulario sin marcarla.
 
-En **DATOS_RESERVA** el texto es corto (para que sea rápido de rellenar) y enlaza a la información completa en `faq.html#privacidad` (sección «Documentación y contrato», en español e inglés). En los otros tres va el texto completo.
+En los cuatro el texto es corto (para que sean rápidos de rellenar) y enlaza con «Más información» a la información completa en `faq.html#privacidad` (sección «Documentación y contrato», en español e inglés). Inquilinos (DATOS_RESERVA, DATOS_CONTRATO) de tú; propietarios (ALTA_PROPIEDAD, AUTORIZACION) de usted.
 
 ## 2. Cómo actualizar un formulario después de cambiarlo en JotForm
 
