@@ -1846,12 +1846,13 @@ window.DH_PROXY="https://dh-datos.curly-math-056c.workers.dev/f/VERIFICACION_PER
   function buscar(ref) {
     var mia = ++peticion;
     estado("⏳ Buscando datos de " + ref + "…");
-    var refF = "TRIM(UPPER({REFERENCIA}))='" + ref.replace(/'/g, "") + "'";
+    var refF = "{REFERENCIA}='" + ref.replace(/'/g, "") + "'";  // formato que acepta el intermediario DH-DATOS
     Promise.all([
       at(T_CARTERA, refF, "&maxRecords=1&fields%5B%5D=DIRECCI%C3%93N"),
       at(T_DOCS, "AND(" + refF + ", NOT({USADO EN INFORME}), IS_AFTER({FECHA ENVÍO}, DATEADD(NOW(), -" + DIAS + ", 'days')))", "&sort%5B0%5D%5Bfield%5D=FECHA%20ENV%C3%8DO&sort%5B0%5D%5Bdirection%5D=asc")
     ]).then(function(res) {
       if (mia !== peticion) return;
+      if (res[1] && res[1].error && /clave/i.test(res[1].error)) { estado("🔑 Falta la clave: abre una vez este enlace añadiendo &clave=TU_FRASE al final (el navegador la recuerda)", "#bb271a"); return; }
       var cartera = res[0].records || [], docs = res[1].records || [];
       if (!cartera.length) { estado("❌ Referencia no encontrada en CARTERA INMUEBLES", "#bb271a"); return; }
       texto(4, (cartera[0].fields["DIRECCIÓN"] || "").replace(/\n+/g, " "));
