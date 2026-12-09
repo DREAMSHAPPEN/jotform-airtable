@@ -1676,9 +1676,12 @@ window.DH_PROXY="https://dh-datos.curly-math-056c.workers.dev/f/PAGO_RESERVA/";
     var d = document.createElement("div");
     d.id = "dh-borrador-aviso";
     d.style.cssText = "margin:8px 0 14px;padding:12px 14px;border-radius:10px;background:#e8f5ec;border:1.5px solid #2e8b57;color:#14532d;font-size:14px;line-height:1.45";
-    d.innerHTML = "<strong>Hemos recuperado lo que escribiste el " + fecha + ".</strong> Revisa los datos antes de enviar. Si habías adjuntado algún archivo, tendrás que volver a subirlo. ";
+    var en = /^en/i.test(document.documentElement.lang || "");
+    d.innerHTML = en
+      ? "<strong>We have recovered what you typed on " + fecha.replace(" a las ", " at ") + ".</strong> Please check the details before sending. If you had attached any file, you will need to upload it again. "
+      : "<strong>Hemos recuperado lo que escribiste el " + fecha + ".</strong> Revisa los datos antes de enviar. Si habías adjuntado algún archivo, tendrás que volver a subirlo. ";
     var b = document.createElement("a");
-    b.href = "#"; b.textContent = "Empezar de cero";
+    b.href = "#"; b.textContent = en ? "Start again" : "Empezar de cero";
     b.style.cssText = "color:#bd4b31;font-weight:bold;white-space:nowrap";
     b.onclick = function(e) { e.preventDefault(); borrar(); location.reload(); };
     d.appendChild(b);
