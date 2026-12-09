@@ -690,3 +690,9 @@ JotForm rellena la REFERENCIA desde la URL (?referencia=XXX) después de que car
 - Idioma: `?lang=en` o `?lang=es` en el enlace > el último elegido > idioma del móvil (es/ca/gl/eu = ES; resto = EN).
 - **REGLA OBLIGATORIA (Juan, 9 dic 2026): SIEMPRE que se haga cualquier cambio en DATOS_RESERVA, PAGO_RESERVA, DATOS_CONTRATO, DOCUMENTACION_CONTRATO, CHECK-IN o CHECK-OUT (añadir o quitar un campo, cambiar una etiqueta, ayuda, opción, botón, aviso, texto de un script o de la hoja de estilos…), hay que pasarlo TAMBIÉN a inglés en el mismo cambio.** No se da un cambio por terminado sin su versión en inglés.
 - Cómo: añadir la traducción al diccionario `EN` de `i18n.js` (textos con datos variables, en `RX`; textos puestos con CSS `content:`, en `CSS`), subir la versión `i18n.js?v=N` en los 6 HTML, abrir el formulario con `?lang=en` y comprobar que no queda nada en español y que el envío ES y EN es idéntico (los valores de desplegables y casillas nunca se traducen, solo el texto visible).
+
+## Reducción de fotos al subirlas (dic 2026)
+- `subidas.js` reduce en el móvil las fotos antes de subirlas (lado largo 2000 px, JPG 0,8) y muestra bajo cada campo de subida «Máximo N MB por archivo…». Tras elegir la foto indica cuánto se ha reducido. Los PDF no se tocan; si superan el máximo, se avisa.
+- Está en 12 formularios: CHECK-OUT, COMUNICAR INCIDENCIA, DOCUMENTACIÓN CONTRATO, CHECK-IN, INQUILINO A LA AGENCIA, CAMBIO SUMINISTROS, DATOS SUMINISTROS, PAGO RESERVA, RESUELVE TUS DUDAS, AUTORIZACIÓN COMERCIALIZACIÓN, REVISIÓN LIMPIEZA ALBARÁN y REVISIÓN Y LIMPIEZA.
+- Al regenerar uno de estos formularios desde JotForm, volver a poner `<script src="subidas.js?v=1"></script>` antes de `</body>` (antes de i18n.js si lo tiene).
+- Sus textos en inglés están en i18n.js (RX + EN). Si se cambia un texto de subidas.js, cambiarlo también allí.
