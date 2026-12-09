@@ -119,6 +119,19 @@
   .concl p{margin:0;font-size:13px;line-height:1.5;color:#2f3644}
   .concl.ko{background:linear-gradient(90deg,#FBE7E4,#FDF3F1);border-color:var(--ko-line)}
 
+  /* CAUSA DE TEMPORALIDAD: ACREDITADA Y ARCHIVADA */
+  .arch{margin-top:16px;border-radius:14px;overflow:hidden;border:1px solid #D9C7A8;background:#fff}
+  .arch-h{background:var(--navy);color:#fff;padding:11px 18px;display:flex;align-items:center;gap:10px}
+  .arch-h svg{width:20px;height:20px;color:var(--gold);flex:0 0 20px}
+  .arch-h h4{margin:0;font-size:13.5px;letter-spacing:1.3px;text-transform:uppercase;font-weight:800}
+  .arch-b{padding:14px 18px 16px;background:linear-gradient(180deg,#FBF6F1,#fff)}
+  .arch-b p{margin:0 0 10px;font-size:12.5px;line-height:1.55;color:#2f3644}
+  .arch-steps{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:4px 0 12px}
+  .arch-steps div{border:1px solid #EADBC8;border-radius:10px;padding:10px 12px;background:#fff}
+  .arch-steps b{display:block;font-size:12px;color:var(--terra);letter-spacing:.6px;text-transform:uppercase;margin-bottom:4px}
+  .arch-steps span{font-size:11.5px;line-height:1.45;color:#2f3644}
+  .arch-b .tranq{margin:0;font-size:12.5px;font-weight:700;color:var(--navy);border-left:3px solid var(--gold);padding-left:10px}
+  @media (max-width:640px){.arch-steps{grid-template-columns:1fr}}
   .exp{margin-top:12px;font-size:11.5px;color:var(--muted);text-align:center}
   .exp a{color:var(--terra);font-weight:700;text-decoration:none}
 
@@ -307,6 +320,15 @@ document.getElementById('informe').innerHTML = ''
  +   '<div class="sec-title"><h3>Perfil de los inquilinos</h3><div class="ln"></div></div>'
  +   '<div class="tenants'+(nInq===1?' one':'')+'">'+tenants+'</div>'
  +   '<div class="concl'+(apto?'':' ko')+'"><div class="tgt">'+I.target+'</div><h4>Conclusión</h4><p>'+concl+'</p></div>'
+ +   '<div class="arch"><div class="arch-h">'+I.shield+'<h4>Causa de temporalidad: acreditada y archivada</h4></div><div class="arch-b">'
+ +     '<p>La normativa de arrendamientos exige que, en los alquileres de temporada, la causa de la temporalidad conste en el contrato y que el propietario pueda acreditarla si se le solicita. En DreamsHappen nos encargamos de ello por usted:</p>'
+ +     '<div class="arch-steps">'
+ +       '<div><b>1 · Verificamos</b><span>Comprobamos la documentación original que justifica la estancia temporal de cada inquilino (matrícula o admisión, carta de la empresa, etc.).</span></div>'
+ +       '<div><b>2 · Archivamos</b><span>Guardamos esa documentación de forma ordenada y segura, vinculada a su inmueble y a este contrato.</span></div>'
+ +       '<div><b>3 · La aportamos</b><span>Si la Administración, un registro o un juzgado la requieren, se la facilitamos para acreditar la causa en su nombre.</span></div>'
+ +     '</div>'
+ +     '<p class="tranq">Usted no tiene que guardar ni buscar nada: la acreditación de la temporalidad de su alquiler queda en nuestras manos.</p>'
+ +   '</div></div>'
  +   (q(19) ? '<div class="exp">📁 Expediente documental: <a href="'+esc(q(19))+'">consultar documentación</a></div>' : '')
  +   '<div class="foot">'
  +     '<div><h5>'+I.shield+'Nuestro compromiso</h5><p>Revisamos personalmente cada expediente antes de presentarle una candidatura, para que decida con información contrastada.</p></div>'
