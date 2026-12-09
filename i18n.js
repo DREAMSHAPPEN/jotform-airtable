@@ -12,7 +12,7 @@
     [/^(\d+) · (.+?)( ✓)?$/, function (m) { return m[1] + " · " + tr1(m[2]) + (m[3] || ""); }],
     [/^· (.+)$/, function (m) { return "· " + tr1(m[1]); }]
   ];
-  var LS = "dh_lang", lang = "es", hechos = new Map(), attrs = new Map(), jfOrig = null, aplicando = false;
+  var jfDic = false, LS = "dh_lang", lang = "es", hechos = new Map(), attrs = new Map(), jfOrig = null, aplicando = false;
   function norm(s) { return String(s).replace(/\s+/g, " ").trim(); }
   function tr1(s) { var k = norm(s); return EN[k] || k; }
   function tr(s) {
@@ -65,7 +65,18 @@
     if (aIngles) {
       if (!jfOrig) jfOrig = JSON.parse(JSON.stringify(J.texts));
       var esEn = {};
-      if (T && T.es && T.en) Object.keys(T.es).forEach(function (h) { if (T.en[h]) esEn[norm(T.es[h])] = T.en[h]; });
+      if (T && T.es && T.en) Object.keys(T.es).forEach(function (h) { if (T.en[h] && !/[<>]/.test(T.es[h])) esEn[norm(T.es[h])] = T.en[h].replace("Drag and frop", "Drag and drop"); });
+      if (!jfDic) {
+        jfDic = true;
+        Object.keys(esEn).forEach(function (es) {
+          if (!EN.hasOwnProperty(es) && es !== "SI" && es !== "Listo") EN[es] = esEn[es];
+          var nombres = es.match(/\{\w+\}/g);
+          if (nombres) {
+            var re = new RegExp("^" + es.replace(/[.*+?^$()|[\]\\]/g, "\\$&").replace(/\\?\{\w+\\?\}/g, "(.+?)") + "$"), en = esEn[es];
+            RX.push([re, function (m) { var out = en; nombres.forEach(function (n, i) { out = out.split(n).join(m[i + 1]); }); return out; }]);
+          }
+        });
+      }
       Object.keys(J.texts).forEach(function (k) { var v = J.texts[k]; if (typeof v !== "string") return; var e = esEn[norm(v)] || EN[norm(v)]; if (e) J.texts[k] = e.replace("Drag and frop", "Drag and drop"); });
     } else if (jfOrig) {
       Object.keys(jfOrig).forEach(function (k) { J.texts[k] = jfOrig[k]; });
@@ -75,16 +86,17 @@
     lang = l; aplicando = true;
     try { localStorage.setItem(LS, l); } catch (e) {}
     document.documentElement.lang = l;
-    if (l === "en") { traducirArbol(document.body); textosJotForm(true); } else { restaurar(); textosJotForm(false); }
+    if (l === "en") { textosJotForm(true); traducirArbol(document.body); } else { restaurar(); textosJotForm(false); }
     var b = document.getElementById("dh-idioma");
     if (b) Array.prototype.forEach.call(b.querySelectorAll("button"), function (x) { var on = x.dataset.l === l; x.setAttribute("aria-pressed", on ? "true" : "false"); x.style.background = on ? "#C84E16" : "#ffffff"; x.style.color = on ? "#ffffff" : "#8a3510"; });
     aplicando = false;
   }
-  var CSS = 'html[lang=en] #cid_1 .form-header-group::after{content:"\\1F512\\00a0Data\\00a0protected   \\00b7   \\2714\\00a0Authorised\\00a0agency   \\00b7   ' + (/PAGO_RESERVA/.test(location.pathname) ? '\\2706\\00a0WhatsApp\\00a0support' : '\\270D\\00a0Digital\\00a0signature') + '" !important}'
-    + 'html[lang=en] #id_138::before{content:"Owner\\2019s account for the deposit" !important}'
-    + 'html[lang=en] #id_308::before{content:"Owner\\2019s account" !important}'
+  var NB = "\u00a0";
+  var CSS = 'html[lang=en] #cid_1 .form-header-group::after{content:"' + ["\uD83D\uDD12" + NB + "Data" + NB + "protected", "\u2714" + NB + "Authorised" + NB + "agency", /PAGO_RESERVA/.test(location.pathname) ? "\u2706" + NB + "WhatsApp" + NB + "support" : "\u270D" + NB + "Digital" + NB + "signature"].join("   \u00b7   ") + '" !important}'
+    + 'html[lang=en] #id_138::before{content:"Owner\u2019s account for the deposit" !important}'
+    + 'html[lang=en] #id_308::before{content:"Owner\u2019s account" !important}'
     + 'html[lang=en] #id_289::before{content:"Agency account" !important}'
-    + 'html[lang=en] #cid_81::after{content:"\\1F512  Secure connection \\00b7  Your data is only used to manage your booking" !important}';
+    + 'html[lang=en] #cid_81::after{content:"\uD83D\uDD12 Secure connection \u00b7 Your data is only used to manage your booking" !important}';
   function boton() {
     var d = document.createElement("div");
     d.id = "dh-idioma"; d.setAttribute("role", "group"); d.setAttribute("aria-label", "Idioma / Language");
