@@ -1655,6 +1655,102 @@ window.DH_PROXY="https://dh-datos.curly-math-056c.workers.dev/f/DATOS_RESERVA/";
   });
 })();
 </script>
+<script>
+/* DH EXTRA (GUARDADO DATOS_RESERVA): guarda en el navegador del inquilino lo que va escribiendo y lo recupera si vuelve a abrir el formulario en el mismo dispositivo (7 días). No guarda archivos adjuntos, firmas ni los datos que rellena Airtable. Se borra al enviar (al salir de la página tras pulsar el botón de envío o firma). */
+(function() {
+  var CLAVE = "dh_borrador_DATOS_RESERVA";
+  var REF_ID = "input_298";
+  var AUTO = ["input_135", "input_140", "input_258", "input_302", "input_136", "input_137", "input_295", "input_296", "input_297", "input_210", "input_139", "input_138", "input_259"];                 // campos que rellena Airtable: no se guardan
+  var DIAS = 7;
+  var form = document.querySelector("form.jotform-form");
+  if (!form) return;
+  var restaurando = false, temp = null;
+
+  function leer() { try { var d = JSON.parse(localStorage.getItem(CLAVE) || "null"); if (d && d.t && (Date.now() - d.t) < DIAS * 864e5) return d; localStorage.removeItem(CLAVE); } catch (e) {} return null; }
+  function borrar() { try { localStorage.removeItem(CLAVE); } catch (e) {} }
+  function valido(el) {
+    if (!el.name || !/^q\d+/.test(el.name)) return false;
+    var t = (el.type || "").toLowerCase();
+    if (t === "file" || t === "hidden" || t === "password" || t === "submit" || t === "button") return false;
+    if (el.readOnly || AUTO.indexOf(el.id) >= 0) return false;
+    if (el.closest && el.closest('[data-type="control_signature"],[data-type="control_appointment"],[data-type="control_widget"],[data-type="control_calculation"]')) return false;
+    return true;
+  }
+  function campos() { return Array.prototype.filter.call(form.elements, valido); }
+
+  function guardar() {
+    if (restaurando) return;
+    var v = {}, hay = false;
+    campos().forEach(function(el) {
+      var t = (el.type || "").toLowerCase();
+      if (t === "checkbox" || t === "radio") { if (el.checked) { (v[el.name] = v[el.name] || []).push(el.value); hay = true; } }
+      else if (el.value) { v[el.name] = el.value; hay = true; }
+    });
+    try { if (hay) localStorage.setItem(CLAVE, JSON.stringify({ t: Date.now(), v: v })); } catch (e) {}
+  }
+  function programar() { clearTimeout(temp); temp = setTimeout(guardar, 600); }
+
+  function aviso(fecha) {
+    var ref = document.getElementById(REF_ID), li = ref && ref.closest("li");
+    if (!li || document.getElementById("dh-borrador-aviso")) return;
+    var d = document.createElement("div");
+    d.id = "dh-borrador-aviso";
+    d.style.cssText = "margin:8px 0 14px;padding:12px 14px;border-radius:10px;background:#e8f5ec;border:1.5px solid #2e8b57;color:#14532d;font-size:14px;line-height:1.45";
+    var en = /^en/i.test(document.documentElement.lang || "");
+    d.innerHTML = en
+      ? "<strong>We have recovered what you typed on " + fecha.replace(" a las ", " at ") + ".</strong> Please check the details before sending. If you had attached any file, you will need to upload it again. "
+      : "<strong>Hemos recuperado lo que escribiste el " + fecha + ".</strong> Revisa los datos antes de enviar. Si habías adjuntado algún archivo, tendrás que volver a subirlo. ";
+    var b = document.createElement("a");
+    b.href = "#"; b.textContent = en ? "Start again" : "Empezar de cero";
+    b.style.cssText = "color:#bd4b31;font-weight:bold;white-space:nowrap";
+    b.onclick = function(e) { e.preventDefault(); borrar(); location.reload(); };
+    d.appendChild(b);
+    li.parentNode.insertBefore(d, li);
+  }
+
+  function disparar(el) { el.dispatchEvent(new Event("input", { bubbles: true })); el.dispatchEvent(new Event("change", { bubbles: true })); el.dispatchEvent(new Event("click", { bubbles: true })); }
+  function poner(nombre, valor) {
+    var els = form.querySelectorAll('[name="' + nombre.replace(/"/g, '\\"') + '"]');
+    Array.prototype.forEach.call(els, function(el) {
+      if (!valido(el)) return;
+      var t = (el.type || "").toLowerCase();
+      if (t === "checkbox" || t === "radio") {
+        var marcar = Array.isArray(valor) && valor.indexOf(el.value) >= 0;
+        if (el.checked !== marcar) { el.checked = marcar; el.dispatchEvent(new Event("change", { bubbles: true })); }
+      } else if (!el.value) { el.value = valor; disparar(el); }
+    });
+  }
+
+  function restaurar() {
+    var d = leer();
+    if (!d) return;
+    var ref = document.getElementById(REF_ID);
+    var refGuardada = d.v[ref ? ref.name : ""];
+    if (ref && ref.value && refGuardada && ref.value.replace(/\s+/g, "").toUpperCase() !== String(refGuardada).replace(/\s+/g, "").toUpperCase()) return; // otro piso: no mezclar
+    restaurando = true;
+    if (ref && !ref.value && refGuardada) { ref.value = refGuardada; disparar(ref); }
+    // dos pasadas: la primera muestra los campos condicionales, la segunda los rellena
+    for (var pasada = 0; pasada < 2; pasada++) for (var n in d.v) if (!ref || n !== ref.name) poner(n, d.v[n]);
+    restaurando = false;
+    var f = new Date(d.t);
+    aviso(("0" + f.getDate()).slice(-2) + "/" + ("0" + (f.getMonth() + 1)).slice(-2) + " a las " + ("0" + f.getHours()).slice(-2) + ":" + ("0" + f.getMinutes()).slice(-2));
+  }
+
+  window.addEventListener("load", function() {
+    setTimeout(function() {
+      restaurar();
+      form.addEventListener("input", programar, true);
+      form.addEventListener("change", programar, true);
+    }, 1200);
+  });
+
+  // Al enviar: si la página se va (envío aceptado), se borra lo guardado. Si JotForm frena el envío por un error, se conserva.
+  var enviando = 0;
+  form.addEventListener("submit", function() { enviando = Date.now(); }, true);
+  form.addEventListener("click", function(e) { if (e.target.closest && e.target.closest("button.submit-button, .useJotformSign-button")) enviando = Date.now(); }, true);
+  window.addEventListener("pagehide", function() { if (enviando && Date.now() - enviando < 900000) borrar(); });
+})();
+</script>
 <script src="i18n.js?v=5"></script>
 </body>
 </html><script type="text/javascript">JotForm.ownerView=true;</script><script type="text/javascript">JotForm.forwardToEu=true;</script><script type="text/javascript">JotForm.isNewSACL=true;</script>

@@ -696,3 +696,14 @@ JotForm rellena la REFERENCIA desde la URL (?referencia=XXX) después de que car
 - Está en 12 formularios: CHECK-OUT, COMUNICAR INCIDENCIA, DOCUMENTACIÓN CONTRATO, CHECK-IN, INQUILINO A LA AGENCIA, CAMBIO SUMINISTROS, DATOS SUMINISTROS, PAGO RESERVA, RESUELVE TUS DUDAS, AUTORIZACIÓN COMERCIALIZACIÓN, REVISIÓN LIMPIEZA ALBARÁN y REVISIÓN Y LIMPIEZA.
 - Al regenerar uno de estos formularios desde JotForm, volver a poner `<script src="subidas.js?v=1"></script>` antes de `</body>` (antes de i18n.js si lo tiene).
 - Sus textos en inglés están en i18n.js (RX + EN). Si se cambia un texto de subidas.js, cambiarlo también allí.
+
+## Guardado del borrador en el navegador (09/12/2026)
+
+Solo en **DATOS_RESERVA** y **PAGO_RESERVA** (decisión de Juan: hasta el pago; DOCUMENTACIÓN y los formularios posteriores, no).
+
+- Bloque `DH EXTRA (GUARDADO …)`: lo que el inquilino escribe se guarda en su navegador (`localStorage`, clave `dh_borrador_DATOS_RESERVA` / `dh_borrador_PAGO_RESERVA`) y se recupera si vuelve a abrir el formulario en el mismo dispositivo durante 7 días. Sale un aviso verde (ES/EN) con «Empezar de cero».
+- No guarda: archivos adjuntos, firma, citas, widgets, cálculos ni los campos que rellena Airtable (lista `AUTO` del bloque). Si la REFERENCIA ya escrita es otra, no mezcla datos.
+- Se borra al salir de la página tras pulsar el botón de envío o de firma (15 min de margen).
+- Nada pasa por JotForm ni Make hasta que se envía.
+- Se descartó «Guardar y continuar después» de JotForm: probado el 09/12/2026 en una copia en GitHub, falla («Your submission couldn't be saved») porque JotForm no guarda borradores desde páginas fuera de su web, y además obliga a crear cuenta de JotForm.
+- `reconstruir.py` lo copia solo al reexportar (es un bloque `DH EXTRA`).
