@@ -1601,11 +1601,11 @@ window.DH_PROXY="https://dh-datos.curly-math-056c.workers.dev/f/DATOS_RESERVA/";
   function formatoEuros(v) { var n = parseFloat(String(v).replace(/[^\d,.]/g, "").replace(",", ".")); if (isNaN(n)) return v; var p = n.toFixed(n % 1 ? 2 : 0).split("."); return p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ".") + (p[1] ? "," + p[1] : "") + " € / mes"; }
 
   function cargarFoto(ui, ref) {
-    if (!token || !ref) return;
+    if (!ref) return; // sin token: lo pone el intermediario DH-DATOS
     if (cacheFicha[ref]) return pintarFoto(ui, cacheFicha[ref]);
     fetch(window.DH_PROXY+"v0/appmY7jVeBehY5Mz7/" + encodeURIComponent("CARTERA INMUEBLES")
       + "?filterByFormula=" + encodeURIComponent("{REFERENCIA}='" + ref.replace(/'/g, "") + "'")
-      + "&maxRecords=1&fields%5B%5D=FOTO%20ANUNCIO&fields%5B%5D=URL%20ANUNCIO", { headers: { "Authorization": "Bearer " + token } })
+      + "&maxRecords=1&fields%5B%5D=FOTO%20ANUNCIO&fields%5B%5D=URL%20ANUNCIO", { headers: { "Authorization": "Bearer " + (token || "") } })
       .then(function(r) { return r.json(); })
       .then(function(d) { var fl = (d.records && d.records[0] && d.records[0].fields) || {}; cacheFicha[ref] = { foto: fl["FOTO ANUNCIO"] || "", url: fl["URL ANUNCIO"] || "" }; if (refFicha === ref) pintarFoto(ui, cacheFicha[ref]); })
       .catch(function() {});
