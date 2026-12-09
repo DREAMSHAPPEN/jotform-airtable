@@ -79,6 +79,15 @@ Al ser obligatoria, JotForm no deja enviar el formulario sin marcarla.
 
 En todos el texto es corto (para que sean rápidos de rellenar) y enlaza con «Más información» a la información completa en `faq.html#privacidad` (sección «Documentación y contrato», en español e inglés). Inquilinos (DATOS_RESERVA, DATOS_CONTRATO, DOCUMENTACION_CONTRATO) de tú; propietarios (ALTA_PROPIEDAD, AUTORIZACION) de usted.
 
+### Conservación y limpieza de datos (desde 09/12/2026)
+
+- **Regla:** candidatos que no llegan a firmar → se borran a los **30 días**. Inquilinos → se conservan hasta el **fin del contrato + 3 años**. Se aplica también a las copias de Dropbox (BACKUP JOTFORM `… - ENVIOS.json` y BACKUP FICHEROS).
+- **Excepción:** casilla **CONSERVAR DATOS** (`fldcYT4mtpsH2fv33`) en CARTERA INMUEBLES. Si está marcada, no se borra nada de esa referencia (p. ej. reclamación abierta).
+- **Aviso mensual:** escenario Make **LIMPIEZA DATOS (solo lista)** (ID 10316918), día 3 a las 04:30. Consulta DATOS RESERVA, PAGO RESERVA, DATOS CONTRATO y DOCUMENTACIÓN CONTRATO y manda a info@dreamshappen.es los envíos que han cumplido 30 días ese mes (entre hoy−61 y hoy−30 días). **No borra nada.**
+- **Revisión y borrado:** se pide a Claude «revisa la LIMPIEZA DATOS de este mes». Claude cruza los envíos (pago, check-in, renovaciones, nombres) y entrega una hoja «¿Borrar? SÍ/NO». Solo se borra lo marcado SÍ: los envíos van a la papelera de JotForm y se quitan de los `ENVIOS.json` y de BACKUP FICHEROS.
+- **Fuera del borrado automático:** emails del buzón, contratos de Dropbox (CONTRATOS/ENVIADOS) y JotForm Sign.
+- **Primera limpieza (09/12/2026):** 58 envíos borrados (20 candidatos + 38 antiguos sin referencia de nov 2025 a mar 2026).
+
 ## 2. Cómo actualizar un formulario después de cambiarlo en JotForm
 
 1. En JotForm: **Publicar → Plataformas → Código fuente → descargar HTML**.
