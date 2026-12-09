@@ -1,4 +1,5 @@
 /*  DH-DATOS · Intermediario entre los formularios de GitHub y Airtable (DreamsHappen)
+    Cuenta de Cloudflare: info@dreamshappen.es (alta el 09/12/2026). URL: https://dh-datos.curly-math-056c.workers.dev
     - El token de Airtable vive SOLO aquí, como secreto AIRTABLE_TOKEN (Settings → Variables).
     - Cada formulario recibe únicamente los campos de su lista (REGLAS).
     - Solo responde a páginas de https://dreamshappen.github.io y solo a búsquedas por REFERENCIA.

@@ -34,7 +34,7 @@ intermediario («worker») de Cloudflare, que es quien tiene el token y consulta
 Formulario (GitHub)  →  dh-datos.curly-math-056c.workers.dev/f/<FORMULARIO>/...  →  Airtable (base DH)
 ```
 
-- **Dónde está:** Cloudflare, cuenta info@dreamshappen.es → Workers & Pages → **dh-datos**.
+- **Dónde está:** Cloudflare (dash.cloudflare.com), cuenta info@dreamshappen.es, dada de alta el 09/12/2026 → Workers & Pages → **dh-datos** (`https://dh-datos.curly-math-056c.workers.dev`).
   Copia del código en `herramientas/cloudflare/worker.js`.
 - **Token:** «DH-DATOS Cloudflare», de **solo lectura** (`data.records:read`, solo base DH), guardado como
   secreto `AIRTABLE_TOKEN` en dh-datos → Settings → Variables and Secrets. No está en ningún HTML ni manual.
