@@ -58,6 +58,22 @@ Formulario (GitHub)  →  dh-datos.curly-math-056c.workers.dev/f/<FORMULARIO>/..
 `reconstruir.py` no necesita cambios: el bloque DH EXTRA PROXY lleva la marca «DH EXTRA», así que se copia
 solo al HTML nuevo cuando se reexporta un formulario.
 
+### Protección de datos (desde 09/12/2026)
+
+ALTA_PROPIEDAD, DATOS_RESERVA, DATOS_CONTRATO y AUTORIZACION_COMERCIALIZACION llevan, justo antes del botón
+de envío, el texto «INFORMACIÓN BÁSICA SOBRE PROTECCIÓN DE DATOS» y la casilla **obligatoria**
+«Protección de datos» → «He leído la información sobre protección de datos». Son campos normales de JotForm
+(no código propio), así que salen solos en cada exportación:
+
+| Formulario | Texto | Casilla |
+|---|---|---|
+| ALTA_PROPIEDAD | `id_375` | `q376_proteccionDe` |
+| DATOS_CONTRATO | `id_372` | `q373_proteccionDe` |
+| DATOS_RESERVA | `id_304` | `q303_proteccionDe` |
+| AUTORIZACION_COMERCIALIZACION | `id_49` | `q21_aceptoQue` (la casilla que ya existía, con el texto nuevo) |
+
+En DATOS_RESERVA el bloque DH EXTRA no deja pasar a PAGO RESERVA sin marcarla (es un obligatorio visible).
+
 ## 2. Cómo actualizar un formulario después de cambiarlo en JotForm
 
 1. En JotForm: **Publicar → Plataformas → Código fuente → descargar HTML**.
