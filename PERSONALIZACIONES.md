@@ -682,3 +682,10 @@ JotForm rellena la REFERENCIA desde la URL (?referencia=XXX) después de que car
 - El email de JotForm de RESUELVE TUS DUDAS («{referencia} - RESOLVER DUDA») tiene dos botones: CONTESTAR AL CLIENTE (RESOLVEMOS con referencia y email) y FAQ.
 - FAQ abre `borrador-duda.html?sid={id}&ref={referencia}`: llama al webhook del escenario de Make «04.- FAQ. Borrador automático de RESOLVEMOS TUS DUDAS con Claude» (id 10263097), que lee el envío, Airtable (CARTERA INMUEBLES, DATOS INQUILINOS, prompt /RESOLVEMOS-TUS-DUDAS de PROMPTS CLAUDE), `faq.html` y `fuentes/quiero-reservar.txt`, redacta con Claude (módulo Anthropic de Make, sin clave propia) y devuelve el enlace a RESOLVEMOS ya relleno + estado + motivo.
 - `fuentes/quiero-reservar.txt` es copia en texto de la página Quiero reservar de IONOS (Make no puede leerla porque se pinta con JavaScript): si cambia la página, hay que actualizar este fichero.
+
+## Idioma ES | EN (dic 2026)
+
+- `i18n.js` añade el botón ES | EN en DATOS_RESERVA, PAGO_RESERVA, DATOS_CONTRATO, DOCUMENTACION_CONTRATO, CHECK-IN y CHECK-OUT.
+- Solo traduce textos visibles (etiquetas, ayudas, opciones, botones, mensajes de error). Los nombres de campo y los valores enviados no cambian: Make recibe lo mismo en los dos idiomas (comprobado comparando el envío ES y EN en los 6).
+- Idioma: `?lang=en` o `?lang=es` en el enlace > el último elegido > idioma del móvil (es/ca/gl/eu = ES; resto = EN).
+- Si se añade o cambia un texto en un formulario, hay que añadir su traducción al diccionario EN de `i18n.js` (si no, se queda en español) y subir la versión `i18n.js?v=N` en los 6 HTML.
