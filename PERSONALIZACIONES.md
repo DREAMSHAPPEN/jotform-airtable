@@ -133,11 +133,11 @@ La columna «Excepciones» indica lo que se sale de eso.
 | CONFIRMAR_FECHA_ENTRADA | 261462969334365 | `input_351` | 8 | — |
 | CONFIRMAR_FECHA_SALIDA | 260404957152355 | `input_378` | 3 | botón de envío input_408; fechas de Airtable convertidas a DD/MM/AAAA |
 | CONTACTO_PROPIEDAD | 253393126842358 | `input_306` | 1 | — |
-| DATOS_CONTRATO | 252986821301357 | `input_357` | 31 | — |
+| DATOS_CONTRATO | 252986821301357 | `input_357` | 31 | bloque DH EXTRA CONFIANZA (pasos con el 3 «Firma contrato» activo, ficha del piso, agente y pie); diseño en el CSS personalizado de JotForm (bloque «DH DISEÑO CONTRATO», copia en `herramientas/css/DATOS_CONTRATO.css`) |
 | DATOS_RESERVA | 252701841871356 | `input_298` | 13 | botón de JotForm Sign; bloque DH EXTRA (campos obligatorios completos + altura de los textos 1–5); diseño en el CSS personalizado de JotForm (bloque «DH DISEÑO RESERVA», copia en `herramientas/css/DATOS_RESERVA.css`) |
 | DATOS_SUMINISTROS | 260874819333364 | `input_317` | 1 | — |
 | DEVOLUCION_DE_FIANZA | 261116538998369 | `input_455` | 10 | fechas de Airtable convertidas a DD/MM/AAAA |
-| DOCUMENTACION_CONTRATO | 253184377345362 | `input_345` | 1 | — |
+| DOCUMENTACION_CONTRATO | 253184377345362 | `input_345` | 1 | bloque DH EXTRA CONFIANZA (pasos con el 3 activo, ficha con la dirección, agente y pie); diseño en el CSS personalizado de JotForm (bloque «DH DISEÑO DOCUMENTACION», copia en `herramientas/css/DOCUMENTACION_CONTRATO.css`) |
 | ENVIAR_PRESUPUESTO | 260155622830350 | `input_415` | 8 | Make 09 lee `q415_referencia`; el widget de referencia antiguo (input_125) queda oculto |
 | ENVIAR_INCIDENCIA | 253332405677357 | `input_411` | 8 | — |
 | ENVIO_SUMINISTROS | 253313682276358 | `input_407` | 9 | — |
@@ -665,6 +665,12 @@ No es un formulario de JotForm: es la página que ve el propietario con el infor
 
 ### DATOS_RESERVA — DH EXTRA CONFIANZA
 Igual que en PAGO_RESERVA: barra de pasos (paso 1 activo), ficha del piso debajo de la REFERENCIA (foto y anuncio desde Airtable: FOTO ANUNCIO / URL ANUNCIO; dirección input_135, entrada lite_mode_260, salida lite_mode_261, alquiler input_140), caja del agente (input_210) con WhatsApp/llamar, universidades y Telemadrid, y pie. Estilos en la sección «Bloque de confianza» de herramientas/css/DATOS_RESERVA.css.
+
+### DATOS_CONTRATO y DOCUMENTACION_CONTRATO — mismo aspecto que DATOS/PAGO RESERVA (11/12/2026)
+- Diseño en JotForm (Diseño → CSS): bloques «DH DISEÑO CONTRATO» y «DH DISEÑO DOCUMENTACION» (fondo beige, tarjeta blanca, cabecera con foto del salón, REFERENCIA destacada, títulos de sección en granate pequeño, campos a dos columnas, botón degradado). Copias en `herramientas/css/`. Los títulos de sección siguen siendo los textos de JotForm: el CSS solo cambia su aspecto. En DOCUMENTACIÓN, el aviso IMPORTANTE (texto `id_325`) se muestra en caja por CSS.
+- GitHub: bloque DH EXTRA CONFIANZA copiado de DATOS_RESERVA con pasos 1–2 hechos (✓) y 3 «Firma contrato» activo, etiqueta «TU CONTRATO · REF», ficha después de la REFERENCIA (DATOS_CONTRATO: dirección input_135, entrada lite_mode_307, salida lite_mode_308, alquiler input_140; DOCUMENTACIÓN: solo dirección). La foto y el enlace al anuncio solo salen si el intermediario dh-datos permite FOTO ANUNCIO y URL ANUNCIO para estos formularios (hoy no: la ficha sale sin foto).
+- Inglés en i18n.js (v=7 en los 6 formularios): textos del agente, «TU CONTRATO · …», y Entrada/Salida/Alquiler (también faltaban en DATOS_RESERVA).
+- Nota: JotForm guarda el CSS del panel Diseño → CSS al salir del editor (clic fuera del cuadro). No hacer clic en el formulario con el panel CSS abierto: activa el selector de elementos y sustituye el contenido del editor.
 
 ### Cambios 21/11/2026
 - Caja del agente (DATOS y PAGO): título fijo «Tu agente» y logo DH Homes (`img/logo-dh.png`, servido desde GitHub Pages).
