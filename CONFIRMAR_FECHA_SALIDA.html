@@ -1210,6 +1210,19 @@ window.DH_PROXY="https://dh-datos.curly-math-056c.workers.dev/f/CONFIRMAR_FECHA_
       if (f && f > fin) { ev.preventDefault(); ev.stopImmediatePropagation(); aviso("❌ La nueva fecha no puede ser posterior al " + txtFecha(fin) + ", fecha de fin de tu contrato."); return false; }
       aviso("");
     }
+    // Comprobación inmediata: si la nueva fecha es posterior al fin del contrato, se avisa y se borra
+    function revisarFecha() {
+      var cambio = document.getElementById("input_372");
+      if (!activo || !fin || !cambio || !/NUEVA FECHA/i.test(cambio.value || "")) return;
+      var f = fechaNueva(); if (!f) return;
+      if (f > fin) {
+        aviso("❌ La nueva fecha no puede ser posterior al " + txtFecha(fin) + ", fecha de fin de tu contrato. Elige esa fecha o una anterior.");
+        ["month_376", "day_376", "year_376", "lite_mode_376"].forEach(function(id) { var e = document.getElementById(id); if (e) { e.value = ""; e.dispatchEvent(new Event("change", { bubbles: true })); } });
+      } else aviso("");
+    }
+    document.addEventListener("change", function() { setTimeout(revisarFecha, 30); }, true);
+    document.addEventListener("blur", function() { setTimeout(revisarFecha, 30); }, true);
+    setInterval(revisarFecha, 800);
     document.addEventListener("submit", bloquear, true);
     document.addEventListener("click", function(ev) {
       var b = ev.target && ev.target.closest && ev.target.closest('button[type="submit"], input[type="submit"], button.submit-button');
