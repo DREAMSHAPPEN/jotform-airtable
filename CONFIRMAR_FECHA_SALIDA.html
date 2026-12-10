@@ -1154,7 +1154,6 @@ window.DH_PROXY="https://dh-datos.curly-math-056c.workers.dev/f/CONFIRMAR_FECHA_
     var box = document.getElementById("dh-norenovar"); if (box) box.remove();
     var sel = document.getElementById("input_389");
     if (sel && sel.value === "NO") { sel.value = ""; sel.dispatchEvent(new Event("change", { bubbles: true })); }
-    ver("id_389", true);
   }
 
   // Comprueba NO RENOVAR de la referencia en Airtable
@@ -1169,7 +1168,8 @@ window.DH_PROXY="https://dh-datos.curly-math-056c.workers.dev/f/CONFIRMAR_FECHA_
         if (mia !== peticion) return;
         var f = (d && d.records && d.records[0] && d.records[0].fields) || null;
         if (f && f["NO RENOVAR"] === true) { if (!porEnlace || !fin) fin = String(f["Fecha CHECK OUT"] || "").slice(0, 10); aplicar(); }
-        else quitar();
+        else if (f) { quitar(); if (!activo) ver("id_389", true); }   // referencia válida y se puede renovar: se enseña la pregunta
+        else if (!activo) ver("id_389", false);                       // referencia no encontrada: la pregunta sigue oculta
       })
       .catch(function() {});
   }
@@ -1187,12 +1187,13 @@ window.DH_PROXY="https://dh-datos.curly-math-056c.workers.dev/f/CONFIRMAR_FECHA_
 
   window.addEventListener("load", function() {
     if (porEnlace) { aplicar(); setTimeout(aplicar, 600); setTimeout(aplicar, 1500); }
+    else ver("id_389", false);   // «¿Quieres renovar?» oculta hasta comprobar la referencia
     var refInput = document.getElementById("input_378");
     if (refInput) {
       var lanzar = function() {
         var l = (refInput.value || "").replace(/\s+/g, "").toUpperCase();
         clearTimeout(timeout);
-        if (l.length < 2) { quitar(); return; }
+        if (l.length < 2) { quitar(); if (!activo) ver("id_389", false); return; }
         timeout = setTimeout(function() { comprobar(l); }, 900);
       };
       refInput.addEventListener("input", lanzar);
