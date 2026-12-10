@@ -2045,6 +2045,41 @@ window.DH_PROXY="https://dh-datos.curly-math-056c.workers.dev/f/DATOS_CONTRATO/"
   });
 })();
 </script>
+<script>
+/* DH EXTRA PRECARGA RENOVACIÓN: el email de PAGO RESERVA (renovaciones) trae en el enlace los datos del último
+   DATOS CONTRATO de la referencia (?ref=..&p208=..). Aquí se rellenan para que los inquilinos solo revisen y cambien
+   lo necesario. Teléfonos: p189=+34|600000000. Los emails rellenan también su campo de confirmación. */
+(function(){
+  var q=new URLSearchParams(location.search);
+  if(!q.toString()) return;
+  function ev(el,t){ el.dispatchEvent(new Event(t,{bubbles:true})); }
+  function poner(id,v){
+    var el=document.getElementById(id); if(!el||v==null||v==="") return;
+    if(el.tagName==="SELECT"){
+      var ok=false; for(var i=0;i<el.options.length;i++){ if(el.options[i].value===v){ok=true;break;} }
+      if(!ok) return;
+    }
+    el.value=v; ev(el,"input"); ev(el,"change"); ev(el,"keyup"); ev(el,"blur");
+  }
+  function campo(n,v){
+    var tel=document.getElementById("input_"+n+"_phone");
+    if(tel){ var x=v.split("|"); poner("input_"+n+"_area",x.length>1?x[0]:""); poner("input_"+n+"_phone",x.length>1?x[1]:x[0]); return; }
+    poner("input_"+n,v);
+    if(document.getElementById("input_"+n+"_confirm")) poner("input_"+n+"_confirm",v);
+  }
+  window.addEventListener("load",function(){
+    // 1) número de inquilinos / avalistas primero (muestran las secciones)
+    ["186","260"].forEach(function(n){ if(q.get("p"+n)) campo(n,q.get("p"+n)); });
+    setTimeout(function(){
+      q.forEach(function(v,k){ var m=/^p(\d+)$/.exec(k); if(m && m[1]!=="186" && m[1]!=="260") campo(m[1],v); });
+      // 2) la referencia al final: dispara la búsqueda en Airtable (propietario, IBAN, renta…)
+      var ref=(q.get("ref")||"").replace(/\s+/g,"").toUpperCase();
+      var r=document.getElementById("input_357");
+      if(ref&&r&&!r.value){ r.value=ref; ev(r,"input"); ev(r,"change"); }
+    },400);
+  });
+})();
+</script>
 <script src="i18n.js?v=5"></script>
 </body>
 </html><script type="text/javascript">JotForm.ownerView=true;</script><script type="text/javascript">JotForm.forwardToEu=true;</script><script type="text/javascript">JotForm.isNewSACL=true;</script>
