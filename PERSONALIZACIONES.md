@@ -736,3 +736,5 @@ Solo en **DATOS_RESERVA** y **PAGO_RESERVA** (decisión de Juan: hasta el pago; 
 - 03.-: en renovaciones genera además `MAIN/RESCISION RENOVACION.docx` con los inquilinos del contrato anterior (último DATOS CONTRATO anterior al actual) y la manda a reservas@. El contrato nuevo ya no lleva cláusula de extinción.
 - 07.JF-AT ya no envía el formulario RESCISIÓN INQUILINO SALIENTE (RESCISION_SALIENTE.html queda sin uso).
 - CONFIRMAR_FECHA_SALIDA (10/12/2026, noche): en JotForm, DIRECCIÓN va justo debajo de la REFERENCIA y «Fecha CHECK OUT» + «Confírmanos esta fecha» solo salen si «¿Quieres renovar?» = NO. En GitHub, si la referencia llega por el enlace (?ref=), se busca igualmente al cargar para mostrar la dirección.
+
+- 10/12/2026 (noche): CAMBIO_INQUILINO — teléfonos q11 y q24 sin máscara: ahora son Prefijo Pais + Número de teléfono (`[area]`/`[phone]`, como DATOS CONTRATO); reexportado de JotForm. 17.JF-AT mapea `area` + `phone` (antes `full`) y el email «Enviar documentación» lleva asunto «REF - Enviar documentación - cambio de inquilino dd/mm/aaaa».
