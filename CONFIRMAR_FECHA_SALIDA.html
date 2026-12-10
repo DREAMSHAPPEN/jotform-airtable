@@ -1218,7 +1218,7 @@ window.DH_PROXY="https://dh-datos.curly-math-056c.workers.dev/f/CONFIRMAR_FECHA_
       var f = fechaNueva(); if (!f) return;
       if (f > fin) {
         aviso("❌ La nueva fecha no puede ser posterior al " + txtFecha(fin) + ", fecha de fin de tu contrato. Elige esa fecha o una anterior.");
-        ["month_376", "day_376", "year_376", "lite_mode_376"].forEach(function(id) { var e = document.getElementById(id); if (e) { e.value = ""; e.dispatchEvent(new Event("change", { bubbles: true })); } });
+        ["month_376", "day_376", "year_376", "lite_mode_376", "month_379", "day_379", "year_379", "lite_mode_379"].forEach(function(id) { var e = document.getElementById(id); if (e) { e.value = ""; e.dispatchEvent(new Event("change", { bubbles: true })); } });
       } else aviso("");
     }
     document.addEventListener("change", function() { setTimeout(revisarFecha, 30); }, true);
