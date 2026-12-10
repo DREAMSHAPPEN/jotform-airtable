@@ -930,6 +930,11 @@ window.DH_PROXY="https://dh-datos.curly-math-056c.workers.dev/f/CONFIRMAR_FECHA_
         }
       }, true);
     }
+    // La referencia ya viene escrita (enlace ?ref= o autocompletado): buscarla igual para mostrar la dirección
+    setTimeout(function() {
+      var ref0 = refInput.value.trim().toUpperCase();
+      if (ref0.length >= 2 && ref0 !== lastRef) { lastRef = ref0; buscarReferencia(ref0, submitBtn); }
+    }, 700);
   });
 
   function bloquearSubmit(btn, bloquear) {
