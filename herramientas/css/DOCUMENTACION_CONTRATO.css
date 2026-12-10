@@ -54,7 +54,8 @@ html.supernova .form-all ul.form-section>li#cid_1{margin:0 -28px 8px!important;w
 #text_313 span,#text_313 strong,#text_259 span,#text_259 strong{font-family:inherit!important;font-size:13px!important;font-weight:700!important;letter-spacing:.14em;text-transform:uppercase;color:#A8402A!important}
 #text_313,#text_259{border-bottom:2px solid #F1DCD2;padding-bottom:8px}
 {font-family:inherit!important;font-size:14px!important;font-weight:700!important;letter-spacing:.06em;color:#2C3344!important}
-#cid_323 .divider,#cid_324 .divider,#cid_343 .divider,#cid_292 .divider{border:0!important;border-top:1px dashed #E2D8CF!important;height:0!important;margin:6px 0!important}
+#cid_323 .divider,#cid_324 .divider{display:none!important}
+#cid_343 .divider,#cid_292 .divider{border:0!important;border-top:1px dashed #E2D8CF!important;height:0!important;margin:6px 0!important}
 #text_325>div{font-family:inherit!important}
 #text_325>p:not(:has(span[style*="background"])){display:none!important}
 #text_325>p:has(span[style*="background"]){background:#FFF6F1;border:1.5px solid #F3D3C6;border-radius:10px;padding:16px 18px;margin:14px 0 0!important}
