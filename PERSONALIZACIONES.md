@@ -714,3 +714,24 @@ Solo en **DATOS_RESERVA** y **PAGO_RESERVA** (decisión de Juan: hasta el pago; 
 - No está en ENVÍOS MASIVOS (nunca recibe envíos masivos).
 - Para probar un formulario de GitHub: REFERENCIA `TEST1` y, en los campos de email del formulario, también info@. Si la prueba llega a enviarse, borrar después el envío en JotForm.
 
+
+## Renovaciones y cambios de inquilino (10/12/2026)
+
+### DATOS_CONTRATO — DH EXTRA PRECARGA RENOVACIÓN
+- Si el enlace trae `?ref=XXX&p208=…` (lo genera Make 02.- en las renovaciones), el bloque rellena los campos de inquilinos y avalistas con esos valores: `pNNN` = campo `input_NNN`; teléfonos `pNNN=+34|600000000` (prefijo|número); los emails rellenan también su campo `_confirm`. Primero pone nº de inquilinos (186) y nº de avalistas (260) para que se muestren las secciones; la referencia la pone al final para que se dispare la búsqueda en Airtable (propietario, IBAN, renta…).
+- No precarga fechas (son las del contrato nuevo) ni servicios opcionales.
+- Make 02.- (ruta renovación) busca el último envío de DATOS CONTRATO de esa REFERENCIA con la API de JotForm (módulo «Make an API call», conexión DATOS CONTRATO, `GET /form/252986821301357/submissions?limit=1000&orderby=created_at&filter={"status:ne":"DELETED"}` + `map(…; "answers"; "answers.357.answer"; REF)`) y monta el enlace. Si no hay envío anterior, el enlace solo lleva la referencia.
+
+### CAMBIO_INQUILINO.html (nuevo, formulario JotForm 263435693521056)
+- Formulario montado a mano (no pasa por `reconstruir.py` la primera vez). Bloques `DH EXTRA PROXY` y `DH EXTRA CAMBIO DE INQUILINO`.
+- `?ref=XXX` rellena la referencia (enlace del email de PAGO RESERVA «Cambio de inquilino (sin renovar)»).
+- Comprueba la referencia en CARTERA (DIRECCIÓN, Fecha CHECK OUT) y carga en un desplegable los inquilinos actuales de DATOS INQUILINOS (los que tienen CHECK IN HECHO). El desplegable escribe en el campo de texto oculto `input_4` «Inquilino que sale».
+- La fecha del cambio no puede ser posterior a Fecha CHECK OUT: se borra al momento y se avisa. Email y confirmación deben coincidir. Si algo falla, no deja enviar.
+- Worker dh-datos: regla `CAMBIO_INQUILINO` (CARTERA: DIRECCIÓN, Fecha CHECK OUT, REFERENCIA; DATOS INQUILINOS: INQUILINO, REFERENCIA). Desplegada el 10/12/2026.
+- Solo en español (no está en la lista de formularios bilingües).
+- Make **17.JF-AT. CAMBIO DE INQUILINO** (10326119): quita al que sale de DATOS INQUILINOS, añade al que entra (CHECK IN HECHO marcado, entrada = fecha del cambio, salida = Fecha CHECK OUT), envía «Enviar documentación» solo al que entra, rellena `MAIN/ANEXO CAMBIO INQUILINO.docx` (documento del que sale sacado del último DATOS CONTRATO), lo guarda en CONTRATOS/ENVIADOS y lo manda a reservas@ con el resumen.
+
+### Otros cambios del 10/12/2026
+- CONTRATO en CARTERA: `RENOVACION` o `RENOVACION CON CAMBIO` (antes `RENOVACION CON SALIDA`; 12.JF-AT y 16.DL aceptan los tres).
+- 03.-: en renovaciones genera además `MAIN/RESCISION RENOVACION.docx` con los inquilinos del contrato anterior (último DATOS CONTRATO anterior al actual) y la manda a reservas@. El contrato nuevo ya no lleva cláusula de extinción.
+- 07.JF-AT ya no envía el formulario RESCISIÓN INQUILINO SALIENTE (RESCISION_SALIENTE.html queda sin uso).
