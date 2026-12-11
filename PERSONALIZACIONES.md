@@ -670,6 +670,8 @@ Igual que en PAGO_RESERVA: barra de pasos (paso 1 activo), ficha del piso debajo
 - Diseño en JotForm (Diseño → CSS): bloques «DH DISEÑO CONTRATO» y «DH DISEÑO DOCUMENTACION» (fondo beige, tarjeta blanca, cabecera con foto del salón, REFERENCIA destacada, títulos de sección en granate pequeño, campos a dos columnas, botón degradado). Copias en `herramientas/css/`. Los títulos de sección siguen siendo los textos de JotForm: el CSS solo cambia su aspecto. En DOCUMENTACIÓN, el aviso IMPORTANTE (texto `id_325`) se muestra en caja por CSS.
 - GitHub: bloque DH EXTRA CONFIANZA copiado de DATOS_RESERVA con pasos 1–2 hechos (✓) y 3 «Firma contrato» activo, etiqueta «TU CONTRATO · REF», ficha después de la REFERENCIA (DATOS_CONTRATO: dirección input_135, entrada lite_mode_307, salida lite_mode_308, alquiler input_140; DOCUMENTACIÓN: solo dirección). La foto y el enlace al anuncio solo salen si el intermediario dh-datos permite FOTO ANUNCIO y URL ANUNCIO para estos formularios (hoy no: la ficha sale sin foto).
 - Inglés en i18n.js (v=7 en los 6 formularios): textos del agente, «TU CONTRATO · …», y Entrada/Salida/Alquiler (también faltaban en DATOS_RESERVA).
+- El campo DIRECCIÓN (`id_135`) se oculta por CSS en los dos formularios: ya sale en la ficha «TU CONTRATO».
+- Foto en la ficha: la copia `herramientas/cloudflare/worker.js` ya incluye FOTO ANUNCIO y URL ANUNCIO en las REGLAS de DATOS_CONTRATO y DOCUMENTACION_CONTRATO; hay que pegarla en Cloudflare (dh-datos → Edit code → Deploy).
 - Nota: JotForm guarda el CSS del panel Diseño → CSS al salir del editor (clic fuera del cuadro). No hacer clic en el formulario con el panel CSS abierto: activa el selector de elementos y sustituye el contenido del editor.
 
 ### Cambios 21/11/2026
