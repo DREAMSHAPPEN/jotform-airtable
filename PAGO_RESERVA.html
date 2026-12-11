@@ -1735,6 +1735,46 @@ window.DH_PROXY="https://dh-datos.curly-math-056c.workers.dev/f/PAGO_RESERVA/";
 })();
 </script>
 <script src="subidas.js?v=1"></script>
-<script src="i18n.js?v=7"></script>
+<script>
+/* DH EXTRA (PAGO_RESERVA): REFERENCIAS BLOQUEADAS. Con estas referencias no se puede adjuntar el pago ni enviar el formulario. Para quitar el bloqueo, borrar la referencia de la lista. */
+(function () {
+  var BLOQUEADAS = ["M73A"];
+  var MSG = "❌ Esta referencia no admite reservas en este momento. Contacta con nosotros.";
+  function ref() { var i = document.getElementById("input_296"); return i ? i.value.replace(/\s+/g, "").toUpperCase() : ""; }
+  function bloqueada() { return BLOQUEADAS.indexOf(ref()) !== -1; }
+  function aviso(on) {
+    var a = document.getElementById("dh-ref-bloqueada");
+    if (on && !a) {
+      var c = document.getElementById("cid_296"); if (!c) return;
+      a = document.createElement("div"); a.id = "dh-ref-bloqueada";
+      a.style.cssText = "margin-top:8px;padding:10px 12px;border-radius:8px;background:#fde8e6;color:#b3261e;font-weight:bold;font-size:14px;";
+      a.textContent = MSG; c.appendChild(a);
+    } else if (!on && a) { a.parentNode.removeChild(a); }
+  }
+  function aplicar() {
+    var b = bloqueada();
+    aviso(b);
+    var li = document.getElementById("id_259");
+    if (li) {
+      li.style.display = b ? "none" : (li.getAttribute("data-dh-oculto") === "1" ? "" : li.style.display);
+      if (b) li.setAttribute("data-dh-oculto", "1"); else li.removeAttribute("data-dh-oculto");
+      var fs = li.querySelectorAll("input[type=file]"); for (var i = 0; i < fs.length; i++) fs[i].disabled = b;
+    }
+    var bs = document.querySelectorAll("#input_81, .form-submit-button");
+    for (var j = 0; j < bs.length; j++) {
+      if (b) { bs[j].disabled = true; bs[j].setAttribute("data-dh-bloq", "1"); bs[j].style.opacity = "0.4"; }
+      else if (bs[j].getAttribute("data-dh-bloq") === "1") { bs[j].disabled = false; bs[j].removeAttribute("data-dh-bloq"); bs[j].style.opacity = ""; }
+    }
+  }
+  document.addEventListener("submit", function (e) {
+    if (bloqueada()) { e.preventDefault(); e.stopImmediatePropagation(); aplicar(); alert(MSG); }
+  }, true);
+  document.addEventListener("input", aplicar, true);
+  document.addEventListener("change", aplicar, true);
+  setInterval(aplicar, 700);
+  aplicar();
+})();
+</script>
+<script src="i18n.js?v=8"></script>
 </body>
 </html><script type="text/javascript">JotForm.forwardToEu=true;</script><script type="text/javascript">JotForm.isNewSACL=true;</script>
