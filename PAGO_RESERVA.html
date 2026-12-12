@@ -1738,7 +1738,7 @@ window.DH_PROXY="https://dh-datos.curly-math-056c.workers.dev/f/PAGO_RESERVA/";
 <script>
 /* DH EXTRA (PAGO_RESERVA): REFERENCIAS BLOQUEADAS. Con estas referencias no se puede adjuntar el pago ni enviar el formulario. Para quitar el bloqueo, borrar la referencia de la lista. */
 (function () {
-  var BLOQUEADAS = ["M73A"];
+  var BLOQUEADAS = [];
   var MSG = "❌ Esta referencia no admite reservas en este momento. Contacta con nosotros.";
   function ref() { var i = document.getElementById("input_296"); return i ? i.value.replace(/\s+/g, "").toUpperCase() : ""; }
   function bloqueada() { return BLOQUEADAS.indexOf(ref()) !== -1; }
