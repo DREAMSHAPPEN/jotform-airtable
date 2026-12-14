@@ -751,3 +751,6 @@ Solo en **DATOS_RESERVA** y **PAGO_RESERVA** (decisión de Juan: hasta el pago; 
 - 12/12/2026: quitado el bloqueo de M73A (BLOQUEADAS vacía; el bloque se queda para usarlo otra vez).
 - 14/12/2026: cambio de inquilino — «anexo» pasa a «ADENDA»: /MAIN/ADENDA CAMBIO INQUILINO.docx (FECHA ADENDA; la plantilla ANEXO antigua se queda sin uso), 17.JF-AT (ruta, archivo «REF - ADENDA CAMBIO INQUILINO», textos, asunto «revisar adenda», nombre), 02.- PAGO RESERVA (textos de 60, 62–64) y /PREPARAR-CONTRATOS («REF adenda», acepta «anexo»).
 - 14/12/2026: 00.DL (9271379) módulo 10 — «REF - DECIDIR SI PUEDE RENOVAR Y REVISAR PRECIO» con bloque de revisión de precio (alquiler actual). Programación diaria 04:10 intacta.
+
+## 14/12/2026 — Búsquedas a dh-datos: solo `{REFERENCIA}='X'`
+El intermediario dh-datos solo acepta `filterByFormula` con `{REFERENCIA}='X'` o `REFERENCIA='X'`; cualquier otra fórmula (p. ej. `TRIM(REFERENCIA)='X'`) devuelve 400 «Referencia no válida» y el formulario no rellena nada. AUTORIZACION_COMERCIALIZACION usaba `TRIM(...)` y se corrigió. Revisados los 38 formularios con intermediario: todos responden 200 con sus campos.
