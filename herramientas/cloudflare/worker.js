@@ -5,6 +5,8 @@
     - Solo responde a páginas de https://dreamshappen.github.io y solo a búsquedas por REFERENCIA.
     - VERIFICACION_PERFIL_SOLVENCIA (solo Juan) exige además la clave secreta CLAVE_SOLVENCIA.
     Ruta: /f/<FORMULARIO>/v0/<base>/<tabla>?filterByFormula=...&fields[]=...   (mismo formato que la API de Airtable)
+    Ruta: /estado?c=<CÓDIGO>  (página «Mi alquiler», MI_ALQUILER.html, desde 14/12/2026). Busca el código en CÓDIGO ENTRADA
+          o CÓDIGO SALIDA de CARTERA INMUEBLES y devuelve solo los pasos y fechas: nunca nombres, DNI, emails, teléfonos ni importes.
 */
 const ORIGEN = "https://dreamshappen.github.io";
 const BASE = "appmY7jVeBehY5Mz7";
@@ -70,6 +72,79 @@ function demasiadas(ip, ref) {
   return v.n > LIMITE_MIN || v.refs.size > LIMITE_REFS_HORA;
 }
 
+
+// ───────── «Mi alquiler» (14/12/2026) ─────────
+const DIA = 86400000;
+function hoyMadrid() { return new Date(new Date().toLocaleString("en-US", { timeZone: "Europe/Madrid" })).toISOString().slice(0, 10); }
+function sel(v) { return v && typeof v === "object" ? v.name : (v || ""); }
+async function at(env, tabla, formula, campos, extra) {
+  const q = new URLSearchParams(); q.set("filterByFormula", formula); q.set("maxRecords", "50");
+  campos.forEach(x => q.append("fields[]", x)); if (extra) for (const k in extra) q.set(k, extra[k]);
+  const r = await fetch("https://api.airtable.com/v0/" + BASE + "/" + encodeURIComponent(tabla) + "?" + q.toString().replace(/\+/g, "%20"),
+    { headers: { "Authorization": "Bearer " + env.AIRTABLE_TOKEN } });
+  if (!r.ok) throw new Error("Airtable " + r.status);
+  return ((await r.json()).records || []).map(x => x.fields || {});
+}
+async function estado(url, env, ip) {
+  const c = (url.searchParams.get("c") || "").trim();
+  if (!/^[ES][A-Za-z0-9]{15,39}$/.test(c)) return resp(400, { error: "Enlace no válido" });
+  if (demasiadas(ip, "EST:" + c)) return resp(429, { error: "Demasiadas consultas. Inténtalo más tarde." });
+  const tipo = c[0] === "E" ? "entrada" : "salida";
+  const campoCod = tipo === "entrada" ? "CÓDIGO ENTRADA" : "CÓDIGO SALIDA";
+  const pisos = await at(env, "CARTERA INMUEBLES", "{" + campoCod + "}='" + c + "'",
+    ["REFERENCIA", "DIRECCIÓN", "CONTRATO", "CÓDIGO ENTRADA DESDE", "Fecha CHECK IN", "Fecha ENTREGA LLAVES", "Hora ENTREGA LLAVES",
+     "CONFIRMACION FECHA ENTRADA", "Fecha CHECK OUT", "Fecha CHECK OUT ANTERIOR", "Fecha FRANJA HORARIA", "Hora FRANJA HORARIA",
+     "CONFIRMACION FECHA SALIDA", "CONFIRMACION FRANJA HORARIA", "CONFIRMACION CHECK OUT"]);
+  if (pisos.length !== 1) return resp(404, { error: "caducado" });
+  const p = pisos[0], ref = p["REFERENCIA"], hoy = hoyMadrid();
+  const base = { tipo, ref, direccion: (p["DIRECCIÓN"] || "").split("\n")[0].trim(), hoy };
+  const contrato = (p["CONTRATO"] || "").toUpperCase();
+
+  if (tipo === "entrada") {
+    const desde = (p["CÓDIGO ENTRADA DESDE"] || hoy).slice(0, 10);
+    const limite = new Date(new Date(desde).getTime() - 7 * DIA).toISOString().slice(0, 10);
+    const inq = await at(env, "DATOS INQUILINOS", "{REFERENCIA}='" + ref + "'", ["FECHA ENTRADA", "CHECK IN HECHO"]);
+    const nuevos = inq.filter(x => (x["FECHA ENTRADA"] || "") >= limite);
+    const total = nuevos.length, hechos = nuevos.filter(x => x["CHECK IN HECHO"]).length;
+    const renov = contrato === "RENOVACION";
+    let docs = 0;
+    if (total && !renov) {
+      const d = await at(env, "DOCUMENTACION INQUILINOS",
+        "AND({REFERENCIA}='" + ref + "', NOT({USADO EN INFORME}), IS_AFTER({FECHA ENVÍO}, DATEADD(NOW(), -60, 'days')))", ["FECHA ENVÍO"]);
+      docs = Math.min(d.length, total);
+    }
+    const llaves = sel(p["CONFIRMACION FECHA ENTRADA"]) === "SI" && (p["Fecha ENTREGA LLAVES"] || "") >= limite;
+    const ok = {
+      reserva: true,
+      datos: total > 0,
+      documentacion: total > 0 && (renov || docs >= total),
+      firma: llaves || hechos > 0,
+      llaves: llaves || hechos > 0,
+      checkin: hechos > 0
+    };
+    // Si un paso posterior está hecho, los anteriores también (p. ej. documentación enviada hace más de 60 días)
+    const orden = ["reserva", "datos", "documentacion", "firma", "llaves", "checkin"];
+    for (let i = orden.length - 2; i >= 0; i--) if (ok[orden[i + 1]]) ok[orden[i]] = true;
+    const checkIn = total ? (p["Fecha CHECK IN"] || null) : null;
+    return resp(200, Object.assign(base, { pasos: ok, renovacion: renov, documentacion: { recibidas: docs, total },
+      fechas: { entrada: checkIn, llaves: llaves ? p["Fecha ENTREGA LLAVES"] : null, hora: llaves ? (p["Hora ENTREGA LLAVES"] || "") : "",
+        salida: total ? (p["Fecha CHECK OUT"] || null) : null } }));
+  }
+
+  // salida
+  const fSalida = p["Fecha CHECK OUT ANTERIOR"] || null;
+  const checkout = sel(p["CONFIRMACION CHECK OUT"]) === "SI";
+  const franja = checkout || sel(p["CONFIRMACION FRANJA HORARIA"]) === "SI";
+  const dias = fSalida ? Math.round((new Date(hoy) - new Date(fSalida)) / DIA) : null;
+  return resp(200, Object.assign(base, {
+    renovacion: contrato === "RENOVACION",
+    pasos: { fecha: true, franja, checkout, fianza: false },
+    fechas: { salida: fSalida, franja: franja ? (p["Fecha FRANJA HORARIA"] || null) : null, hora: franja ? (p["Hora FRANJA HORARIA"] || "") : "",
+      limiteFianza: fSalida ? new Date(new Date(fSalida).getTime() + 30 * DIA).toISOString().slice(0, 10) : null },
+    diasDesdeSalida: dias
+  }));
+}
+
 export default {
   async fetch(req, env) {
     if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: cabeceras() });
@@ -78,6 +153,10 @@ export default {
     if (origen && origen !== ORIGEN) return resp(403, { error: "Origen no permitido" });
 
     const url = new URL(req.url);
+    if (url.pathname === "/estado" || url.pathname === "/estado/") {
+      try { return await estado(url, env, req.headers.get("CF-Connecting-IP") || "?"); }
+      catch (e) { return resp(502, { error: "No se pudo consultar. Inténtalo en unos minutos." }); }
+    }
     // /f/<FORM>[/k/<clave>]/v0/<base>/<tabla>
     const m = url.pathname.match(/^\/f\/([A-Za-z0-9_\-]+)(?:\/k\/([^\/]+))?\/v0\/([^\/]+)\/([^\/]+)\/?$/);
     if (!m) return resp(404, { error: "Ruta no válida" });
