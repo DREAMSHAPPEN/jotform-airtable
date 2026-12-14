@@ -127,8 +127,8 @@ const mi=(q.get("mi")||"").trim(), miOk=/^https:\/\/dreamshappen\.github\.io\/jo
 const miSal=miOk&&/\?c=S/.test(mi), miTxt=miSal?"VER EN QUÉ PUNTO ESTÁ MI SALIDA":"VER EN QUÉ PUNTO ESTÁ MI ALQUILER";
 const miLinea=miSal?"Ahí verás qué te falta hasta la devolución de tu fianza y las preguntas frecuentes de cada paso.":"Ahí verás qué te falta, lo siguiente que tienes que hacer y las preguntas frecuentes de cada paso.";
 const miHtml=miOk?'<div style="text-align:center;margin:24px 0"><table role="presentation" cellspacing="0" cellpadding="0" border="0" align="center" style="margin:0 auto"><tr><td align="center" bgcolor="#C84E16" style="background:#C84E16;border-radius:999px"><a href="'+esc(mi)+'" target="_blank" style="display:inline-block;padding:15px 30px;font-family:Arial,Helvetica,sans-serif;font-size:16px;font-weight:bold;color:#ffffff;text-decoration:none">'+miTxt+'</a></td></tr></table><p style="margin:10px 0 0;font-family:Arial,Helvetica,sans-serif;font-size:15px;font-weight:bold;color:#102F46;text-align:center">'+miLinea+'</p></div>':'';
-const html='<div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5;color:#222222">'+text.split(/\n\n+/).map(p=>'<p style="margin:0 0 12px">'+esc(p).replace(/\n/g,'<br>')+'</p>').join('')+miHtml+e.l.map(([n,u])=>btn(n,u)).join('')+'</div>';
-const plain=text+"\n\n"+(miOk?miTxt+": "+mi+"\n":"")+e.l.map(([n,u])=>n+": "+u).join("\n");
+const html='<div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5;color:#222222">'+text.split(/\n\n+/).map(p=>'<p style="margin:0 0 12px">'+esc(p).replace(/\n/g,'<br>')+'</p>').join('')+e.l.map(([n,u])=>btn(n,u)).join('')+miHtml+'</div>';
+const plain=text+"\n\n"+e.l.map(([n,u])=>n+": "+u).join("\n")+(miOk?"\n"+miTxt+": "+mi:"");
 document.title=(ref?ref+" · ":"")+e.t;
 $("t").textContent=e.t; $("ref").textContent=ref?("Referencia "+ref):"";
 $("to").value=(q.get("to")||"").split(/[,;\s]+/).filter(Boolean).join(", ");
