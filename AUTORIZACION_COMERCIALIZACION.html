@@ -1511,7 +1511,7 @@ window.DH_PROXY="https://dh-datos.curly-math-056c.workers.dev/f/AUTORIZACION_COM
 
   function buscarReferencia(ref) {
     var url = window.DH_PROXY+"v0/" + AIRTABLE_BASE + "/" + encodeURIComponent(AIRTABLE_TABLE)
-            + "?filterByFormula=" + encodeURIComponent("TRIM(REFERENCIA)='" + ref.replace(/'/g, "\\'") + "'")
+            + "?filterByFormula=" + encodeURIComponent("{REFERENCIA}='" + ref.replace(/'/g, "") + "'")
             + "&maxRecords=1";
     fetch(url, { headers: { "Authorization": "Bearer " + AIRTABLE_TOKEN } })
       .then(function(r) { return r.json(); })
