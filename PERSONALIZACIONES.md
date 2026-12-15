@@ -812,3 +812,8 @@ Todo va en bloques DH EXTRA de GitHub (no hay campos nuevos en JotForm). Cada fo
 
 - (15/12/2026) DATOS_RESERVA: la casilla q283 se llama «IMPORTE RESERVA» en JotForm y en GitHub para los dos modelos (antes «IMPORTE DEPÓSITO»).
 - (15/12/2026) Revisión 3.7 (correos y PDF de JotForm): DATOS_RESERVA, PAGO_RESERVA, CONFIRMAR_FECHA_SALIDA y DOCUMENTACION_CONTRATO no tienen autorespuesta al inquilino, solo «Notificación 1» a reservas@. DATOS_RESERVA: casilla q283 renombrada «IMPORTE RESERVA» y recuadro q274 «Fianza, reserva, documentación, contrato…» (hecho en JotForm). DOCUMENTACION_CONTRATO: al PDF «DOCUMENTACION CONTRATO» (adjunto a la notificación) se le añadieron al final «Confirmo el servicio Easy Living» (q368) y «Firma Easy Living» (q369); el bloque informativo (q367) se quitó para que no salga en los PDF de honorarios. El PDF tiene «Ocultar campos vacíos», así que con honorarios no salen la respuesta ni la firma.
+
+## Easy Living — email CHECK IN en EMAILS POR REFERENCIA y EMAIL.html (15/12/2026)
+- En la plantilla `checkin` de `EMAIL.html`, el punto 3 es ahora `{{PAGO_LLAVES}}` (parámetro `v_PAGO_LLAVES`).
+- El artefacto EMAILS POR REFERENCIA lo calcula con MODALIDAD, FIANZA PENDIENTE y EASY LIVING POR RESIDENTE de CARTERA INMUEBLES: con HONORARIOS sale el texto de siempre (honorarios de una mensualidad en efectivo); con EASY LIVING, «Pago del resto de la fianza (X €) y, en su caso, del servicio Easy Living confirmado por cada residente (Y € por residente, por el total de los meses del contrato), en efectivo, a pagar en el momento de la entrega de llaves.» Es el mismo texto que el 08.DL de Make.
+- Si se abre EMAIL.html sin ese parámetro, el punto 3 sale como «(pago llaves)» para rellenarlo a mano.
