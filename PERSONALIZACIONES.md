@@ -811,3 +811,4 @@ Todo va en bloques DH EXTRA de GitHub (no hay campos nuevos en JotForm). Cada fo
 - Inglés en i18n.js, v=13 en los 6 formularios.
 
 - (15/12/2026) DATOS_RESERVA: la casilla q283 se llama «IMPORTE RESERVA» en JotForm y en GitHub para los dos modelos (antes «IMPORTE DEPÓSITO»).
+- (15/12/2026) Revisión 3.7 (correos y PDF de JotForm): DATOS_RESERVA, PAGO_RESERVA, CONFIRMAR_FECHA_SALIDA y DOCUMENTACION_CONTRATO no tienen autorespuesta al inquilino, solo «Notificación 1» a reservas@. DATOS_RESERVA: casilla q283 renombrada «IMPORTE RESERVA» y recuadro q274 «Fianza, reserva, documentación, contrato…» (hecho en JotForm). DOCUMENTACION_CONTRATO: al PDF «DOCUMENTACION CONTRATO» (adjunto a la notificación) se le añadieron al final el bloque Easy Living (q367), «Confirmo el servicio Easy Living» (q368) y «Firma Easy Living» (q369); el PDF tiene «Ocultar campos vacíos», así que con honorarios no salen la respuesta ni la firma.
