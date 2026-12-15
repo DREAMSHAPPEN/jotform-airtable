@@ -2325,5 +2325,39 @@ window.DH_PROXY="https://dh-datos.curly-math-056c.workers.dev/f/DATOS_CONTRATO/"
 })();
 </script>
 <script src="i18n.js?v=15"></script>
+<script>
+/* DH EXTRA (DATOS_CONTRATO) — EASY LIVING (16/12/2026): si la referencia tiene MODALIDAD = EASY LIVING en CARTERA INMUEBLES, oculta
+   «QUIERO WIFI (19€/MES)» (id_315) y lo deja en NO (Easy Living ya incluye el alta del wifi). Con HONORARIOS o vacío, la pregunta se ve como siempre.
+   MODALIDAD viene del intermediario DH-DATOS (regla DATOS_CONTRATO). */
+(function() {
+  var REF = "input_357", Q = "315";
+  var refHecha = "", modalidad = "", pid = 0;
+  function $(id) { return document.getElementById(id); }
+  function aplicar() {
+    var li = $("id_" + Q), sel = $("input_" + Q); if (!li || !sel) return;
+    var el = modalidad === "EASY LIVING";
+    try { if (el) JotForm.hideField(Q); else JotForm.showField(Q); } catch (e) {}
+    li.style.display = el ? "none" : "";
+    li.classList.toggle("form-field-hidden", el);
+    if (el && sel.value !== "NO") { sel.value = "NO"; sel.dispatchEvent(new Event("change", { bubbles: true })); }
+  }
+  function buscar(ref) {
+    var mia = ++pid;
+    fetch(window.DH_PROXY + "v0/appmY7jVeBehY5Mz7/" + encodeURIComponent("CARTERA INMUEBLES")
+      + "?filterByFormula=" + encodeURIComponent("REFERENCIA='" + ref + "'") + "&maxRecords=1&fields%5B%5D=MODALIDAD")
+      .then(function(r) { return r.json(); })
+      .then(function(d) { if (mia !== pid) return; var f = (d.records && d.records[0] && d.records[0].fields) || {}; modalidad = f.MODALIDAD || ""; aplicar(); })
+      .catch(function() {});
+  }
+  setInterval(function() {
+    var r = $(REF), st = $("ref-status");
+    var ref = r ? (r.value || "").replace(/\s+/g, "").toUpperCase() : "";
+    var ok = !!(st && /✔|✓/.test(st.textContent));
+    if (ok && ref && ref !== refHecha) { refHecha = ref; buscar(ref); }
+    if (!ok && refHecha) { refHecha = ""; modalidad = ""; pid++; aplicar(); }
+    if (modalidad === "EASY LIVING") aplicar();
+  }, 700);
+})();
+</script>
 </body>
 </html><script type="text/javascript">JotForm.ownerView=true;</script><script type="text/javascript">JotForm.forwardToEu=true;</script><script type="text/javascript">JotForm.isNewSACL=true;</script>

@@ -834,3 +834,8 @@ Todo va en bloques DH EXTRA de GitHub (no hay campos nuevos en JotForm). Cada fo
 ## 16/12/2026 — Recuadro «Mi alquiler» justo antes de la firma
 
 Juan: el recuadro tiene que ir justo antes de la firma, no después. Movido en todos los emails que lo llevan y tienen firma: 02.- (24, 42, 60), 03.- (67, 69, 70, 71), Al firmarse el CONTRATO (4), FORZAR (4), 04.JF-AT (6), 04.DL (2), 05.DL (2), 14.- (14), 07.DL (2, 3, 6), 15A (3) y 17.JF-AT (10). Queda entre el último texto/botón y «Un saludo». Sin cambios en ON DEMAND documentación pendiente ni en Informe de solvencia (no tienen firma). Programaciones comprobadas tras pegar el blueprint (instantáneos en Immediately, diarios con su hora, FORZAR en On demand).
+
+### 16/12/2026 — arreglos tras la prueba real de Easy Living
+- CHECK-IN: bloque DH EXTRA que lanza la comprobación de la REFERENCIA cuando llega en el enlace (?referencia=). Antes no se rellenaban DIRECCIÓN ni EMAIL P1–P3 y el escenario 05 no mandaba el CHECK-IN REALIZADO al propietario.
+- DOCUMENTACION_CONTRATO: la «Firma Easy Living» (id_369) solo aparece con MODALIDAD = EASY LIVING **y** «SÍ, solicito…»; con NO ya no se pide firma. Texto del NO (id_370): «Has indicado que no deseas el servicio Easy Living. Si cambias de opinión, escríbenos a info@dreamshappen.es.» Cambiado en setConditions de la página exportada: si se reexporta desde JotForm hay que repetirlo (o cambiar la condición en JotForm).
+- DATOS_CONTRATO: bloque DH EXTRA EASY LIVING que oculta «QUIERO WIFI (19€/MES)» (id_315) y lo deja en NO si la referencia es EASY LIVING. Worker dh-datos: MODALIDAD añadida a la regla DATOS_CONTRATO (desplegado el 16/12/2026).
