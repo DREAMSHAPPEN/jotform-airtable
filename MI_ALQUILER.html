@@ -374,7 +374,8 @@ h2{margin:0 0 8px;font-family:'DM Serif Display',Georgia,serif;font-weight:400;f
     h += pasoHtml(n++, t(cam ? "cF" : "rF"), p.firma ? "" : t("xFs"), est("firma"), ["cuandoContrato", "noLlega", "firmaAval"]);
     if (!ren) h += pasoHtml(n++, t(cam ? "cC" : "rcC"), f.cambio ? fecha(f.cambio) : "", est("cambio"), ["myhome"]);
     h += "</section>";
-    h += fechasHtml(cam ? [[t("fCambio"), f.cambio, ""], [t("fSalida"), f.salida, f.salida ? t("segunContrato") : ""]]
+    // En el cambio sin renovar, Fecha CHECK OUT puede ser la salida del que se va: solo se muestra el día del cambio
+    h += fechasHtml(cam ? [[t("fCambio"), f.cambio, ""]]
                         : [[t("fInicioN"), f.inicio, ""], [t("fSalida"), f.salida, f.salida ? t("segunContrato") : ""]]);
     return h + ayuda("entrada", ref);
   }
