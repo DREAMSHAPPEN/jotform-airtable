@@ -103,33 +103,63 @@ async function estado(url, env, ip) {
   if (tipo === "entrada") {
     const desde = (p["CÓDIGO ENTRADA DESDE"] || hoy).slice(0, 10);
     const limite = new Date(new Date(desde).getTime() - 7 * DIA).toISOString().slice(0, 10);
+    // Caso (15/12/2026): 2.º carácter del código Z = cambio de inquilino sin renovar, R = renovación;
+    // CONTRATO dice si la renovación es con cambio. Si una renovación ya no tiene CONTRATO (16.DL lo vacía), está terminada.
+    let caso = "normal";
+    if (c[1] === "Z") caso = "cambio";
+    else if (contrato === "RENOVACION") caso = "renovacion";
+    else if (contrato.indexOf("RENOVACION") === 0) caso = "renovacionCambio";
+    else if (c[1] === "R") caso = "renovado";
     const inq = await at(env, "DATOS INQUILINOS", "{REFERENCIA}='" + ref + "'", ["FECHA ENTRADA", "CHECK IN HECHO"]);
     const nuevos = inq.filter(x => (x["FECHA ENTRADA"] || "") >= limite);
     const total = nuevos.length, hechos = nuevos.filter(x => x["CHECK IN HECHO"]).length;
-    const renov = contrato === "RENOVACION";
+    const renov = caso === "renovacion" || caso === "renovado";
     let docs = 0;
     if (total && !renov) {
       const d = await at(env, "DOCUMENTACION INQUILINOS",
-        "AND({REFERENCIA}='" + ref + "', NOT({USADO EN INFORME}), IS_AFTER({FECHA ENVÍO}, DATEADD(NOW(), -60, 'days')))", ["FECHA ENVÍO"]);
-      docs = Math.min(d.length, total);
+        "AND({REFERENCIA}='" + ref + "', NOT(IS_BEFORE({FECHA ENVÍO}, '" + limite + "')))", ["FECHA ENVÍO"]);
+      docs = d.length;
     }
+    const firmada = (p["FECHA FIRMA CONTRATO"] || "") >= limite;
+    const salidaF = total ? (p["Fecha CHECK OUT"] || null) : null;
+
+    if (caso !== "normal") {
+      let ok, orden, fechaCambio = null;
+      const inicio = p["Fecha CHECK IN"] || null;
+      if (renov) {
+        orden = ["reserva", "datos", "firma"];
+        ok = caso === "renovado" ? { reserva: true, datos: true, firma: true } : { reserva: true, datos: total > 0, firma: firmada };
+      } else {
+        orden = ["reserva", "datos", "documentacion", "firma", "cambio"];
+        fechaCambio = caso === "cambio" ? (nuevos.map(x => x["FECHA ENTRADA"]).sort()[0] || null) : inicio;
+        const necesarios = caso === "cambio" ? total : 1;
+        ok = { reserva: true, datos: total > 0, documentacion: total > 0 && docs >= necesarios, firma: firmada,
+          cambio: firmada && !!fechaCambio && hoy >= fechaCambio.slice(0, 10) };
+      }
+      for (let i = orden.length - 2; i >= 0; i--) if (ok[orden[i + 1]]) ok[orden[i]] = true;
+      return resp(200, Object.assign(base, { caso, orden, pasos: ok, renovacion: renov,
+        documentacion: { recibidas: Math.min(docs, caso === "cambio" ? total : docs), total: caso === "cambio" ? total : 0 },
+        fechas: { inicio, cambio: fechaCambio, salida: p["Fecha CHECK OUT"] || null } }));
+    }
+
+    docs = Math.min(docs, total);
     const llaves = sel(p["CONFIRMACION FECHA ENTRADA"]) === "SI" && (p["Fecha ENTREGA LLAVES"] || "") >= limite;
     const ok = {
       reserva: true,
       datos: total > 0,
-      documentacion: total > 0 && (renov || docs >= total),
+      documentacion: total > 0 && docs >= total,
       // FECHA FIRMA CONTRATO la escribe Make (Al firmarse el CONTRATO / FORZAR) cuando firman todos
-      firma: llaves || hechos > 0 || (p["FECHA FIRMA CONTRATO"] || "") >= limite,
+      firma: llaves || hechos > 0 || firmada,
       llaves: llaves || hechos > 0,
       checkin: hechos > 0
     };
-    // Si un paso posterior está hecho, los anteriores también (p. ej. documentación enviada hace más de 60 días)
+    // Si un paso posterior está hecho, los anteriores también
     const orden = ["reserva", "datos", "documentacion", "firma", "llaves", "checkin"];
     for (let i = orden.length - 2; i >= 0; i--) if (ok[orden[i + 1]]) ok[orden[i]] = true;
     const checkIn = total ? (p["Fecha CHECK IN"] || null) : null;
-    return resp(200, Object.assign(base, { pasos: ok, renovacion: renov, documentacion: { recibidas: docs, total },
+    return resp(200, Object.assign(base, { caso, pasos: ok, renovacion: false, documentacion: { recibidas: docs, total },
       fechas: { entrada: checkIn, llaves: llaves ? p["Fecha ENTREGA LLAVES"] : null, hora: llaves ? (p["Hora ENTREGA LLAVES"] || "") : "",
-        salida: total ? (p["Fecha CHECK OUT"] || null) : null } }));
+        salida: salidaF } }));
   }
 
   // salida

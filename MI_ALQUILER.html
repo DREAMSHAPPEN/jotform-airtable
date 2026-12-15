@@ -9,9 +9,10 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Inter:wght@400;500;600;700&display=swap">
 <!--
-  MI ALQUILER · DreamsHappen (14/12/2026)
+  MI ALQUILER · DreamsHappen (14/12/2026; renovaciones y cambios de inquilino 15/12/2026)
   Página de estado para el inquilino. Enlace: MI_ALQUILER.html?c=<CÓDIGO>
   - Código que empieza por E: vista de ENTRADA (de PAGO RESERVA al CHECK-IN). Campo CÓDIGO ENTRADA de CARTERA INMUEBLES.
+  - 2.º carácter del código de entrada: Z = cambio de inquilino sin renovar, R = renovación (con o sin cambio, según CONTRATO).
   - Código que empieza por S: vista de SALIDA (de CONFIRMAR FECHA SALIDA a la devolución de la fianza). Campo CÓDIGO SALIDA.
   Los datos los da el intermediario dh-datos (Cloudflare), ruta /estado, que calcula los pasos y nunca devuelve datos personales.
   Detalle en PERSONALIZACIONES.md, apartado «Mi alquiler».
@@ -143,6 +144,23 @@ h2{margin:0 0 8px;font-family:'DM Serif Display',Georgia,serif;font-weight:400;f
       a6t: "Hoy es tu día: rellena el CHECK-IN", a6x: "Con el estado del piso, tu email para comunicaciones y los justificantes de pago.", a6b: "Abrir el CHECK-IN →",
       finT: "¡Bienvenido a tu piso!", finX: "Desde tu entrada, todo se gestiona en MY HOME, el Portal del Inquilino: pagos, incidencias, manuales del piso y mensajes.", finB: "Abrir MY HOME →",
       fEntrada: "Inicio del contrato", fLlaves: "Entrega de llaves", fSalida: "Fin del contrato",
+      // renovaciones y cambios de inquilino (15/12/2026)
+      tituloR: "Tu renovación, paso a paso", tituloC: "Tu cambio de inquilino, paso a paso",
+      rD: "Datos del contrato", rDs: "Te llegan ya rellenos", rcD: "Datos del contrato nuevo", cD: "Formulario CAMBIO DE INQUILINO", cDs: "Quién sale, la fecha y tus datos",
+      xDoc: "Documentación del que entra", xDocs: "Solo la del inquilino nuevo y su avalista",
+      rF: "Firma del contrato nuevo y de la rescisión", cF: "Firma de la adenda", xFs: "Por email, online con Jotform Sign",
+      rcC: "Cambio en el piso", cC: "Día del cambio",
+      rDt: "Revisar y enviar los datos del contrato", rDx: "Usa el botón del email de confirmación del pago: el formulario llega ya relleno con los datos de tu contrato actual. Revisa que todo esté bien, cambia lo que haga falta y envíalo.",
+      rcDt: "Rellenar los datos del contrato nuevo", rcDx: "Usa el botón del email de confirmación del pago: el formulario llega relleno con los datos del contrato actual. Cambia los del inquilino que sale por los del que entra y envíalo.",
+      cDt: "Rellenar el formulario CAMBIO DE INQUILINO", cDx: "Quién sale, la fecha del cambio y los datos del que entra y de su avalista, si lo tiene. Lo puede rellenar cualquiera de los dos.", cDb: "Abrir el formulario →",
+      xDoct: "Subir la documentación del que entra", xDocx: "Solo la del inquilino nuevo (y la de su avalista, si lo tiene). Los que siguen no tienen que enviar nada.",
+      rFt: "Te enviaremos el contrato nuevo para firmar", rFx: "Cada inquilino recibe su propio email de Jotform Sign. Aparte llega la rescisión del contrato actual, que también hay que firmar: sirve para que la fianza pase al contrato nuevo. Si no te llega, mira en el correo no deseado.",
+      rcFt: "Te enviaremos los documentos para firmar", rcFx: "El contrato nuevo lo firman los que siguen y el que entra, con sus avalistas. La rescisión del contrato actual la firman todos los del contrato actual, también el que sale. Cada uno recibe su email de Jotform Sign.",
+      cFt: "Te enviaremos la adenda para firmar", cFx: "La adenda es el documento que te incorpora al contrato actual. La firman los propietarios, los que siguen, el que sale y tú, cada uno desde su email de Jotform Sign. Si no te llega, mira en el correo no deseado.",
+      cCt: "Día del cambio: {f}", cCx: "Ese día el que sale y tú revisáis juntos el piso y os dais las llaves. La fianza la arregláis entre vosotros: ni el propietario ni la agencia intervienen.",
+      rcCt: "Empieza el contrato nuevo: {f}", rcCx: "Antes de esa fecha el inquilino que sale os entrega sus llaves y revisáis juntos el piso. La fianza la arregláis entre vosotros.",
+      rFinT: "Tu contrato está renovado", rFinX: "El contrato nuevo empieza el {f}. Todo sigue igual: pagos, incidencias, manuales del piso y mensajes, en MY HOME, el Portal del Inquilino.",
+      fInicioN: "Inicio del contrato nuevo", fCambio: "Día del cambio",
       // salida
       s1: "Fecha de salida confirmada", s2: "Franja horaria y datos para la fianza", s3: "CHECK-OUT y acuerdo de rescisión", s4: "Revisión del piso y devolución de la fianza",
       s2s: "Elige a qué hora sales", s3s: "24–48 h antes de salir", s4s: "Hasta 30 días desde tu salida",
@@ -190,6 +208,22 @@ h2{margin:0 0 8px;font-family:'DM Serif Display',Georgia,serif;font-weight:400;f
       a6t: "Today is the day: fill in the CHECK-IN", a6x: "With the condition of the flat, your email for communications and the payment receipts.", a6b: "Open the CHECK-IN →",
       finT: "Welcome to your flat!", finX: "From your move-in, everything is managed in MY HOME, the Tenant Portal: payments, incidents, flat manuals and messages.", finB: "Open MY HOME →",
       fEntrada: "Contract start", fLlaves: "Key handover", fSalida: "Contract end",
+      tituloR: "Your renewal, step by step", tituloC: "Your tenant change, step by step",
+      rD: "Contract details", rDs: "They come pre-filled", rcD: "New contract details", cD: "TENANT CHANGE form", cDs: "Who leaves, the date and your details",
+      xDoc: "Documents of the incoming tenant", xDocs: "Only the new tenant and their guarantor",
+      rF: "Signing the new contract and the termination", cF: "Signing the addendum", xFs: "By email, online with Jotform Sign",
+      rcC: "Change in the flat", cC: "Change day",
+      rDt: "Check and send the contract details", rDx: "Use the button in the payment confirmation email: the form comes pre-filled with your current contract details. Check everything, change what is needed and send it.",
+      rcDt: "Fill in the new contract details", rcDx: "Use the button in the payment confirmation email: the form comes pre-filled with the current contract details. Replace the outgoing tenant's details with the incoming tenant's and send it.",
+      cDt: "Fill in the TENANT CHANGE form", cDx: "Who leaves, the change date and the details of the incoming tenant and their guarantor, if any. Either of you can fill it in.", cDb: "Open the form →",
+      xDoct: "Upload the incoming tenant's documents", xDocx: "Only the new tenant's (and their guarantor's, if any). The tenants who stay don't need to send anything.",
+      rFt: "We'll send you the new contract to sign", rFx: "Each tenant gets their own Jotform Sign email. Separately you'll get the termination of the current contract, which must also be signed: it moves the deposit to the new contract. If it hasn't arrived, check your spam folder.",
+      rcFt: "We'll send you the documents to sign", rcFx: "The new contract is signed by the tenants who stay and the incoming one, with their guarantors. The termination of the current contract is signed by everyone on it, including the outgoing tenant. Each gets their own Jotform Sign email.",
+      cFt: "We'll send you the addendum to sign", cFx: "The addendum adds you to the current contract. It is signed by the landlords, the tenants who stay, the outgoing tenant and you, each from their own Jotform Sign email. If it hasn't arrived, check your spam folder.",
+      cCt: "Change day: {f}", cCx: "That day the outgoing tenant and you check the flat together and hand over the keys. You settle the deposit between yourselves: neither the landlord nor the agency is involved.",
+      rcCt: "The new contract starts: {f}", rcCx: "Before that date the outgoing tenant hands over their keys and you check the flat together. You settle the deposit between yourselves.",
+      rFinT: "Your contract is renewed", rFinX: "The new contract starts on {f}. Everything stays the same: payments, incidents, flat manuals and messages, in MY HOME, the Tenant Portal.",
+      fInicioN: "New contract start", fCambio: "Change day",
       s1: "Move-out date confirmed", s2: "Time slot and deposit details", s3: "CHECK-OUT and termination agreement", s4: "Flat inspection and deposit refund",
       s2s: "Choose when you leave", s3s: "24–48 h before you leave", s4s: "Up to 30 days after you leave",
       b2t: "Choose your move-out time slot", b2x: "Tell us when you leave and the account for your deposit refund.", b2b: "Open the form →",
@@ -275,6 +309,7 @@ h2{margin:0 0 8px;font-family:'DM Serif Display',Georgia,serif;font-weight:400;f
   }
 
   function entrada(d) {
+    if (d.caso && d.caso !== "normal") return especial(d);
     var p = d.pasos, ref = d.ref, docs = d.documentacion || { recibidas: 0, total: 0 };
     var claves = ["reserva", "datos", "documentacion", "firma", "llaves", "checkin"];
     var actual = -1; for (var i = 0; i < claves.length; i++) if (!p[claves[i]]) { actual = i; break; }
@@ -307,6 +342,40 @@ h2{margin:0 0 8px;font-family:'DM Serif Display',Georgia,serif;font-weight:400;f
     h += pasoHtml(6, t("e6"), t("e6s"), est(5), ["pagar", "luz", "desperfecto"]);
     h += "</section>";
     h += fechasHtml([[t("fLlaves"), f.llaves, f.llaves ? (f.hora || "") : t("porConfirmar")], [t("fSalida"), f.salida, f.salida ? t("segunContrato") : ""]]);
+    return h + ayuda("entrada", ref);
+  }
+
+  // Renovación, renovación con cambio y cambio de inquilino sin renovar (15/12/2026)
+  function especial(d) {
+    var p = d.pasos, ref = d.ref, f = d.fechas || {}, caso = d.caso, claves = d.orden || ["reserva", "datos", "firma"];
+    var ren = caso === "renovacion" || caso === "renovado", cam = caso === "cambio";
+    var actual = -1; for (var i = 0; i < claves.length; i++) if (!p[claves[i]]) { actual = i; break; }
+    var hechos = actual < 0 ? claves.length : actual;
+    var est = function (k) { var i = claves.indexOf(k); return p[k] ? "hecho" : i === actual ? "actual" : "pendiente"; };
+    if (actual < 0) {
+      if (ren) return myhome(t("rFinT"), t("rFinX", { f: f.inicio ? fecha(f.inicio) : "—" }), t("finB"), true) + ayuda("entrada", ref);
+      return myhome(t("finT"), t("finX"), t("finB"), true) + ayuda("entrada", ref);
+    }
+    var h = progreso(hechos, claves.length), k = claves[actual];
+    if (k === "datos") {
+      if (cam) h += siguiente(t("sig"), t("cDt"), t("cDx"), t("cDb"), BASE + "CAMBIO_INQUILINO.html?ref=" + encodeURIComponent(ref));
+      else h += siguiente(t("sig"), t(ren ? "rDt" : "rcDt"), t(ren ? "rDx" : "rcDx"));
+    } else if (k === "documentacion") h += siguiente(t("sig"), t("xDoct"), t("xDocx"), t("a3b"), form("DOCUMENTACION_CONTRATO", ref));
+    else if (k === "firma") h += siguiente(t("sigEspera"), t(cam ? "cFt" : ren ? "rFt" : "rcFt"), t(cam ? "cFx" : ren ? "rFx" : "rcFx"), "", "", "", "", true);
+    else if (k === "cambio") {
+      h += siguiente(t("sig"), t(cam ? "cCt" : "rcCt", { f: f.cambio ? fecha(f.cambio) : t("porConfirmar") }), t(cam ? "cCx" : "rcCx"), "", "", "", "", true);
+      h += myhome(t("mhT"), t("mhX"), t("mhB"), false);
+    }
+    h += '<section class="card"><h2>' + t("tusPasos") + "</h2>";
+    var n = 1;
+    h += pasoHtml(n++, t("e1"), "", est("reserva"), []);
+    h += pasoHtml(n++, t(cam ? "cD" : ren ? "rD" : "rcD"), p.datos ? "" : t(cam ? "cDs" : "rDs"), est("datos"), ["tipo", "cambios"]);
+    if (!ren) h += pasoHtml(n++, t("xDoc"), p.documentacion ? "" : t("xDocs"), est("documentacion"), ["docs", "avalista", "cuandoDocs"]);
+    h += pasoHtml(n++, t(cam ? "cF" : "rF"), p.firma ? "" : t("xFs"), est("firma"), ["cuandoContrato", "noLlega", "firmaAval"]);
+    if (!ren) h += pasoHtml(n++, t(cam ? "cC" : "rcC"), f.cambio ? fecha(f.cambio) : "", est("cambio"), ["myhome"]);
+    h += "</section>";
+    h += fechasHtml(cam ? [[t("fCambio"), f.cambio, ""], [t("fSalida"), f.salida, f.salida ? t("segunContrato") : ""]]
+                        : [[t("fInicioN"), f.inicio, ""], [t("fSalida"), f.salida, f.salida ? t("segunContrato") : ""]]);
     return h + ayuda("entrada", ref);
   }
 
@@ -344,8 +413,9 @@ h2{margin:0 0 8px;font-family:'DM Serif Display',Georgia,serif;font-weight:400;f
     document.getElementById("b-en").setAttribute("aria-pressed", lang === "en");
     var m = document.getElementById("main");
     var tipo = (datos && datos.tipo) || (codigo.charAt(0) === "S" ? "salida" : "entrada");
-    document.getElementById("titulo").textContent = t(tipo === "salida" ? "tituloS" : "tituloE");
-    document.title = t(tipo === "salida" ? "tituloS" : "tituloE") + " · DreamsHappen";
+    var caso = datos && datos.caso, tk = tipo === "salida" ? "tituloS" : caso === "cambio" ? "tituloC" : (caso === "renovacion" || caso === "renovado" || caso === "renovacionCambio") ? "tituloR" : "tituloE";
+    document.getElementById("titulo").textContent = t(tk);
+    document.title = t(tk) + " · DreamsHappen";
     if (error) {
       var x = error === "caducado" ? t("errX") : error === "novalido" ? t("errNoValido") : t("errRed");
       m.innerHTML = '<section class="card aviso"><h2>' + (error === "caducado" ? t("errT") : "DreamsHappen") + "</h2><p>" + esc(x) + "</p>" +
