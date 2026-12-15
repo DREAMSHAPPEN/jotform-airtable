@@ -795,7 +795,7 @@ JotForm.paymentExtrasOnTheFly([{"name":"clickTo","qid":"1","text":"Datos Reserva
           <div id="text_274" class="form-html" data-component="text" tabindex="-1">
             <div style="text-align: center; border: 1.5px solid #f3d3c6; border-radius: 10px; padding: 16px 12px; font-family: tahoma, arial, helvetica, sans-serif;">
               <p style="margin: 0 0 4px; color: #16284a; font-size: 14pt;"><strong>¿Tienes dudas sobre la reserva?</strong></p>
-              <p style="margin: 0 0 12px; color: #56607a; font-size: 11pt;">Fianza, honorarios, documentación, contrato…</p>
+              <p style="margin: 0 0 12px; color: #56607a; font-size: 11pt;">Fianza, reserva, documentación, contrato…</p>
               <p style="margin: 0;"><a href="https://dreamshappen.github.io/jotform-airtable/faq.html#reserva" target="_blank" rel="nofollow" style="display: inline-block; background-color: #bd4b31; color: #ffffff; font-weight: bold; text-decoration: none; padding: 10px 20px; border-radius: 999px; font-size: 11pt;">VER PREGUNTAS FRECUENTES</a></p>
             </div>
           </div>
@@ -1790,6 +1790,58 @@ window.DH_PROXY="https://dh-datos.curly-math-056c.workers.dev/f/DATOS_RESERVA/";
   window.addEventListener("load", function() { botones(); setTimeout(botones, 800); setTimeout(botones, 2500); });
 })();
 </script>
-<script src="i18n.js?v=11"></script>
+<script>
+/* DH EXTRA (DATOS_RESERVA) — EASY LIVING (15/12/2026): si la referencia tiene MODALIDAD = EASY LIVING en CARTERA INMUEBLES, cambia el importe (IMPORTE RESERVA = 30 % de la mensualidad, a cuenta de la fianza), la etiqueta del importe y los textos 2) y 4). Con MODALIDAD vacía u HONORARIOS no toca nada (el importe sigue siendo el ALQUILER, por el cálculo de JotForm). Los datos vienen del intermediario DH-DATOS. */
+(function() {
+  var REF = "input_298", IMP = "input_283", ALQ = "input_140", T2 = "input_282", T4 = "input_287";
+  var EL2 = "Que la parte ARRENDATARIA está interesada en alquilar dicho inmueble por el periodo comprendido entre las fechas marcadas, por lo que realiza un pago de reserva equivalente al 30 % de una mensualidad, a cuenta de la FIANZA, con el fin de reservar dicho inmueble para las fechas indicadas. El importe entregado tendrá carácter no reembolsable en el caso de que el contrato de arrendamiento no se formalice por causa atribuible a la parte arrendataria.";
+  var EL4 = "Que el contrato de arrendamiento final se firmará no más tarde del día de entrada, fecha en la que se abonará el resto de la fianza y, en su caso, el servicio Easy Living confirmado por cada residente por el total de los meses del contrato, y entrará en vigor el contrato de arrendamiento con entrega de llaves en ese mismo momento.";
+  var LAB_EL = "IMPORTE RESERVA (a cuenta de la fianza)";
+  var orig = null, refHecha = "", datos = null, pid = 0;
+  function $(id) { return document.getElementById(id); }
+  function guardarOrig() {
+    if (orig) return;
+    var l = $("label_283");
+    orig = { t2: ($(T2) || {}).value, t4: ($(T4) || {}).value, lab: (l && l.firstChild) ? l.firstChild.nodeValue : null };
+  }
+  function poner(el, v) { if (el && v != null && el.value !== v) { el.value = v; el.dispatchEvent(new Event("input", { bubbles: true })); el.dispatchEvent(new Event("change", { bubbles: true })); } }
+  function etiqueta(txt) { var l = $("label_283"); if (l && l.firstChild && l.firstChild.nodeType === 3) l.firstChild.nodeValue = " " + txt + " "; }
+  function aplicar() {
+    guardarOrig();
+    var el = !!(datos && datos.MODALIDAD === "EASY LIVING");
+    if (el) {
+      poner($(T2), EL2); poner($(T4), EL4); etiqueta(LAB_EL);
+      var imp = datos["IMPORTE RESERVA"];
+      if (imp !== undefined && imp !== null && imp !== "") poner($(IMP), String(Math.round(Number(imp) * 100) / 100));
+    } else {
+      poner($(T2), orig.t2); poner($(T4), orig.t4); if (orig.lab) etiqueta(orig.lab.trim());
+      var a = $(ALQ); if (a && a.value && datos) poner($(IMP), a.value);
+    }
+    window.dispatchEvent(new Event("resize"));
+  }
+  function buscar(ref) {
+    var mia = ++pid;
+    fetch(window.DH_PROXY + "v0/appmY7jVeBehY5Mz7/" + encodeURIComponent("CARTERA INMUEBLES")
+      + "?filterByFormula=" + encodeURIComponent("REFERENCIA='" + ref + "'")
+      + "&maxRecords=1&fields%5B%5D=MODALIDAD&fields%5B%5D=IMPORTE%20RESERVA")
+      .then(function(r) { return r.json(); })
+      .then(function(d) {
+        if (mia !== pid) return;
+        datos = (d.records && d.records[0] && d.records[0].fields) || {};
+        aplicar();
+      }).catch(function() {});
+  }
+  function revisar() {
+    var r = $(REF), st = $("ref-status");
+    var ref = r ? (r.value || "").replace(/\s+/g, "").toUpperCase() : "";
+    var ok = !!(st && /✔|✓/.test(st.textContent));
+    if (ok && ref && ref !== refHecha) { refHecha = ref; buscar(ref); }
+    if (!ok && refHecha) { refHecha = ""; datos = null; pid++; if (orig) aplicar(); }
+  }
+  setInterval(revisar, 700);
+  document.addEventListener("change", function(e) { if (e.target && e.target.id === ALQ && datos) setTimeout(aplicar, 50); }, true);
+})();
+</script>
+<script src="i18n.js?v=12"></script>
 </body>
 </html><script type="text/javascript">JotForm.ownerView=true;</script><script type="text/javascript">JotForm.forwardToEu=true;</script><script type="text/javascript">JotForm.isNewSACL=true;</script>
