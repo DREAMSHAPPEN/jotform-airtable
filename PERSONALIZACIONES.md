@@ -774,3 +774,9 @@ Recuadro naranja claro (#FDF0E9, borde naranja #C84E16) **al final del email**, 
 
 ## 15/12/2026 — DOCUMENTACION_CONTRATO: al menos una red social obligatoria
 En JotForm (253184377345362) la pregunta de redes sociales (`id_340`, casillas, obligatoria) pierde la opción «No tengo» y pasa a decir «INDÍCANOS AL MENOS UN PERFIL PÚBLICO DE REDES SOCIALES PARA VERIFICAR TU IDENTIDAD (Autorizo a utilizar los perfiles facilitados exclusivamente para su seguimiento)». Hay que marcar al menos una de INSTAGRAM, FACEBOOK, TIKTOK o LINKEDIN, y cada una abre su casilla obligatoria. Ninguna condición dependía de «No tengo». En GitHub se aplicó el mismo cambio sobre el HTML actual (sin reexportar). Inglés en i18n.js, v=9 en los 6 formularios.
+
+## 15/12/2026 — AUTORIZACION_COMERCIALIZACION: sin el paso de Jotform Sign
+Los campos de firma de JotForm (263225564982061, «Firma Propietario 1/2/3», tipo E-Signature «Powered by Jotform Sign») hacen que la exportación lleve `JotForm.useJotformSign = "Yes"`: el botón visible abre «Preview Sign Document», que pide el documento a `api.jotform.com/sign/…/generateSignIntegrationPDF`. Desde GitHub el navegador bloquea esa petición (CORS) y la ventana se queda cargando: no se enviaba. En JotForm no hay ajuste para quitarlo (la API tampoco lo permite), así que se resuelve solo en GitHub con un bloque DH EXTRA antes de `subidas.js`:
+- pone `JotForm.useJotformSign = "No"`, oculta el botón de Jotform Sign y muestra el botón normal `input_11` con `type="submit"` (la exportación lo deja como `type="button"`);
+- exige al menos una firma (`input_43`, `input_44` o `input_45`): si no hay, no envía y muestra «Firme al menos uno de los propietarios (el titular de la cuenta) antes de enviar.».
+La firma va en el PDF normal del envío, que es el que guarda 13.JF-AT en AUTORIZACION FIRMADA (no cambia nada en Make). Probado con TEST1 el 15/12/2026. Si se reexporta, `reconstruir.py` conserva el bloque (lleva «DH EXTRA»).
