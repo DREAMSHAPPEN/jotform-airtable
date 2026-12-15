@@ -1093,7 +1093,7 @@ JotForm.paymentExtrasOnTheFly([{"name":"clickTo","qid":"1","text":"Datos Reserva
       <li class="form-line fixed-width jf-required" data-type="control_textarea" id="id_282"><label class="form-label form-label-top" id="label_282" for="input_282"> 2)<span class="form-required" aria-hidden="true">*</span> </label>
         <div id="cid_282" class="form-input-wide jf-required" data-layout="full"> <textarea id="input_282" class="form-readonly form-textarea validate[required]" name="q282_2" style="width:725px;height:809px" tabindex="-1" data-component="textarea" readonly="" required="" aria-labelledby="label_282">Que la parte ARRENDATARIA está interesada en alquilar dicho inmueble por el periodo comprendido entre las fechas marcadas, por lo que realizan un depósito en concepto de FIANZA con el fin de reservar dicho inmueble para las fechas indicadas. El depósito entregado tendrá carácter no reembolsable en el caso de que el contrato de arrendamiento no se formalice por causa atribuible a la parte arrendataria.</textarea> </div>
       </li>
-      <li class="form-line fixed-width form-line-column form-col-1 jf-required" data-type="control_textbox" id="id_283"><label class="form-label form-label-top" id="label_283" for="input_283"> IMPORTE DEPÓSITO<span class="form-required" aria-hidden="true">*</span> </label>
+      <li class="form-line fixed-width form-line-column form-col-1 jf-required" data-type="control_textbox" id="id_283"><label class="form-label form-label-top" id="label_283" for="input_283"> IMPORTE RESERVA<span class="form-required" aria-hidden="true">*</span> </label>
         <div id="cid_283" class="form-input-wide jf-required" data-layout="half"> <input type="text" id="input_283" name="q283_importeDeposito" data-type="input-textbox" class="form-readonly form-textbox validate[required]" data-defaultvalue="" autoComplete="off" style="width:125px" size="125" tabindex="-1" data-component="textbox" aria-labelledby="label_283" readonly="" required="" value="" /> </div>
       </li>
       <li class="form-line fixed-width jf-required" data-type="control_textarea" id="id_284"><label class="form-label form-label-top" id="label_284" for="input_284"> 3)<span class="form-required" aria-hidden="true">*</span> </label>
@@ -1791,12 +1791,12 @@ window.DH_PROXY="https://dh-datos.curly-math-056c.workers.dev/f/DATOS_RESERVA/";
 })();
 </script>
 <script>
-/* DH EXTRA (DATOS_RESERVA) — EASY LIVING (15/12/2026): si la referencia tiene MODALIDAD = EASY LIVING en CARTERA INMUEBLES, cambia el importe (IMPORTE RESERVA = 30 % de la mensualidad, a cuenta de la fianza), la etiqueta del importe y los textos 2) y 4). Con MODALIDAD vacía u HONORARIOS no toca nada (el importe sigue siendo el ALQUILER, por el cálculo de JotForm). Los datos vienen del intermediario DH-DATOS. */
+/* DH EXTRA (DATOS_RESERVA) — EASY LIVING (15/12/2026): si la referencia tiene MODALIDAD = EASY LIVING en CARTERA INMUEBLES, cambia el importe (IMPORTE RESERVA = 30 % de la mensualidad, a cuenta de la fianza), y los textos 2) y 4) (la etiqueta es «IMPORTE RESERVA» en los dos modelos). Con MODALIDAD vacía u HONORARIOS no toca nada (el importe sigue siendo el ALQUILER, por el cálculo de JotForm). Los datos vienen del intermediario DH-DATOS. */
 (function() {
   var REF = "input_298", IMP = "input_283", ALQ = "input_140", T2 = "input_282", T4 = "input_287";
   var EL2 = "Que la parte ARRENDATARIA está interesada en alquilar dicho inmueble por el periodo comprendido entre las fechas marcadas, por lo que realiza un pago de reserva equivalente al 30 % de una mensualidad, a cuenta de la FIANZA, con el fin de reservar dicho inmueble para las fechas indicadas. El importe entregado tendrá carácter no reembolsable en el caso de que el contrato de arrendamiento no se formalice por causa atribuible a la parte arrendataria.";
   var EL4 = "Que el contrato de arrendamiento final se firmará no más tarde del día de entrada, fecha en la que se abonará el resto de la fianza y, en su caso, el servicio Easy Living confirmado por cada residente por el total de los meses del contrato, y entrará en vigor el contrato de arrendamiento con entrega de llaves en ese mismo momento.";
-  var LAB_EL = "IMPORTE RESERVA (a cuenta de la fianza)";
+  var LAB_EL = "IMPORTE RESERVA";
   var orig = null, refHecha = "", datos = null, pid = 0;
   function $(id) { return document.getElementById(id); }
   function guardarOrig() {
@@ -1842,6 +1842,6 @@ window.DH_PROXY="https://dh-datos.curly-math-056c.workers.dev/f/DATOS_RESERVA/";
   document.addEventListener("change", function(e) { if (e.target && e.target.id === ALQ && datos) setTimeout(aplicar, 50); }, true);
 })();
 </script>
-<script src="i18n.js?v=14"></script>
+<script src="i18n.js?v=15"></script>
 </body>
 </html><script type="text/javascript">JotForm.ownerView=true;</script><script type="text/javascript">JotForm.forwardToEu=true;</script><script type="text/javascript">JotForm.isNewSACL=true;</script>
