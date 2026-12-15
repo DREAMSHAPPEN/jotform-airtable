@@ -1781,8 +1781,9 @@ window.DH_PROXY="https://dh-datos.curly-math-056c.workers.dev/f/AUTORIZACION_COM
   }
   function botones() {
     var s = document.querySelectorAll(".useJotformSign-button"); for (var i = 0; i < s.length; i++) s[i].style.display = "none";
-    var n = document.getElementById("input_11"); if (n) n.style.display = "";
+    var n = document.getElementById("input_11"); if (n) { n.style.display = ""; n.setAttribute("type", "submit"); }
   }
+  botones();
   document.addEventListener("click", function(e) {
     var t = e.target && e.target.closest ? e.target.closest("#input_11") : null;
     if (!t) return;
