@@ -94,7 +94,7 @@ async function estado(url, env, ip) {
   const pisos = await at(env, "CARTERA INMUEBLES", "{" + campoCod + "}='" + c + "'",
     ["REFERENCIA", "DIRECCIÓN", "CONTRATO", "CÓDIGO ENTRADA DESDE", "Fecha CHECK IN", "Fecha ENTREGA LLAVES", "Hora ENTREGA LLAVES",
      "CONFIRMACION FECHA ENTRADA", "Fecha CHECK OUT", "Fecha CHECK OUT ANTERIOR", "Fecha FRANJA HORARIA", "Hora FRANJA HORARIA",
-     "CONFIRMACION FECHA SALIDA", "CONFIRMACION FRANJA HORARIA", "CONFIRMACION CHECK OUT"]);
+     "CONFIRMACION FECHA SALIDA", "CONFIRMACION FRANJA HORARIA", "CONFIRMACION CHECK OUT", "FECHA FIRMA CONTRATO"]);
   if (pisos.length !== 1) return resp(404, { error: "caducado" });
   const p = pisos[0], ref = p["REFERENCIA"], hoy = hoyMadrid();
   const base = { tipo, ref, direccion: (p["DIRECCIÓN"] || "").split("\n")[0].trim(), hoy };
@@ -118,7 +118,8 @@ async function estado(url, env, ip) {
       reserva: true,
       datos: total > 0,
       documentacion: total > 0 && (renov || docs >= total),
-      firma: llaves || hechos > 0,
+      // FECHA FIRMA CONTRATO la escribe Make (Al firmarse el CONTRATO / FORZAR) cuando firman todos
+      firma: llaves || hechos > 0 || (p["FECHA FIRMA CONTRATO"] || "") >= limite,
       llaves: llaves || hechos > 0,
       checkin: hechos > 0
     };

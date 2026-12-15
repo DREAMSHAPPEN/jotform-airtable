@@ -43,6 +43,15 @@ h2{margin:0 0 8px;font-family:'DM Serif Display',Georgia,serif;font-weight:400;f
 .sig .tx{font-size:14px;line-height:1.45;color:#FFF1E3}
 .sig .bt{margin-top:6px;align-self:flex-start;background:#fff;color:#C8661E;font-weight:700;font-size:15px;padding:11px 16px;border-radius:999px;text-decoration:none}
 .sig.info .bt{color:#1F5A85}
+.mh{display:flex;gap:14px;align-items:flex-start;text-decoration:none;background:#102F46;color:#fff;border-radius:16px;padding:18px;margin-top:14px;box-shadow:0 4px 12px rgba(16,47,70,.3)}
+.mh .ic{flex:0 0 auto;width:52px;height:52px;border-radius:14px;background:#C8661E;display:flex;align-items:center;justify-content:center}
+.mh .cu{display:flex;flex-direction:column;gap:6px}
+.mh .ti{font-size:18px;font-weight:700;line-height:1.25}
+.mh .tx{font-size:14px;line-height:1.45;color:#E6EEF5}
+.mh .bt{margin-top:4px;align-self:flex-start;background:#fff;color:#102F46;font-weight:700;font-size:15px;padding:10px 16px;border-radius:999px}
+.mh.grande{margin-top:0;padding:24px}
+.mh.grande .ic{width:64px;height:64px}
+.mh.grande .ti{font-size:23px}
 .sig .sec{color:#fff;font-size:14px;font-weight:600;margin-top:4px}
 .paso{display:flex;gap:12px;align-items:flex-start;padding:10px 0;border-bottom:1px solid #E3EAF0}
 .paso:last-child{border-bottom:0}
@@ -127,8 +136,9 @@ h2{margin:0 0 8px;font-family:'DM Serif Display',Georgia,serif;font-weight:400;f
       e4s: "Te llegará por email para firmar online", e5s: "Elige día y hora", e6s: "Desde ese día, todo en MY HOME",
       a2t: "Rellenar los datos del contrato", a2x: "Una sola persona rellena el formulario con los datos de todos los inquilinos y avalistas.", a2b: "Abrir el formulario →",
       a3t: "Subir la documentación que falta", a3x: "Faltan {n} de {b}. Cada inquilino sube la suya con el mismo enlace.", a3x0: "Cada inquilino sube la suya con el mismo enlace.", a3b: "Abrir el formulario →",
-      a4t: "Revisamos la documentación y os enviamos el contrato", a4x: "Cada inquilino y cada avalista recibe su propio email de Jotform Sign para firmar. Mira también la carpeta de correo no deseado.",
-      a4s: "¿Ya habéis firmado todos? Elige la fecha de entrega de llaves →",
+      a4t: "Te enviaremos el contrato para firmar", a4x: "Cada inquilino y cada avalista recibe su propio email de Jotform Sign para firmar. Si no te ha llegado, mira en el correo no deseado.",
+      a45t: "Elige la fecha de entrega de llaves", a45x: "Ya habéis firmado todos. Dinos qué día y a qué hora llegaréis al piso para coordinar la entrega de llaves.", a45b: "Elegir la fecha →",
+      mhT: "Tu portal a partir de la entrada: MY HOME", mhX: "Desde el día de la entrega de llaves, todo se gestiona en MY HOME, el Portal del Inquilino: pagos, incidencias, manuales del piso y mensajes. Guárdalo ya en la pantalla de inicio de tu móvil.", mhB: "Abrir MY HOME →",
       a5t: "Entrega de llaves: {f}", a5x: "Una semana antes te enviaremos por email los pasos para el check-in.", a5xh: " a las {h}",
       a6t: "Hoy es tu día: rellena el CHECK-IN", a6x: "Con el estado del piso, tu email para comunicaciones y los justificantes de pago.", a6b: "Abrir el CHECK-IN →",
       finT: "¡Bienvenido a tu piso!", finX: "Desde tu entrada, todo se gestiona en MY HOME, el Portal del Inquilino: pagos, incidencias, manuales del piso y mensajes.", finB: "Abrir MY HOME →",
@@ -173,8 +183,9 @@ h2{margin:0 0 8px;font-family:'DM Serif Display',Georgia,serif;font-weight:400;f
       e4s: "You will get it by email to sign online", e5s: "Choose day and time", e6s: "From that day, everything in MY HOME",
       a2t: "Fill in the contract details", a2x: "One person fills in the form with the details of all tenants and guarantors.", a2b: "Open the form →",
       a3t: "Upload the missing documents", a3x: "{n} of {b} still missing. Each tenant uploads their own with the same link.", a3x0: "Each tenant uploads their own with the same link.", a3b: "Open the form →",
-      a4t: "We review the documents and send you the contract", a4x: "Each tenant and each guarantor gets their own Jotform Sign email to sign. Check your spam folder too.",
-      a4s: "Have you all signed? Choose your key handover date →",
+      a4t: "We'll send you the contract to sign", a4x: "Each tenant and each guarantor gets their own Jotform Sign email to sign. If it hasn't arrived, check your spam folder.",
+      a45t: "Choose your key handover date", a45x: "You have all signed. Tell us the day and time you'll arrive at the flat so we can arrange the key handover.", a45b: "Choose the date →",
+      mhT: "Your portal from move-in: MY HOME", mhX: "From the key handover day, everything is managed in MY HOME, the Tenant Portal: payments, incidents, flat manuals and messages. Save it to your phone's home screen now.", mhB: "Open MY HOME →",
       a5t: "Key handover: {f}", a5x: "One week before, we will email you the check-in steps.", a5xh: " at {h}",
       a6t: "Today is the day: fill in the CHECK-IN", a6x: "With the condition of the flat, your email for communications and the payment receipts.", a6b: "Open the CHECK-IN →",
       finT: "Welcome to your flat!", finX: "From your move-in, everything is managed in MY HOME, the Tenant Portal: payments, incidents, flat manuals and messages.", finB: "Open MY HOME →",
@@ -244,6 +255,9 @@ h2{margin:0 0 8px;font-family:'DM Serif Display',Georgia,serif;font-weight:400;f
     if (sec) h += '<a class="sec" href="' + secUrl + '">' + esc(sec) + "</a>";
     return h + "</div>";
   }
+  function myhome(titulo, texto, boton, grande) {
+    return '<a class="mh' + (grande ? " grande" : "") + '" href="' + MYHOME + '"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h5v-6h4v6h5V9.5"/></svg></span><span class="cu"><span class="ti">' + esc(titulo) + '</span><span class="tx">' + esc(texto) + '</span><span class="bt">' + esc(boton) + "</span></span></a>";
+  }
   function progreso(hechos, total) {
     var a = Math.min(hechos + 1, total), pc = Math.round(hechos / total * 100);
     return '<section class="card"><div class="prog"><span>' + (hechos >= total ? t("terminado") : t("paso", { a: a, b: total })) + "</span><span>" + pc +
@@ -268,18 +282,20 @@ h2{margin:0 0 8px;font-family:'DM Serif Display',Georgia,serif;font-weight:400;f
     var est = function (i) { return p[claves[i]] ? "hecho" : i === actual ? "actual" : "pendiente"; };
     var h = "";
     if (actual < 0) {
-      h += siguiente(t("sig"), t("finT"), t("finX"), t("finB"), MYHOME);
+      h += myhome(t("finT"), t("finX"), t("finB"), true);
       return h + ayuda("entrada", ref);
     }
     h += progreso(hechos, claves.length);
     var hoy = d.hoy || new Date().toISOString().slice(0, 10), f = d.fechas || {};
     if (actual === 1) h += siguiente(t("sig"), t("a2t"), t("a2x"), t("a2b"), form("DATOS_CONTRATO", ref));
     else if (actual === 2) h += siguiente(t("sig"), t("a3t"), docs.total ? t("a3x", { n: docs.total - docs.recibidas, b: docs.total }) : t("a3x0"), t("a3b"), form("DOCUMENTACION_CONTRATO", ref));
-    else if (actual === 3) h += siguiente(t("sigEspera"), t("a4t"), t("a4x"), "", "", t("a4s"), form("CONFIRMAR_FECHA_ENTRADA", ref), true);
+    else if (actual === 3) h += siguiente(t("sigEspera"), t("a4t"), t("a4x"), "", "", "", "", true);
+    else if (actual === 4) h += siguiente(t("sig"), t("a45t"), t("a45x"), t("a45b"), form("CONFIRMAR_FECHA_ENTRADA", ref));
     else if (actual === 5) {
       if (f.llaves && hoy >= f.llaves) h += siguiente(t("sig"), t("a6t"), t("a6x"), t("a6b"), form("CHECK-IN", ref));
       else h += siguiente(t("sigEspera"), t("a5t", { f: fecha(f.llaves) + (f.hora ? t("a5xh", { h: f.hora }) : "") }), t("a5x"), "", "", "", "", true);
     }
+    if (actual === 5) h += myhome(t("mhT"), t("mhX"), t("mhB"), false);
     // Paso 4 hecho y 5 hecho van juntos (al confirmar la fecha sabemos que se firmó)
     var e3sub = d.renovacion ? t("e3r") : (docs.total ? t("e3s", { a: docs.recibidas, b: docs.total }) : "");
     h += '<section class="card"><h2>' + t("tusPasos") + "</h2>";
