@@ -212,7 +212,7 @@
 	JotForm.newPaymentUIForNewCreatedForms = false;
 	JotForm.texts = {"confirmEmail":"E-mail does not match","pleaseWait":"Please wait...","validateEmail":"You need to validate this e-mail","confirmClearForm":"Are you sure you want to clear the form","lessThan":"Your score should be less than or equal to","incompleteFields":"There are incomplete required fields. Please complete them.","required":"This field is required.","requireOne":"At least one field required.","requireEveryRow":"Every row is required.","requireEveryCell":"Every cell is required.","email":"Enter a valid e-mail address","alphabetic":"This field can only contain letters","numeric":"This field can only contain numeric values","alphanumeric":"This field can only contain letters and numbers.","customRegex":"This field does not match the required format.","cyrillic":"This field can only contain cyrillic characters","url":"This field can only contain a valid URL","currency":"This field can only contain currency values.","fillMask":"Field value must fill mask.","uploadExtensions":"You can only upload following files:","noUploadExtensions":"File has no extension file type (e.g. .txt, .png, .jpeg)","uploadFilesize":"File size cannot be bigger than:","uploadFilesizemin":"File size cannot be smaller than:","gradingScoreError":"Score total should only be less than or equal to","inputCarretErrorA":"Input should not be less than the minimum value:","inputCarretErrorB":"Input should not be greater than the maximum value:","maxDigitsError":"The maximum digits allowed is","minCharactersError":"The number of characters should not be less than the minimum value:","maxCharactersError":"The number of characters should not be more than the maximum value:","freeEmailError":"Free email accounts are not allowed","minSelectionsError":"The minimum required number of selections is","maxSelectionsError":"The maximum number of selections allowed is","pastDatesDisallowed":"Date must not be in the past.","dateLimited":"This date is unavailable.","dateInvalid":"This date is not valid. The date format is {format}","dateInvalidSeparate":"This date is not valid. Enter a valid {element}.","ageVerificationError":"You must be older than {minAge} years old to submit this form.","multipleFileUploads_typeError":"{file} has invalid extension. Only {extensions} are allowed.","multipleFileUploads_sizeError":"{file} is too large, maximum file size is {sizeLimit}.","multipleFileUploads_minSizeError":"{file} is too small, minimum file size is {minSizeLimit}.","multipleFileUploads_emptyError":"{file} is empty, please select files again without it.","multipleFileUploads_uploadFailed":"File upload failed, please remove it and upload the file again.","multipleFileUploads_onLeave":"The files are being uploaded, if you leave now the upload will be cancelled.","multipleFileUploads_fileLimitError":"Only {fileLimit} file uploads allowed.","multipleFileUploads_invalidCharError":"{file} cannot be uploaded because its name contains a \"#\" character. Please rename the file and try again.","dragAndDropFilesHere_infoMessage":"Drag and drop files here","chooseAFile_infoMessage":"Choose a file","maxFileSize_infoMessage":"Max. file size","generalError":"There are errors on the form. Please fix them before continuing.","generalPageError":"There are errors on this page. Please fix them before continuing.","wordLimitError":"Too many words. The limit is","wordMinLimitError":"Too few words.  The minimum is","characterLimitError":"Too many Characters.  The limit is","characterMinLimitError":"Too few characters. The minimum is","ccInvalidNumber":"Credit Card Number is invalid.","ccInvalidCVC":"CVC number is invalid.","ccInvalidExpireDate":"Expire date is invalid.","ccInvalidExpireMonth":"Expiration month is invalid.","ccInvalidExpireYear":"Expiration year is invalid.","ccMissingDetails":"Please fill up the credit card details.","ccMissingProduct":"Please select at least one product.","ccMissingDonation":"Please enter numeric values for donation amount.","disallowDecimals":"Please enter a whole number.","restrictedDomain":"This domain is not allowed","ccDonationMinLimitError":"Minimum amount is {minAmount} {currency}","requiredLegend":"All fields marked with * are required and must be filled.","geoPermissionTitle":"Permission Denied","geoPermissionDesc":"Check your browser's privacy settings.","geoNotAvailableTitle":"Position Unavailable","geoNotAvailableDesc":"Location provider not available. Please enter the address manually.","geoTimeoutTitle":"Timeout","geoTimeoutDesc":"Please check your internet connection and try again.","selectedTime":"Selected Time","formerSelectedTime":"Former Time","cancelAppointment":"Cancel Appointment","cancelSelection":"Cancel Selection","confirmSelection":"Confirm Selection","noSlotsAvailable":"No slots available","slotUnavailable":"{time} on {date} has been selected is unavailable. Please select another slot.","multipleError":"There are {count} errors on this page. Please correct them before moving on.","oneError":"There is {count} error on this page. Please correct it before moving on.","doneMessage":"Well done! All errors are fixed.","invalidTime":"Enter a valid time","doneButton":"Done","reviewSubmitText":"Review and Submit","nextButtonText":"Next","prevButtonText":"Previous","seeErrorsButton":"See Errors","notEnoughStock":"Not enough stock for the current selection","notEnoughStock_remainedItems":"Not enough stock for the current selection ({count} items left)","soldOut":"Sold Out","justSoldOut":"Just Sold Out","selectionSoldOut":"Selection Sold Out","subProductItemsLeft":"({count} items left)","startButtonText":"START","submitButtonText":"Submit","submissionLimit":"Sorry! Only one entry is allowed. \u003Cbr\u003E Multiple submissions are disabled for this form.","reviewBackText":"Back to Form","seeAllText":"See All","progressMiddleText":"of","fieldError":"field has an error.","error":"Error"};
 	JotForm.newPaymentUI = true;
-	JotForm.useJotformSign = "Yes";
+	JotForm.useJotformSign = "No";
 	JotForm.originalLanguage = "es";
 	JotForm.isFormViewTrackingAllowed = true;
 	JotForm.replaceTagTest = true;
@@ -907,6 +907,45 @@ window.DH_PROXY="https://dh-datos.curly-math-056c.workers.dev/f/RESCISION_SALIEN
       var r=q.get('ref'); if(r){ set('input_408',r.toUpperCase()); var el=document.getElementById('input_408'); if(el){el.dispatchEvent(new Event('keyup',{bubbles:true})); el.dispatchEvent(new Event('blur',{bubbles:true}));} }
     },400);
   });
+})();
+</script>
+<script>
+/* DH EXTRA (RESCISION_SALIENTE): sin el paso de Jotform Sign. Ese paso pide el documento a api.jotform.com y desde GitHub el navegador lo bloquea (CORS): la ventana de firma se quedaba cargando y no se enviaba. Se firma en el recuadro del formulario y se envía con el botón normal; las firmas obligatorias visibles deben estar hechas (15/12/2026). */
+(function() {
+  if (window.JotForm) JotForm.useJotformSign = "No";
+  var BTN = "input_81";
+  var MSG = "Falta la firma. Firma en el recuadro antes de enviar.";
+  function sinFirma() {
+    var lis = document.querySelectorAll('li.jf-required[data-type="control_signature"]');
+    for (var i = 0; i < lis.length; i++) {
+      var li = lis[i]; if (li.offsetParent === null) continue;
+      var h = li.querySelector('input[type="hidden"]');
+      if (!h || !h.value || h.value.length < 20) return li;
+    }
+    return null;
+  }
+  function aviso(mostrar) {
+    var b = document.getElementById(BTN); if (!b) return;
+    var d = document.getElementById("dh-aviso-firma");
+    if (!d) { d = document.createElement("div"); d.id = "dh-aviso-firma"; d.style.cssText = "color:#bb271a;font-weight:bold;margin:0 0 10px;text-align:center;width:100%"; d.textContent = MSG; b.parentNode.insertBefore(d, b); }
+    d.style.display = mostrar ? "" : "none";
+  }
+  function botones() {
+    var s = document.querySelectorAll(".useJotformSign-button"); for (var i = 0; i < s.length; i++) s[i].style.display = "none";
+    var n = document.getElementById(BTN); if (n) { n.style.display = ""; n.setAttribute("type", "submit"); }
+  }
+  botones();
+  function parar(e) {
+    var li = sinFirma(); if (!li) { aviso(false); return false; }
+    e.preventDefault(); e.stopImmediatePropagation(); aviso(true);
+    li.scrollIntoView({ behavior: "smooth", block: "center" }); return true;
+  }
+  document.addEventListener("click", function(e) {
+    var t = e.target && e.target.closest ? e.target.closest("#" + BTN) : null;
+    if (t) parar(e);
+  }, true);
+  document.addEventListener("submit", function(e) { parar(e); }, true);
+  window.addEventListener("load", function() { botones(); setTimeout(botones, 800); setTimeout(botones, 2500); });
 })();
 </script>
 </body>
