@@ -1775,6 +1775,71 @@ window.DH_PROXY="https://dh-datos.curly-math-056c.workers.dev/f/PAGO_RESERVA/";
   aplicar();
 })();
 </script>
-<script src="i18n.js?v=12"></script>
+<script>
+/* DH EXTRA (PAGO_RESERVA) — EASY LIVING (15/12/2026): si la referencia tiene MODALIDAD = EASY LIVING en CARTERA INMUEBLES:
+   - primera vez: IMPORTE A PAGAR = IMPORTE RESERVA (30 % de la mensualidad, a cuenta de la fianza) y etiqueta propia;
+   - renovación: no hay honorarios de media mensualidad (q295); se pide el importe que indica la agencia (q300), con la nota de Easy Living;
+   - cambio de inquilino y renovación con cambio: igual que hoy (q300, te lo indicamos nosotros).
+   Con MODALIDAD vacía u HONORARIOS no toca nada. Los datos vienen del intermediario DH-DATOS. */
+(function() {
+  var REF = "input_296", TIPO = "input_286", IMP = "input_140", ALQ = "input_285";
+  var LAB_EL = "IMPORTE A PAGAR (reserva: 30 % de una mensualidad, a cuenta de la fianza)";
+  var NOTA_EL = "Easy Living: 36 € + IVA por residente y mes renovado. Te indicamos el importe.";
+  var refHecha = "", datos = null, pid = 0, labOrig = null;
+  function $(id) { return document.getElementById(id); }
+  function poner(el, v) { if (el && v != null && el.value !== v) { el.value = v; el.dispatchEvent(new Event("input", { bubbles: true })); el.dispatchEvent(new Event("change", { bubbles: true })); } }
+  function etiqueta(txt) { var l = $("label_140"); if (l && l.firstChild && l.firstChild.nodeType === 3) l.firstChild.nodeValue = " " + txt + " "; }
+  function mostrar(q, si) {
+    var li = $("id_" + q); if (!li) return;
+    try { if (si) JotForm.showField(q); else JotForm.hideField(q); } catch (e) {}
+    li.style.display = si ? "" : "none";
+    li.classList.toggle("form-field-hidden", !si);
+  }
+  function nota(si) {
+    var c = $("cid_300"); if (!c) return;
+    var n = $("dh-nota-el");
+    if (!n) { n = document.createElement("div"); n.id = "dh-nota-el"; n.style.cssText = "color:#092E49;font-weight:600;margin:6px 0 0;font-size:14px"; n.textContent = NOTA_EL; c.appendChild(n); }
+    n.style.display = si ? "" : "none";
+  }
+  function aplicar() {
+    var l = $("label_140"); if (labOrig === null && l && l.firstChild) labOrig = l.firstChild.nodeValue.trim();
+    var el = !!(datos && datos.MODALIDAD === "EASY LIVING");
+    var tipo = ($(TIPO) || {}).value || "";
+    if (el) {
+      etiqueta(LAB_EL);
+      var imp = datos["IMPORTE RESERVA"];
+      if (imp !== undefined && imp !== null && imp !== "") poner($(IMP), String(Math.round(Number(imp) * 100) / 100));
+      if (tipo === "ES UNA RENOVACIÓN") { mostrar("295", false); poner($("input_295"), ""); mostrar("300", true); nota(true); }
+      else nota(false);
+    } else {
+      if (labOrig) etiqueta(labOrig);
+      var a = $(ALQ); if (a && a.value && datos) poner($(IMP), a.value);
+      nota(false);
+    }
+  }
+  function buscar(ref) {
+    var mia = ++pid;
+    fetch(window.DH_PROXY + "v0/appmY7jVeBehY5Mz7/" + encodeURIComponent("CARTERA INMUEBLES")
+      + "?filterByFormula=" + encodeURIComponent("REFERENCIA='" + ref + "'")
+      + "&maxRecords=1&fields%5B%5D=MODALIDAD&fields%5B%5D=IMPORTE%20RESERVA")
+      .then(function(r) { return r.json(); })
+      .then(function(d) { if (mia !== pid) return; datos = (d.records && d.records[0] && d.records[0].fields) || {}; aplicar(); })
+      .catch(function() {});
+  }
+  function revisar() {
+    var r = $(REF), st = $("ref-status");
+    var ref = r ? (r.value || "").replace(/\s+/g, "").toUpperCase() : "";
+    var ok = !!(st && /✔|✓/.test(st.textContent));
+    if (ok && ref && ref !== refHecha) { refHecha = ref; buscar(ref); }
+    if (!ok && refHecha) { refHecha = ""; datos = null; pid++; aplicar(); }
+  }
+  setInterval(revisar, 700);
+  document.addEventListener("change", function(e) {
+    var id = e.target && e.target.id;
+    if ((id === TIPO || id === ALQ) && datos) setTimeout(aplicar, 150);
+  }, true);
+})();
+</script>
+<script src="i18n.js?v=13"></script>
 </body>
 </html><script type="text/javascript">JotForm.forwardToEu=true;</script><script type="text/javascript">JotForm.isNewSACL=true;</script>
