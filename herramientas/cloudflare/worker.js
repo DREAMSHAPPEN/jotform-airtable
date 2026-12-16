@@ -5,7 +5,7 @@
     - Solo responde a páginas de https://dreamshappen.github.io y solo a búsquedas por REFERENCIA.
     - VERIFICACION_PERFIL_SOLVENCIA (solo Juan) exige además la clave secreta CLAVE_SOLVENCIA.
     Ruta: /f/<FORMULARIO>/v0/<base>/<tabla>?filterByFormula=...&fields[]=...   (mismo formato que la API de Airtable)
-    Ruta: /estado?c=<CÓDIGO>  (página «Mi alquiler», MI_ALQUILER.html, desde 14/12/2026). Busca el código en CÓDIGO ENTRADA
+    Ruta: /estado?c=<CÓDIGO>  o  /estado?ref=<REFERENCIA>[&t=entrada|salida] (desde 16/12)  (página «Mi alquiler», MI_ALQUILER.html, desde 14/12/2026). Busca el código en CÓDIGO ENTRADA
           o CÓDIGO SALIDA de CARTERA INMUEBLES y devuelve solo los pasos y fechas: nunca nombres, DNI, emails, teléfonos ni importes.
           Devuelve también easyLiving (true si MODALIDAD = EASY LIVING) para mostrar el enlace a EASY_LIVING.html (16/12/2026).
 */
@@ -87,7 +87,23 @@ async function at(env, tabla, formula, campos, extra) {
   return ((await r.json()).records || []).map(x => x.fields || {});
 }
 async function estado(url, env, ip) {
-  const c = (url.searchParams.get("c") || "").trim();
+  let c = (url.searchParams.get("c") || "").trim();
+  // Entrada por REFERENCIA (16/12/2026): /estado?ref=HE4A[&t=entrada|salida]. Enlace genérico de «Mi alquiler»
+  // para el inquilino y para la agencia (app OUR, EMAILS POR REFERENCIA). Sin clave: decisión de Juan.
+  // Si el piso tiene los dos códigos y no se dice cuál, devuelve {elige:true} para que la página pregunte.
+  if (!c && url.searchParams.has("ref")) {
+    const ref = limpiaRef(url.searchParams.get("ref"));
+    if (!ref) return resp(400, { error: "Referencia no válida" });
+    if (demasiadas(ip, "REF:" + ref)) return resp(429, { error: "Demasiadas consultas. Inténtalo más tarde." });
+    const fil = await at(env, "CARTERA INMUEBLES", "UPPER(TRIM({REFERENCIA}))='" + ref + "'", ["REFERENCIA", "CÓDIGO ENTRADA", "CÓDIGO SALIDA"]);
+    if (fil.length !== 1) return resp(404, { error: "noref" });
+    const ce = (fil[0]["CÓDIGO ENTRADA"] || "").trim(), cs = (fil[0]["CÓDIGO SALIDA"] || "").trim();
+    const t = url.searchParams.get("t");
+    if (t === "entrada") c = ce; else if (t === "salida") c = cs;
+    else if (ce && cs) return resp(200, { elige: true, ref: fil[0]["REFERENCIA"] });
+    else c = ce || cs;
+    if (!c) return resp(404, { error: "sincodigo" });
+  }
   if (!/^[ES][A-Za-z0-9]{15,39}$/.test(c)) return resp(400, { error: "Enlace no válido" });
   if (demasiadas(ip, "EST:" + c)) return resp(429, { error: "Demasiadas consultas. Inténtalo más tarde." });
   const tipo = c[0] === "E" ? "entrada" : "salida";

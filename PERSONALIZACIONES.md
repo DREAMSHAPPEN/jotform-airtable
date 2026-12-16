@@ -861,3 +861,10 @@ Juan: cuando el inquilino ya ha hecho el check-in y la página le muestra MY HOM
   - Make 18.AT-MK: «Ver todos los servicios» / «See all services» en el email al residente. Make 08.DL, 09.DL y 08.JF-AT (rutas ≤7 y ≤2 días): «Qué incluye Easy Living» dentro del texto del punto 3 que solo sale con MODALIDAD = EASY LIVING. Copias previas en /PROCESOS/BACKUP MAKE/ESCENARIOS/ («ANTES ENLACE EASY LIVING 2026-12-16»).
   - MI_ALQUILER.html: tarjeta «Easy Living by Dreams Happen · Ver qué incluye» (función easy(d)) en la vista de entrada y en renovaciones/cambios, solo si dh-datos /estado devuelve easyLiving = true. dh-datos lee MODALIDAD en /estado (desplegado en Cloudflare el 16/12/2026).
   - MYHOME no se ha tocado: es una app común sin referencia, así que no puede mostrar u ocultar nada según la modalidad.
+
+## 16/12/2026 — «Mi alquiler» con la referencia (enlace genérico)
+
+Juan: un enlace que se pueda mandar por email al inquilino y, al entrar, escriba su REFERENCIA; y lo mismo para consulta interna (botón en EMAILS POR REFERENCIA y en la app OUR). Sin clave ni email: decisión de Juan, sabiendo que las referencias son cortas y se pueden adivinar (la página no muestra datos personales: solo pasos, fechas y la primera línea de la dirección).
+- Enlace genérico: `https://dreamshappen.github.io/jotform-airtable/MI_ALQUILER.html` (sin `?c=`) → formulario «Referencia del piso». Con `?ref=HE4A` se rellena y carga sola.
+- dh-datos: `/estado?ref=<REF>[&t=entrada|salida]`. Busca la referencia en CARTERA INMUEBLES y usa CÓDIGO ENTRADA o CÓDIGO SALIDA. Si tiene los dos y no se dice cuál, devuelve `{elige:true}` y la página pregunta «Mi llegada al piso / Mi salida del piso». Sin códigos → «Todavía no hay seguimiento». Límite: 40 referencias distintas por IP y hora (el mismo de siempre).
+- Los enlaces con código (`?c=`) de los emails siguen igual.

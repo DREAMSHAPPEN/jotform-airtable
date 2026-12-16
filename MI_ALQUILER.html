@@ -113,7 +113,7 @@ h2{margin:0 0 8px;font-family:'DM Serif Display',Georgia,serif;font-weight:400;f
 <script>
 (function () {
   "use strict";
-  var API = "https://dh-datos.curly-math-056c.workers.dev/estado?c=";
+  var API = "https://dh-datos.curly-math-056c.workers.dev/estado?";
   var BASE = "https://dreamshappen.github.io/jotform-airtable/";
   var FAQ = BASE + "faq.html";
   var MYHOME = "https://eu.jotform.com/app/dreams-happen_INQUILINOS/myhome";
@@ -183,6 +183,10 @@ h2{margin:0 0 8px;font-family:'DM Serif Display',Georgia,serif;font-weight:400;f
       // errores
       errT: "Este enlace ya no está activo", errX: "Puede que sea de una reserva anterior. Usa el enlace de tu último email o escríbenos.",
       errNoValido: "El enlace no está completo. Cópialo entero desde el email.", errRed: "No hemos podido cargar tu información. Inténtalo de nuevo en unos minutos.",
+      refT: "Consulta en qué punto está tu alquiler", refX: "Escribe la referencia de tu piso. La encontrarás en nuestros emails y en tu contrato (por ejemplo, HE4A).",
+      refL: "Referencia del piso", refB: "Ver en qué punto está", eligeT: "¿Qué quieres consultar?", eligeE: "Mi llegada al piso", eligeS: "Mi salida del piso",
+      otraRef: "Consultar otra referencia", errNoRef: "No encontramos esa referencia. Revísala o escríbenos.", errSinCod: "Todavía no hay seguimiento para esta referencia. Si acabas de reservar, vuelve a mirarlo en unos minutos.",
+      errMuchas: "Demasiadas consultas seguidas. Inténtalo de nuevo más tarde.",
       reintentar: "Reintentar",
       q: {
         tipo: "¿Qué tipo de contrato es?", cambios: "¿Puedo pedir cambios en el contrato?", internet: "¿Hay internet en el piso?",
@@ -246,6 +250,10 @@ h2{margin:0 0 8px;font-family:'DM Serif Display',Georgia,serif;font-weight:400;f
       fSalidaS: "Move-out day", fFranja: "Time slot", fLimite: "Deposit refund deadline",
       errT: "This link is no longer active", errX: "It may belong to a previous booking. Use the link in your latest email or write to us.",
       errNoValido: "The link is incomplete. Copy it in full from the email.", errRed: "We could not load your information. Please try again in a few minutes.",
+      refT: "Check where your rental stands", refX: "Type your flat's reference. You'll find it in our emails and in your contract (e.g. HE4A).",
+      refL: "Flat reference", refB: "See where it stands", eligeT: "What would you like to check?", eligeE: "My move-in", eligeS: "My move-out",
+      otraRef: "Check another reference", errNoRef: "We couldn't find that reference. Please check it or write to us.", errSinCod: "There's no tracking for this reference yet. If you've just booked, check again in a few minutes.",
+      errMuchas: "Too many requests in a row. Please try again later.",
       reintentar: "Try again",
       q: {
         tipo: "What type of contract is it?", cambios: "Can I ask for changes to the contract?", internet: "Is there internet in the flat?",
@@ -435,27 +443,60 @@ h2{margin:0 0 8px;font-family:'DM Serif Display',Georgia,serif;font-weight:400;f
     var caso = datos && datos.caso, tk = tipo === "salida" ? "tituloS" : caso === "cambio" ? "tituloC" : (caso === "renovacion" || caso === "renovado" || caso === "renovacionCambio") ? "tituloR" : "tituloE";
     document.getElementById("titulo").textContent = t(tk);
     document.title = t(tk) + " · DreamsHappen";
+    var otra = modoRef ? '<p class="pie"><a href="#" id="otraref">' + t("otraRef") + "</a></p>" : "";
+    if (modoRef && !refActual && !datos && !error) {   // formulario de referencia (16/12/2026)
+      document.getElementById("titulo").textContent = t("refT"); document.title = t("refT") + " · DreamsHappen";
+      document.getElementById("piso").innerHTML = "";
+      m.innerHTML = '<section class="card"><form id="fref" autocomplete="off"><p>' + esc(t("refX")) + '</p>' +
+        '<label for="iref" style="display:block;font-weight:700;margin:14px 0 6px">' + t("refL") + '</label>' +
+        '<input id="iref" name="ref" required maxlength="20" autocapitalize="characters" spellcheck="false" value="' + esc(refPrevia) + '" style="width:100%;box-sizing:border-box;font-size:20px;padding:12px 14px;border:2px solid #102F46;border-radius:10px;text-transform:uppercase;letter-spacing:1px">' +
+        '<div class="btns"><button type="submit" style="background:#102F46;color:#fff;border:0;border-radius:999px;padding:14px 26px;font-size:16px;font-weight:700;cursor:pointer">' + t("refB") + "</button></div></form></section>" + ayuda("entrada", "");
+      document.getElementById("fref").onsubmit = function (e) { e.preventDefault(); var v = document.getElementById("iref").value.toUpperCase().replace(/\s+/g, ""); if (!v) return; refActual = v; tipoRef = ""; carga(); };
+      return;
+    }
+    if (modoRef && eligiendo) {
+      document.getElementById("titulo").textContent = t("eligeT");
+      document.getElementById("piso").innerHTML = esc(t("ref") + " " + refActual);
+      m.innerHTML = '<section class="card"><div class="btns" style="flex-direction:column;align-items:stretch">' +
+        '<a href="#" id="el-e" style="background:#102F46;color:#fff;text-align:center">' + t("eligeE") + '</a>' +
+        '<a href="#" id="el-s" style="background:#C84E16;color:#fff;text-align:center">' + t("eligeS") + "</a></div></section>" + otra;
+      document.getElementById("el-e").onclick = function (e) { e.preventDefault(); tipoRef = "entrada"; carga(); };
+      document.getElementById("el-s").onclick = function (e) { e.preventDefault(); tipoRef = "salida"; carga(); };
+      enlazaOtra(); return;
+    }
     if (error) {
-      var x = error === "caducado" ? t("errX") : error === "novalido" ? t("errNoValido") : t("errRed");
+      var x = error === "caducado" ? t("errX") : error === "novalido" ? t("errNoValido") : error === "noref" ? t("errNoRef") : error === "sincodigo" ? t("errSinCod") : error === "muchas" ? t("errMuchas") : t("errRed");
       m.innerHTML = '<section class="card aviso"><h2>' + (error === "caducado" ? t("errT") : "DreamsHappen") + "</h2><p>" + esc(x) + "</p>" +
         (error === "red" ? '<div class="btns"><a href="#" id="reintentar" style="background:#102F46;color:#fff">' + t("reintentar") + "</a></div>" : "") +
-        "</section>" + ayuda(tipo, "");
+        "</section>" + otra + ayuda(tipo, "");
       var r = document.getElementById("reintentar"); if (r) r.onclick = function (e) { e.preventDefault(); carga(); };
-      return;
+      enlazaOtra(); return;
     }
     if (!datos) { m.innerHTML = '<div class="cargando">' + t("cargando") + "</div>"; return; }
     document.getElementById("piso").innerHTML = esc(t("ref") + " " + datos.ref) + (datos.direccion ? "<br>" + esc(datos.direccion) : "");
-    m.innerHTML = (datos.tipo === "salida" ? salida(datos) : entrada(datos)) + '<p class="pie">' + t("pie") + "</p>";
+    m.innerHTML = (datos.tipo === "salida" ? salida(datos) : entrada(datos)) + '<p class="pie">' + t("pie") + "</p>" + otra;
+    enlazaOtra();
   }
+  function enlazaOtra() { var o = document.getElementById("otraref"); if (o) o.onclick = function (e) { e.preventDefault(); refPrevia = refActual; refActual = ""; tipoRef = ""; datos = null; error = null; eligiendo = false; pinta(); }; }
 
-  var codigo = (new URLSearchParams(location.search).get("c") || "").trim();
+  var qs = new URLSearchParams(location.search);
+  var codigo = (qs.get("c") || "").trim();
+  // Sin código: enlace genérico; se entra con la REFERENCIA (?ref=HE4A la rellena y carga) (16/12/2026)
+  var modoRef = !codigo, refActual = (qs.get("ref") || "").toUpperCase().replace(/\s+/g, ""), refPrevia = refActual, tipoRef = "", eligiendo = false;
   function carga() {
-    error = null; datos = null; pinta();
-    if (!/^[ES][A-Za-z0-9]{15,39}$/.test(codigo)) { error = "novalido"; pinta(); return; }
-    fetch(API + encodeURIComponent(codigo), { credentials: "omit" }).then(function (r) {
+    error = null; datos = null; eligiendo = false;
+    if (modoRef && !refActual) { pinta(); return; }
+    pinta();
+    var q;
+    if (modoRef) q = "ref=" + encodeURIComponent(refActual) + (tipoRef ? "&t=" + tipoRef : "");
+    else { if (!/^[ES][A-Za-z0-9]{15,39}$/.test(codigo)) { error = "novalido"; pinta(); return; } q = "c=" + encodeURIComponent(codigo); }
+    fetch(API + q, { credentials: "omit" }).then(function (r) {
       return r.json().then(function (j) { return { s: r.status, j: j }; });
     }).then(function (o) {
-      if (o.s === 200) datos = o.j; else error = o.s === 404 ? "caducado" : o.s === 400 ? "novalido" : "red";
+      if (o.s === 200 && o.j.elige) eligiendo = true;
+      else if (o.s === 200) datos = o.j;
+      else if (modoRef) error = o.s === 429 ? "muchas" : o.j && o.j.error === "sincodigo" ? "sincodigo" : o.s === 404 && o.j && o.j.error === "caducado" ? "sincodigo" : o.s === 404 || o.s === 400 ? "noref" : "red";
+      else error = o.s === 404 ? "caducado" : o.s === 400 ? "novalido" : "red";
       pinta();
     }).catch(function () { error = "red"; pinta(); });
   }
