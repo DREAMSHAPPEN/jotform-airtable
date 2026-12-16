@@ -1817,7 +1817,25 @@ window.DH_PROXY="https://dh-datos.curly-math-056c.workers.dev/f/DATOS_RESERVA/";
       poner($(T2), orig.t2); poner($(T4), orig.t4); if (orig.lab) etiqueta(orig.lab.trim());
       var a = $(ALQ); if (a && a.value && datos) poner($(IMP), a.value);
     }
+    precio(el);
     window.dispatchEvent(new Event("resize"));
+  }
+  /* Recuadro de precio de Easy Living (16/12/2026), justo debajo del texto 4); solo con MODALIDAD = EASY LIVING. No se envía: es solo texto. */
+  function precio(el) {
+    var caja = $("dh-el-precio");
+    if (!caja) {
+      var t4 = $(T4), li = t4 && t4.closest ? t4.closest("li") : null;
+      if (!li) return;
+      caja = document.createElement("li");
+      caja.id = "dh-el-precio"; caja.className = "form-line";
+      caja.innerHTML = '<div style="border:2px solid #092E49; border-radius:12px; padding:14px 16px; background:#FFF6EE; color:#092e49; font-size:15px; line-height:1.5;">'
+        + '<img src="https://dreamshappen.github.io/jotform-airtable/img/easy-living/easy_living_sello_300.png" alt="Easy Living by Dreams Happen" width="64" height="64" style="float:left; margin:0 12px 4px 0;">'
+        + '<strong style="color:#c84e16;">Easy Living · Precio:</strong> <span>36 € por residente y mes. Se abona de una vez en la entrega de llaves.</span> '
+        + '<a href="https://dreamshappen.github.io/jotform-airtable/EASY_LIVING.html" target="_blank" rel="noopener" style="color:#c84e16; font-weight:700;">Ver todos los servicios</a>'
+        + '<div style="clear:both;"></div></div>';
+      li.parentNode.insertBefore(caja, li.nextSibling);
+    }
+    caja.style.display = el ? "" : "none";
   }
   function buscar(ref) {
     var mia = ++pid;
