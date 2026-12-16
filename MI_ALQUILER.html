@@ -44,6 +44,12 @@ h2{margin:0 0 8px;font-family:'DM Serif Display',Georgia,serif;font-weight:400;f
 .sig .tx{font-size:14px;line-height:1.45;color:#FFF1E3}
 .sig .bt{margin-top:6px;align-self:flex-start;background:#fff;color:#C8661E;font-weight:700;font-size:15px;padding:11px 16px;border-radius:999px;text-decoration:none}
 .sig.info .bt{color:#1F5A85}
+.el{display:flex;gap:14px;align-items:center;text-decoration:none;background:#FFF1E6;color:#102F46;border:2px solid #C8661E;border-radius:16px;padding:16px;margin-top:14px}
+.el img{flex:0 0 auto;width:64px;height:64px;border-radius:50%;background:#fff}
+.el .cu{display:flex;flex-direction:column;gap:4px}
+.el .ti{font-size:17px;font-weight:700;line-height:1.25;color:#102F46}
+.el .tx{font-size:14px;line-height:1.45;color:#102F46}
+.el .bt{margin-top:4px;align-self:flex-start;background:#C8661E;color:#fff;font-weight:700;font-size:14px;padding:8px 14px;border-radius:999px}
 .mh{display:flex;gap:14px;align-items:flex-start;text-decoration:none;background:#102F46;color:#fff;border-radius:16px;padding:18px;margin-top:14px;box-shadow:0 4px 12px rgba(16,47,70,.3)}
 .mh .ic{flex:0 0 auto;width:52px;height:52px;border-radius:14px;background:#C8661E;display:flex;align-items:center;justify-content:center}
 .mh .cu{display:flex;flex-direction:column;gap:6px}
@@ -111,6 +117,7 @@ h2{margin:0 0 8px;font-family:'DM Serif Display',Georgia,serif;font-weight:400;f
   var BASE = "https://dreamshappen.github.io/jotform-airtable/";
   var FAQ = BASE + "faq.html";
   var MYHOME = "https://eu.jotform.com/app/dreams-happen_INQUILINOS/myhome";
+  var EASY = "https://dreamshappen.github.io/jotform-airtable/EASY_LIVING.html"; // página de Easy Living: solo si la referencia es EASY LIVING (16/12/2026)
   var MAIL = "reservas@dreamshappen.es";
   var lang = "es", datos = null, error = null;
   var guardado = null;
@@ -140,6 +147,7 @@ h2{margin:0 0 8px;font-family:'DM Serif Display',Georgia,serif;font-weight:400;f
       a3t: "Subir la documentación que falta", a3x: "Faltan {n} de {b}. Cada inquilino sube la suya con el mismo enlace.", a3x0: "Cada inquilino sube la suya con el mismo enlace.", a3b: "Abrir el formulario →",
       a4t: "Te enviaremos el contrato para firmar", a4x: "Cada inquilino y cada avalista recibe su propio email de Jotform Sign para firmar. Si no te ha llegado, mira en el correo no deseado.",
       a45t: "Elige la fecha de entrega de llaves", a45x: "Ya habéis firmado todos. Dinos qué día y a qué hora llegaréis al piso para coordinar la entrega de llaves.", a45b: "Elegir la fecha →",
+      elT: "Easy Living by Dreams Happen", elX: "Mira todos los servicios incluidos en tu estancia y cómo funciona MYHOME.", elB: "Ver qué incluye →",
       mhT: "Tu portal a partir de la entrada: MY HOME", mhX: "Desde el día de la entrega de llaves, todo se gestiona en MY HOME, el Portal del Inquilino: pagos, incidencias, manuales del piso y mensajes. Guárdalo ya en la pantalla de inicio de tu móvil.", mhB: "Abrir MY HOME →",
       a5t: "Entrega de llaves: {f}", a5x: "Una semana antes te enviaremos por email los pasos para el check-in.", a5xh: " a las {h}",
       a6t: "Hoy es tu día: rellena el CHECK-IN", a6x: "Con el estado del piso, tu email para comunicaciones y los justificantes de pago.", a6b: "Abrir el CHECK-IN →",
@@ -205,6 +213,7 @@ h2{margin:0 0 8px;font-family:'DM Serif Display',Georgia,serif;font-weight:400;f
       a3t: "Upload the missing documents", a3x: "{n} of {b} still missing. Each tenant uploads their own with the same link.", a3x0: "Each tenant uploads their own with the same link.", a3b: "Open the form →",
       a4t: "We'll send you the contract to sign", a4x: "Each tenant and each guarantor gets their own Jotform Sign email to sign. If it hasn't arrived, check your spam folder.",
       a45t: "Choose your key handover date", a45x: "You have all signed. Tell us the day and time you'll arrive at the flat so we can arrange the key handover.", a45b: "Choose the date →",
+      elT: "Easy Living by Dreams Happen", elX: "See all the services included in your stay and how MYHOME works.", elB: "See what's included →",
       mhT: "Your portal from move-in: MY HOME", mhX: "From the key handover day, everything is managed in MY HOME, the Tenant Portal: payments, incidents, flat manuals and messages. Save it to your phone's home screen now.", mhB: "Open MY HOME →",
       a5t: "Key handover: {f}", a5x: "One week before, we will email you the check-in steps.", a5xh: " at {h}",
       a6t: "Today is the day: fill in the CHECK-IN", a6x: "With the condition of the flat, your email for communications and the payment receipts.", a6b: "Open the CHECK-IN →",
@@ -291,6 +300,10 @@ h2{margin:0 0 8px;font-family:'DM Serif Display',Georgia,serif;font-weight:400;f
     if (sec) h += '<a class="sec" href="' + secUrl + '">' + esc(sec) + "</a>";
     return h + "</div>";
   }
+  function easy(d) {
+    if (!d.easyLiving) return "";
+    return '<a class="el" href="' + EASY + (lang === "en" ? "?lang=en" : "?lang=es") + '" target="_blank" rel="noopener"><img src="img/easy-living/easy_living_sello_300.png" alt=""><span class="cu"><span class="ti">' + esc(t("elT")) + '</span><span class="tx">' + esc(t("elX")) + '</span><span class="bt">' + esc(t("elB")) + "</span></span></a>";
+  }
   function myhome(titulo, texto, boton, grande) {
     return '<a class="mh' + (grande ? " grande" : "") + '" href="' + MYHOME + '"><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="30" height="30" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V21h5v-6h4v6h5V9.5"/></svg></span><span class="cu"><span class="ti">' + esc(titulo) + '</span><span class="tx">' + esc(texto) + '</span><span class="bt">' + esc(boton) + "</span></span></a>";
   }
@@ -336,6 +349,7 @@ h2{margin:0 0 8px;font-family:'DM Serif Display',Georgia,serif;font-weight:400;f
     if (actual === 5) h += myhome(t("mhT"), t("mhX"), t("mhB"), false);
     // Paso 4 hecho y 5 hecho van juntos (al confirmar la fecha sabemos que se firmó)
     var e3sub = d.renovacion ? t("e3r") : (docs.total ? t("e3s", { a: docs.recibidas, b: docs.total }) : "");
+    h += easy(d);
     h += '<section class="card"><h2>' + t("tusPasos") + "</h2>";
     h += pasoHtml(1, t("e1"), "", est(0), []);
     h += pasoHtml(2, t("e2"), p.datos ? "" : t("e2s"), est(1), ["tipo", "cambios", "internet"]);
@@ -369,6 +383,7 @@ h2{margin:0 0 8px;font-family:'DM Serif Display',Georgia,serif;font-weight:400;f
       h += siguiente(t("sig"), t(cam ? "cCt" : "rcCt", { f: f.cambio ? fecha(f.cambio) : t("porConfirmar") }), t(cam ? "cCx" : "rcCx"), "", "", "", "", true);
       h += myhome(t("mhT"), t("mhX"), t("mhB"), false);
     }
+    h += easy(d);
     h += '<section class="card"><h2>' + t("tusPasos") + "</h2>";
     var n = 1;
     h += pasoHtml(n++, t("e1"), "", est("reserva"), []);

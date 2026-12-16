@@ -7,6 +7,7 @@
     Ruta: /f/<FORMULARIO>/v0/<base>/<tabla>?filterByFormula=...&fields[]=...   (mismo formato que la API de Airtable)
     Ruta: /estado?c=<CÓDIGO>  (página «Mi alquiler», MI_ALQUILER.html, desde 14/12/2026). Busca el código en CÓDIGO ENTRADA
           o CÓDIGO SALIDA de CARTERA INMUEBLES y devuelve solo los pasos y fechas: nunca nombres, DNI, emails, teléfonos ni importes.
+          Devuelve también easyLiving (true si MODALIDAD = EASY LIVING) para mostrar el enlace a EASY_LIVING.html (16/12/2026).
 */
 const ORIGEN = "https://dreamshappen.github.io";
 const BASE = "appmY7jVeBehY5Mz7";
@@ -94,10 +95,10 @@ async function estado(url, env, ip) {
   const pisos = await at(env, "CARTERA INMUEBLES", "{" + campoCod + "}='" + c + "'",
     ["REFERENCIA", "DIRECCIÓN", "CONTRATO", "CÓDIGO ENTRADA DESDE", "Fecha CHECK IN", "Fecha ENTREGA LLAVES", "Hora ENTREGA LLAVES",
      "CONFIRMACION FECHA ENTRADA", "Fecha CHECK OUT", "Fecha CHECK OUT ANTERIOR", "Fecha FRANJA HORARIA", "Hora FRANJA HORARIA",
-     "CONFIRMACION FECHA SALIDA", "CONFIRMACION FRANJA HORARIA", "CONFIRMACION CHECK OUT", "FECHA FIRMA CONTRATO"]);
+     "CONFIRMACION FECHA SALIDA", "CONFIRMACION FRANJA HORARIA", "CONFIRMACION CHECK OUT", "FECHA FIRMA CONTRATO", "MODALIDAD"]);
   if (pisos.length !== 1) return resp(404, { error: "caducado" });
   const p = pisos[0], ref = p["REFERENCIA"], hoy = hoyMadrid();
-  const base = { tipo, ref, direccion: (p["DIRECCIÓN"] || "").split("\n")[0].trim(), hoy };
+  const base = { tipo, ref, direccion: (p["DIRECCIÓN"] || "").split("\n")[0].trim(), hoy, easyLiving: sel(p["MODALIDAD"]) === "EASY LIVING" };
   const contrato = (p["CONTRATO"] || "").toUpperCase();
 
   if (tipo === "entrada") {
