@@ -127,6 +127,7 @@ h2{margin:0 0 8px;font-family:'DM Serif Display',Georgia,serif;font-weight:400;f
       hecho: "Hecho", enCurso: "En curso", pendiente: "Pendiente",
       ayudaT: "¿Tienes dudas?", ayudaE: "Cada paso tiene arriba sus preguntas frecuentes. ¿No está tu duda? Escríbenos.",
       ayudaS: "Mira antes las preguntas frecuentes de la salida. Para cualquier otra cosa, usa MY HOME.",
+      ayudaM: "Mira antes las preguntas frecuentes. Para cualquier duda, gestión o incidencia, escríbenos siempre desde MY HOME.",
       faqTodas: "Preguntas frecuentes", resuelve: "Resuelve tus dudas",
       pie: "Esta página se actualiza sola con lo que nos envías. No muestra datos personales.",
       porConfirmar: "Por confirmar", segunContrato: "Según contrato",
@@ -192,6 +193,7 @@ h2{margin:0 0 8px;font-family:'DM Serif Display',Georgia,serif;font-weight:400;f
       hecho: "Done", enCurso: "In progress", pendiente: "Pending",
       ayudaT: "Any questions?", ayudaE: "Each step shows its frequently asked questions above. Not there? Write to us.",
       ayudaS: "Check the move-out FAQ first. For anything else, use MY HOME.",
+      ayudaM: "Check the FAQ first. For any question, request or incident, always write to us from MY HOME.",
       faqTodas: "FAQ", resuelve: "Ask us a question",
       pie: "This page updates itself with what you send us. It shows no personal data.",
       porConfirmar: "To be confirmed", segunContrato: "As per contract",
@@ -303,9 +305,10 @@ h2{margin:0 0 8px;font-family:'DM Serif Display',Georgia,serif;font-weight:400;f
     return h + "</div></section>";
   }
   function ayuda(tipo, ref) {
-    var h = '<section class="card ayuda"><h2>' + t("ayudaT") + "</h2><p>" + t(tipo === "entrada" ? "ayudaE" : "ayudaS") + '</p><div class="btns"><a href="' + FAQ + (lang === "en" ? "#en-reserva" : "") + '" target="_blank" rel="noopener">' + t("faqTodas") + "</a>";
-    h += tipo === "entrada" ? '<a class="lin" href="' + form("RESUELVE_TUS_DUDAS", ref) + '">' + t("resuelve") + "</a>" : '<a class="lin" href="' + MYHOME + '">MY HOME</a>';
-    return h + '</div><a class="mail" href="mailto:' + MAIL + '">' + MAIL + "</a></section>";
+    var h = '<section class="card ayuda"><h2>' + t("ayudaT") + "</h2><p>" + t(tipo === "entrada" ? "ayudaE" : tipo === "estancia" ? "ayudaM" : "ayudaS") + '</p><div class="btns"><a href="' + FAQ + (lang === "en" ? "#en-reserva" : "") + '" target="_blank" rel="noopener">' + t("faqTodas") + "</a>";
+    // Hasta el check-in: RESUELVE TUS DUDAS y reservas@. Después del check-in (estancia y salida): solo MY HOME (16/12/2026)
+    if (tipo === "entrada") return h + '<a class="lin" href="' + form("RESUELVE_TUS_DUDAS", ref) + '">' + t("resuelve") + '</a></div><a class="mail" href="mailto:' + MAIL + '">' + MAIL + "</a></section>";
+    return h + '<a class="lin" href="' + MYHOME + '">MY HOME</a></div></section>';
   }
 
   function entrada(d) {
@@ -318,7 +321,7 @@ h2{margin:0 0 8px;font-family:'DM Serif Display',Georgia,serif;font-weight:400;f
     var h = "";
     if (actual < 0) {
       h += myhome(t("finT"), t("finX"), t("finB"), true);
-      return h + ayuda("entrada", ref);
+      return h + ayuda("estancia", ref);
     }
     h += progreso(hechos, claves.length);
     var hoy = d.hoy || new Date().toISOString().slice(0, 10), f = d.fechas || {};
@@ -353,8 +356,8 @@ h2{margin:0 0 8px;font-family:'DM Serif Display',Georgia,serif;font-weight:400;f
     var hechos = actual < 0 ? claves.length : actual;
     var est = function (k) { var i = claves.indexOf(k); return p[k] ? "hecho" : i === actual ? "actual" : "pendiente"; };
     if (actual < 0) {
-      if (ren) return myhome(t("rFinT"), t("rFinX", { f: f.inicio ? fecha(f.inicio) : "—" }), t("finB"), true) + ayuda("entrada", ref);
-      return myhome(t("finT"), t("finX"), t("finB"), true) + ayuda("entrada", ref);
+      if (ren) return myhome(t("rFinT"), t("rFinX", { f: f.inicio ? fecha(f.inicio) : "—" }), t("finB"), true) + ayuda("estancia", ref);
+      return myhome(t("finT"), t("finX"), t("finB"), true) + ayuda("estancia", ref);
     }
     var h = progreso(hechos, claves.length), k = claves[actual];
     if (k === "datos") {
