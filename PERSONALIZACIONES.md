@@ -876,3 +876,10 @@ Juan: un enlace que se pueda mandar por email al inquilino y, al entrar, escriba
 - DOCUMENTACION_CONTRATO.html: 4 iconos bajo el sello (Wi-Fi, Seguro de hogar, Menaje de cocina y textil, App MYHOME). La opción SÍ muestra los servicios entre paréntesis; el VALOR que se envía no cambia (lo usan las condiciones y Make).
 - DATOS_RESERVA.html: recuadro «Easy Living · Precio: 36 € por residente y mes. Se abona de una vez en la entrega de llaves. Ver todos los servicios», debajo del texto 4), solo si MODALIDAD = EASY LIVING (no se envía).
 - MYHOME, página Ayuda: «¿Buscas tu contrato?» → «Lo tienes en el email de Jotform Sign que recibiste al firmar.» (+ inglés) e icono PDF outline.
+
+## 16/12/2026 (tarde) — Prueba completa TEST1 (contrato nuevo, Easy Living): DATOS RESERVA → PAGO RESERVA → DATOS CONTRATO → DOCUMENTACIÓN CONTRATO
+- Make 02.- (CONFIRMACIÓN PAGO) estaba DESACTIVADO desde el 15/12 a las 23:51; Juan pidió activarlo. Al activarlo salió la cola: TEST1 y un pago real de DRC77 (confirmación enviada al inquilino con ~18 h de retraso).
+- 02.- ruta primera vez: el texto Easy Living decía «36 € + IVA»; corregido a «36 € por residente y mes» (blueprint reimportado, inmediato y activo; copia previa en BACKUP MAKE).
+- DATOS_CONTRATO.html: con EASY LIVING, la pregunta del Wi-Fi (315) se ocultaba con JotForm.hideField y el servidor rechazaba el envío («QUIERO WIFI… is required»). Ahora solo se oculta a la vista y se envía NO. Probado: envío correcto.
+- Resto OK: 01.- (documento de reserva y enlace de pago, importe 450 €), 10.JF-AT, 03.- (email con enlace a DOCUMENTACIÓN y contrato en Dropbox), 12.JF-AT (línea en DOCUMENTACION INQUILINOS con EASY LIVING = SÍ y aviso a reservas@).
+- Pendiente de decidir: /MAIN/EASY LIVING.docx (cláusula TERCERA) todavía dice «36 € + IVA» y desglosa base + IVA (21 %).
