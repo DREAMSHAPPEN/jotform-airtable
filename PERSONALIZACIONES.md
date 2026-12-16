@@ -883,3 +883,10 @@ Juan: un enlace que se pueda mandar por email al inquilino y, al entrar, escriba
 - DATOS_CONTRATO.html: con EASY LIVING, la pregunta del Wi-Fi (315) se ocultaba con JotForm.hideField y el servidor rechazaba el envío («QUIERO WIFI… is required»). Ahora solo se oculta a la vista y se envía NO. Probado: envío correcto.
 - Resto OK: 01.- (documento de reserva y enlace de pago, importe 450 €), 10.JF-AT, 03.- (email con enlace a DOCUMENTACIÓN y contrato en Dropbox), 12.JF-AT (línea en DOCUMENTACION INQUILINOS con EASY LIVING = SÍ y aviso a reservas@).
 - /MAIN/EASY LIVING.docx (cláusula TERCERA: «36 € + IVA», desglose base + IVA 21 %): plantilla interna que no usa ninguna automatización ni ve el inquilino. Juan decide mantenerla así (16/12/2026). Si algún día se envía al inquilino, hay que quitarle el IVA antes.
+
+## 16/12/2026 (noche) — Archivo de autorizaciones Easy Living (EN CURSO) y Easy Rental → Easy Living
+- Dropbox: carpeta /🟠 DREAMSHAPPEN/EASY LIVING creada para guardar las autorizaciones.
+- JotForm, DOCUMENTACIÓN CONTRATO (253184377345362): PDF propio «AUTORIZACIÓN SERVICIO EASY LIVING» (PDF Editor, id 10263495327845065) con referencia, dirección, nombre, bloque Easy Living, SÍ, firma y fecha. El PDF del informe de solvencia (10253183614864058) no se toca.
+  Descarga: https://eu.jotform.com/API/pdf-editor/generatePDF?type=PDFv2&formid=253184377345362&reportid=10263495327845065&submissionid=<ID>&useNew=1&forDownload=1 (probado con sesión; falta probar desde Make con la conexión de JotForm).
+- PENDIENTE: añadir en Make 12.JF-AT (y 19.JF-AT para las rectificaciones) la ruta SÍ → descargar ese PDF → subir a /🟠 DREAMSHAPPEN/EASY LIVING con nombre «REF - NOMBRE - EASY LIVING - AAAA-MM-DD.pdf». Parado porque Chrome se quedó colgado.
+- «Easy Rental» cambiado a «Easy Living» en faq.html (ES/EN), fuentes/quiero-reservar.txt y el manual de procesos. La web de IONOS (página «Easy Rental» y «Quiero reservar») NO se toca, por decisión de Juan.
