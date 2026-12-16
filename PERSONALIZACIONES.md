@@ -872,7 +872,7 @@ Juan: un enlace que se pueda mandar por email al inquilino y, al entrar, escriba
 
 ## 16/12/2026 (tarde) — Easy Living: precio sin IVA, iconos y DATOS RESERVA
 - Textos al inquilino sin IVA: «36 € por residente y mes» en EASY_LIVING.html (tabla: una sola columna «Total por residente», 36 € × meses), DOCUMENTACION_CONTRATO.html, PAGO_RESERVA.html, CONFIRMAR_FECHA_SALIDA.html, i18n.js, formularios JotForm DOCUMENTACIÓN CONTRATO y CONFIRMAR EASY LIVING, email del escenario 18.AT-MK (copia previa en BACKUP MAKE) y flyer. El texto de HONORARIOS («más el IVA correspondiente») no se toca.
-- PENDIENTE DE DECIDIR: el campo EASY LIVING POR RESIDENTE (CARTERA INMUEBLES) sigue calculando meses × 36 × 1,21, y ese importe sale en los emails de CHECK IN (08.DL, 09.DL, 08.JF-AT).
+- Decidido por Juan: 36 € por residente y mes, sin mencionar nunca el IVA. Fórmula de EASY LIVING POR RESIDENTE (CARTERA INMUEBLES) cambiada de meses × 36 × 1,21 a meses × 36 (TEST1: 9,5 meses → 342 €). Es el importe que sale en los emails de CHECK IN (08.DL, 09.DL, 08.JF-AT).
 - DOCUMENTACION_CONTRATO.html: 4 iconos bajo el sello (Wi-Fi, Seguro de hogar, Menaje de cocina y textil, App MYHOME). La opción SÍ muestra los servicios entre paréntesis; el VALOR que se envía no cambia (lo usan las condiciones y Make).
 - DATOS_RESERVA.html: recuadro «Easy Living · Precio: 36 € por residente y mes. Se abona de una vez en la entrega de llaves. Ver todos los servicios», debajo del texto 4), solo si MODALIDAD = EASY LIVING (no se envía).
 - MYHOME, página Ayuda: «¿Buscas tu contrato?» → «Lo tienes en el email de Jotform Sign que recibiste al firmar.» (+ inglés) e icono PDF outline.
