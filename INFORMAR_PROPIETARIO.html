@@ -903,5 +903,18 @@ window.DH_PROXY="https://dh-datos.curly-math-056c.workers.dev/f/INFORMAR_PROPIET
   window.addEventListener("load", actualizar);
 })();
 </script>
+<script>
+/* DH EXTRA JUSTIFICANTE (16/12/2026): con ?que=pago (botón «Enviar justificante de pago» de MYHOME) deja elegido «ENVIAR INFORMACION» en ¿QUÉ NECESITAS? y sugiere el texto */
+(function(){
+  if (!/[?&]que=pago\b/.test(location.search)) return;
+  function poner(){
+    var s=document.getElementById("input_415"); if(!s) return;
+    if (s.value!=="ENVIAR INFORMACION"){ s.value="ENVIAR INFORMACION"; s.dispatchEvent(new Event("change",{bubbles:true})); }
+    var t=document.getElementById("input_385"); if(t && !t.value){ t.placeholder="Ej.: Justificante de pago de la renta y el agua de este mes"; }
+  }
+  window.addEventListener("load",function(){ poner(); setTimeout(poner,800); setTimeout(poner,2500); });
+  document.addEventListener("change",function(e){ if(e.target && e.target.id!=="input_415") setTimeout(poner,300); },true);
+})();
+</script>
 </body>
 </html><script type="text/javascript">JotForm.ownerView=true;</script><script type="text/javascript">JotForm.forwardToEu=true;</script><script type="text/javascript">JotForm.isNewSACL=true;</script>
