@@ -868,3 +868,4 @@ Juan: un enlace que se pueda mandar por email al inquilino y, al entrar, escriba
 - Enlace genérico: `https://dreamshappen.github.io/jotform-airtable/MI_ALQUILER.html` (sin `?c=`) → formulario «Referencia del piso». Con `?ref=HE4A` se rellena y carga sola.
 - dh-datos: `/estado?ref=<REF>[&t=entrada|salida]`. Busca la referencia en CARTERA INMUEBLES y usa CÓDIGO ENTRADA o CÓDIGO SALIDA. Si tiene los dos y no se dice cuál, devuelve `{elige:true}` y la página pregunta «Mi llegada al piso / Mi salida del piso». Sin códigos → «Todavía no hay seguimiento». Límite: 40 referencias distintas por IP y hora (el mismo de siempre).
 - Los enlaces con código (`?c=`) de los emails siguen igual.
+- Consulta interna: botón «Ver «Mi alquiler» de REF ›» en EMAILS POR REFERENCIA (abre `MI_ALQUILER.html?ref=REF`) y tarjeta «MI ALQUILER (ESTADO DEL PISO)» en la app OUR (sección PROCESOS, después de MYPROPERTY) → `MI_ALQUILER.html`. dh-datos con `/estado?ref=` desplegado el 16/12/2026.
