@@ -869,3 +869,10 @@ Juan: un enlace que se pueda mandar por email al inquilino y, al entrar, escriba
 - dh-datos: `/estado?ref=<REF>[&t=entrada|salida]`. Busca la referencia en CARTERA INMUEBLES y usa CÓDIGO ENTRADA o CÓDIGO SALIDA. Si tiene los dos y no se dice cuál, devuelve `{elige:true}` y la página pregunta «Mi llegada al piso / Mi salida del piso». Sin códigos → «Todavía no hay seguimiento». Límite: 40 referencias distintas por IP y hora (el mismo de siempre).
 - Los enlaces con código (`?c=`) de los emails siguen igual.
 - Consulta interna: botón «Ver «Mi alquiler» de REF ›» en EMAILS POR REFERENCIA (abre `MI_ALQUILER.html?ref=REF`) y tarjeta «MI ALQUILER (ESTADO DEL PISO)» en la app OUR (sección PROCESOS, después de MYPROPERTY) → `MI_ALQUILER.html`. dh-datos con `/estado?ref=` desplegado el 16/12/2026.
+
+## 16/12/2026 (tarde) — Easy Living: precio sin IVA, iconos y DATOS RESERVA
+- Textos al inquilino sin IVA: «36 € por residente y mes» en EASY_LIVING.html (tabla: una sola columna «Total por residente», 36 € × meses), DOCUMENTACION_CONTRATO.html, PAGO_RESERVA.html, CONFIRMAR_FECHA_SALIDA.html, i18n.js, formularios JotForm DOCUMENTACIÓN CONTRATO y CONFIRMAR EASY LIVING, email del escenario 18.AT-MK (copia previa en BACKUP MAKE) y flyer. El texto de HONORARIOS («más el IVA correspondiente») no se toca.
+- PENDIENTE DE DECIDIR: el campo EASY LIVING POR RESIDENTE (CARTERA INMUEBLES) sigue calculando meses × 36 × 1,21, y ese importe sale en los emails de CHECK IN (08.DL, 09.DL, 08.JF-AT).
+- DOCUMENTACION_CONTRATO.html: 4 iconos bajo el sello (Wi-Fi, Seguro de hogar, Menaje de cocina y textil, App MYHOME). La opción SÍ muestra los servicios entre paréntesis; el VALOR que se envía no cambia (lo usan las condiciones y Make).
+- DATOS_RESERVA.html: recuadro «Easy Living · Precio: 36 € por residente y mes. Se abona de una vez en la entrega de llaves. Ver todos los servicios», debajo del texto 4), solo si MODALIDAD = EASY LIVING (no se envía).
+- MYHOME, página Ayuda: «¿Buscas tu contrato?» → «Lo tienes en el email de Jotform Sign que recibiste al firmar.» (+ inglés) e icono PDF outline.
