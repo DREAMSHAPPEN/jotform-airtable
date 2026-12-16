@@ -2336,9 +2336,9 @@ window.DH_PROXY="https://dh-datos.curly-math-056c.workers.dev/f/DATOS_CONTRATO/"
   function aplicar() {
     var li = $("id_" + Q), sel = $("input_" + Q); if (!li || !sel) return;
     var el = modalidad === "EASY LIVING";
-    try { if (el) JotForm.hideField(Q); else JotForm.showField(Q); } catch (e) {}
+    /* Solo se oculta a la vista (no JotForm.hideField ni form-field-hidden): si JotForm la da por oculta, no envía el NO
+       y el servidor rechaza el envío porque la pregunta es obligatoria (fallo visto en la prueba de TEST1, 16/12/2026). */
     li.style.display = el ? "none" : "";
-    li.classList.toggle("form-field-hidden", el);
     if (el && sel.value !== "NO") { sel.value = "NO"; sel.dispatchEvent(new Event("change", { bubbles: true })); }
   }
   function buscar(ref) {
