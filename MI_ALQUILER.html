@@ -185,7 +185,7 @@ h2{margin:0 0 8px;font-family:'DM Serif Display',Georgia,serif;font-weight:400;f
       errNoValido: "El enlace no está completo. Cópialo entero desde el email.", errRed: "No hemos podido cargar tu información. Inténtalo de nuevo en unos minutos.",
       refT: "Consulta en qué punto está tu alquiler", refX: "Escribe la referencia de tu piso. La encontrarás en nuestros emails y en tu contrato (por ejemplo, HE4A).",
       refL: "Referencia del piso", refB: "Ver en qué punto está", eligeT: "¿Qué quieres consultar?", eligeE: "Mi llegada al piso", eligeS: "Mi salida del piso",
-      otraRef: "Consultar otra referencia", errNoRef: "No encontramos esa referencia. Revísala o escríbenos.", errSinCod: "Todavía no hay seguimiento para esta referencia. Si acabas de reservar, vuelve a mirarlo en unos minutos.",
+      otraRef: "Consultar otra referencia", errNoRef: "No encontramos esa referencia. Revísala o escríbenos.", errSinCodT: "No hay ninguna entrada ni salida en marcha", errSinCod: "Si ya vives en el piso, tu alquiler está en curso: cualquier gestión, incidencia o duda va por el PORTAL DEL INQUILINO MY HOME. Si acabas de reservar, vuelve a mirarlo en unos minutos.", mhCursoT: "Tu alquiler está en curso: MY HOME", mhCursoX: "Pagos, incidencias, manuales del piso y mensajes: todo se gestiona en MY HOME, el Portal del Inquilino.", agDurante: "Agencia: las incidencias y comunicaciones de este piso durante el alquiler están en EMAILS POR REFERENCIA, sección «Durante el alquiler».",
       errMuchas: "Demasiadas consultas seguidas. Inténtalo de nuevo más tarde.",
       reintentar: "Reintentar",
       q: {
@@ -252,7 +252,7 @@ h2{margin:0 0 8px;font-family:'DM Serif Display',Georgia,serif;font-weight:400;f
       errNoValido: "The link is incomplete. Copy it in full from the email.", errRed: "We could not load your information. Please try again in a few minutes.",
       refT: "Check where your rental stands", refX: "Type your flat's reference. You'll find it in our emails and in your contract (e.g. HE4A).",
       refL: "Flat reference", refB: "See where it stands", eligeT: "What would you like to check?", eligeE: "My move-in", eligeS: "My move-out",
-      otraRef: "Check another reference", errNoRef: "We couldn't find that reference. Please check it or write to us.", errSinCod: "There's no tracking for this reference yet. If you've just booked, check again in a few minutes.",
+      otraRef: "Check another reference", errNoRef: "We couldn't find that reference. Please check it or write to us.", errSinCodT: "No move-in or move-out in progress", errSinCod: "If you already live in the flat, your tenancy is in progress: any request, incident or question goes through the MY HOME Tenant Portal. If you've just booked, check again in a few minutes.", mhCursoT: "Your tenancy is in progress: MY HOME", mhCursoX: "Payments, incidents, flat manuals and messages: everything is managed in MY HOME, the Tenant Portal.", agDurante: "Agency: incidents and messages for this flat during the tenancy are in EMAILS POR REFERENCIA, section «Durante el alquiler».",
       errMuchas: "Too many requests in a row. Please try again later.",
       reintentar: "Try again",
       q: {
@@ -466,9 +466,12 @@ h2{margin:0 0 8px;font-family:'DM Serif Display',Georgia,serif;font-weight:400;f
     }
     if (error) {
       var x = error === "caducado" ? t("errX") : error === "novalido" ? t("errNoValido") : error === "noref" ? t("errNoRef") : error === "sincodigo" ? t("errSinCod") : error === "muchas" ? t("errMuchas") : t("errRed");
-      m.innerHTML = '<section class="card aviso"><h2>' + (error === "caducado" ? t("errT") : "DreamsHappen") + "</h2><p>" + esc(x) + "</p>" +
+      var sc = error === "sincodigo";   // piso sin entrada ni salida en marcha: alquiler en curso → MY HOME (17/12/2026)
+      if (sc) document.getElementById("piso").innerHTML = esc(t("ref") + " " + refActual);
+      m.innerHTML = '<section class="card aviso"><h2>' + (error === "caducado" ? t("errT") : sc ? t("errSinCodT") : "DreamsHappen") + "</h2><p>" + esc(x) + "</p>" +
         (error === "red" ? '<div class="btns"><a href="#" id="reintentar" style="background:#102F46;color:#fff">' + t("reintentar") + "</a></div>" : "") +
-        "</section>" + otra + ayuda(tipo, "");
+        "</section>" + (sc ? myhome(t("mhCursoT"), t("mhCursoX"), t("mhB"), true) + (agencia ? '<p class="pie"><b>' + esc(t("agDurante")) + "</b></p>" : "") : "") +
+        otra + ayuda(sc ? "estancia" : tipo, "");
       var r = document.getElementById("reintentar"); if (r) r.onclick = function (e) { e.preventDefault(); carga(); };
       enlazaOtra(); return;
     }
@@ -481,6 +484,7 @@ h2{margin:0 0 8px;font-family:'DM Serif Display',Georgia,serif;font-weight:400;f
 
   var qs = new URLSearchParams(location.search);
   var codigo = (qs.get("c") || "").trim();
+  var agencia = qs.get("ag") === "1";   // abierto desde EMAILS POR REFERENCIA (consulta interna)
   // Sin código: enlace genérico; se entra con la REFERENCIA (?ref=HE4A la rellena y carga) (16/12/2026)
   var modoRef = !codigo, refActual = (qs.get("ref") || "").toUpperCase().replace(/\s+/g, ""), refPrevia = refActual, tipoRef = "", eligiendo = false;
   function carga() {

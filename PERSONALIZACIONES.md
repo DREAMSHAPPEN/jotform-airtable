@@ -870,6 +870,10 @@ Juan: un enlace que se pueda mandar por email al inquilino y, al entrar, escriba
 - Los enlaces con código (`?c=`) de los emails siguen igual.
 - Consulta interna: botón «Ver «Mi alquiler» de REF ›» en EMAILS POR REFERENCIA (abre `MI_ALQUILER.html?ref=REF`) y tarjeta «MI ALQUILER (ESTADO DEL PISO)» en la app OUR (sección PROCESOS, después de MYPROPERTY) → `MI_ALQUILER.html`. dh-datos con `/estado?ref=` desplegado el 16/12/2026.
 
+## 17/12/2026 — «Mi alquiler»: pisos con el alquiler en curso (sin entrada ni salida en marcha)
+- Con `?ref=` y sin CÓDIGO ENTRADA ni CÓDIGO SALIDA (dh-datos responde `sincodigo`), ya no sale solo «Todavía no hay seguimiento»: título «No hay ninguna entrada ni salida en marcha», texto que remite a MY HOME si ya vive en el piso (o «vuelve en unos minutos» si acaba de reservar), tarjeta grande MY HOME y ayuda de estancia (FAQ + MY HOME). En inglés igual.
+- `&ag=1` (lo añade el botón «Ver «Mi alquiler» de REF» de EMAILS POR REFERENCIA): en ese caso añade una nota para la agencia: las incidencias y comunicaciones durante el alquiler están en EMAILS POR REFERENCIA, sección «Durante el alquiler» (lee JotForm y SEGUIMIENTO INCIDENCIAS desde el artefacto, no desde dh-datos).
+
 ## 16/12/2026 (tarde) — Easy Living: precio sin IVA, iconos y DATOS RESERVA
 - Textos al inquilino sin IVA: «36 € por residente y mes» en EASY_LIVING.html (tabla: una sola columna «Total por residente», 36 € × meses), DOCUMENTACION_CONTRATO.html, PAGO_RESERVA.html, CONFIRMAR_FECHA_SALIDA.html, i18n.js, formularios JotForm DOCUMENTACIÓN CONTRATO y CONFIRMAR EASY LIVING, email del escenario 18.AT-MK (copia previa en BACKUP MAKE) y flyer. El texto de HONORARIOS («más el IVA correspondiente») no se toca.
 - Decidido por Juan: 36 € por residente y mes, sin mencionar nunca el IVA. Fórmula de EASY LIVING POR RESIDENTE (CARTERA INMUEBLES) cambiada de meses × 36 × 1,21 a meses × 36 (TEST1: 9,5 meses → 342 €). Es el importe que sale en los emails de CHECK IN (08.DL, 09.DL, 08.JF-AT).
