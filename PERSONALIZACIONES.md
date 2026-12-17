@@ -878,7 +878,11 @@ Juan: un enlace que se pueda mandar por email al inquilino y, al entrar, escriba
 - En JotForm se añadió a cada uno un campo de texto oculto «SID INCIDENCIA» (nombre `sidIncidencia`) justo después de REFERENCIA, como el que ya tenía ENVIAR INCIDENCIA (`q416`). IDs: FINALIZAR_INCIDENCIA `q412`, ENVIAR_PRESUPUESTO `q416`, APROBAR_PRESUPUESTO `q407`, RESOLVER_INCIDENCIA `q408`.
 - En GitHub no se reexportó: se insertó el mismo `<li>` que genera JotForm (copiado de la página publicada) tras el campo REFERENCIA. Si se reexportan, el campo ya viene en el export.
 - Se rellena desde el enlace (`&sidIncidencia=ID del envío de COMUNICAR INCIDENCIA`): lo ponen los botones de siguiente paso del PANEL POR REFERENCIA. Así cada paso queda enlazado a su incidencia sin asociarlo por fecha.
-- Pendiente opcional: que los enlaces de Make a RESOLVER INCIDENCIA y APROBAR PRESUPUESTO (los que rellena el propietario) lleven también `&sidIncidencia=`.
+- Make (17/12): los botones de los emails al propietario ya llevan referencia y SID:
+  - 08.- ENVIAR INCIDENCIA (8199866), módulos 75/76/77 → `RESOLVER_INCIDENCIA.html?referencia={{37.request.q411_referencia}}&sidIncidencia={{37.request.q416_sidIncidencia}}` (antes, sin parámetros).
+  - 09.- PRESUPUESTO (8491583), módulos 75/76/77 (con adjunto) y 85/86/88 (sin adjunto) → `APROBAR_PRESUPUESTO.html?referencia={{37.request.q415_referencia}}&sidIncidencia={{37.request.q416_sidIncidencia}}`.
+  - Copia previa del 09 en `herramientas/make/backups/09_ENVIAR_PRESUPUESTO_emails_ANTES_SID_2026-12-17.json`.
+  - Si el SID viene vacío (envío antiguo sin SID), el formulario se abre igual con la referencia.
 
 ## 17/12/2026 — DH EXTRA «REFERENCIA DESDE EL ENLACE» en 32 formularios
 - Problema: al abrir un formulario con `?referencia=XXX` (pestaña Formularios del PANEL POR REFERENCIA, botones de incidencias), JotForm escribe la referencia después de nuestros scripts y en muchos formularios (FINALIZAR, RESOLVER, AGENCIA AL INQUILINO/PROPIETARIO…) no se lanzaba el autorrelleno de Airtable hasta tocar el campo.

@@ -1,0 +1,473 @@
+{
+ "modules": [
+  {
+   "id": 75,
+   "module": "email:ActionSendEmail",
+   "version": 7,
+   "config": {
+    "parameters": {
+     "folder": "Elementos enviados",
+     "account": 13244078,
+     "accountImap": 13242317,
+     "saveAfterSent": true
+    },
+    "mapper": {
+     "cc": [],
+     "to": [
+      "{{37.request.q354_emailP1}}"
+     ],
+     "bcc": [],
+     "from": "",
+     "html": "Hola {{37.request.q355_nameP1}},\n<br>\n<br>\nTe enviamos en el archivo adjunto el presupuesto para tu revisión y aprobación.\n<br>\n<br>\n{{37.request.q385_queQuieres}}\n<br>\n<br>\nConfírmanos por favor tu conformidad o no al mismo a través de este link, indicando la referencia \"{{37.request.q415_referencia}}\":\n<br>\n<br>\n<table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" style=\"margin: 20px 0;\">\n  <tr>\n    <td align=\"center\">\n      <a href=\"https://dreamshappen.github.io/jotform-airtable/APROBAR_PRESUPUESTO.html\"\n         target=\"_blank\"\n         style=\"background-color:#cc6600;\n                color:#ffffff;\n                padding:12px 24px;\n                border-radius:6px;\n                text-decoration:none;\n                font-size:16px;\n                font-family:Arial, sans-serif;\n                display:inline-block;\">\n        APROBAR PRESUPUESTO\n      </a>\n    </td>\n  </tr>\n</table>\n<br>\n<br>\nUn saludo\n<br>\n<br>\n{{37.request.q360_nombreAgente}}\n<br>\n<br>\n<br>\n<br><table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"450\" style=\"border-collapse: separate!important; table-layout: fixed; text-size-adjust: none !important; -ms-text-size-adjust: none !important; -webkit-text-size-adjust: none !important;\"> <tbody> <tr> <td align=\"center\" valign=\"top\" width=\"160\"> <span style=\"margin: 0px; padding: 0px; display: block; font-family: &quot;Book Antiqua&quot;, Palatino, &quot;Palatino Linotype&quot;, &quot;Palatino LT STD&quot;, Georgia, serif;\"> <a style=\"text-decoration:none\" href=\"https://htmlsig.com/t/fc79d704c81e1049\"> <img src=\"https://plaid-yellow-lava.s3.amazonaws.com/logos/files/001/388/035/landscape/logo.png\" alt=\"DREAMSHAPPEN / Gestión Inmobiliaria\" border=\"0\" width=\"160\" height=\"66\"> </a> <p style=\"margin:0; padding:0; line-height:10px; display:block;width:100%; font-size:1;\"> <img src=\"https://s3.amazonaws.com/htmlsig-assets/spacer.gif\" width=\"160\" height=\"10\" style=\"display: block; width: 100%; height: 7px;\">\n</p> </span> <span style=\"margin: 0px; padding: 0px; line-height: 100%; font-size: 1px; display: block; font-family: &quot;Book Antiqua&quot;, Palatino, &quot;Palatino Linotype&quot;, &quot;Palatino LT STD&quot;, Georgia, serif;\"> <a style=\"text-decoration: none; display: inline;\" href=\"https://htmlsig.com/t/2c43152bf48682e8\"><img width=\"24\" style=\"margin-bottom:2px; border:none; display:inline;\" height=\"24\" data-filename=\"facebook.png\" src=\"https://s3.amazonaws.com/htmlsig-assets/rounded/facebook.png\" alt=\"Facebook\"></a> <span style=\"white-space: nowrap; font-family: &quot;Book Antiqua&quot;, Palatino, &quot;Palatino Linotype&quot;, &quot;Palatino LT STD&quot;, Georgia, serif; display: inline;\"> <img src=\"https://s3.amazonaws.com/htmlsig-assets/spacer.gif\" width=\"2\"> </span> <a style=\"text-decoration: none; display: inline;\" href=\"https://htmlsig.com/t/b87bdd09fdc1d0d7\"><img width=\"24\" style=\"margin-bottom:2px; border:none; display:inline;\" height=\"24\" data-filename=\"linkedin.png\" src=\"https://s3.amazonaws.com/htmlsig-assets/rounded/linkedin.png\" alt=\"LinkedIn\"></a> <span style=\"white-space: nowrap; font-family: &quot;Book Antiqua&quot;, Palatino, &quot;Palatino Linotype&quot;, &quot;Palatino LT STD&quot;, Georgia, serif; display: inline;\"> <img src=\"https://s3.amazonaws.com/htmlsig-assets/spacer.gif\" width=\"2\"> </span> <a style=\"text-decoration: none; display: inline;\" href=\"https://htmlsig.com/t/b83a1933af50b8a9\"><img width=\"24\" style=\"margin-bottom:2px; border:none; display:inline;\" height=\"24\" data-filename=\"instagram.png\" src=\"https://s3.amazonaws.com/htmlsig-assets/rounded/instagram.png\" alt=\"Instagram\"></a> <span style=\"white-space: nowrap; font-family: &quot;Book Antiqua&quot;, Palatino, &quot;Palatino Linotype&quot;, &quot;Palatino LT STD&quot;, Georgia, serif; display: inline;\"> <img src=\"https://s3.amazonaws.com/htmlsig-assets/spacer.gif\" width=\"2\"> </span> <a style=\"text-decoration: none; display: inline;\" href=\"https://htmlsig.com/t/7f92439808f80456\"><img width=\"24\" style=\"margin-bottom:2px; border:none; display:inline;\" height=\"24\" data-filename=\"youtube.png\" src=\"https://s3.amazonaws.com/htmlsig-assets/rounded/youtube.png\" alt=\"Youtube\"></a> <span style=\"white-space: nowrap; font-family: &quot;Book Antiqua&quot;, Palatino, &quot;Palatino Linotype&quot;, &quot;Palatino LT STD&quot;, Georgia, serif; display: inline;\"> <img src=\"https://s3.amazonaws.com/htmlsig-assets/spacer.gif\" width=\"2\"> </span> <a style=\"display: inline; text-decoration: none;\" href=\"https://htmlsig.com/t/a9605702fc7ea73a\"><img width=\"24\" style=\"margin-bottom:2px; border:none; display:inline;\" height=\"24\" data-filename=\"whatsapp.png\" src=\"https://s3.amazonaws.com/htmlsig-assets/rounded/whatsapp.png\" alt=\"Whatsapp\"></a> <span style=\"white-space: nowrap; font-family: &quot;Book Antiqua&quot;, Palatino, &quot;Palatino Linotype&quot;, &quot;Palatino LT STD&quot;, Georgia, serif; display: inline;\"> <img src=\"https://s3.amazonaws.com/htmlsig-assets/spacer.gif\" width=\"2\"> </span> <a style=\"display: inline; text-decoration: none;\" href=\"https://htmlsig.com/t/81dfbc3095b650c3\"><img width=\"24\" style=\"margin-bottom:2px; border:none; display:inline;\" height=\"24\" data-filename=\"tiktok.png\" src=\"https://s3.amazonaws.com/htmlsig-assets/rounded/tiktok.png\" alt=\"Tiktok\"></a> <span style=\"white-space: nowrap; font-family: &quot;Book Antiqua&quot;, Palatino, &quot;Palatino Linotype&quot;, &quot;Palatino LT STD&quot;, Georgia, serif; display: inline;\"> <img src=\"https://s3.amazonaws.com/htmlsig-assets/spacer.gif\" width=\"2\"> </span> </span>\n<p style=\"margin:0; padding:0; line-height:10px; display:block;width:100%; font-size:1;\"> <img src=\"https://s3.amazonaws.com/htmlsig-assets/spacer.gif\" width=\"160\" height=\"10\" style=\"display: block; width: 100%; height: 7px;\">\n</p> </td> <td align=\"left\" valign=\"top\" nowrap=\"nowrap\" width=\"10\"> <span style=\"margin: 0px; padding: 0px; line-height: 100%; font-family: &quot;Book Antiqua&quot;, Palatino, &quot;Palatino Linotype&quot;, &quot;Palatino LT STD&quot;, Georgia, serif;\"><img src=\"https://s3.amazonaws.com/htmlsig-assets/spacer.gif\" width=\"10\"></span> </td> <td align=\"left\" valign=\"top\" nowrap=\"nowrap\" width=\"16\" style=\"border-left-width: 6px; border-left-style: solid; border-left-color: rgb(219, 78, 20);\"> <span style=\"margin: 0px; padding: 0px; line-height: 100%; font-family: &quot;Book Antiqua&quot;, Palatino, &quot;Palatino Linotype&quot;, &quot;Palatino LT STD&quot;, Georgia, serif;\"><img src=\"https://s3.amazonaws.com/htmlsig-assets/spacer.gif\" width=\"10\"></span> </td> <td align=\"left\" valign=\"top\" nowrap=\"nowrap\" width=\"274\"> <div style=\"\"> <span style=\"margin: 0px; padding: 0px; font-family: &quot;Book Antiqua&quot;, Palatino, &quot;Palatino Linotype&quot;, &quot;Palatino LT STD&quot;, Georgia, serif; font-size: 14px; line-height: 16.8px; color: rgb(33, 33, 33); display: block;\"> <span style=\"font-weight: bold; color: rgb(5, 4, 5); font-family: &quot;Book Antiqua&quot;, Palatino, &quot;Palatino Linotype&quot;, &quot;Palatino LT STD&quot;, Georgia, serif; display: inline;\">INCIDENCIAS</span> <span style=\"color: rgb(7, 3, 1); font-family: &quot;Book Antiqua&quot;, Palatino, &quot;Palatino Linotype&quot;, &quot;Palatino LT STD&quot;, Georgia, serif;\"></span> <span style=\"display: inline; font-family: &quot;Book Antiqua&quot;, Palatino, &quot;Palatino Linotype&quot;, &quot;Palatino LT STD&quot;, Georgia, serif;\"><br></span> <a href=\"mailto:incidencias@dreamshappen.es\" style=\"color: rgb(219, 78, 20); text-decoration: none; display: inline;\">incidencias@dreamshappen.es</a><span style=\"color: rgb(7, 3, 1); font-family: &quot;Book Antiqua&quot;, Palatino, &quot;Palatino Linotype&quot;, &quot;Palatino LT STD&quot;, Georgia, serif;\"></span> </span> <p style=\"margin:0; padding:0; line-height:10px; display:block;width:100%; font-size:1;\"> <img src=\"https://s3.amazonaws.com/htmlsig-assets/spacer.gif\" width=\"274\" height=\"10\" style=\"display: block; width: 100%; height: 7px;\">\n</p> <span style=\"margin: 0px; padding: 0px; font-family: &quot;Book Antiqua&quot;, Palatino, &quot;Palatino Linotype&quot;, &quot;Palatino LT STD&quot;, Georgia, serif; font-size: 14px; line-height: 16.8px; display: block;\"> <span style=\"font-weight: bold; color: rgb(5, 4, 5); font-family: &quot;Book Antiqua&quot;, Palatino, &quot;Palatino Linotype&quot;, &quot;Palatino LT STD&quot;, Georgia, serif; display: inline;\">DREAMSHAPPEN / Gestión Inmobiliaria</span> <span style=\"display: inline; font-family: &quot;Book Antiqua&quot;, Palatino, &quot;Palatino Linotype&quot;, &quot;Palatino LT STD&quot;, Georgia, serif;\"><br></span> <span style=\"color: rgb(7, 3, 1); font-family: &quot;Book Antiqua&quot;, Palatino, &quot;Palatino Linotype&quot;, &quot;Palatino LT STD&quot;, Georgia, serif; display: inline;\">-------------------------------</span> <span style=\"color: rgb(7, 3, 1); font-family: &quot;Book Antiqua&quot;, Palatino, &quot;Palatino Linotype&quot;, &quot;Palatino LT STD&quot;, Georgia, serif;\"></span> <span style=\"display: inline; font-family: &quot;Book Antiqua&quot;, Palatino, &quot;Palatino Linotype&quot;, &quot;Palatino LT STD&quot;, Georgia, serif;\"><br></span> <span style=\"color: rgb(7, 3, 1); font-family: &quot;Book Antiqua&quot;, Palatino, &quot;Palatino Linotype&quot;, &quot;Palatino LT STD&quot;, Georgia, serif; display: inline;\">+34 604 20 50 83</span> <span style=\"font-family: &quot;Book Antiqua&quot;, Palatino, &quot;Palatino Linotype&quot;, &quot;Palatino LT STD&quot;, Georgia, serif; display: inline;\"><br></span> <span style=\"color: rgb(7, 3, 1); font-family: &quot;Book Antiqua&quot;, Palatino, &quot;Palatino Linotype&quot;, &quot;Palatino LT STD&quot;, Georgia, serif;\"></span> <span style=\"display: block; font-family: &quot;Book Antiqua&quot;, Palatino, &quot;Palatino Linotype&quot;, &quot;Palatino LT STD&quot;, Georgia, serif;\"></span> <a href=\"http://www.dreamshappen.es\" style=\"color: rgb(219, 78, 20); text-decoration: none; display: inline;\">www.dreamshappen.es</a> <p style=\"margin:0; padding:0; line-height:10px; display:block;width:100%; font-size:1;\"> <img src=\"https://s3.amazonaws.com/htmlsig-assets/spacer.gif\" width=\"274\" height=\"10\" style=\"display: block; width: 100%; height: 7px;\">\n</p> </span> </div> </td> </tr> <tr> <td colspan=\"4\" style=\"font-size:0;\"><img src=\"https://s3.amazonaws.com/htmlsig-assets/spacer.gif\" height=\"10\"></td></tr> <tr> <td colspan=\"4\"> <p style=\"margin:0; padding:0; line-height:10px; display:block;width:100%; font-size:1;\"> <img src=\"https://s3.amazonaws.com/htmlsig-assets/spacer.gif\" width=\"460\" height=\"10\" style=\"display: block; width: 100%; height: 7px;\">\n</p> <span style=\"margin: 0px; padding: 0px; font-family: &quot;Book Antiqua&quot;, Palatino, &quot;Palatino Linotype&quot;, &quot;Palatino LT STD&quot;, Georgia, serif; color: rgb(7, 3, 1); font-size: 9px; line-height: 12px; display: block;\"></span> </td> </tr> </tbody> </table> ",
+     "sender": "",
+     "headers": [],
+     "replyTo": "",
+     "subject": "{{37.request.q415_referencia}} - PRESUPUESTO A APROBAR",
+     "priority": "normal",
+     "inReplyTo": "",
+     "references": [],
+     "attachments": [
+      {
+       "cid": "",
+       "data": "{{73.data}}",
+       "fileName": "{{73.fileName}}"
+      }
+     ],
+     "contentType": "html"
+    },
+    "restore": {
+     "expect": {
+      "cc": {
+       "mode": "chose",
+       "collapsed": true
+      },
+      "to": {
+       "mode": "chose",
+       "items": [
+        null
+       ]
+      },
+      "bcc": {
+       "mode": "chose",
+       "collapsed": true
+      },
+      "from": {
+       "collapsed": true
+      },
+      "sender": {
+       "collapsed": true
+      },
+      "headers": {
+       "collapsed": true
+      },
+      "replyTo": {
+       "collapsed": true
+      },
+      "priority": {
+       "label": "Normal",
+       "collapsed": true
+      },
+      "inReplyTo": {
+       "collapsed": true
+      },
+      "references": {
+       "mode": "chose",
+       "collapsed": true
+      },
+      "attachments": {
+       "mode": "chose",
+       "items": [
+        null
+       ],
+       "collapsed": true
+      },
+      "contentType": {
+       "label": "HTML",
+       "collapsed": true
+      }
+     },
+     "parameters": {
+      "folder": {
+       "label": "Elementos enviados",
+       "collapsed": true
+      },
+      "account": {
+       "data": {
+        "scoped": "true",
+        "connection": "smtp"
+       },
+       "label": "My Others (SMTP) connection_INCIDENCIAS3 (SMTP incidencias@dreamshappen.es)",
+       "collapsed": true
+      },
+      "accountImap": {
+       "data": {
+        "scoped": "true",
+        "connection": "imap"
+       },
+       "label": "My Others (IMAP) connection_INCIDENCIAS (IMAP incidencias@dreamshappen.es)",
+       "collapsed": true
+      },
+      "saveAfterSent": {
+       "label": "Yes",
+       "collapsed": true
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": 76,
+   "module": "email:ActionSendEmail",
+   "version": 7,
+   "config": {
+    "parameters": {
+     "folder": "Elementos enviados",
+     "account": 13244078,
+     "accountImap": 13242317,
+     "saveAfterSent": true
+    },
+    "mapper": {
+     "cc": [],
+     "to": [
+      "{{37.request.q356_emailP2}}"
+     ],
+     "bcc": [],
+     "from": "",
+     "html": "Hola {{37.request.q357_nameP2}},\n<br>\n<br>\nTe enviamos en el archivo adjunto el presupuesto para tu revisión y aprobación.\n<br>\n<br>\n{{37.request.q385_queQuieres}}\n<br>\n<br>\nConfírmanos por favor tu conformidad o no al mismo a través de este link, indicando la referencia \"{{37.request.q415_referencia}}\":\n<br>\n<br>\n<table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" style=\"margin: 20px 0;\">\n  <tr>\n    <td align=\"center\">\n      <a href=\"https://dreamshappen.github.io/jotform-airtable/APROBAR_PRESUPUESTO.html\"\n         target=\"_blank\"\n         style=\"background-color:#cc6600;\n                color:#ffffff;\n                padding:12px 24px;\n                border-radius:6px;\n                text-decoration:none;\n                font-size:16px;\n                font-family:Arial, sans-serif;\n                display:inline-block;\">\n        APROBAR PRESUPUESTO\n      </a>\n    </td>\n  </tr>\n</table>\n<br>\n<br>\nUn saludo\n<br>\n<br>\n{{37.request.q360_nombreAgente}}\n<br>\n<br>\n<br>\n<br><table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"450\" style=\"border-collapse: separate!important; table-layout: fixed; text-size-adjust: none !important; -ms-text-size-adjust: none !important; -webkit-text-size-adjust: none !important;\"> <tbody> <tr> <td align=\"center\" valign=\"top\" width=\"160\"> <span style=\"margin: 0px; padding: 0px; display: block; font-family: &quot;Book Antiqua&quot;, Palatino, &quot;Palatino Linotype&quot;, &quot;Palatino LT STD&quot;, Georgia, serif;\"> <a style=\"text-decoration:none\" href=\"https://htmlsig.com/t/fc79d704c81e1049\"> <img src=\"https://plaid-yellow-lava.s3.amazonaws.com/logos/files/001/388/035/landscape/logo.png\" alt=\"DREAMSHAPPEN / Gestión Inmobiliaria\" border=\"0\" width=\"160\" height=\"66\"> </a> <p style=\"margin:0; padding:0; line-height:10px; display:block;width:100%; font-size:1;\"> <img src=\"https://s3.amazonaws.com/htmlsig-assets/spacer.gif\" width=\"160\" height=\"10\" style=\"display: block; width: 100%; height: 7px;\">\n</p> </span> <span style=\"margin: 0px; padding: 0px; line-height: 100%; font-size: 1px; display: block; font-family: &quot;Book Antiqua&quot;, Palatino, &quot;Palatino Linotype&quot;, &quot;Palatino LT STD&quot;, Georgia, serif;\"> <a style=\"text-decoration: none; display: inline;\" href=\"https://htmlsig.com/t/2c43152bf48682e8\"><img width=\"24\" style=\"margin-bottom:2px; border:none; display:inline;\" height=\"24\" data-filename=\"facebook.png\" src=\"https://s3.amazonaws.com/htmlsig-assets/rounded/facebook.png\" alt=\"Facebook\"></a> <span style=\"white-space: nowrap; font-family: &quot;Book Antiqua&quot;, Palatino, &quot;Palatino Linotype&quot;, &quot;Palatino LT STD&quot;, Georgia, serif; display: inline;\"> <img src=\"https://s3.amazonaws.com/htmlsig-assets/spacer.gif\" width=\"2\"> </span> <a style=\"text-decoration: none; display: inline;\" href=\"https://htmlsig.com/t/b87bdd09fdc1d0d7\"><img width=\"24\" style=\"margin-bottom:2px; border:none; display:inline;\" height=\"24\" data-filename=\"linkedin.png\" src=\"https://s3.amazonaws.com/htmlsig-assets/rounded/linkedin.png\" alt=\"LinkedIn\"></a> <span style=\"white-space: nowrap; font-family: &quot;Book Antiqua&quot;, Palatino, &quot;Palatino Linotype&quot;, &quot;Palatino LT STD&quot;, Georgia, serif; display: inline;\"> <img src=\"https://s3.amazonaws.com/htmlsig-assets/spacer.gif\" width=\"2\"> </span> <a style=\"text-decoration: none; display: inline;\" href=\"https://htmlsig.com/t/b83a1933af50b8a9\"><img width=\"24\" style=\"margin-bottom:2px; border:none; display:inline;\" height=\"24\" data-filename=\"instagram.png\" src=\"https://s3.amazonaws.com/htmlsig-assets/rounded/instagram.png\" alt=\"Instagram\"></a> <span style=\"white-space: nowrap; font-family: &quot;Book Antiqua&quot;, Palatino, &quot;Palatino Linotype&quot;, &quot;Palatino LT STD&quot;, Georgia, serif; display: inline;\"> <img src=\"https://s3.amazonaws.com/htmlsig-assets/spacer.gif\" width=\"2\"> </span> <a style=\"text-decoration: none; display: inline;\" href=\"https://htmlsig.com/t/7f92439808f80456\"><img width=\"24\" style=\"margin-bottom:2px; border:none; display:inline;\" height=\"24\" data-filename=\"youtube.png\" src=\"https://s3.amazonaws.com/htmlsig-assets/rounded/youtube.png\" alt=\"Youtube\"></a> <span style=\"white-space: nowrap; font-family: &quot;Book Antiqua&quot;, Palatino, &quot;Palatino Linotype&quot;, &quot;Palatino LT STD&quot;, Georgia, serif; display: inline;\"> <img src=\"https://s3.amazonaws.com/htmlsig-assets/spacer.gif\" width=\"2\"> </span> <a style=\"display: inline; text-decoration: none;\" href=\"https://htmlsig.com/t/a9605702fc7ea73a\"><img width=\"24\" style=\"margin-bottom:2px; border:none; display:inline;\" height=\"24\" data-filename=\"whatsapp.png\" src=\"https://s3.amazonaws.com/htmlsig-assets/rounded/whatsapp.png\" alt=\"Whatsapp\"></a> <span style=\"white-space: nowrap; font-family: &quot;Book Antiqua&quot;, Palatino, &quot;Palatino Linotype&quot;, &quot;Palatino LT STD&quot;, Georgia, serif; display: inline;\"> <img src=\"https://s3.amazonaws.com/htmlsig-assets/spacer.gif\" width=\"2\"> </span> <a style=\"display: inline; text-decoration: none;\" href=\"https://htmlsig.com/t/81dfbc3095b650c3\"><img width=\"24\" style=\"margin-bottom:2px; border:none; display:inline;\" height=\"24\" data-filename=\"tiktok.png\" src=\"https://s3.amazonaws.com/htmlsig-assets/rounded/tiktok.png\" alt=\"Tiktok\"></a> <span style=\"white-space: nowrap; font-family: &quot;Book Antiqua&quot;, Palatino, &quot;Palatino Linotype&quot;, &quot;Palatino LT STD&quot;, Georgia, serif; display: inline;\"> <img src=\"https://s3.amazonaws.com/htmlsig-assets/spacer.gif\" width=\"2\"> </span> </span>\n<p style=\"margin:0; padding:0; line-height:10px; display:block;width:100%; font-size:1;\"> <img src=\"https://s3.amazonaws.com/htmlsig-assets/spacer.gif\" width=\"160\" height=\"10\" style=\"display: block; width: 100%; height: 7px;\">\n</p> </td> <td align=\"left\" valign=\"top\" nowrap=\"nowrap\" width=\"10\"> <span style=\"margin: 0px; padding: 0px; line-height: 100%; font-family: &quot;Book Antiqua&quot;, Palatino, &quot;Palatino Linotype&quot;, &quot;Palatino LT STD&quot;, Georgia, serif;\"><img src=\"https://s3.amazonaws.com/htmlsig-assets/spacer.gif\" width=\"10\"></span> </td> <td align=\"left\" valign=\"top\" nowrap=\"nowrap\" width=\"16\" style=\"border-left-width: 6px; border-left-style: solid; border-left-color: rgb(219, 78, 20);\"> <span style=\"margin: 0px; padding: 0px; line-height: 100%; font-family: &quot;Book Antiqua&quot;, Palatino, &quot;Palatino Linotype&quot;, &quot;Palatino LT STD&quot;, Georgia, serif;\"><img src=\"https://s3.amazonaws.com/htmlsig-assets/spacer.gif\" width=\"10\"></span> </td> <td align=\"left\" valign=\"top\" nowrap=\"nowrap\" width=\"274\"> <div style=\"\"> <span style=\"margin: 0px; padding: 0px; font-family: &quot;Book Antiqua&quot;, Palatino, &quot;Palatino Linotype&quot;, &quot;Palatino LT STD&quot;, Georgia, serif; font-size: 14px; line-height: 16.8px; color: rgb(33, 33, 33); display: block;\"> <span style=\"font-weight: bold; color: rgb(5, 4, 5); font-family: &quot;Book Antiqua&quot;, Palatino, &quot;Palatino Linotype&quot;, &quot;Palatino LT STD&quot;, Georgia, serif; display: inline;\">INCIDENCIAS</span> <span style=\"color: rgb(7, 3, 1); font-family: &quot;Book Antiqua&quot;, Palatino, &quot;Palatino Linotype&quot;, &quot;Palatino LT STD&quot;, Georgia, serif;\"></span> <span style=\"display: inline; font-family: &quot;Book Antiqua&quot;, Palatino, &quot;Palatino Linotype&quot;, &quot;Palatino LT STD&quot;, Georgia, serif;\"><br></span> <a href=\"mailto:incidencias@dreamshappen.es\" style=\"color: rgb(219, 78, 20); text-decoration: none; display: inline;\">incidencias@dreamshappen.es</a><span style=\"color: rgb(7, 3, 1); font-family: &quot;Book Antiqua&quot;, Palatino, &quot;Palatino Linotype&quot;, &quot;Palatino LT STD&quot;, Georgia, serif;\"></span> </span> <p style=\"margin:0; padding:0; line-height:10px; display:block;width:100%; font-size:1;\"> <img src=\"https://s3.amazonaws.com/htmlsig-assets/spacer.gif\" width=\"274\" height=\"10\" style=\"display: block; width: 100%; height: 7px;\">\n</p> <span style=\"margin: 0px; padding: 0px; font-family: &quot;Book Antiqua&quot;, Palatino, &quot;Palatino Linotype&quot;, &quot;Palatino LT STD&quot;, Georgia, serif; font-size: 14px; line-height: 16.8px; display: block;\"> <span style=\"font-weight: bold; color: rgb(5, 4, 5); font-family: &quot;Book Antiqua&quot;, Palatino, &quot;Palatino Linotype&quot;, &quot;Palatino LT STD&quot;, Georgia, serif; display: inline;\">DREAMSHAPPEN / Gestión Inmobiliaria</span> <span style=\"display: inline; font-family: &quot;Book Antiqua&quot;, Palatino, &quot;Palatino Linotype&quot;, &quot;Palatino LT STD&quot;, Georgia, serif;\"><br></span> <span style=\"color: rgb(7, 3, 1); font-family: &quot;Book Antiqua&quot;, Palatino, &quot;Palatino Linotype&quot;, &quot;Palatino LT STD&quot;, Georgia, serif; display: inline;\">-------------------------------</span> <span style=\"color: rgb(7, 3, 1); font-family: &quot;Book Antiqua&quot;, Palatino, &quot;Palatino Linotype&quot;, &quot;Palatino LT STD&quot;, Georgia, serif;\"></span> <span style=\"display: inline; font-family: &quot;Book Antiqua&quot;, Palatino, &quot;Palatino Linotype&quot;, &quot;Palatino LT STD&quot;, Georgia, serif;\"><br></span> <span style=\"color: rgb(7, 3, 1); font-family: &quot;Book Antiqua&quot;, Palatino, &quot;Palatino Linotype&quot;, &quot;Palatino LT STD&quot;, Georgia, serif; display: inline;\">+34 604 20 50 83</span> <span style=\"font-family: &quot;Book Antiqua&quot;, Palatino, &quot;Palatino Linotype&quot;, &quot;Palatino LT STD&quot;, Georgia, serif; display: inline;\"><br></span> <span style=\"color: rgb(7, 3, 1); font-family: &quot;Book Antiqua&quot;, Palatino, &quot;Palatino Linotype&quot;, &quot;Palatino LT STD&quot;, Georgia, serif;\"></span> <span style=\"display: block; font-family: &quot;Book Antiqua&quot;, Palatino, &quot;Palatino Linotype&quot;, &quot;Palatino LT STD&quot;, Georgia, serif;\"></span> <a href=\"http://www.dreamshappen.es\" style=\"color: rgb(219, 78, 20); text-decoration: none; display: inline;\">www.dreamshappen.es</a> <p style=\"margin:0; padding:0; line-height:10px; display:block;width:100%; font-size:1;\"> <img src=\"https://s3.amazonaws.com/htmlsig-assets/spacer.gif\" width=\"274\" height=\"10\" style=\"display: block; width: 100%; height: 7px;\">\n</p> </span> </div> </td> </tr> <tr> <td colspan=\"4\" style=\"font-size:0;\"><img src=\"https://s3.amazonaws.com/htmlsig-assets/spacer.gif\" height=\"10\"></td></tr> <tr> <td colspan=\"4\"> <p style=\"margin:0; padding:0; line-height:10px; display:block;width:100%; font-size:1;\"> <img src=\"https://s3.amazonaws.com/htmlsig-assets/spacer.gif\" width=\"460\" height=\"10\" style=\"display: block; width: 100%; height: 7px;\">\n</p> <span style=\"margin: 0px; padding: 0px; font-family: &quot;Book Antiqua&quot;, Palatino, &quot;Palatino Linotype&quot;, &quot;Palatino LT STD&quot;, Georgia, serif; color: rgb(7, 3, 1); font-size: 9px; line-height: 12px; display: block;\"></span> </td> </tr> </tbody> </table> ",
+     "sender": "",
+     "headers": [],
+     "replyTo": "",
+     "subject": "{{37.request.q415_referencia}} - PRESUPUESTO A APROBAR",
+     "priority": "normal",
+     "inReplyTo": "",
+     "references": [],
+     "attachments": [
+      {
+       "cid": "",
+       "data": "{{73.data}}",
+       "fileName": "{{73.fileName}}"
+      }
+     ],
+     "contentType": "html"
+    },
+    "restore": {
+     "expect": {
+      "cc": {
+       "mode": "chose"
+      },
+      "to": {
+       "mode": "chose",
+       "items": [
+        null
+       ]
+      },
+      "bcc": {
+       "mode": "chose"
+      },
+      "priority": {
+       "label": "Normal"
+      },
+      "references": {
+       "mode": "chose"
+      },
+      "attachments": {
+       "mode": "chose",
+       "items": [
+        null
+       ]
+      },
+      "contentType": {
+       "label": "HTML"
+      }
+     },
+     "parameters": {
+      "folder": {
+       "label": "Elementos enviados"
+      },
+      "account": {
+       "data": {
+        "scoped": "true",
+        "connection": "smtp"
+       },
+       "label": "My Others (SMTP) connection_INCIDENCIAS3 (SMTP incidencias@dreamshappen.es)"
+      },
+      "accountImap": {
+       "data": {
+        "scoped": "true",
+        "connection": "imap"
+       },
+       "label": "My Others (IMAP) connection_INCIDENCIAS (IMAP incidencias@dreamshappen.es)"
+      },
+      "saveAfterSent": {
+       "label": "Yes"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": 77,
+   "module": "email:ActionSendEmail",
+   "version": 7,
+   "config": {
+    "parameters": {
+     "folder": "Elementos enviados",
+     "account": 13244078,
+     "accountImap": 13242317,
+     "saveAfterSent": true
+    },
+    "mapper": {
+     "cc": [],
+     "to": [
+      "{{37.request.q358_emailP3}}"
+     ],
+     "bcc": [],
+     "from": "",
+     "html": "Hola {{37.request.q359_nameP3}},\n<br>\n<br>\nTe enviamos en el archivo adjunto el presupuesto para tu revisión y aprobación.\n<br>\n<br>\n{{37.request.q385_queQuieres}}\n<br>\n<br>\nConfírmanos por favor tu conformidad o no al mismo a través de este link, indicando la referencia \"{{37.request.q415_referencia}}\":\n<br>\n<br>\n<table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" style=\"margin: 20px 0;\">\n  <tr>\n    <td align=\"center\">\n      <a href=\"https://dreamshappen.github.io/jotform-airtable/APROBAR_PRESUPUESTO.html\"\n         target=\"_blank\"\n         style=\"background-color:#cc6600;\n                color:#ffffff;\n                padding:12px 24px;\n                border-radius:6px;\n                text-decoration:none;\n                font-size:16px;\n                font-family:Arial, sans-serif;\n                display:inline-block;\">\n        APROBAR PRESUPUESTO\n      </a>\n    </td>\n  </tr>\n</table>\n<br>\n<br>\nUn saludo\n<br>\n<br>\n{{37.request.q360_nombreAgente}}\n<br>\n<br>\n<br>\n<br><table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"450\" style=\"border-collapse: separate!important; table-layout: fixed; text-size-adjust: none !important; -ms-text-size-adjust: none !important; -webkit-text-size-adjust: none !important;\"> <tbody> <tr> <td align=\"center\" valign=\"top\" width=\"160\"> <span style=\"margin: 0px; padding: 0px; display: block; font-family: &quot;Book Antiqua&quot;, Palatino, &quot;Palatino Linotype&quot;, &quot;Palatino LT STD&quot;, Georgia, serif;\"> <a style=\"text-decoration:none\" href=\"https://htmlsig.com/t/fc79d704c81e1049\"> <img src=\"https://plaid-yellow-lava.s3.amazonaws.com/logos/files/001/388/035/landscape/logo.png\" alt=\"DREAMSHAPPEN / Gestión Inmobiliaria\" border=\"0\" width=\"160\" height=\"66\"> </a> <p style=\"margin:0; padding:0; line-height:10px; display:block;width:100%; font-size:1;\"> <img src=\"https://s3.amazonaws.com/htmlsig-assets/spacer.gif\" width=\"160\" height=\"10\" style=\"display: block; width: 100%; height: 7px;\">\n</p> </span> <span style=\"margin: 0px; padding: 0px; line-height: 100%; font-size: 1px; display: block; font-family: &quot;Book Antiqua&quot;, Palatino, &quot;Palatino Linotype&quot;, &quot;Palatino LT STD&quot;, Georgia, serif;\"> <a style=\"text-decoration: none; display: inline;\" href=\"https://htmlsig.com/t/2c43152bf48682e8\"><img width=\"24\" style=\"margin-bottom:2px; border:none; display:inline;\" height=\"24\" data-filename=\"facebook.png\" src=\"https://s3.amazonaws.com/htmlsig-assets/rounded/facebook.png\" alt=\"Facebook\"></a> <span style=\"white-space: nowrap; font-family: &quot;Book Antiqua&quot;, Palatino, &quot;Palatino Linotype&quot;, &quot;Palatino LT STD&quot;, Georgia, serif; display: inline;\"> <img src=\"https://s3.amazonaws.com/htmlsig-assets/spacer.gif\" width=\"2\"> </span> <a style=\"text-decoration: none; display: inline;\" href=\"https://htmlsig.com/t/b87bdd09fdc1d0d7\"><img width=\"24\" style=\"margin-bottom:2px; border:none; display:inline;\" height=\"24\" data-filename=\"linkedin.png\" src=\"https://s3.amazonaws.com/htmlsig-assets/rounded/linkedin.png\" alt=\"LinkedIn\"></a> <span style=\"white-space: nowrap; font-family: &quot;Book Antiqua&quot;, Palatino, &quot;Palatino Linotype&quot;, &quot;Palatino LT STD&quot;, Georgia, serif; display: inline;\"> <img src=\"https://s3.amazonaws.com/htmlsig-assets/spacer.gif\" width=\"2\"> </span> <a style=\"text-decoration: none; display: inline;\" href=\"https://htmlsig.com/t/b83a1933af50b8a9\"><img width=\"24\" style=\"margin-bottom:2px; border:none; display:inline;\" height=\"24\" data-filename=\"instagram.png\" src=\"https://s3.amazonaws.com/htmlsig-assets/rounded/instagram.png\" alt=\"Instagram\"></a> <span style=\"white-space: nowrap; font-family: &quot;Book Antiqua&quot;, Palatino, &quot;Palatino Linotype&quot;, &quot;Palatino LT STD&quot;, Georgia, serif; display: inline;\"> <img src=\"https://s3.amazonaws.com/htmlsig-assets/spacer.gif\" width=\"2\"> </span> <a style=\"text-decoration: none; display: inline;\" href=\"https://htmlsig.com/t/7f92439808f80456\"><img width=\"24\" style=\"margin-bottom:2px; border:none; display:inline;\" height=\"24\" data-filename=\"youtube.png\" src=\"https://s3.amazonaws.com/htmlsig-assets/rounded/youtube.png\" alt=\"Youtube\"></a> <span style=\"white-space: nowrap; font-family: &quot;Book Antiqua&quot;, Palatino, &quot;Palatino Linotype&quot;, &quot;Palatino LT STD&quot;, Georgia, serif; display: inline;\"> <img src=\"https://s3.amazonaws.com/htmlsig-assets/spacer.gif\" width=\"2\"> </span> <a style=\"display: inline; text-decoration: none;\" href=\"https://htmlsig.com/t/a9605702fc7ea73a\"><img width=\"24\" style=\"margin-bottom:2px; border:none; display:inline;\" height=\"24\" data-filename=\"whatsapp.png\" src=\"https://s3.amazonaws.com/htmlsig-assets/rounded/whatsapp.png\" alt=\"Whatsapp\"></a> <span style=\"white-space: nowrap; font-family: &quot;Book Antiqua&quot;, Palatino, &quot;Palatino Linotype&quot;, &quot;Palatino LT STD&quot;, Georgia, serif; display: inline;\"> <img src=\"https://s3.amazonaws.com/htmlsig-assets/spacer.gif\" width=\"2\"> </span> <a style=\"display: inline; text-decoration: none;\" href=\"https://htmlsig.com/t/81dfbc3095b650c3\"><img width=\"24\" style=\"margin-bottom:2px; border:none; display:inline;\" height=\"24\" data-filename=\"tiktok.png\" src=\"https://s3.amazonaws.com/htmlsig-assets/rounded/tiktok.png\" alt=\"Tiktok\"></a> <span style=\"white-space: nowrap; font-family: &quot;Book Antiqua&quot;, Palatino, &quot;Palatino Linotype&quot;, &quot;Palatino LT STD&quot;, Georgia, serif; display: inline;\"> <img src=\"https://s3.amazonaws.com/htmlsig-assets/spacer.gif\" width=\"2\"> </span> </span>\n<p style=\"margin:0; padding:0; line-height:10px; display:block;width:100%; font-size:1;\"> <img src=\"https://s3.amazonaws.com/htmlsig-assets/spacer.gif\" width=\"160\" height=\"10\" style=\"display: block; width: 100%; height: 7px;\">\n</p> </td> <td align=\"left\" valign=\"top\" nowrap=\"nowrap\" width=\"10\"> <span style=\"margin: 0px; padding: 0px; line-height: 100%; font-family: &quot;Book Antiqua&quot;, Palatino, &quot;Palatino Linotype&quot;, &quot;Palatino LT STD&quot;, Georgia, serif;\"><img src=\"https://s3.amazonaws.com/htmlsig-assets/spacer.gif\" width=\"10\"></span> </td> <td align=\"left\" valign=\"top\" nowrap=\"nowrap\" width=\"16\" style=\"border-left-width: 6px; border-left-style: solid; border-left-color: rgb(219, 78, 20);\"> <span style=\"margin: 0px; padding: 0px; line-height: 100%; font-family: &quot;Book Antiqua&quot;, Palatino, &quot;Palatino Linotype&quot;, &quot;Palatino LT STD&quot;, Georgia, serif;\"><img src=\"https://s3.amazonaws.com/htmlsig-assets/spacer.gif\" width=\"10\"></span> </td> <td align=\"left\" valign=\"top\" nowrap=\"nowrap\" width=\"274\"> <div style=\"\"> <span style=\"margin: 0px; padding: 0px; font-family: &quot;Book Antiqua&quot;, Palatino, &quot;Palatino Linotype&quot;, &quot;Palatino LT STD&quot;, Georgia, serif; font-size: 14px; line-height: 16.8px; color: rgb(33, 33, 33); display: block;\"> <span style=\"font-weight: bold; color: rgb(5, 4, 5); font-family: &quot;Book Antiqua&quot;, Palatino, &quot;Palatino Linotype&quot;, &quot;Palatino LT STD&quot;, Georgia, serif; display: inline;\">INCIDENCIAS</span> <span style=\"color: rgb(7, 3, 1); font-family: &quot;Book Antiqua&quot;, Palatino, &quot;Palatino Linotype&quot;, &quot;Palatino LT STD&quot;, Georgia, serif;\"></span> <span style=\"display: inline; font-family: &quot;Book Antiqua&quot;, Palatino, &quot;Palatino Linotype&quot;, &quot;Palatino LT STD&quot;, Georgia, serif;\"><br></span> <a href=\"mailto:incidencias@dreamshappen.es\" style=\"color: rgb(219, 78, 20); text-decoration: none; display: inline;\">incidencias@dreamshappen.es</a><span style=\"color: rgb(7, 3, 1); font-family: &quot;Book Antiqua&quot;, Palatino, &quot;Palatino Linotype&quot;, &quot;Palatino LT STD&quot;, Georgia, serif;\"></span> </span> <p style=\"margin:0; padding:0; line-height:10px; display:block;width:100%; font-size:1;\"> <img src=\"https://s3.amazonaws.com/htmlsig-assets/spacer.gif\" width=\"274\" height=\"10\" style=\"display: block; width: 100%; height: 7px;\">\n</p> <span style=\"margin: 0px; padding: 0px; font-family: &quot;Book Antiqua&quot;, Palatino, &quot;Palatino Linotype&quot;, &quot;Palatino LT STD&quot;, Georgia, serif; font-size: 14px; line-height: 16.8px; display: block;\"> <span style=\"font-weight: bold; color: rgb(5, 4, 5); font-family: &quot;Book Antiqua&quot;, Palatino, &quot;Palatino Linotype&quot;, &quot;Palatino LT STD&quot;, Georgia, serif; display: inline;\">DREAMSHAPPEN / Gestión Inmobiliaria</span> <span style=\"display: inline; font-family: &quot;Book Antiqua&quot;, Palatino, &quot;Palatino Linotype&quot;, &quot;Palatino LT STD&quot;, Georgia, serif;\"><br></span> <span style=\"color: rgb(7, 3, 1); font-family: &quot;Book Antiqua&quot;, Palatino, &quot;Palatino Linotype&quot;, &quot;Palatino LT STD&quot;, Georgia, serif; display: inline;\">-------------------------------</span> <span style=\"color: rgb(7, 3, 1); font-family: &quot;Book Antiqua&quot;, Palatino, &quot;Palatino Linotype&quot;, &quot;Palatino LT STD&quot;, Georgia, serif;\"></span> <span style=\"display: inline; font-family: &quot;Book Antiqua&quot;, Palatino, &quot;Palatino Linotype&quot;, &quot;Palatino LT STD&quot;, Georgia, serif;\"><br></span> <span style=\"color: rgb(7, 3, 1); font-family: &quot;Book Antiqua&quot;, Palatino, &quot;Palatino Linotype&quot;, &quot;Palatino LT STD&quot;, Georgia, serif; display: inline;\">+34 604 20 50 83</span> <span style=\"font-family: &quot;Book Antiqua&quot;, Palatino, &quot;Palatino Linotype&quot;, &quot;Palatino LT STD&quot;, Georgia, serif; display: inline;\"><br></span> <span style=\"color: rgb(7, 3, 1); font-family: &quot;Book Antiqua&quot;, Palatino, &quot;Palatino Linotype&quot;, &quot;Palatino LT STD&quot;, Georgia, serif;\"></span> <span style=\"display: block; font-family: &quot;Book Antiqua&quot;, Palatino, &quot;Palatino Linotype&quot;, &quot;Palatino LT STD&quot;, Georgia, serif;\"></span> <a href=\"http://www.dreamshappen.es\" style=\"color: rgb(219, 78, 20); text-decoration: none; display: inline;\">www.dreamshappen.es</a> <p style=\"margin:0; padding:0; line-height:10px; display:block;width:100%; font-size:1;\"> <img src=\"https://s3.amazonaws.com/htmlsig-assets/spacer.gif\" width=\"274\" height=\"10\" style=\"display: block; width: 100%; height: 7px;\">\n</p> </span> </div> </td> </tr> <tr> <td colspan=\"4\" style=\"font-size:0;\"><img src=\"https://s3.amazonaws.com/htmlsig-assets/spacer.gif\" height=\"10\"></td></tr> <tr> <td colspan=\"4\"> <p style=\"margin:0; padding:0; line-height:10px; display:block;width:100%; font-size:1;\"> <img src=\"https://s3.amazonaws.com/htmlsig-assets/spacer.gif\" width=\"460\" height=\"10\" style=\"display: block; width: 100%; height: 7px;\">\n</p> <span style=\"margin: 0px; padding: 0px; font-family: &quot;Book Antiqua&quot;, Palatino, &quot;Palatino Linotype&quot;, &quot;Palatino LT STD&quot;, Georgia, serif; color: rgb(7, 3, 1); font-size: 9px; line-height: 12px; display: block;\"></span> </td> </tr> </tbody> </table> ",
+     "sender": "",
+     "headers": [],
+     "replyTo": "",
+     "subject": "{{37.request.q415_referencia}} - PRESUPUESTO A APROBAR",
+     "priority": "normal",
+     "inReplyTo": "",
+     "references": [],
+     "attachments": [
+      {
+       "cid": "",
+       "data": "{{73.data}}",
+       "fileName": "{{73.fileName}}"
+      }
+     ],
+     "contentType": "html"
+    },
+    "restore": {
+     "expect": {
+      "cc": {
+       "mode": "chose"
+      },
+      "to": {
+       "mode": "chose",
+       "items": [
+        null
+       ]
+      },
+      "bcc": {
+       "mode": "chose"
+      },
+      "priority": {
+       "label": "Normal"
+      },
+      "references": {
+       "mode": "chose"
+      },
+      "attachments": {
+       "mode": "chose",
+       "items": [
+        null
+       ]
+      },
+      "contentType": {
+       "label": "HTML"
+      }
+     },
+     "parameters": {
+      "folder": {
+       "label": "Elementos enviados",
+       "collapsed": true
+      },
+      "account": {
+       "data": {
+        "scoped": "true",
+        "connection": "smtp"
+       },
+       "label": "My Others (SMTP) connection_INCIDENCIAS3 (SMTP incidencias@dreamshappen.es)",
+       "collapsed": true
+      },
+      "undefined": {
+       "collapsed": true
+      },
+      "accountImap": {
+       "data": {
+        "scoped": "true",
+        "connection": "imap"
+       },
+       "label": "My Others (IMAP) connection_INCIDENCIAS (IMAP incidencias@dreamshappen.es)",
+       "collapsed": true
+      },
+      "saveAfterSent": {
+       "label": "Yes",
+       "collapsed": true
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": 86,
+   "module": "email:ActionSendEmail",
+   "version": 7,
+   "config": {
+    "parameters": {
+     "folder": "Elementos enviados",
+     "account": 13244078,
+     "accountImap": 13242317,
+     "saveAfterSent": true
+    },
+    "mapper": {
+     "cc": [],
+     "to": [
+      "{{37.request.q356_emailP2}}"
+     ],
+     "bcc": [],
+     "from": "",
+     "html": "Hola {{37.request.q357_nameP2}},\n<br>\n<br>\nTe enviamos el detalle del presupuesto para tu revisión y aprobación.\n<br>\n<br>\n{{37.request.q385_queQuieres}}\n<br>\n<br>\nConfírmanos por favor tu conformidad o no al mismo a través de este link, indicando la referencia \"{{37.request.q415_referencia}}\":\n<br>\n<br>\n<table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" style=\"margin: 20px 0;\">\n  <tr>\n    <td align=\"center\">\n      <a href=\"https://dreamshappen.github.io/jotform-airtable/APROBAR_PRESUPUESTO.html\"\n         target=\"_blank\"\n         style=\"background-color:#cc6600;\n                color:#ffffff;\n                padding:12px 24px;\n                border-radius:6px;\n                text-decoration:none;\n                font-size:16px;\n                font-family:Arial, sans-serif;\n                display:inline-block;\">\n        APROBAR PRESUPUESTO\n      </a>\n    </td>\n  </tr>\n</table>\n<br>\n<br>\nUn saludo\n<br>\n<br>\n{{37.request.q360_nombreAgente}}\n<br>\n<br>\n<br>\n<br><table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"450\" style=\"border-collapse: separate!important; table-layout: fixed; text-size-adjust: none !important; -ms-text-size-adjust: none !important; -webkit-text-size-adjust: none !important;\"> <tbody> <tr> <td align=\"center\" valign=\"top\" width=\"160\"> <span style=\"margin: 0px; padding: 0px; display: block; font-family: &quot;Book Antiqua&quot;, Palatino, &quot;Palatino Linotype&quot;, &quot;Palatino LT STD&quot;, Georgia, serif;\"> <a style=\"text-decoration:none\" href=\"https://htmlsig.com/t/fc79d704c81e1049\"> <img src=\"https://plaid-yellow-lava.s3.amazonaws.com/logos/files/001/388/035/landscape/logo.png\" alt=\"DREAMSHAPPEN / Gestión Inmobiliaria\" border=\"0\" width=\"160\" height=\"66\"> </a> <p style=\"margin:0; padding:0; line-height:10px; display:block;width:100%; font-size:1;\"> <img src=\"https://s3.amazonaws.com/htmlsig-assets/spacer.gif\" width=\"160\" height=\"10\" style=\"display: block; width: 100%; height: 7px;\">\n</p> </span> <span style=\"margin: 0px; padding: 0px; line-height: 100%; font-size: 1px; display: block; font-family: &quot;Book Antiqua&quot;, Palatino, &quot;Palatino Linotype&quot;, &quot;Palatino LT STD&quot;, Georgia, serif;\"> <a style=\"text-decoration: none; display: inline;\" href=\"https://htmlsig.com/t/2c43152bf48682e8\"><img width=\"24\" style=\"margin-bottom:2px; border:none; display:inline;\" height=\"24\" data-filename=\"facebook.png\" src=\"https://s3.amazonaws.com/htmlsig-assets/rounded/facebook.png\" alt=\"Facebook\"></a> <span style=\"white-space: nowrap; font-family: &quot;Book Antiqua&quot;, Palatino, &quot;Palatino Linotype&quot;, &quot;Palatino LT STD&quot;, Georgia, serif; display: inline;\"> <img src=\"https://s3.amazonaws.com/htmlsig-assets/spacer.gif\" width=\"2\"> </span> <a style=\"text-decoration: none; display: inline;\" href=\"https://htmlsig.com/t/b87bdd09fdc1d0d7\"><img width=\"24\" style=\"margin-bottom:2px; border:none; display:inline;\" height=\"24\" data-filename=\"linkedin.png\" src=\"https://s3.amazonaws.com/htmlsig-assets/rounded/linkedin.png\" alt=\"LinkedIn\"></a> <span style=\"white-space: nowrap; font-family: &quot;Book Antiqua&quot;, Palatino, &quot;Palatino Linotype&quot;, &quot;Palatino LT STD&quot;, Georgia, serif; display: inline;\"> <img src=\"https://s3.amazonaws.com/htmlsig-assets/spacer.gif\" width=\"2\"> </span> <a style=\"text-decoration: none; display: inline;\" href=\"https://htmlsig.com/t/b83a1933af50b8a9\"><img width=\"24\" style=\"margin-bottom:2px; border:none; display:inline;\" height=\"24\" data-filename=\"instagram.png\" src=\"https://s3.amazonaws.com/htmlsig-assets/rounded/instagram.png\" alt=\"Instagram\"></a> <span style=\"white-space: nowrap; font-family: &quot;Book Antiqua&quot;, Palatino, &quot;Palatino Linotype&quot;, &quot;Palatino LT STD&quot;, Georgia, serif; display: inline;\"> <img src=\"https://s3.amazonaws.com/htmlsig-assets/spacer.gif\" width=\"2\"> </span> <a style=\"text-decoration: none; display: inline;\" href=\"https://htmlsig.com/t/7f92439808f80456\"><img width=\"24\" style=\"margin-bottom:2px; border:none; display:inline;\" height=\"24\" data-filename=\"youtube.png\" src=\"https://s3.amazonaws.com/htmlsig-assets/rounded/youtube.png\" alt=\"Youtube\"></a> <span style=\"white-space: nowrap; font-family: &quot;Book Antiqua&quot;, Palatino, &quot;Palatino Linotype&quot;, &quot;Palatino LT STD&quot;, Georgia, serif; display: inline;\"> <img src=\"https://s3.amazonaws.com/htmlsig-assets/spacer.gif\" width=\"2\"> </span> <a style=\"display: inline; text-decoration: none;\" href=\"https://htmlsig.com/t/a9605702fc7ea73a\"><img width=\"24\" style=\"margin-bottom:2px; border:none; display:inline;\" height=\"24\" data-filename=\"whatsapp.png\" src=\"https://s3.amazonaws.com/htmlsig-assets/rounded/whatsapp.png\" alt=\"Whatsapp\"></a> <span style=\"white-space: nowrap; font-family: &quot;Book Antiqua&quot;, Palatino, &quot;Palatino Linotype&quot;, &quot;Palatino LT STD&quot;, Georgia, serif; display: inline;\"> <img src=\"https://s3.amazonaws.com/htmlsig-assets/spacer.gif\" width=\"2\"> </span> <a style=\"display: inline; text-decoration: none;\" href=\"https://htmlsig.com/t/81dfbc3095b650c3\"><img width=\"24\" style=\"margin-bottom:2px; border:none; display:inline;\" height=\"24\" data-filename=\"tiktok.png\" src=\"https://s3.amazonaws.com/htmlsig-assets/rounded/tiktok.png\" alt=\"Tiktok\"></a> <span style=\"white-space: nowrap; font-family: &quot;Book Antiqua&quot;, Palatino, &quot;Palatino Linotype&quot;, &quot;Palatino LT STD&quot;, Georgia, serif; display: inline;\"> <img src=\"https://s3.amazonaws.com/htmlsig-assets/spacer.gif\" width=\"2\"> </span> </span>\n<p style=\"margin:0; padding:0; line-height:10px; display:block;width:100%; font-size:1;\"> <img src=\"https://s3.amazonaws.com/htmlsig-assets/spacer.gif\" width=\"160\" height=\"10\" style=\"display: block; width: 100%; height: 7px;\">\n</p> </td> <td align=\"left\" valign=\"top\" nowrap=\"nowrap\" width=\"10\"> <span style=\"margin: 0px; padding: 0px; line-height: 100%; font-family: &quot;Book Antiqua&quot;, Palatino, &quot;Palatino Linotype&quot;, &quot;Palatino LT STD&quot;, Georgia, serif;\"><img src=\"https://s3.amazonaws.com/htmlsig-assets/spacer.gif\" width=\"10\"></span> </td> <td align=\"left\" valign=\"top\" nowrap=\"nowrap\" width=\"16\" style=\"border-left-width: 6px; border-left-style: solid; border-left-color: rgb(219, 78, 20);\"> <span style=\"margin: 0px; padding: 0px; line-height: 100%; font-family: &quot;Book Antiqua&quot;, Palatino, &quot;Palatino Linotype&quot;, &quot;Palatino LT STD&quot;, Georgia, serif;\"><img src=\"https://s3.amazonaws.com/htmlsig-assets/spacer.gif\" width=\"10\"></span> </td> <td align=\"left\" valign=\"top\" nowrap=\"nowrap\" width=\"274\"> <div style=\"\"> <span style=\"margin: 0px; padding: 0px; font-family: &quot;Book Antiqua&quot;, Palatino, &quot;Palatino Linotype&quot;, &quot;Palatino LT STD&quot;, Georgia, serif; font-size: 14px; line-height: 16.8px; color: rgb(33, 33, 33); display: block;\"> <span style=\"font-weight: bold; color: rgb(5, 4, 5); font-family: &quot;Book Antiqua&quot;, Palatino, &quot;Palatino Linotype&quot;, &quot;Palatino LT STD&quot;, Georgia, serif; display: inline;\">INCIDENCIAS</span> <span style=\"color: rgb(7, 3, 1); font-family: &quot;Book Antiqua&quot;, Palatino, &quot;Palatino Linotype&quot;, &quot;Palatino LT STD&quot;, Georgia, serif;\"></span> <span style=\"display: inline; font-family: &quot;Book Antiqua&quot;, Palatino, &quot;Palatino Linotype&quot;, &quot;Palatino LT STD&quot;, Georgia, serif;\"><br></span> <a href=\"mailto:incidencias@dreamshappen.es\" style=\"color: rgb(219, 78, 20); text-decoration: none; display: inline;\">incidencias@dreamshappen.es</a><span style=\"color: rgb(7, 3, 1); font-family: &quot;Book Antiqua&quot;, Palatino, &quot;Palatino Linotype&quot;, &quot;Palatino LT STD&quot;, Georgia, serif;\"></span> </span> <p style=\"margin:0; padding:0; line-height:10px; display:block;width:100%; font-size:1;\"> <img src=\"https://s3.amazonaws.com/htmlsig-assets/spacer.gif\" width=\"274\" height=\"10\" style=\"display: block; width: 100%; height: 7px;\">\n</p> <span style=\"margin: 0px; padding: 0px; font-family: &quot;Book Antiqua&quot;, Palatino, &quot;Palatino Linotype&quot;, &quot;Palatino LT STD&quot;, Georgia, serif; font-size: 14px; line-height: 16.8px; display: block;\"> <span style=\"font-weight: bold; color: rgb(5, 4, 5); font-family: &quot;Book Antiqua&quot;, Palatino, &quot;Palatino Linotype&quot;, &quot;Palatino LT STD&quot;, Georgia, serif; display: inline;\">DREAMSHAPPEN / Gestión Inmobiliaria</span> <span style=\"display: inline; font-family: &quot;Book Antiqua&quot;, Palatino, &quot;Palatino Linotype&quot;, &quot;Palatino LT STD&quot;, Georgia, serif;\"><br></span> <span style=\"color: rgb(7, 3, 1); font-family: &quot;Book Antiqua&quot;, Palatino, &quot;Palatino Linotype&quot;, &quot;Palatino LT STD&quot;, Georgia, serif; display: inline;\">-------------------------------</span> <span style=\"color: rgb(7, 3, 1); font-family: &quot;Book Antiqua&quot;, Palatino, &quot;Palatino Linotype&quot;, &quot;Palatino LT STD&quot;, Georgia, serif;\"></span> <span style=\"display: inline; font-family: &quot;Book Antiqua&quot;, Palatino, &quot;Palatino Linotype&quot;, &quot;Palatino LT STD&quot;, Georgia, serif;\"><br></span> <span style=\"color: rgb(7, 3, 1); font-family: &quot;Book Antiqua&quot;, Palatino, &quot;Palatino Linotype&quot;, &quot;Palatino LT STD&quot;, Georgia, serif; display: inline;\">+34 604 20 50 83</span> <span style=\"font-family: &quot;Book Antiqua&quot;, Palatino, &quot;Palatino Linotype&quot;, &quot;Palatino LT STD&quot;, Georgia, serif; display: inline;\"><br></span> <span style=\"color: rgb(7, 3, 1); font-family: &quot;Book Antiqua&quot;, Palatino, &quot;Palatino Linotype&quot;, &quot;Palatino LT STD&quot;, Georgia, serif;\"></span> <span style=\"display: block; font-family: &quot;Book Antiqua&quot;, Palatino, &quot;Palatino Linotype&quot;, &quot;Palatino LT STD&quot;, Georgia, serif;\"></span> <a href=\"http://www.dreamshappen.es\" style=\"color: rgb(219, 78, 20); text-decoration: none; display: inline;\">www.dreamshappen.es</a> <p style=\"margin:0; padding:0; line-height:10px; display:block;width:100%; font-size:1;\"> <img src=\"https://s3.amazonaws.com/htmlsig-assets/spacer.gif\" width=\"274\" height=\"10\" style=\"display: block; width: 100%; height: 7px;\">\n</p> </span> </div> </td> </tr> <tr> <td colspan=\"4\" style=\"font-size:0;\"><img src=\"https://s3.amazonaws.com/htmlsig-assets/spacer.gif\" height=\"10\"></td></tr> <tr> <td colspan=\"4\"> <p style=\"margin:0; padding:0; line-height:10px; display:block;width:100%; font-size:1;\"> <img src=\"https://s3.amazonaws.com/htmlsig-assets/spacer.gif\" width=\"460\" height=\"10\" style=\"display: block; width: 100%; height: 7px;\">\n</p> <span style=\"margin: 0px; padding: 0px; font-family: &quot;Book Antiqua&quot;, Palatino, &quot;Palatino Linotype&quot;, &quot;Palatino LT STD&quot;, Georgia, serif; color: rgb(7, 3, 1); font-size: 9px; line-height: 12px; display: block;\"></span> </td> </tr> </tbody> </table> ",
+     "sender": "",
+     "headers": [],
+     "replyTo": "",
+     "subject": "{{37.request.q415_referencia}} - PRESUPUESTO A APROBAR",
+     "priority": "normal",
+     "inReplyTo": "",
+     "references": [],
+     "attachments": [],
+     "contentType": "html"
+    },
+    "restore": {
+     "expect": {
+      "cc": {
+       "mode": "chose"
+      },
+      "to": {
+       "mode": "chose",
+       "items": [
+        null
+       ]
+      },
+      "bcc": {
+       "mode": "chose"
+      },
+      "priority": {
+       "label": "Normal"
+      },
+      "references": {
+       "mode": "chose"
+      },
+      "attachments": {
+       "mode": "chose",
+       "collapsed": true
+      },
+      "contentType": {
+       "label": "HTML"
+      }
+     },
+     "parameters": {
+      "folder": {
+       "label": "Elementos enviados"
+      },
+      "account": {
+       "data": {
+        "scoped": "true",
+        "connection": "smtp"
+       },
+       "label": "My Others (SMTP) connection_INCIDENCIAS3 (SMTP incidencias@dreamshappen.es)"
+      },
+      "accountImap": {
+       "data": {
+        "scoped": "true",
+        "connection": "imap"
+       },
+       "label": "My Others (IMAP) connection_INCIDENCIAS (IMAP incidencias@dreamshappen.es)"
+      },
+      "saveAfterSent": {
+       "label": "Yes"
+      }
+     }
+    }
+   }
+  },
+  {
+   "id": 88,
+   "module": "email:ActionSendEmail",
+   "version": 7,
+   "config": {
+    "parameters": {
+     "folder": "Elementos enviados",
+     "account": 13244078,
+     "accountImap": 13242317,
+     "saveAfterSent": true
+    },
+    "mapper": {
+     "cc": [],
+     "to": [
+      "{{37.request.q358_emailP3}}"
+     ],
+     "bcc": [],
+     "from": "",
+     "html": "Hola {{37.request.q359_nameP3}},\n<br>\n<br>\nTe enviamos el detalle del presupuesto para tu revisión y aprobación.\n<br>\n<br>\n{{37.request.q385_queQuieres}}\n<br>\n<br>\nConfírmanos por favor tu conformidad o no al mismo a través de este link, indicando la referencia \"{{37.request.q415_referencia}}\":\n<br>\n<br>\n<table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" style=\"margin: 20px 0;\">\n  <tr>\n    <td align=\"center\">\n      <a href=\"https://dreamshappen.github.io/jotform-airtable/APROBAR_PRESUPUESTO.html\"\n         target=\"_blank\"\n         style=\"background-color:#cc6600;\n                color:#ffffff;\n                padding:12px 24px;\n                border-radius:6px;\n                text-decoration:none;\n                font-size:16px;\n                font-family:Arial, sans-serif;\n                display:inline-block;\">\n        APROBAR PRESUPUESTO\n      </a>\n    </td>\n  </tr>\n</table>\n<br>\n<br>\nUn saludo\n<br>\n<br>\n{{37.request.q360_nombreAgente}}\n<br>\n<br>\n<br>\n<br><table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" width=\"450\" style=\"border-collapse: separate!important; table-layout: fixed; text-size-adjust: none !important; -ms-text-size-adjust: none !important; -webkit-text-size-adjust: none !important;\"> <tbody> <tr> <td align=\"center\" valign=\"top\" width=\"160\"> <span style=\"margin: 0px; padding: 0px; display: block; font-family: &quot;Book Antiqua&quot;, Palatino, &quot;Palatino Linotype&quot;, &quot;Palatino LT STD&quot;, Georgia, serif;\"> <a style=\"text-decoration:none\" href=\"https://htmlsig.com/t/fc79d704c81e1049\"> <img src=\"https://plaid-yellow-lava.s3.amazonaws.com/logos/files/001/388/035/landscape/logo.png\" alt=\"DREAMSHAPPEN / Gestión Inmobiliaria\" border=\"0\" width=\"160\" height=\"66\"> </a> <p style=\"margin:0; padding:0; line-height:10px; display:block;width:100%; font-size:1;\"> <img src=\"https://s3.amazonaws.com/htmlsig-assets/spacer.gif\" width=\"160\" height=\"10\" style=\"display: block; width: 100%; height: 7px;\">\n</p> </span> <span style=\"margin: 0px; padding: 0px; line-height: 100%; font-size: 1px; display: block; font-family: &quot;Book Antiqua&quot;, Palatino, &quot;Palatino Linotype&quot;, &quot;Palatino LT STD&quot;, Georgia, serif;\"> <a style=\"text-decoration: none; display: inline;\" href=\"https://htmlsig.com/t/2c43152bf48682e8\"><img width=\"24\" style=\"margin-bottom:2px; border:none; display:inline;\" height=\"24\" data-filename=\"facebook.png\" src=\"https://s3.amazonaws.com/htmlsig-assets/rounded/facebook.png\" alt=\"Facebook\"></a> <span style=\"white-space: nowrap; font-family: &quot;Book Antiqua&quot;, Palatino, &quot;Palatino Linotype&quot;, &quot;Palatino LT STD&quot;, Georgia, serif; display: inline;\"> <img src=\"https://s3.amazonaws.com/htmlsig-assets/spacer.gif\" width=\"2\"> </span> <a style=\"text-decoration: none; display: inline;\" href=\"https://htmlsig.com/t/b87bdd09fdc1d0d7\"><img width=\"24\" style=\"margin-bottom:2px; border:none; display:inline;\" height=\"24\" data-filename=\"linkedin.png\" src=\"https://s3.amazonaws.com/htmlsig-assets/rounded/linkedin.png\" alt=\"LinkedIn\"></a> <span style=\"white-space: nowrap; font-family: &quot;Book Antiqua&quot;, Palatino, &quot;Palatino Linotype&quot;, &quot;Palatino LT STD&quot;, Georgia, serif; display: inline;\"> <img src=\"https://s3.amazonaws.com/htmlsig-assets/spacer.gif\" width=\"2\"> </span> <a style=\"text-decoration: none; display: inline;\" href=\"https://htmlsig.com/t/b83a1933af50b8a9\"><img width=\"24\" style=\"margin-bottom:2px; border:none; display:inline;\" height=\"24\" data-filename=\"instagram.png\" src=\"https://s3.amazonaws.com/htmlsig-assets/rounded/instagram.png\" alt=\"Instagram\"></a> <span style=\"white-space: nowrap; font-family: &quot;Book Antiqua&quot;, Palatino, &quot;Palatino Linotype&quot;, &quot;Palatino LT STD&quot;, Georgia, serif; display: inline;\"> <img src=\"https://s3.amazonaws.com/htmlsig-assets/spacer.gif\" width=\"2\"> </span> <a style=\"text-decoration: none; display: inline;\" href=\"https://htmlsig.com/t/7f92439808f80456\"><img width=\"24\" style=\"margin-bottom:2px; border:none; display:inline;\" height=\"24\" data-filename=\"youtube.png\" src=\"https://s3.amazonaws.com/htmlsig-assets/rounded/youtube.png\" alt=\"Youtube\"></a> <span style=\"white-space: nowrap; font-family: &quot;Book Antiqua&quot;, Palatino, &quot;Palatino Linotype&quot;, &quot;Palatino LT STD&quot;, Georgia, serif; display: inline;\"> <img src=\"https://s3.amazonaws.com/htmlsig-assets/spacer.gif\" width=\"2\"> </span> <a style=\"display: inline; text-decoration: none;\" href=\"https://htmlsig.com/t/a9605702fc7ea73a\"><img width=\"24\" style=\"margin-bottom:2px; border:none; display:inline;\" height=\"24\" data-filename=\"whatsapp.png\" src=\"https://s3.amazonaws.com/htmlsig-assets/rounded/whatsapp.png\" alt=\"Whatsapp\"></a> <span style=\"white-space: nowrap; font-family: &quot;Book Antiqua&quot;, Palatino, &quot;Palatino Linotype&quot;, &quot;Palatino LT STD&quot;, Georgia, serif; display: inline;\"> <img src=\"https://s3.amazonaws.com/htmlsig-assets/spacer.gif\" width=\"2\"> </span> <a style=\"display: inline; text-decoration: none;\" href=\"https://htmlsig.com/t/81dfbc3095b650c3\"><img width=\"24\" style=\"margin-bottom:2px; border:none; display:inline;\" height=\"24\" data-filename=\"tiktok.png\" src=\"https://s3.amazonaws.com/htmlsig-assets/rounded/tiktok.png\" alt=\"Tiktok\"></a> <span style=\"white-space: nowrap; font-family: &quot;Book Antiqua&quot;, Palatino, &quot;Palatino Linotype&quot;, &quot;Palatino LT STD&quot;, Georgia, serif; display: inline;\"> <img src=\"https://s3.amazonaws.com/htmlsig-assets/spacer.gif\" width=\"2\"> </span> </span>\n<p style=\"margin:0; padding:0; line-height:10px; display:block;width:100%; font-size:1;\"> <img src=\"https://s3.amazonaws.com/htmlsig-assets/spacer.gif\" width=\"160\" height=\"10\" style=\"display: block; width: 100%; height: 7px;\">\n</p> </td> <td align=\"left\" valign=\"top\" nowrap=\"nowrap\" width=\"10\"> <span style=\"margin: 0px; padding: 0px; line-height: 100%; font-family: &quot;Book Antiqua&quot;, Palatino, &quot;Palatino Linotype&quot;, &quot;Palatino LT STD&quot;, Georgia, serif;\"><img src=\"https://s3.amazonaws.com/htmlsig-assets/spacer.gif\" width=\"10\"></span> </td> <td align=\"left\" valign=\"top\" nowrap=\"nowrap\" width=\"16\" style=\"border-left-width: 6px; border-left-style: solid; border-left-color: rgb(219, 78, 20);\"> <span style=\"margin: 0px; padding: 0px; line-height: 100%; font-family: &quot;Book Antiqua&quot;, Palatino, &quot;Palatino Linotype&quot;, &quot;Palatino LT STD&quot;, Georgia, serif;\"><img src=\"https://s3.amazonaws.com/htmlsig-assets/spacer.gif\" width=\"10\"></span> </td> <td align=\"left\" valign=\"top\" nowrap=\"nowrap\" width=\"274\"> <div style=\"\"> <span style=\"margin: 0px; padding: 0px; font-family: &quot;Book Antiqua&quot;, Palatino, &quot;Palatino Linotype&quot;, &quot;Palatino LT STD&quot;, Georgia, serif; font-size: 14px; line-height: 16.8px; color: rgb(33, 33, 33); display: block;\"> <span style=\"font-weight: bold; color: rgb(5, 4, 5); font-family: &quot;Book Antiqua&quot;, Palatino, &quot;Palatino Linotype&quot;, &quot;Palatino LT STD&quot;, Georgia, serif; display: inline;\">INCIDENCIAS</span> <span style=\"color: rgb(7, 3, 1); font-family: &quot;Book Antiqua&quot;, Palatino, &quot;Palatino Linotype&quot;, &quot;Palatino LT STD&quot;, Georgia, serif;\"></span> <span style=\"display: inline; font-family: &quot;Book Antiqua&quot;, Palatino, &quot;Palatino Linotype&quot;, &quot;Palatino LT STD&quot;, Georgia, serif;\"><br></span> <a href=\"mailto:incidencias@dreamshappen.es\" style=\"color: rgb(219, 78, 20); text-decoration: none; display: inline;\">incidencias@dreamshappen.es</a><span style=\"color: rgb(7, 3, 1); font-family: &quot;Book Antiqua&quot;, Palatino, &quot;Palatino Linotype&quot;, &quot;Palatino LT STD&quot;, Georgia, serif;\"></span> </span> <p style=\"margin:0; padding:0; line-height:10px; display:block;width:100%; font-size:1;\"> <img src=\"https://s3.amazonaws.com/htmlsig-assets/spacer.gif\" width=\"274\" height=\"10\" style=\"display: block; width: 100%; height: 7px;\">\n</p> <span style=\"margin: 0px; padding: 0px; font-family: &quot;Book Antiqua&quot;, Palatino, &quot;Palatino Linotype&quot;, &quot;Palatino LT STD&quot;, Georgia, serif; font-size: 14px; line-height: 16.8px; display: block;\"> <span style=\"font-weight: bold; color: rgb(5, 4, 5); font-family: &quot;Book Antiqua&quot;, Palatino, &quot;Palatino Linotype&quot;, &quot;Palatino LT STD&quot;, Georgia, serif; display: inline;\">DREAMSHAPPEN / Gestión Inmobiliaria</span> <span style=\"display: inline; font-family: &quot;Book Antiqua&quot;, Palatino, &quot;Palatino Linotype&quot;, &quot;Palatino LT STD&quot;, Georgia, serif;\"><br></span> <span style=\"color: rgb(7, 3, 1); font-family: &quot;Book Antiqua&quot;, Palatino, &quot;Palatino Linotype&quot;, &quot;Palatino LT STD&quot;, Georgia, serif; display: inline;\">-------------------------------</span> <span style=\"color: rgb(7, 3, 1); font-family: &quot;Book Antiqua&quot;, Palatino, &quot;Palatino Linotype&quot;, &quot;Palatino LT STD&quot;, Georgia, serif;\"></span> <span style=\"display: inline; font-family: &quot;Book Antiqua&quot;, Palatino, &quot;Palatino Linotype&quot;, &quot;Palatino LT STD&quot;, Georgia, serif;\"><br></span> <span style=\"color: rgb(7, 3, 1); font-family: &quot;Book Antiqua&quot;, Palatino, &quot;Palatino Linotype&quot;, &quot;Palatino LT STD&quot;, Georgia, serif; display: inline;\">+34 604 20 50 83</span> <span style=\"font-family: &quot;Book Antiqua&quot;, Palatino, &quot;Palatino Linotype&quot;, &quot;Palatino LT STD&quot;, Georgia, serif; display: inline;\"><br></span> <span style=\"color: rgb(7, 3, 1); font-family: &quot;Book Antiqua&quot;, Palatino, &quot;Palatino Linotype&quot;, &quot;Palatino LT STD&quot;, Georgia, serif;\"></span> <span style=\"display: block; font-family: &quot;Book Antiqua&quot;, Palatino, &quot;Palatino Linotype&quot;, &quot;Palatino LT STD&quot;, Georgia, serif;\"></span> <a href=\"http://www.dreamshappen.es\" style=\"color: rgb(219, 78, 20); text-decoration: none; display: inline;\">www.dreamshappen.es</a> <p style=\"margin:0; padding:0; line-height:10px; display:block;width:100%; font-size:1;\"> <img src=\"https://s3.amazonaws.com/htmlsig-assets/spacer.gif\" width=\"274\" height=\"10\" style=\"display: block; width: 100%; height: 7px;\">\n</p> </span> </div> </td> </tr> <tr> <td colspan=\"4\" style=\"font-size:0;\"><img src=\"https://s3.amazonaws.com/htmlsig-assets/spacer.gif\" height=\"10\"></td></tr> <tr> <td colspan=\"4\"> <p style=\"margin:0; padding:0; line-height:10px; display:block;width:100%; font-size:1;\"> <img src=\"https://s3.amazonaws.com/htmlsig-assets/spacer.gif\" width=\"460\" height=\"10\" style=\"display: block; width: 100%; height: 7px;\">\n</p> <span style=\"margin: 0px; padding: 0px; font-family: &quot;Book Antiqua&quot;, Palatino, &quot;Palatino Linotype&quot;, &quot;Palatino LT STD&quot;, Georgia, serif; color: rgb(7, 3, 1); font-size: 9px; line-height: 12px; display: block;\"></span> </td> </tr> </tbody> </table> ",
+     "sender": "",
+     "headers": [],
+     "replyTo": "",
+     "subject": "{{37.request.q415_referencia}} - PRESUPUESTO A APROBAR",
+     "priority": "normal",
+     "inReplyTo": "",
+     "references": [],
+     "attachments": [],
+     "contentType": "html"
+    },
+    "restore": {
+     "expect": {
+      "cc": {
+       "mode": "chose"
+      },
+      "to": {
+       "mode": "chose",
+       "items": [
+        null
+       ]
+      },
+      "bcc": {
+       "mode": "chose"
+      },
+      "priority": {
+       "label": "Normal"
+      },
+      "references": {
+       "mode": "chose"
+      },
+      "attachments": {
+       "mode": "chose"
+      },
+      "contentType": {
+       "label": "HTML"
+      }
+     },
+     "parameters": {
+      "folder": {
+       "label": "Elementos enviados",
+       "collapsed": true
+      },
+      "account": {
+       "data": {
+        "scoped": "true",
+        "connection": "smtp"
+       },
+       "label": "My Others (SMTP) connection_INCIDENCIAS3 (SMTP incidencias@dreamshappen.es)",
+       "collapsed": true
+      },
+      "accountImap": {
+       "data": {
+        "scoped": "true",
+        "connection": "imap"
+       },
+       "label": "My Others (IMAP) connection_INCIDENCIAS (IMAP incidencias@dreamshappen.es)",
+       "collapsed": true
+      },
+      "saveAfterSent": {
+       "label": "Yes",
+       "collapsed": true
+      }
+     }
+    }
+   }
+  }
+ ]
+}
