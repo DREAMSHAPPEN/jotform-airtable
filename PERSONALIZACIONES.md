@@ -874,6 +874,12 @@ Juan: un enlace que se pueda mandar por email al inquilino y, al entrar, escriba
 - Con `?ref=` y sin CÓDIGO ENTRADA ni CÓDIGO SALIDA (dh-datos responde `sincodigo`), ya no sale solo «Todavía no hay seguimiento»: título «No hay ninguna entrada ni salida en marcha», texto que remite a MY HOME si ya vive en el piso (o «vuelve en unos minutos» si acaba de reservar), tarjeta grande MY HOME y ayuda de estancia (FAQ + MY HOME). En inglés igual.
 - `&ag=1` (lo añade el botón «Ver «Mi alquiler» de REF» de EMAILS POR REFERENCIA): en ese caso añade una nota para la agencia: las incidencias y comunicaciones durante el alquiler están en EMAILS POR REFERENCIA, sección «Durante el alquiler» (lee JotForm y SEGUIMIENTO INCIDENCIAS desde el artefacto, no desde dh-datos).
 
+## 17/12/2026 — Campo oculto SID INCIDENCIA en ENVIAR PRESUPUESTO, APROBAR PRESUPUESTO, RESOLVER y FINALIZAR
+- En JotForm se añadió a cada uno un campo de texto oculto «SID INCIDENCIA» (nombre `sidIncidencia`) justo después de REFERENCIA, como el que ya tenía ENVIAR INCIDENCIA (`q416`). IDs: FINALIZAR_INCIDENCIA `q412`, ENVIAR_PRESUPUESTO `q416`, APROBAR_PRESUPUESTO `q407`, RESOLVER_INCIDENCIA `q408`.
+- En GitHub no se reexportó: se insertó el mismo `<li>` que genera JotForm (copiado de la página publicada) tras el campo REFERENCIA. Si se reexportan, el campo ya viene en el export.
+- Se rellena desde el enlace (`&sidIncidencia=ID del envío de COMUNICAR INCIDENCIA`): lo ponen los botones de siguiente paso del PANEL POR REFERENCIA. Así cada paso queda enlazado a su incidencia sin asociarlo por fecha.
+- Pendiente opcional: que los enlaces de Make a RESOLVER INCIDENCIA y APROBAR PRESUPUESTO (los que rellena el propietario) lleven también `&sidIncidencia=`.
+
 ## 17/12/2026 — DH EXTRA «REFERENCIA DESDE EL ENLACE» en 32 formularios
 - Problema: al abrir un formulario con `?referencia=XXX` (pestaña Formularios del PANEL POR REFERENCIA, botones de incidencias), JotForm escribe la referencia después de nuestros scripts y en muchos formularios (FINALIZAR, RESOLVER, AGENCIA AL INQUILINO/PROPIETARIO…) no se lanzaba el autorrelleno de Airtable hasta tocar el campo.
 - Solución: bloque `DH EXTRA - REFERENCIA DESDE EL ENLACE` justo antes de `</body>`. Solo actúa si la URL trae `referencia=`; a los 0,6 / 1,5 / 3 s lanza una vez el evento `input` sobre el campo `q…_referencia` si la DIRECCIÓN sigue vacía (si otro DH EXTRA ya lo rellenó, no hace nada).
