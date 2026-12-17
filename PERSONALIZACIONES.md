@@ -874,6 +874,12 @@ Juan: un enlace que se pueda mandar por email al inquilino y, al entrar, escriba
 - Con `?ref=` y sin CÓDIGO ENTRADA ni CÓDIGO SALIDA (dh-datos responde `sincodigo`), ya no sale solo «Todavía no hay seguimiento»: título «No hay ninguna entrada ni salida en marcha», texto que remite a MY HOME si ya vive en el piso (o «vuelve en unos minutos» si acaba de reservar), tarjeta grande MY HOME y ayuda de estancia (FAQ + MY HOME). En inglés igual.
 - `&ag=1` (lo añade el botón «Ver «Mi alquiler» de REF» de EMAILS POR REFERENCIA): en ese caso añade una nota para la agencia: las incidencias y comunicaciones durante el alquiler están en EMAILS POR REFERENCIA, sección «Durante el alquiler» (lee JotForm y SEGUIMIENTO INCIDENCIAS desde el artefacto, no desde dh-datos).
 
+## 17/12/2026 — EMAILS POR REFERENCIA pasa a ser PANEL POR REFERENCIA (fase 1)
+- El artefacto de Claude se llama ahora PANEL POR REFERENCIA (mismo enlace: los enlaces de los emails de las skills siguen funcionando y abren la pestaña Emails con el email marcado).
+- Tres pestañas: **Seguimiento** (fase del piso, botón «Mi alquiler» y «Durante el alquiler»: avisos, incidencias, SEGUIMIENTO INCIDENCIAS, hitos y cronología, leídos de JotForm y Airtable solo al abrir esta pestaña), **Emails y teléfonos** (contactos y tarjetas de email de siempre) y **Formularios** (todos los de GitHub con `?referencia=REF`, separados en Agencia, Inquilino y Propietario, con «Copiar enlace» para reenviarlos).
+- Aviso para la agencia en MI_ALQUILER.html (`&ag=1`) actualizado: «PANEL POR REFERENCIA, pestaña Seguimiento».
+- Pendiente: fase 2 (entrada y salida de «Mi alquiler» dentro de Seguimiento) y fase 3 (botones de siguiente paso en cada incidencia, con el ID de la incidencia en el enlace).
+
 ## 16/12/2026 (tarde) — Easy Living: precio sin IVA, iconos y DATOS RESERVA
 - Textos al inquilino sin IVA: «36 € por residente y mes» en EASY_LIVING.html (tabla: una sola columna «Total por residente», 36 € × meses), DOCUMENTACION_CONTRATO.html, PAGO_RESERVA.html, CONFIRMAR_FECHA_SALIDA.html, i18n.js, formularios JotForm DOCUMENTACIÓN CONTRATO y CONFIRMAR EASY LIVING, email del escenario 18.AT-MK (copia previa en BACKUP MAKE) y flyer. El texto de HONORARIOS («más el IVA correspondiente») no se toca.
 - Decidido por Juan: 36 € por residente y mes, sin mencionar nunca el IVA. Fórmula de EASY LIVING POR RESIDENTE (CARTERA INMUEBLES) cambiada de meses × 36 × 1,21 a meses × 36 (TEST1: 9,5 meses → 342 €). Es el importe que sale en los emails de CHECK IN (08.DL, 09.DL, 08.JF-AT).
