@@ -874,6 +874,12 @@ Juan: un enlace que se pueda mandar por email al inquilino y, al entrar, escriba
 - Con `?ref=` y sin CÓDIGO ENTRADA ni CÓDIGO SALIDA (dh-datos responde `sincodigo`), ya no sale solo «Todavía no hay seguimiento»: título «No hay ninguna entrada ni salida en marcha», texto que remite a MY HOME si ya vive en el piso (o «vuelve en unos minutos» si acaba de reservar), tarjeta grande MY HOME y ayuda de estancia (FAQ + MY HOME). En inglés igual.
 - `&ag=1` (lo añade el botón «Ver «Mi alquiler» de REF» de EMAILS POR REFERENCIA): en ese caso añade una nota para la agencia: las incidencias y comunicaciones durante el alquiler están en EMAILS POR REFERENCIA, sección «Durante el alquiler» (lee JotForm y SEGUIMIENTO INCIDENCIAS desde el artefacto, no desde dh-datos).
 
+## 17/12/2026 — DH EXTRA «REFERENCIA DESDE EL ENLACE» en 32 formularios
+- Problema: al abrir un formulario con `?referencia=XXX` (pestaña Formularios del PANEL POR REFERENCIA, botones de incidencias), JotForm escribe la referencia después de nuestros scripts y en muchos formularios (FINALIZAR, RESOLVER, AGENCIA AL INQUILINO/PROPIETARIO…) no se lanzaba el autorrelleno de Airtable hasta tocar el campo.
+- Solución: bloque `DH EXTRA - REFERENCIA DESDE EL ENLACE` justo antes de `</body>`. Solo actúa si la URL trae `referencia=`; a los 0,6 / 1,5 / 3 s lanza una vez el evento `input` sobre el campo `q…_referencia` si la DIRECCIÓN sigue vacía (si otro DH EXTRA ya lo rellenó, no hace nada).
+- Formularios: todos los de la pestaña Formularios del panel salvo AUTORIZACION_COMERCIALIZACION y CAMBIO_INQUILINO (su campo de referencia no se llama `referencia`), ALTA_PROPIEDAD, MODIFICAR_DATOS y VERIFICACION_PERFIL_SOLVENCIA.
+- **Al reexportar cualquiera de estos formularios desde JotForm, volver a poner este bloque.**
+
 ## 17/12/2026 — EMAILS POR REFERENCIA pasa a ser PANEL POR REFERENCIA (fase 1)
 - El artefacto de Claude se llama ahora PANEL POR REFERENCIA (mismo enlace: los enlaces de los emails de las skills siguen funcionando y abren la pestaña Emails con el email marcado).
 - Tres pestañas: **Seguimiento** (fase del piso, botón «Mi alquiler» y «Durante el alquiler»: avisos, incidencias, SEGUIMIENTO INCIDENCIAS, hitos y cronología, leídos de JotForm y Airtable solo al abrir esta pestaña), **Emails y teléfonos** (contactos y tarjetas de email de siempre) y **Formularios** (todos los de GitHub con `?referencia=REF`, separados en Agencia, Inquilino y Propietario, con «Copiar enlace» para reenviarlos).

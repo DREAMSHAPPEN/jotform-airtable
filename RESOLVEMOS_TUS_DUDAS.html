@@ -793,5 +793,23 @@ window.DH_PROXY="https://dh-datos.curly-math-056c.workers.dev/f/RESOLVEMOS_TUS_D
   });
 })();
 </script>
+<script>
+/* DH EXTRA - REFERENCIA DESDE EL ENLACE (17/12/2026, PANEL POR REFERENCIA): si el formulario se abre con
+   ?referencia=XXX, JotForm la escribe en el campo después de cargar nuestros scripts y el autorrelleno de
+   Airtable no se lanza. Aquí se lanza una vez, solo si la referencia ha llegado y la DIRECCIÓN sigue vacía. */
+(function () {
+  if (!/[?&]referencia=/i.test(location.search)) return;
+  var hecho = false;
+  function lanza() {
+    if (hecho) return;
+    var r = document.querySelector('input[name^="q"][name*="_referencia"]');
+    if (!r || r.value.trim().length < 2) return;
+    var d = document.querySelector('input[name*="_direccion"], textarea[name*="_direccion"]');
+    if (d && d.value.trim()) { hecho = true; return; }
+    hecho = true; r.dispatchEvent(new Event("input", { bubbles: true }));
+  }
+  window.addEventListener("load", function () { [600, 1500, 3000].forEach(function (t) { setTimeout(lanza, t); }); });
+})();
+</script>
 </body>
 </html><script type="text/javascript">JotForm.ownerView=true;</script><script type="text/javascript">JotForm.forwardToEu=true;</script><script type="text/javascript">JotForm.isNewSACL=true;</script>
