@@ -895,3 +895,7 @@ Juan: un enlace que se pueda mandar por email al inquilino y, al entrar, escriba
   - «Quiero reservar» (módulo HTML #dhr-reservar, franja .gar): «Easy Rental / Garantía de seguro de hogar» → «WIFI / Contratando Easy Living»; «Seguro de hogar / coberturas básicas de daños para inquilinos» → «Seguro de hogar por daños / Contratando Easy Living»; «Respuesta en el día / reservas@dreamshappen.es (mailto)» → «App MYHOME: respuestas en el día / Contratando Easy Living» (por petición de Juan). Tarjeta «Durante tu estancia»: solo «Easy Rental» → «Easy Living». Para deshacer: estos son los textos originales exactos.
   - Página oculta «EASY RENTAL» (URL /viviendas-de-alquiler/student-living-fee, sin cambiar): título y título SEO → «EASY LIVING»; en el contenido, los dos titulares y «nuestro Easy Rental» → Easy Living. OJO: esa página sigue diciendo «por 19€/mes» y tiene un botón «DESCARGAR DOCUMENTO» (no tocados, Juan pidió solo el nombre).
   - fuentes/quiero-reservar.txt actualizado con la franja nueva.
+
+## 17/12/2026 — BACKUP MAKE (9348966): límite 100 en los registros de almacenes de datos
+
+El 17/12 a las 3:30 falló con «[400] Bad Request: Available maximum limit 100» en el módulo 25 (`/v2/data-stores/{id}/data`), que tenía `pg[limit]=1000`. Ese endpoint de Make admite como mucho 100. Puesto `pg[limit]=100`; solo hay un almacén (INFORMES SOLVENCIA, 7 registros). Si algún almacén pasa de 100 registros, habrá que paginar con `pg[offset]`. Los módulos de escenarios y webhooks siguen con 1000 y funcionan. Ejecución de prueba correcta el 17/12.
