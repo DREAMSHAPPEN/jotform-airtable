@@ -1737,22 +1737,47 @@ window.DH_PROXY="https://dh-datos.curly-math-056c.workers.dev/f/PAGO_RESERVA/";
 </script>
 <script src="subidas.js?v=1"></script>
 <script>
-/* DH EXTRA (PAGO_RESERVA): REFERENCIAS BLOQUEADAS. Con estas referencias no se puede adjuntar el pago ni enviar el formulario. Para quitar el bloqueo, borrar la referencia de la lista. */
+/* DH EXTRA (PAGO_RESERVA): REFERENCIAS BLOQUEADAS. Con estas referencias no se puede adjuntar el pago ni enviar el formulario.
+   Dos casos:
+   - Lista BLOQUEADAS (a mano): bloquea cualquier tipo de pago. Para quitar el bloqueo, borrar la referencia de la lista.
+   - Automático (18/12/2026): si en CARTERA INMUEBLES «RESERVA BLOQUEADA» = SI (reserva pagada con Fecha CHECK IN de hoy en
+     adelante y sin marcar «PERMITIR NUEVA RESERVA»), bloquea solo la opción «ES LA PRIMERA VEZ QUE ALQUILO ESTE INMUEBLE».
+     Renovaciones, cambios de inquilino y otras situaciones siguen funcionando. El dato llega del intermediario DH-DATOS. */
 (function () {
   var BLOQUEADAS = [];
   var MSG = "❌ Esta referencia no admite reservas en este momento. Contacta con nosotros.";
+  var MSG_RES = "❌ Este piso ya está reservado. Si crees que es un error, escríbenos a reservas@dreamshappen.es.";
+  var PRIMERA = "ES LA PRIMERA VEZ QUE ALQUILO ESTE INMUEBLE";
+  var auto = {}, pedido = {};
   function ref() { var i = document.getElementById("input_296"); return i ? i.value.replace(/\s+/g, "").toUpperCase() : ""; }
-  function bloqueada() { return BLOQUEADAS.indexOf(ref()) !== -1; }
+  function tipo() { var t = document.getElementById("input_286"); return t ? t.value : ""; }
+  function enLista() { return BLOQUEADAS.indexOf(ref()) !== -1; }
+  function reservada() { var r = ref(); return !!r && auto[r] === "SI" && tipo() === PRIMERA; }
+  function bloqueada() { return enLista() || reservada(); }
+  function mensaje() { return enLista() ? MSG : MSG_RES; }
+  function consultar() {
+    var r = ref(), st = document.getElementById("ref-status");
+    if (!r || pedido[r] || !(st && /✔|✓/.test(st.textContent)) || !window.DH_PROXY) return;
+    pedido[r] = 1;
+    fetch(window.DH_PROXY + "v0/appmY7jVeBehY5Mz7/" + encodeURIComponent("CARTERA INMUEBLES")
+      + "?filterByFormula=" + encodeURIComponent("REFERENCIA='" + r + "'")
+      + "&maxRecords=1&fields%5B%5D=RESERVA%20BLOQUEADA")
+      .then(function (x) { return x.json(); })
+      .then(function (d) { var f = (d.records && d.records[0] && d.records[0].fields) || {}; auto[r] = f["RESERVA BLOQUEADA"] || "NO"; aplicar(); })
+      .catch(function () { pedido[r] = 0; });
+  }
   function aviso(on) {
     var a = document.getElementById("dh-ref-bloqueada");
     if (on && !a) {
       var c = document.getElementById("cid_296"); if (!c) return;
       a = document.createElement("div"); a.id = "dh-ref-bloqueada";
       a.style.cssText = "margin-top:8px;padding:10px 12px;border-radius:8px;background:#fde8e6;color:#b3261e;font-weight:bold;font-size:14px;";
-      a.textContent = MSG; c.appendChild(a);
+      c.appendChild(a);
     } else if (!on && a) { a.parentNode.removeChild(a); }
+    if (on && a && a.textContent !== mensaje()) a.textContent = mensaje();
   }
   function aplicar() {
+    consultar();
     var b = bloqueada();
     aviso(b);
     var li = document.getElementById("id_259");
@@ -1768,7 +1793,7 @@ window.DH_PROXY="https://dh-datos.curly-math-056c.workers.dev/f/PAGO_RESERVA/";
     }
   }
   document.addEventListener("submit", function (e) {
-    if (bloqueada()) { e.preventDefault(); e.stopImmediatePropagation(); aplicar(); alert(MSG); }
+    if (bloqueada()) { e.preventDefault(); e.stopImmediatePropagation(); aplicar(); alert(mensaje()); }
   }, true);
   document.addEventListener("input", aplicar, true);
   document.addEventListener("change", aplicar, true);
@@ -1844,7 +1869,7 @@ window.DH_PROXY="https://dh-datos.curly-math-056c.workers.dev/f/PAGO_RESERVA/";
   }, true);
 })();
 </script>
-<script src="i18n.js?v=15"></script>
+<script src="i18n.js?v=16"></script>
 <script>
 /* DH EXTRA - REFERENCIA DESDE EL ENLACE (17/12/2026, PANEL POR REFERENCIA): si el formulario se abre con
    ?referencia=XXX, JotForm la escribe en el campo después de cargar nuestros scripts y el autorrelleno de
