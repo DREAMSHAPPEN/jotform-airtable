@@ -45,7 +45,7 @@ aside.box{flex:1 1 330px;min-width:0;box-shadow:0 6px 24px rgba(19,41,75,.12);di
 .btn.sec{border:2px solid #13294B;color:#13294B;font-size:15px;padding:12px}
 .note{background:#FDE9DD;border-radius:12px;padding:14px;font-size:14px}
 section{margin-top:28px}
-.videos{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;margin-top:14px}
+.videos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
 video{width:100%;border-radius:12px;background:#0d1d36;display:block}
 .videos video:first-child{grid-column:1/-1;aspect-ratio:16/9}
 .videos video:not(:first-child){height:360px;object-fit:contain}
@@ -67,7 +67,7 @@ footer{background:#13294B;color:#fff;padding:22px 0;font-size:14px}footer a{colo
 #lb .cap{color:#fff;font-weight:700}
 #lb button{position:absolute;background:#fff;color:#13294B;border:0;border-radius:999px;width:48px;height:48px;font-size:24px;font-weight:700;cursor:pointer}
 #lb .x{top:16px;right:16px}#lb .p{left:16px;top:50%}#lb .n{right:16px;top:50%}
-@media(max-width:700px){aside.box{position:static}}
+@media(max-width:700px){aside.box{position:static}.videos{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
