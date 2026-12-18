@@ -949,3 +949,16 @@ Antes el módulo 1 buscaba `Fecha CHECK OUT ANTERIOR` = hoy+25 **y** `CONFIRMACI
 ## 16/12/2026 — EMAILS POR REFERENCIA (hoy PANEL POR REFERENCIA): botón centrado y títulos destacados
 
 Al buscar una referencia, el botón «Ver «Mi alquiler» de REF ›» (abre `MI_ALQUILER.html?ref=REF`) sale centrado bajo los datos del piso. Los títulos de cada grupo (Reservas, Contratos…) van en una banda azul marino (#102F46) con letra blanca y el nombre de la skill en naranja claro (#FFB27A). Petición de Juan para que sea más visual. Manuales 1, 2 y 3 actualizados el 18/12/2026 (doc, .md y PDF).
+
+## 18/12/2026 — Reserva bloqueada: PAGO RESERVA no deja pagar un piso ya reservado
+
+- **Airtable, CARTERA INMUEBLES:**
+  - `RESERVA BLOQUEADA` (fórmula, `fldT7t3dV3aXrTMt9`): SI si `BLOQUEAR RESERVA` está marcada, o si la `Fecha CHECK IN` es de hoy en adelante y `PERMITIR NUEVA RESERVA` no está marcada. La Fecha CHECK IN solo la escribe 10.JF-AT al recibir un PAGO RESERVA «primera vez», así que «fecha futura» = reserva pagada con check-in pendiente. Se libera sola el día después del check-in.
+  - `BLOQUEAR RESERVA` (casilla, `fldc7lywCGp8NTTNv`): bloqueo manual, haya o no reserva.
+  - `PERMITIR NUEVA RESERVA` (casilla, `flduP41rErvJBWnC7`): deja pagar a una segunda persona para sustituir a la primera.
+  - Las tres van justo después de REFERENCIA en la vista ALQUILER / INQUILINO.
+- **Make 10.JF-AT (9404070), módulo 3:** además de EMAIL HASTA CHECK IN y Fecha CHECK IN, pone `PERMITIR NUEVA RESERVA` = false, así que tras el nuevo pago el piso vuelve a quedar bloqueado.
+- **dh-datos (worker.js, versión a8a6cfee):** `RESERVA BLOQUEADA` añadido a las listas de DATOS_RESERVA y PAGO_RESERVA.
+- **PAGO_RESERVA.html:** el bloque «REFERENCIAS BLOQUEADAS» consulta RESERVA BLOQUEADA y, con SI y la opción «ES LA PRIMERA VEZ QUE ALQUILO ESTE INMUEBLE», muestra «❌ Este piso ya está reservado…», oculta el justificante y desactiva el envío. Renovaciones, cambios de inquilino y otras situaciones no se bloquean. La lista manual `BLOQUEADAS` sigue (bloquea cualquier opción). i18n.js v=16 con la traducción.
+- **DATOS RESERVA (JotForm 252701841871356 + GitHub):** campo oculto `AVISO RESERVA` (`q305_avisoReserva`), relleno desde GitHub con «⚠️ YA RESERVADO - » si RESERVA BLOQUEADA = SI. El asunto de la notificación a reservas@ empieza ahora por `{avisoReserva}`. El formulario se envía igual: solo avisa.
+- **PANEL POR REFERENCIA:** chip «🔒 Reserva bloqueada / 🔓 Reserva abierta» y botón «Bloquear reserva / Desbloquear reserva» en el resumen del piso. Bloquear marca BLOQUEAR RESERVA y quita PERMITIR; desbloquear quita BLOQUEAR y marca PERMITIR. Capacidad nueva del artefacto: Airtable `update_records_for_table`.
