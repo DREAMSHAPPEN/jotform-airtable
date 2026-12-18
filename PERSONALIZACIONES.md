@@ -935,3 +935,7 @@ En «ESPECIFICÁNOS LO SIGUIENTE POR FAVOR» (q286) hay una 5.ª opción, «OTRA
 ## 18/12/2026 — 04.DL (9228864): el aviso al propietario ya no depende de la franja
 
 Antes el módulo 1 buscaba `Fecha CHECK OUT ANTERIOR` = hoy+25 **y** `CONFIRMACION FRANJA HORARIA` = NO, así que si el inquilino ya había rellenado DEVOLUCIÓN DE FIANZA, el propietario no recibía «CHECK OUT. ACTIVAMOS BÚSQUEDA» (pasó en M72B: la inquilina confirmó y rellenó la franja el 20/11). Ahora la búsqueda es `AND(IS_SAME(DATEADD(TODAY(), 25, 'days'), {Fecha CHECK OUT ANTERIOR}, 'day'), {CONTRATO} = '')` y la condición de franja está solo en el filtro «Inquilino sin franja» del email 2 al inquilino. Los emails 5, 9 y 8 a P1, P2 y P3 salen siempre que haya email. El aviso de M72B se envió a mano el 18/12 a mgil@reformaspergola.com con una ejecución puntual del escenario (búsqueda por referencia y email 2 desactivado), y después se dejó como queda descrito.
+
+## 16/12/2026 — EMAILS POR REFERENCIA (hoy PANEL POR REFERENCIA): botón centrado y títulos destacados
+
+Al buscar una referencia, el botón «Ver «Mi alquiler» de REF ›» (abre `MI_ALQUILER.html?ref=REF`) sale centrado bajo los datos del piso. Los títulos de cada grupo (Reservas, Contratos…) van en una banda azul marino (#102F46) con letra blanca y el nombre de la skill en naranja claro (#FFB27A). Petición de Juan para que sea más visual. Manuales 1, 2 y 3 actualizados el 18/12/2026 (doc, .md y PDF).
