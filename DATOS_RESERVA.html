@@ -804,6 +804,9 @@ JotForm.paymentExtrasOnTheFly([{"name":"clickTo","qid":"1","text":"Datos Reserva
       <li class="form-line jf-required" data-type="control_textbox" id="id_298"><label class="form-label form-label-top" id="label_298" for="input_298"> REFERENCIA<span class="form-required" aria-hidden="true">*</span> </label>
         <div id="cid_298" class="form-input-wide jf-required" data-layout="half"> <span class="form-sub-label-container" style="vertical-align:top"><input type="text" id="input_298" name="q298_referencia" data-type="input-textbox" class="form-textbox validate[required]" data-defaultvalue="" autoComplete="off" style="width:310px" size="310" data-component="textbox" aria-labelledby="label_298 sublabel_input_298" required="" value="" /><label class="form-sub-label" for="input_298" id="sublabel_input_298" style="min-height:13px">Introduce la REFERENCIA (mayúsculas) que aparece en nuestra web, y espera confirmación de la dirección</label></span> </div>
       </li>
+      <li class="form-line always-hidden" data-type="control_textbox" id="id_305" data-css-selector="id_305"><label class="form-label form-label-top form-label-auto" id="label_305" for="input_305"> AVISO RESERVA </label>
+        <div id="cid_305" class="form-input-wide always-hidden" data-layout="half"> <input type="text" id="input_305" name="q305_avisoReserva" data-type="input-textbox" class="form-textbox" data-defaultvalue="" autocomplete="off" style="width:310px" size="310" data-component="textbox" aria-labelledby="label_305" value=""> </div>
+      </li>
       <li class="form-line always-hidden" data-type="control_widget" id="id_301"><span class="form-label form-label-top form-label-auto" id="label_301"> REFERENCIA </span>
         <div id="cid_301" class="form-input-wide always-hidden" data-layout="full">
           <div data-widget-name="Código iFrame" style="width:100%;text-align:Left;overflow-x:auto" data-component="widget-field" role="group" aria-labelledby="label_301" aria-label="Código iFrame"><iframe data-client-id="5295629cba137d764f000004" data-unique-id="" title="Código iFrame" frameBorder="0" scrolling="no" allowtransparency="true" allow="local-network-access *; geolocation; microphone; camera; autoplay; clipboard-write; encrypted-media; fullscreen; aria-notify" data-type="iframe" class="custom-field-frame" data-widget-slug="" id="customFieldFrame_301" src="" style="max-width:600px;border:none;width:100%;height:15px" data-width="600" data-height="15"></iframe>
@@ -1858,6 +1861,33 @@ window.DH_PROXY="https://dh-datos.curly-math-056c.workers.dev/f/DATOS_RESERVA/";
   }
   setInterval(revisar, 700);
   document.addEventListener("change", function(e) { if (e.target && e.target.id === ALQ && datos) setTimeout(aplicar, 50); }, true);
+})();
+</script>
+<script>
+/* DH EXTRA (DATOS_RESERVA) — AVISO YA RESERVADO (18/12/2026): si en CARTERA INMUEBLES «RESERVA BLOQUEADA» = SI (reserva pagada con
+   check-in pendiente y sin marcar «PERMITIR NUEVA RESERVA»), escribe «⚠️ YA RESERVADO - » en el campo oculto AVISO RESERVA (q305).
+   La notificación de JotForm a reservas@ empieza el asunto por {avisoReserva}. El formulario se puede rellenar y enviar igual:
+   el bloqueo está solo en PAGO RESERVA. El dato llega del intermediario DH-DATOS. */
+(function () {
+  var hecho = {}, valor = {};
+  function ref() { var i = document.getElementById("input_298"); return i ? i.value.replace(/\s+/g, "").toUpperCase() : ""; }
+  function poner() { var c = document.getElementById("input_305"); if (!c) return; var r = ref(); var v = (r && valor[r] === "SI") ? "⚠️ YA RESERVADO - " : ""; if (c.value !== v) c.value = v; }
+  function revisar() {
+    var r = ref(), st = document.getElementById("ref-status");
+    var ok = !!(st && /✔|✓/.test(st.textContent));
+    if (ok && r && !hecho[r] && window.DH_PROXY) {
+      hecho[r] = 1;
+      fetch(window.DH_PROXY + "v0/appmY7jVeBehY5Mz7/" + encodeURIComponent("CARTERA INMUEBLES")
+        + "?filterByFormula=" + encodeURIComponent("REFERENCIA='" + r + "'")
+        + "&maxRecords=1&fields%5B%5D=RESERVA%20BLOQUEADA")
+        .then(function (x) { return x.json(); })
+        .then(function (d) { var f = (d.records && d.records[0] && d.records[0].fields) || {}; valor[r] = f["RESERVA BLOQUEADA"] || "NO"; poner(); })
+        .catch(function () { hecho[r] = 0; });
+    }
+    poner();
+  }
+  setInterval(revisar, 700);
+  document.addEventListener("submit", poner, true);
 })();
 </script>
 <script src="i18n.js?v=16"></script>
