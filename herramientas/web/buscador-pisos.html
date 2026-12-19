@@ -41,7 +41,7 @@
 <script>
 (function(){
   var NOMBRES={"1-HABITACION":"1 hab.","2-HABITACIONES":"2 hab.","3-HABITACIONES":"3 hab.","4-HABITACIONES":"4 hab.","5-HABITACIONES":"5 hab.","VACACIONAL":"Vacacional","SANTIAGO-DE-CHILE":"Santiago de Chile"};
-  var pisos=null, cargando=false, sel=-1, vis=[];
+  var pisos=null, cargando=false, espera=function(){}, sel=-1, vis=[];
   function norm(s){return String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim();}
   var URL_ALQ="/viviendas-de-alquiler/", URL_RES="https://dreamshappen.github.io/jotform-airtable/DATOS_RESERVA.html?referencia=";
   function hojas(n){return [].slice.call(n.querySelectorAll("*")).filter(function(e){return !e.children.length;}).map(function(e){return (e.textContent||"").replace(/\s+/g," ").trim();}).filter(Boolean);}
@@ -63,8 +63,8 @@
   function cargar(cb){
     if(pisos)return cb();
     if(document.querySelector(".section-root h3")&&/Ref\./.test(document.body.textContent)){var l=indexar(document);if(l.length){pisos=l;return cb();}}
-    if(cargando)return; cargando=true;
-    fetch(URL_ALQ,{credentials:"same-origin"}).then(function(r){return r.text();}).then(function(h){pisos=indexar(new DOMParser().parseFromString(h,"text/html"));cb();}).catch(function(){pisos=[];cb();});
+    espera=cb; if(cargando)return; cargando=true;
+    fetch(URL_ALQ,{credentials:"same-origin"}).then(function(r){return r.text();}).then(function(h){pisos=indexar(new DOMParser().parseFromString(h,"text/html"));espera();}).catch(function(){pisos=[];espera();});
   }
   function buscar(q){
     var n=norm(q); if(!n)return [];
