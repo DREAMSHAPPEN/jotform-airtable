@@ -26,6 +26,7 @@
   function fecha(iso) { var p = iso.slice(0, 10).split("-"); return p[2] + "-" + p[1] + "-" + p[0]; }
   function mas2(iso) { var d = new Date(iso.slice(0, 10) + "T12:00:00"); d.setDate(d.getDate() + 2); return d.toISOString().slice(0, 10); }
   function hoy() { return new Date(new Date().toLocaleString("en-US", { timeZone: "Europe/Madrid" })).toISOString().slice(0, 10); }
+  function bonita(t) { return t.toLowerCase().replace(/(^|\s)(\S)/g, function (m, a, c) { return a + c.toUpperCase(); }).replace(/ (De|Del|La|Las|Los|Y|El) /g, function (m) { return m.toLowerCase(); }); }
   function lis(a) { return (a || []).map(function (x) { return "<li>" + esc(x) + "</li>"; }).join(""); }
   var SELLO = '<svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="96" fill="#13294B"/><circle cx="100" cy="100" r="86" fill="none" stroke="#C84E16" stroke-width="6"/><circle cx="100" cy="100" r="54" fill="#C84E16"/><path d="M76 101 l17 17 l32 -34" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 
@@ -165,7 +166,7 @@
         P.importe = +f["IMPORTE RESERVA"] || (P.modalidad === "EASY LIVING" ? P.alquiler * 0.3 : P.fianza);
         P.estancia = sv(f["ESTANCIA MÍNIMA"]) || "6 meses";
         if (f["Nº HAB"]) P.hab = String(f["Nº HAB"]);
-        if (f["DIRECCIÓN"]) P.calle = String(f["DIRECCIÓN"]).split(/\n|,/)[0].trim();
+        if (f["DIRECCIÓN"]) P.calle = bonita(String(f["DIRECCIÓN"]).split(/\n|,/)[0].trim());
         if (/^https:\/\/(www\.)?idealista\.com\//.test(f["URL ANUNCIO"] || "")) P.idealista = f["URL ANUNCIO"];
         var co = (f["Fecha CHECK OUT"] || "").slice(0, 10), conf = sv(f["CONFIRMACION FECHA SALIDA"]) === "SI", bloq = sv(f["RESERVA BLOQUEADA"]) === "SI";
         if (co && (bloq || !conf) && co >= hoy()) { P.estado = "alquilado"; P.hasta = co; P.desde = ""; }
