@@ -65,9 +65,9 @@
 '<div id="filaWifi"><span>Wi-Fi (opcional)</span><strong>19 € / mes</strong></div>' +
 '</div>' +
 '<div class="pagos" id="pagos"><p class="ptit2">Lo que pagas</p>' +
-'<div class="pl"><div class="pf"><span>Fianza</span><strong id="fianzaTxt"></strong></div><p class="ps" id="fianzaSub"></p><div class="desg" id="fianzaDesg" hidden><div class="pf"><span>Al reservar (es tu reserva, el 30 %)</span><strong id="resImp"></strong></div><div class="pf"><span>En la entrega de llaves (resto)</span><strong id="restoImp"></strong></div></div></div>' +
-'<div class="pl" id="plHon"><div class="pf"><span>Honorarios de agencia</span><strong id="honImp"></strong></div><p class="ps">Una mensualidad. Se pagan en la entrega de llaves.</p></div>' +
-'<div class="pl" id="plEL" hidden><div class="pf"><span>Easy Living</span><strong>36 € / mes</strong></div><p class="ps">Por residente y por todos los meses del contrato. Wi-Fi incluido. <a href="../EASY_LIVING.html">Ver servicios →</a></p><div class="desg"><div class="pf"><span>Se paga entero en la entrega de llaves</span></div></div></div>' +
+'<div class="pl"><div class="pf"><span>Fianza</span><strong id="fianzaTxt"></strong></div><p class="ps" id="fianzaSub"></p><div class="desg" id="fianzaDesg"><div class="pf"><span><em class="mo">Al reservar</em><i id="resLbl"></i></span><strong id="resImp"></strong></div><div class="pf" id="fRestoF"><span><em class="mo">En la entrega de llaves</em>Resto de la fianza</span><strong id="restoImp"></strong></div></div></div>' +
+'<div class="pl" id="plHon"><div class="pf"><span>Honorarios de agencia</span><strong id="honImp"></strong></div><p class="ps">Una mensualidad.</p><div class="desg"><div class="pf"><span><em class="mo">En la entrega de llaves</em>Honorarios completos</span></div></div></div>' +
+'<div class="pl" id="plEL" hidden><div class="pf"><span>Easy Living</span><strong>36 € / mes</strong></div><p class="ps">Por residente y por todos los meses del contrato. Wi-Fi incluido. <a href="../EASY_LIVING.html">Ver servicios →</a></p><div class="desg"><div class="pf"><span><em class="mo">En la entrega de llaves</em>Todos los meses del contrato</span></div></div></div>' +
 '</div>' +
 '<div class="pasos"><p class="ptit">Así se reserva este piso</p>' +
 '<div class="paso"><b>1</b><div><strong>Resérvalo</strong> <em>· 2 minutos</em><p>Formulario con tus datos y fechas.</p><p class="pdet" hidden>Referencia del piso, datos de al menos un inquilino, fechas exactas y un email.</p></div></div>' +
@@ -149,8 +149,9 @@
     t("estanciaTxt", P.estancia || "6 meses");
     var el = P.modalidad === "EASY LIVING";
     var resto = Math.max(0, (P.fianza || 0) - (P.importe || 0));
-    t("fianzaSub", el ? "Una mensualidad. Se paga en dos partes (la reserva no es un pago extra) y se devuelve al finalizar el alquiler, según contrato:" : "Una mensualidad. Es también tu reserva: la pagas al reservar, no es un pago extra. Se devuelve al finalizar el alquiler, según contrato.");
-    document.getElementById("fianzaDesg").hidden = !el; t("resImp", eur(P.importe)); t("restoImp", eur(resto));
+    t("fianzaSub", "Una mensualidad. La reserva no es un pago extra: " + (el ? "es una parte de la fianza." : "es la propia fianza.") + " Se devuelve al finalizar el alquiler, según contrato.");
+    t("resLbl", el ? "Tu reserva (30 % de la fianza)" : "Fianza completa (es tu reserva)");
+    t("resImp", eur(P.importe)); t("restoImp", eur(resto)); document.getElementById("fRestoF").hidden = !(el && resto > 0);
     document.getElementById("plHon").hidden = el; t("honImp", P.alquiler ? eur(P.alquiler) : "1 mes");
     document.getElementById("filaWifi").hidden = el;
     ["chipEL", "plEL", "bloqueEL"].forEach(function (id) { var e = document.getElementById(id); if (e) e.hidden = !el; });
