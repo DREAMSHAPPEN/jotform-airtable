@@ -141,7 +141,7 @@
     desdeEnlace();
     var inp=document.getElementById("dh-busca-input"); if(!inp)return;
     montar(inp,document.getElementById("dh-busca-res"));
-    minis();
+    minis(); window.addEventListener("load",minis); [800,2000,4000,8000].forEach(function(t){setTimeout(minis,t);});
     document.querySelectorAll(".dh-busca-ej a").forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();inp.value=a.getAttribute("data-q");inp.focus();inp.dispatchEvent(new Event("input"));});});
   }
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",iniciar);else iniciar();
