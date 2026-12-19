@@ -114,3 +114,4 @@ footer{background:#13294B;color:#fff;padding:22px 0;font-size:14px}footer a{colo
 .elver{font-size:14px;color:#C84E16;font-weight:700;margin-left:4px;white-space:nowrap}
 a.elver{display:inline-block;margin:0 0 2px;margin-left:0}
 .elinc{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.elinc span{font-size:13px;font-weight:700;color:#13294B;text-align:right;max-width:58%}
+.elinc2{margin-top:2px}.elinc2 a.elver{display:inline;margin:0}
