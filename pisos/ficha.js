@@ -85,7 +85,7 @@ subHtml(D.sub) +
 '<a class="btn main dh-res" href="' + RESERVA + '">QUIERO RESERVAR</a>' +
 '<a class="btn sec" id="btnVisita" href="' + MAIL + '">Solicitar visita o videovisita</a>' +
 '<a id="lnkIdealista" href="' + esc(P.idealista) + '" target="_blank" rel="noopener" style="text-align:center;font-size:14px;font-weight:600">Ver este anuncio en Idealista ↗</a>' +
-'<div class="note"><strong>Todo online y con contrato.</strong> Puedes reservar sin visitar el piso y seguir cada paso a través de «Mi alquiler». <a href="../MI_ALQUILER.html?demo=entrada" target="_blank" rel="noopener" style="font-weight:700;white-space:nowrap">Ver un ejemplo →</a></div>' +
+'<div class="note"><strong>Todo online y con contrato.</strong> Puedes reservar sin visitar el piso y seguir cada paso a través de «Mi alquiler». <a id="lnkDemo" href="../MI_ALQUILER.html?demo=entrada" target="_blank" rel="noopener" style="font-weight:700;white-space:nowrap">Ver un ejemplo →</a></div>' +
 '<a class="garbox" href="../GARANTIA.html">' + SELLO + '<span><strong>Garantía Dreams Happen</strong>El piso que ves es el piso que recibes. <span style="text-decoration:underline;font-weight:700">Ver qué cubre →</span></span></a>' +
 '</aside></div>' +
 '<section class="box elbox" id="bloqueEL" hidden><div class="elcab"><img src="../img/easy-living/easy_living_sello_300.png" alt="Easy Living by Dreams Happen"><div><h2>Servicios Easy Living</h2>' +
@@ -196,6 +196,7 @@ subHtml(D.sub) +
     document.getElementById("plHon").hidden = el; t("honImp", P.alquiler ? eur(P.alquiler) : "1 mes");
     document.getElementById("plWifi").hidden = el;
     ["chipEL", "plEL", "bloqueEL"].forEach(function (id) { var e = document.getElementById(id); if (e) e.hidden = !el; });
+    var ld = document.getElementById("lnkDemo"); if (ld) ld.href = "../MI_ALQUILER.html?demo=entrada" + (el ? "&el=1" : "");
     if (P.hab) { t("habTxt", P.hab); document.getElementById("filaHab").hidden = false; }
     if (P.calle) { t("calleTxt", P.calle); document.getElementById("filaCalle").hidden = false; }
     var li = document.getElementById("lnkIdealista"); if (P.idealista) { li.href = P.idealista; li.hidden = false; } else li.hidden = true;
