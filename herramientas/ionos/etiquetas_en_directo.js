@@ -3,7 +3,7 @@
    de Airtable (dh-datos /disponibilidad: una sola consulta para toda la página, misma regla que las fichas).
    Si dh-datos no responde en 2,5 s, el mapa se pinta con lo escrito en PISOS (abajo, a mano).
    LIMPIA = pisos de ESTE tamaño cuya foto de tarjeta ya es la versión sin cartel: el código le pinta
-   el cartel RESERVADO mientras esté alquilado o reservado, y lo quita cuando quede libre.
+   el cartel RESERVADO (rojo, en diagonal, como el de Juan) mientras esté alquilado o reservado, y lo quita cuando quede libre.
    Orden: en cada bloque de habitaciones, primero los disponibles por fecha y luego alquilados/reservados por fecha.
    Los que tienen a mano «ALQUILADO LARGA ESTANCIA/DURACIÓN» se respetan y van al final del bloque.
    ALIAS = referencias que en la web se escriben distinto que en Airtable.
@@ -17,7 +17,8 @@ var LIMPIA=[], vivoListo=false;
   if(!W.DH_pinta){ W.DH_pinta=function(P){
     if(W.DH_pinta.ok)return; W.DH_pinta.ok=1;
     var st=document.createElement("style");
-    st.textContent=".dh-cartel{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%) rotate(-8deg);text-align:center;font:800 26px/1.2 Montserrat,Arial,sans-serif;letter-spacing:3px;color:#fff;background:rgba(179,38,30,.88);padding:10px 0;pointer-events:none;z-index:2}";
+    st.textContent=".dh-cartel{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotate(-30deg);white-space:nowrap;font-family:Poppins,'Arial Black',Arial,sans-serif;font-weight:900;line-height:1;color:#f22b2b;-webkit-text-stroke:2px #fff;paint-order:stroke fill;text-shadow:0 0 2px #fff;pointer-events:none;z-index:2}";
+    var tam=function(c,img){ c.style.fontSize=Math.max(18,Math.round(img.clientWidth*0.15))+"px"; c.style.webkitTextStroke=Math.max(1,Math.round(img.clientWidth*0.006))+"px #fff"; };
     document.head.appendChild(st);
     Array.prototype.forEach.call(document.querySelectorAll("a.button-ghost-button"),function(a){
       if(!/^(ALQUILADO|DISPONIB|RESERVADO)/.test(a.textContent.trim()))return;
@@ -30,7 +31,7 @@ var LIMPIA=[], vivoListo=false;
       a.textContent=v.t; a.style.color=v.e==="D"?"#1b6b34":"#b3261e"; col.setAttribute("data-dh-vivo",v.t);
       if(W.DH_LIMPIA.indexOf(ref)>-1){
         var img=col.querySelector("img"), box=img.parentElement, c=box.querySelector(".dh-cartel");
-        if(v.e==="A"){ if(!c){ c=document.createElement("div"); c.className="dh-cartel"; if(getComputedStyle(box).position==="static")box.style.position="relative"; box.appendChild(c); } c.textContent="RESERVADO"; }
+        if(v.e==="A"){ if(!c){ c=document.createElement("div"); c.className="dh-cartel"; if(getComputedStyle(box).position==="static")box.style.position="relative"; box.style.overflow="hidden"; box.appendChild(c); } c.textContent="RESERVADO"; tam(c,img); (W.DH_CARTELES=W.DH_CARTELES||[]).push([c,img]); }
         else if(c){ c.parentNode.removeChild(c); }
       }
     });
@@ -61,6 +62,7 @@ var LIMPIA=[], vivoListo=false;
         });
       }
       try{ dhOrdena(); }catch(e){}
+      window.addEventListener("resize",function(){ (W.DH_CARTELES||[]).forEach(function(p){ tam(p[0],p[1]); }); });
   }; }
   var REFS={}; PISOS.forEach(function(e){ e.pisos.forEach(function(p){ REFS[String(p.ref).toUpperCase()]=p; }); });
   var hecho=false; function listo(){ if(!hecho){ hecho=true; vivoListo=true; } }
