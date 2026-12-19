@@ -3,14 +3,15 @@
     - El token de Airtable vive SOLO aquí, como secreto AIRTABLE_TOKEN (Settings → Variables).
     - Cada formulario recibe únicamente los campos de su lista (REGLAS).
     - FICHA (19/12/2026): fichas de pisos de GitHub (pisos/REF.html): precio, disponibilidad y reserva al día, sin datos personales.
-    - Solo responde a páginas de https://dreamshappen.github.io y solo a búsquedas por REFERENCIA.
+    - Solo responde a páginas de https://dreamshappen.github.io y https://alquiler.dreamshappen.es (19/12/2026, dirección propia) y solo a búsquedas por REFERENCIA.
     - VERIFICACION_PERFIL_SOLVENCIA (solo Juan) exige además la clave secreta CLAVE_SOLVENCIA.
     Ruta: /f/<FORMULARIO>/v0/<base>/<tabla>?filterByFormula=...&fields[]=...   (mismo formato que la API de Airtable)
     Ruta: /estado?c=<CÓDIGO>  o  /estado?ref=<REFERENCIA>[&t=entrada|salida] (desde 16/12)  (página «Mi alquiler», MI_ALQUILER.html, desde 14/12/2026). Busca el código en CÓDIGO ENTRADA
           o CÓDIGO SALIDA de CARTERA INMUEBLES y devuelve solo los pasos y fechas: nunca nombres, DNI, emails, teléfonos ni importes.
           Devuelve también easyLiving (true si MODALIDAD = EASY LIVING) para mostrar el enlace a EASY_LIVING.html (16/12/2026).
 */
-const ORIGEN = "https://dreamshappen.github.io";
+const ORIGENES = ["https://dreamshappen.github.io", "https://alquiler.dreamshappen.es"];
+const ORIGEN = ORIGENES[0];
 const BASE = "appmY7jVeBehY5Mz7";
 const TABLAS = { "tbl9wuiEnrJ6lUFDz": "CARTERA INMUEBLES", "tbl9OnyTXRlNl0SA4": "DATOS INQUILINOS", "tblDEOgGd0gJ1sFGb": "DOCUMENTACION INQUILINOS" };
 const REGLAS = {
@@ -197,10 +198,18 @@ async function estado(url, env, ip) {
 
 export default {
   async fetch(req, env) {
+    const res = await atender(req, env);
+    const o = req.headers.get("Origin");
+    if (o && ORIGENES.includes(o)) res.headers.set("Access-Control-Allow-Origin", o);
+    return res;
+  }
+};
+
+async function atender(req, env) {
     if (req.method === "OPTIONS") return new Response(null, { status: 204, headers: cabeceras() });
     if (req.method !== "GET") return resp(405, { error: "Método no permitido" });
     const origen = req.headers.get("Origin");
-    if (origen && origen !== ORIGEN) return resp(403, { error: "Origen no permitido" });
+    if (origen && !ORIGENES.includes(origen)) return resp(403, { error: "Origen no permitido" });
 
     const url = new URL(req.url);
     if (url.pathname === "/estado" || url.pathname === "/estado/") {
@@ -247,9 +256,8 @@ export default {
     const d = await r.json();
     const records = (d.records || []).map(x => {
       const fl = {}; for (const k of pedidos) if (x.fields && k in x.fields) fl[k] = x.fields[k];
-      if (form === "FICHA" && fl["DIRECCIÓN"]) fl["DIRECCIÓN"] = String(fl["DIRECCIÓN"]).split(/\n|,/)[0].trim();  // solo calle y número, nunca piso ni puerta
+      if (form === "FICHA" && fl["DIRECCIÓN"]) fl["DIRECCIÓN"] = String(fl["DIRECCIÓN"]).split(String.fromCharCode(10))[0].split(",")[0].trim();  // solo calle y número, nunca piso ni puerta
       return { id: x.id, createdTime: x.createdTime, fields: fl };
     });
     return resp(200, { records });
-  }
-};
+}
