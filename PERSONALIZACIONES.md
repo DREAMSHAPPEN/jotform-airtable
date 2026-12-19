@@ -1126,3 +1126,4 @@ Copia del texto anterior en `herramientas/make/backups/`.
 - Precio de PCH95 en la tarjeta: ahora 1.200 € (el de Airtable).
 - Sin cambios: MOL22 y Talavera (no están en Airtable).
 - **RC17 (22:45):** Juan puso su foto limpia en IONOS; añadido a `LIMPIA` del mapa de 3 hab. (45). Total 72 tarjetas con cartel automático; solo MOL22 (no está en Airtable) sigue con el cartel en la foto.
+- **MOL22 (22:52):** dado de alta en CARTERA INMUEBLES (`recLKPxXHmLAMvqVc`) solo con lo imprescindible: REFERENCIA, ALQUILER 1300, ESTANCIA MÍNIMA «Larga estancia», Nº HAB 2, DIRECCIÓN «Calle Molina 22, Madrid» y URL ANUNCIO (Idealista 108291023). La web ya lo pinta desde Airtable. Pendiente: Juan pone la foto limpia en la tarjeta y se añade MOL22 a `LIMPIA` del mapa de 2 hab.
