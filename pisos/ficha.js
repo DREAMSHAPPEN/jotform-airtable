@@ -49,7 +49,8 @@
 '<h1>' + esc(D.titulo) + '</h1>' +
 subHtml(D.sub) +
 '<div class="grid"><div class="media">' +
-'<button class="hero" id="hero" aria-label="Ver todas las fotos"><img id="heroImg" alt=""><span class="count" id="count"></span></button>' +
+'<div class="herow"><button class="hero" id="hero" aria-label="Ver todas las fotos"><img id="heroImg" alt=""><span class="count" id="count"></span></button>' +
+((D.videos || []).length ? '<a class="vbtn" href="#videos"><i aria-hidden="true">▶</i>' + ((D.videos || []).length === 1 ? 'Ver el vídeo' : 'Ver los ' + D.videos.length + ' vídeos') + '</a>' : '') + '</div>' +
 '<div class="thumbs" id="thumbs"></div>' +
 '<p style="margin:0;font-size:14px;font-weight:500">Todas las fotos del anuncio, también baño, cocina, escalera, fachada y plano: sin sorpresas al llegar.</p>' +
 '<section class="box ubic"><h2>Ubicación</h2>' + (D.ubicacion ? '<p style="margin:10px 0 0">' + esc(D.ubicacion) + '</p>' : '') +
@@ -83,7 +84,7 @@ subHtml(D.sub) +
 '<div class="note"><strong>Todo online y con contrato.</strong> Puedes reservar sin visitar el piso y seguir cada paso a través de «Mi alquiler».</div>' +
 '<a class="garbox" href="../GARANTIA.html">' + SELLO + '<span><strong>Garantía Dreams Happen</strong>El piso que ves es el piso que recibes. <span style="text-decoration:underline;font-weight:700">Ver qué cubre →</span></span></a>' +
 '</aside></div>' +
-(v ? '<section class="box"><h2>Vídeos del piso</h2><div class="videos">' + v + '</div></section>' : '') +
+(v ? '<section class="box" id="videos"><h2>Vídeos del piso</h2><div class="videos">' + v + '</div></section>' : '') +
 '<section class="box elbox" id="bloqueEL" hidden><div class="elcab"><img src="../img/easy-living/easy_living_sello_300.png" alt="Easy Living by Dreams Happen"><div><h2>Servicios Easy Living</h2>' +
 '<p>Con este piso puedes contar con Easy Living by Dreams Happen: 36 € por residente y mes.</p></div></div>' +
 '<ul class="elgrid"><li><strong>Vivienda equipada</strong>Menaje y textil completos</li><li><strong>Wi-Fi</strong>Alta y activación incluidas</li>' +
@@ -128,6 +129,16 @@ subHtml(D.sub) +
       b.innerHTML = '<img loading="lazy" alt=""><span></span>';
       b.querySelector("img").src = f.src; b.querySelector("span").textContent = f.tag;
       b.onclick = function () { abrir(k); }; thumbs.appendChild(b);
+    });
+    (D.videos || []).forEach(function (x, k) {
+      var b = document.createElement("button"); b.className = "vthumb"; b.setAttribute("aria-label", "Ver vídeo " + (k + 1));
+      b.innerHTML = '<img loading="lazy" alt=""><i aria-hidden="true">▶</i><span>Vídeo</span>';
+      b.querySelector("img").src = x.poster;
+      b.onclick = function () {
+        var vs = document.querySelectorAll("#videos video"), el = vs[k] || document.getElementById("videos");
+        if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
+      };
+      thumbs.appendChild(b);
     });
     function ver() { var f = F[i]; lb.querySelector("img").src = f.src; lb.querySelector("img").alt = f.tag; lb.querySelector(".cap").textContent = f.tag + " · " + (i + 1) + " / " + F.length; }
     function abrir(k) { i = k; ver(); lb.classList.add("on"); }
