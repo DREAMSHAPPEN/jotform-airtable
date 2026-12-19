@@ -3,10 +3,10 @@
   <label for="dh-busca-input" class="dh-busca-tit">¿Buscas un piso concreto?</label>
   <div class="dh-busca-caja">
     <svg class="dh-busca-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
-    <input id="dh-busca-input" type="search" autocomplete="off" spellcheck="false"
+    <input id="dh-busca-input" class="dh-busca-in" type="search" autocomplete="off" spellcheck="false"
            placeholder="Escribe la referencia, la calle o el metro" aria-label="Buscar piso por referencia, calle o metro">
   </div>
-  <ul id="dh-busca-res" role="listbox" hidden></ul>
+  <ul id="dh-busca-res" class="dh-busca-lista" role="listbox" hidden></ul>
   <p class="dh-busca-ej">Ejemplos: <a href="#" data-q="PL34">PL34</a> · <a href="#" data-q="Hermosilla">Hermosilla</a> · <a href="#" data-q="Tetuán">Tetuán</a></p>
 </div>
 <style>
@@ -14,12 +14,12 @@
 .dh-busca-tit{display:block;font-family:Poppins,sans-serif;text-align:center;font-size:15px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#BD4B31;margin-bottom:10px}
 .dh-busca-caja{position:relative}
 .dh-busca-ico{position:absolute;left:18px;top:50%;width:22px;height:22px;transform:translateY(-50%);fill:none;stroke:#BD4B31;stroke-width:2.2;stroke-linecap:round}
-#dh-busca-input{font-family:Poppins,sans-serif;width:100%;box-sizing:border-box;height:58px;padding:0 20px 0 52px;border:2px solid #E7C9BC;border-radius:999px;background:#fff;font-size:17px;color:#16284A;box-shadow:0 6px 22px rgba(22,40,74,.08);outline:0;transition:border-color .15s,box-shadow .15s;-webkit-appearance:none}
-#dh-busca-input::placeholder{color:#8C5A4C;opacity:1}
-#dh-busca-input:focus{border-color:#BD4B31;box-shadow:0 0 0 5px rgba(189,75,49,.14),0 6px 22px rgba(22,40,74,.08)}
-#dh-busca-res{list-style:none;margin:8px 0 0;padding:6px;position:absolute;left:0;right:0;z-index:50;background:#fff;border:1px solid #EAD9CF;border-radius:18px;box-shadow:0 14px 40px rgba(22,40,74,.16);max-height:420px;overflow:auto}
-#dh-busca-res li{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:12px;cursor:pointer}
-#dh-busca-res li[aria-selected=true],#dh-busca-res li:hover{background:#FBF1EC}
+.dh-busca-in{font-family:Poppins,sans-serif;width:100%;box-sizing:border-box;height:58px;padding:0 20px 0 52px;border:2px solid #E7C9BC;border-radius:999px;background:#fff;font-size:17px;color:#16284A;box-shadow:0 6px 22px rgba(22,40,74,.08);outline:0;transition:border-color .15s,box-shadow .15s;-webkit-appearance:none}
+.dh-busca-in::placeholder{color:#8C5A4C;opacity:1}
+.dh-busca-in:focus{border-color:#BD4B31;box-shadow:0 0 0 5px rgba(189,75,49,.14),0 6px 22px rgba(22,40,74,.08)}
+.dh-busca-lista{list-style:none;margin:8px 0 0;padding:6px;position:absolute;left:0;right:0;z-index:50;background:#fff;border:1px solid #EAD9CF;border-radius:18px;box-shadow:0 14px 40px rgba(22,40,74,.16);max-height:420px;overflow:auto}
+.dh-busca-lista li{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:12px;cursor:pointer}
+.dh-busca-lista li[aria-selected=true],.dh-busca-lista li:hover{background:#FBF1EC}
 .dh-r-ref{flex:0 0 auto;min-width:58px;text-align:center;font-size:13px;font-weight:800;letter-spacing:.04em;color:#fff;background:#16284A;border-radius:8px;padding:6px 8px}
 .dh-r-txt{flex:1;min-width:0;display:flex;flex-direction:column}
 .dh-r-dir{font-size:16px;font-weight:700;color:#16284A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -34,14 +34,18 @@
 #dh-buscador.dh-oscuro .dh-busca-tit{color:#FFD9CB;text-shadow:0 1px 3px rgba(0,0,0,.45)}
 #dh-buscador.dh-oscuro .dh-busca-ej{color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.5)}
 #dh-buscador.dh-oscuro .dh-busca-ej a{color:#FFD9CB;border-bottom-color:rgba(255,217,203,.6)}
+/* Buscador pequeño encima de cada mapa */
+.dh-busca-mini{position:relative;max-width:520px;margin:0 auto 14px;font-family:Poppins,sans-serif;text-align:left}
+.dh-busca-mini .dh-busca-in{height:46px;font-size:15px;padding-left:46px;box-shadow:0 3px 12px rgba(22,40,74,.06)}
+.dh-busca-mini .dh-busca-ico{left:16px;width:19px;height:19px}
 .dh-destacado{outline:3px solid #BD4B31!important;outline-offset:6px;border-radius:14px;animation:dhLuz 2.4s ease-out 1}
 @keyframes dhLuz{0%{box-shadow:0 0 0 0 rgba(189,75,49,.45)}60%{box-shadow:0 0 0 16px rgba(189,75,49,0)}100%{box-shadow:none}}
-@media(max-width:640px){#dh-busca-input{height:52px;font-size:16px}.dh-r-sub{display:none}.dh-r-ref{min-width:50px}}
+@media(max-width:640px){.dh-busca-in{height:52px;font-size:16px}.dh-r-sub{display:none}.dh-r-ref{min-width:50px}}
 </style>
 <script>
 (function(){
   var NOMBRES={"1-HABITACION":"1 hab.","2-HABITACIONES":"2 hab.","3-HABITACIONES":"3 hab.","4-HABITACIONES":"4 hab.","5-HABITACIONES":"5 hab.","VACACIONAL":"Vacacional","SANTIAGO-DE-CHILE":"Santiago de Chile"};
-  var pisos=null, cargando=false, espera=function(){}, sel=-1, vis=[];
+  var pisos=null, cargando=false, espera=function(){};
   function norm(s){return String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim();}
   var URL_ALQ="/viviendas-de-alquiler/", URL_RES="https://dreamshappen.github.io/jotform-airtable/DATOS_RESERVA.html?referencia=";
   function hojas(n){return [].slice.call(n.querySelectorAll("*")).filter(function(e){return !e.children.length;}).map(function(e){return (e.textContent||"").replace(/\s+/g," ").trim();}).filter(Boolean);}
@@ -75,11 +79,11 @@
       return {p:p,sc:sc};
     }).filter(Boolean).sort(function(a,b){return a.sc-b.sc;}).slice(0,8).map(function(x){return x.p;});
   }
-  function pintar(lista,q){
-    var ul=document.getElementById("dh-busca-res"); ul.innerHTML=""; vis=lista; sel=lista.length?0:-1;
+  function pintar(st,lista,q){
+    var ul=st.ul; ul.innerHTML=""; st.vis=lista; st.sel=lista.length?0:-1;
     if(!q){ul.hidden=true;return;}
     if(!lista.length){var v=document.createElement("li");v.className="dh-r-nada";v.textContent="No encontramos ese piso. Prueba con la referencia (p. ej. PL34) o el nombre de la calle.";ul.appendChild(v);ul.hidden=false;return;}
-    lista.forEach(function(p,i){
+    lista.forEach(function(p){
       var li=document.createElement("li"); li.setAttribute("role","option"); li.className="notranslate"; li.setAttribute("translate","no");
       li.innerHTML='<span class="dh-r-ref"></span><span class="dh-r-txt"><span class="dh-r-dir"></span><span class="dh-r-sub"></span></span><span class="dh-r-est"></span>';
       li.querySelector(".dh-r-ref").textContent=p.ref;
@@ -87,20 +91,20 @@
       li.querySelector(".dh-r-sub").textContent=[p.sec,p.metro].filter(Boolean).join(" · ");
       var e=li.querySelector(".dh-r-est"); var fe=(p.est.match(/\d{2}-\d{2}-\d{4}/)||[])[0]; e.textContent=!p.libre?"Alquilado":(fe?"Libre desde "+fe:"Disponible ya"); e.className="dh-r-est "+(p.libre?"dh-r-libre":"dh-r-alq");
       if(!p.nodo&&p.libre){var rb=document.createElement("a");rb.className="dh-r-res";rb.textContent="Reservar";rb.href=URL_RES+encodeURIComponent(p.ref);rb.addEventListener("mousedown",function(ev){ev.preventDefault();ev.stopPropagation();});li.appendChild(rb);}
-      li.addEventListener("mousedown",function(ev){if(ev.target.classList.contains("dh-r-res"))return;ev.preventDefault();ir(p);});
+      li.addEventListener("mousedown",function(ev){if(ev.target.classList.contains("dh-r-res"))return;ev.preventDefault();ir(st,p);});
       ul.appendChild(li);
     });
-    marcar(); ul.hidden=false;
+    marcar(st); ul.hidden=false;
   }
-  function marcar(){document.querySelectorAll("#dh-busca-res li[role=option]").forEach(function(l,i){l.setAttribute("aria-selected",i===sel?"true":"false");});}
+  function marcar(st){[].forEach.call(st.ul.querySelectorAll("li[role=option]"),function(l,i){l.setAttribute("aria-selected",i===st.sel?"true":"false");});}
   function resaltar(nodo){
     var y=nodo.getBoundingClientRect().top+window.pageYOffset-110;
     window.scrollTo({top:y,behavior:"smooth"});
     document.querySelectorAll(".dh-destacado").forEach(function(x){x.classList.remove("dh-destacado");});
     setTimeout(function(){nodo.classList.add("dh-destacado");setTimeout(function(){nodo.classList.remove("dh-destacado");},4000);},500);
   }
-  function ir(p){
-    document.getElementById("dh-busca-res").hidden=true;
+  function ir(st,p){
+    st.ul.hidden=true; st.inp.blur();
     if(p.nodo)resaltar(p.nodo); else location.href=URL_ALQ+"#piso-"+encodeURIComponent(p.ref);
   }
   // Al llegar a Alquiler con #piso-REF (desde otra página), baja a esa ficha
@@ -109,18 +113,34 @@
     var l=indexar(document), p=l.filter(function(x){return x.ref.toUpperCase()===m[1].toUpperCase();})[0];
     if(p&&p.nodo)setTimeout(function(){resaltar(p.nodo);},600);
   }
+  function montar(inp,ul){
+    var st={inp:inp,ul:ul,sel:-1,vis:[]};
+    inp.addEventListener("focus",function(){cargar(function(){});});
+    inp.addEventListener("input",function(){cargar(function(){pintar(st,buscar(inp.value),inp.value.trim());});});
+    inp.addEventListener("keydown",function(e){
+      if(e.key==="ArrowDown"&&st.vis.length){st.sel=(st.sel+1)%st.vis.length;marcar(st);e.preventDefault();}
+      else if(e.key==="ArrowUp"&&st.vis.length){st.sel=(st.sel-1+st.vis.length)%st.vis.length;marcar(st);e.preventDefault();}
+      else if(e.key==="Enter"&&st.sel>=0){ir(st,st.vis[st.sel]);e.preventDefault();}
+      else if(e.key==="Escape"){ul.hidden=true;}
+    });
+    inp.addEventListener("blur",function(){setTimeout(function(){ul.hidden=true;},200);});
+    return st;
+  }
+  // Un buscador pequeño encima de cada mapa (dh-mapa-1 … dh-mapa-5)
+  function minis(){
+    [].forEach.call(document.querySelectorAll('[id^="dh-mapa-"]'),function(mapa){
+      if(mapa.previousElementSibling&&mapa.previousElementSibling.classList.contains("dh-busca-mini"))return;
+      var w=document.createElement("div"); w.className="dh-busca-mini";
+      w.innerHTML='<div class="dh-busca-caja"><svg class="dh-busca-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input class="dh-busca-in" type="search" autocomplete="off" spellcheck="false" placeholder="Busca un piso por referencia, calle o metro" aria-label="Buscar piso por referencia, calle o metro"></div><ul class="dh-busca-lista" role="listbox" hidden></ul>';
+      mapa.parentNode.insertBefore(w,mapa);
+      montar(w.querySelector("input"),w.querySelector("ul"));
+    });
+  }
   function iniciar(){
     desdeEnlace();
     var inp=document.getElementById("dh-busca-input"); if(!inp)return;
-    inp.addEventListener("focus",function(){cargar(function(){});});
-    inp.addEventListener("input",function(){cargar(function(){pintar(buscar(inp.value),inp.value.trim());});});
-    inp.addEventListener("keydown",function(e){
-      if(e.key==="ArrowDown"&&vis.length){sel=(sel+1)%vis.length;marcar();e.preventDefault();}
-      else if(e.key==="ArrowUp"&&vis.length){sel=(sel-1+vis.length)%vis.length;marcar();e.preventDefault();}
-      else if(e.key==="Enter"&&sel>=0){ir(vis[sel]);e.preventDefault();}
-      else if(e.key==="Escape"){document.getElementById("dh-busca-res").hidden=true;}
-    });
-    inp.addEventListener("blur",function(){setTimeout(function(){document.getElementById("dh-busca-res").hidden=true;},150);});
+    montar(inp,document.getElementById("dh-busca-res"));
+    minis();
     document.querySelectorAll(".dh-busca-ej a").forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();inp.value=a.getAttribute("data-q");inp.focus();inp.dispatchEvent(new Event("input"));});});
   }
   if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",iniciar);else iniciar();
