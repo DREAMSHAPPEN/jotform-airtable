@@ -150,8 +150,8 @@
     var el = P.modalidad === "EASY LIVING";
     var resto = Math.max(0, (P.fianza || 0) - (P.importe || 0));
     t("fianzaSub", "Una mensualidad. La reserva no es un pago extra: " + (el ? "es una parte de la fianza." : "es la propia fianza.") + " Se devuelve al finalizar el alquiler, según contrato.");
-    t("resLbl", el ? "Tu reserva (30 % de la fianza)" : "Fianza completa (es tu reserva)");
-    t("resImp", eur(P.importe)); t("restoImp", eur(resto)); document.getElementById("fRestoF").hidden = !(el && resto > 0);
+    t("resLbl", el ? "Tu reserva (30 % de la fianza)" : "Fianza completa: es tu reserva");
+    t("resImp", el ? eur(P.importe) : ""); t("restoImp", eur(resto)); document.getElementById("fRestoF").hidden = !(el && resto > 0);
     document.getElementById("plHon").hidden = el; t("honImp", P.alquiler ? eur(P.alquiler) : "1 mes");
     document.getElementById("filaWifi").hidden = el;
     ["chipEL", "plEL", "bloqueEL"].forEach(function (id) { var e = document.getElementById(id); if (e) e.hidden = !el; });
