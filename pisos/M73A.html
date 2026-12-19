@@ -48,6 +48,11 @@ aside.box{flex:1 1 330px;min-width:0;box-shadow:0 6px 24px rgba(19,41,75,.12);di
 #avisoAlq .caja{background:#fff;border-radius:18px;max-width:460px;width:100%;padding:26px 24px;box-shadow:0 20px 60px rgba(0,0,0,.25);text-align:center}
 #avisoAlq h3{margin:0 0 10px;color:#13294B;font-size:20px}
 #avisoAlq p{margin:0 0 12px;color:#2C3344;font-size:15.5px;line-height:1.55}
+#avisoAlq p.dest{background:#FDE9DD;border-left:4px solid #C84E16;border-radius:10px;padding:12px 14px;color:#9E3C0F;font-weight:700;font-size:16.5px;text-align:left}
+#avisoAlq .gar a,.garbox a{color:#1B6B34;font-weight:700;white-space:nowrap}
+.garbox{display:flex;gap:12px;align-items:center;background:#EAF5EE;border:1px solid #BFE0CB;border-radius:12px;padding:12px 14px;font-size:14px;color:#1B6B34;text-decoration:none}
+.garbox svg{flex:0 0 46px;width:46px;height:46px}
+.garbox strong{display:block;font-size:15px}
 #avisoAlq .gar{background:#EAF5EE;border:1px solid #BFE0CB;color:#1B6B34;border-radius:12px;padding:12px 14px;font-weight:600;font-size:14.5px;margin:4px 0 16px}
 #avisoAlq .cerrar{display:inline-block;margin-top:12px;background:none;border:0;color:#13294B;font-weight:600;font-size:14px;text-decoration:underline;cursor:pointer}
 .btn.sec{border:2px solid #13294B;color:#13294B;font-size:15px;padding:12px}
@@ -117,6 +122,7 @@ footer{background:#13294B;color:#fff;padding:22px 0;font-size:14px}footer a{colo
 <a class="btn sec" id="btnVisita" href="mailto:info@dreamshappen.es?subject=Visita%20o%20videovisita%20-%20Ref.%20M73A">Solicitar visita o videovisita</a>
 <a href="https://www.idealista.com/inmueble/101002376/" target="_blank" rel="noopener" style="text-align:center;font-size:14px;font-weight:600">Ver este anuncio en Idealista ↗</a>
 <div class="note"><strong>Todo online y con contrato.</strong> Puedes reservar sin visitar el piso y seguir cada paso a través de «Mi alquiler».</div>
+<a class="garbox" href="../GARANTIA.html"><svg viewBox="0 0 200 200" aria-hidden="true"><circle cx="100" cy="100" r="96" fill="#13294B"/><circle cx="100" cy="100" r="86" fill="none" stroke="#C84E16" stroke-width="6"/><circle cx="100" cy="100" r="54" fill="#C84E16"/><path d="M76 101 l17 17 l32 -34" fill="none" stroke="#fff" stroke-width="12" stroke-linecap="round" stroke-linejoin="round"/></svg><span><strong>Garantía Dreams Happen</strong>El piso que ves es el piso que recibes. <span style="text-decoration:underline;font-weight:700">Ver qué cubre →</span></span></a>
 </aside>
 </div>
 
@@ -186,9 +192,10 @@ footer{background:#13294B;color:#fff;padding:22px 0;font-size:14px}footer a{colo
 <footer><div class="wrap">DreamsHappen · <a href="mailto:info@dreamshappen.es">info@dreamshappen.es</a> · <a href="tel:+34604205083">+34 604 20 50 83</a> · <a href="https://www.dreamshappen.es/">www.dreamshappen.es</a></div></footer>
 
 <div id="avisoAlq" role="dialog" aria-modal="true" aria-labelledby="avisoTit"><div class="caja">
-<h3 id="avisoTit">Este piso ya está alquilado</h3>
-<p>Ahora mismo hay inquilinos viviendo en él, así que <strong>no se puede visitar</strong>. Puedes <strong>reservarlo igualmente online</strong> para la fecha en que quede libre.</p>
-<div class="gar">Garantía Dreams Happen: si al entregarte las llaves el piso no está como en las fotos y vídeos, te devolvemos el dinero de la reserva.</div>
+<h3 id="avisoTit">Este piso está ahora alquilado</h3>
+<p>Ahora mismo hay inquilinos viviendo en él, así que no se pueden realizar visitas.</p>
+<p class="dest">Puedes reservarlo igualmente online para la fecha en la que queda libre.</p>
+<div class="gar">Garantía Dreams Happen: si al entregarte las llaves el piso no está como en las fotos y vídeos, te devolvemos el dinero de la reserva. <a href="../GARANTIA.html">Ver la garantía →</a></div>
 <a class="btn main" href="../DATOS_RESERVA.html?referencia=M73A">QUIERO RESERVAR</a>
 <button class="cerrar" type="button">Cerrar</button>
 </div></div>
@@ -205,7 +212,7 @@ footer{background:#13294B;color:#fff;padding:22px 0;font-size:14px}footer a{colo
    Prueba sin tocar Airtable: añadir ?prueba=alquilado o ?prueba=libre a la dirección.
    CAL_URL: enlace de cal.com para pedir visita/videovisita cuando el piso está libre. */
 var PISO = {ref:"M73A", estado:"libre", modalidad:"HONORARIOS", alquiler:1250, fianza:1250, importe:1250, hasta:""};
-var CAL_URL = "";
+var CAL_URL = "https://cal.com/dreamshappen/visita-m73a?overlayCalendar=true";
 var DH_PROXY = "https://dh-datos.curly-math-056c.workers.dev/f/FICHA/";
 (function(){
   function eur(n){return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,".")+" €";}
