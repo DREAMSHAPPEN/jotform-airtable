@@ -216,6 +216,10 @@ async function atender(req, env) {
       try { return await estado(url, env, req.headers.get("CF-Connecting-IP") || "?"); }
       catch (e) { return resp(502, { error: "No se pudo consultar. Inténtalo en unos minutos." }); }
     }
+    if (url.pathname === "/disponibilidad" || url.pathname === "/disponibilidad/") {
+      try { return await disponibilidad(env, req.headers.get("CF-Connecting-IP") || "?"); }
+      catch (e) { return resp(502, { error: "No se pudo consultar. Inténtalo en unos minutos." }); }
+    }
     // /f/<FORM>[/k/<clave>]/v0/<base>/<tabla>
     const m = url.pathname.match(/^\/f\/([A-Za-z0-9_\-]+)(?:\/k\/([^\/]+))?\/v0\/([^\/]+)\/([^\/]+)\/?$/);
     if (!m) return resp(404, { error: "Ruta no válida" });
@@ -260,4 +264,39 @@ async function atender(req, env) {
       return { id: x.id, createdTime: x.createdTime, fields: fl };
     });
     return resp(200, { records });
+}
+
+// ───────── Disponibilidad de todos los pisos para la web de IONOS (19/12/2026) ─────────
+// GET /disponibilidad → { hoy, pisos: { REF: { e: "D"|"A", t: "texto de la etiqueta" } } }
+// Una sola consulta para toda la página (cuenta como 1 en el límite por visitante). Sin datos personales:
+// solo referencia y disponibilidad. Misma regla que pisos/ficha.js. Se guarda 60 s en memoria.
+let DISP = { t: 0, d: null };
+function fmtDisp(d) { return d.slice(8, 10) + "-" + d.slice(5, 7) + "-" + d.slice(0, 4); }
+function mas2Disp(d) { const x = new Date(d + "T12:00:00Z"); x.setUTCDate(x.getUTCDate() + 2); return x.toISOString().slice(0, 10); }
+async function disponibilidad(env, ip) {
+  if (demasiadas(ip, "DISP")) return resp(429, { error: "Demasiadas consultas. Inténtalo más tarde." });
+  if (DISP.d && Date.now() - DISP.t < 60000) return resp(200, DISP.d);
+  const hoy = hoyMadrid(), pisos = {};
+  let offset = "";
+  for (let i = 0; i < 10; i++) {
+    const q = new URLSearchParams(); q.set("filterByFormula", "{REFERENCIA}!=''"); q.set("pageSize", "100");
+    ["REFERENCIA", "Fecha CHECK OUT", "CONFIRMACION FECHA SALIDA", "RESERVA BLOQUEADA"].forEach(x => q.append("fields[]", x));
+    if (offset) q.set("offset", offset);
+    const r = await fetch("https://api.airtable.com/v0/" + BASE + "/" + encodeURIComponent("CARTERA INMUEBLES") + "?" + q.toString().replace(/\+/g, "%20"),
+      { headers: { "Authorization": "Bearer " + env.AIRTABLE_TOKEN } });
+    if (!r.ok) throw new Error("Airtable " + r.status);
+    const j = await r.json();
+    (j.records || []).forEach(x => {
+      const f = x.fields || {}, ref = String(f["REFERENCIA"] || "").trim().toUpperCase(); if (!ref) return;
+      const co = String(f["Fecha CHECK OUT"] || "").slice(0, 10), conf = sel(f["CONFIRMACION FECHA SALIDA"]) === "SI", bloq = sel(f["RESERVA BLOQUEADA"]) === "SI";
+      let v;
+      if (co && (bloq || !conf) && co >= hoy) v = { e: "A", t: "ALQUILADO HASTA " + fmtDisp(mas2Disp(co)) };
+      else if (bloq) v = { e: "A", t: "RESERVADO" };
+      else { const d = co ? mas2Disp(co) : ""; v = d && d > hoy ? { e: "D", t: "DISPONIBLE " + fmtDisp(d) } : { e: "D", t: "DISPONIBILIDAD INMEDIATA" }; }
+      pisos[ref] = v;
+    });
+    offset = j.offset || ""; if (!offset) break;
+  }
+  DISP = { t: Date.now(), d: { hoy, pisos } };
+  return resp(200, DISP.d);
 }
