@@ -65,7 +65,7 @@
 '<div id="filaWifi"><span>Wi-Fi (opcional)</span><strong>19 € / mes</strong></div>' +
 '</div>' +
 '<div class="pagos" id="pagos"><p class="ptit2">Lo que pagas</p>' +
-'<div class="pl"><div class="pf"><span>Fianza · 1 mes</span><strong id="fianzaTxt"></strong></div><p class="ps" id="fianzaSub"></p></div>' +
+'<div class="pl"><div class="pf"><span>Fianza · 1 mes</span><strong id="fianzaTxt"></strong></div><p class="ps" id="fianzaSub"></p><div class="desg" id="fianzaDesg" hidden><div class="pf"><span>Al reservar (es tu reserva, el 30 %)</span><strong id="resImp"></strong></div><div class="pf"><span>En la entrega de llaves (resto)</span><strong id="restoImp"></strong></div></div></div>' +
 '<div class="pl" id="plHon"><div class="pf"><span>Honorarios de agencia · 1 mensualidad</span><strong id="honImp"></strong></div><p class="ps">Se pagan en la entrega de llaves.</p></div>' +
 '<div class="pl" id="plEL" hidden><div class="pf"><span>Easy Living</span><strong>36 € / residente y mes</strong></div><p class="ps">Por todos los meses del contrato, en la entrega de llaves. Wi-Fi incluido. <a href="../EASY_LIVING.html">Ver servicios →</a></p></div>' +
 '</div>' +
@@ -149,7 +149,8 @@
     t("estanciaTxt", P.estancia || "6 meses");
     var el = P.modalidad === "EASY LIVING";
     var resto = Math.max(0, (P.fianza || 0) - (P.importe || 0));
-    t("fianzaSub", el ? "Se paga en dos partes: " + eur(P.importe) + " al reservar (es tu reserva) y " + eur(resto) + " en la entrega de llaves. La reserva no es un pago aparte." : "Es también tu reserva: la pagas al reservar y no hay ningún pago de reserva aparte.");
+    t("fianzaSub", el ? "Se paga en dos partes. La reserva no es un pago aparte:" : "Es también tu reserva: la pagas al reservar y no hay ningún pago de reserva aparte.");
+    document.getElementById("fianzaDesg").hidden = !el; t("resImp", eur(P.importe)); t("restoImp", eur(resto));
     document.getElementById("plHon").hidden = el; t("honImp", P.alquiler ? eur(P.alquiler) : "1 mes");
     document.getElementById("filaWifi").hidden = el;
     ["chipEL", "plEL", "bloqueEL"].forEach(function (id) { var e = document.getElementById(id); if (e) e.hidden = !el; });
