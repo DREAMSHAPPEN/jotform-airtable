@@ -62,21 +62,19 @@
 '<div><span>Estancia mínima</span><strong id="estanciaTxt">6 meses</strong></div>' +
 '<div><span>Pago de la reserva</span><strong>Directo al propietario</strong></div>' +
 '<div><span>Suministros</span><strong>No incluidos</strong></div>' +
+'<div id="filaWifi"><span>Wi-Fi (opcional)</span><strong>19 € / mes</strong></div>' +
 '</div>' +
-'<div class="pagos" id="pagos"><div class="pcab"><span>Fianza</span><strong id="fianzaTxt"></strong></div>' +
-'<p class="pm">Al reservar</p><div class="pf"><span id="resTxt"></span><strong id="resImp"></strong></div>' +
-'<p class="pm">En la entrega de llaves</p>' +
-'<div class="pf" id="pfResto" hidden><span>Resto de la fianza</span><strong id="restoImp"></strong></div>' +
-'<div class="pf" id="pfEL" hidden><span>Easy Living, todos los meses del contrato (Wi-Fi incluido) · <a href="../EASY_LIVING.html">Ver servicios →</a></span><strong>36 € / residente y mes</strong></div>' +
-'<div class="pf" id="pfHon"><span>Honorarios de agencia (1 mensualidad)</span><strong id="honImp"></strong></div>' +
-'<div class="pf" id="pfWifi"><span>Wi-Fi, si lo pides</span><strong>19 € / mes</strong></div>' +
-'<p class="pn" id="pagosNota"></p></div>' +
+'<div class="pagos" id="pagos"><p class="ptit2">Lo que pagas</p>' +
+'<div class="pl"><div class="pf"><span>Fianza · 1 mes</span><strong id="fianzaTxt"></strong></div><p class="ps" id="fianzaSub"></p></div>' +
+'<div class="pl" id="plHon"><div class="pf"><span>Honorarios de agencia · 1 mensualidad</span><strong id="honImp"></strong></div><p class="ps">Se pagan en la entrega de llaves.</p></div>' +
+'<div class="pl" id="plEL" hidden><div class="pf"><span>Easy Living</span><strong>36 € / residente y mes</strong></div><p class="ps">Por todos los meses del contrato, en la entrega de llaves. Wi-Fi incluido. <a href="../EASY_LIVING.html">Ver servicios →</a></p></div>' +
+'</div>' +
 '<div class="pasos"><p class="ptit">Así se reserva este piso</p>' +
 '<div class="paso"><b>1</b><div><strong>Resérvalo</strong> <em>· 2 minutos</em><p>Formulario con tus datos y fechas.</p><p class="pdet" hidden>Referencia del piso, datos de al menos un inquilino, fechas exactas y un email.</p></div></div>' +
 '<div class="paso"><b>2</b><div><strong>Paga la reserva</strong> <em>· mismo día</em><p>Transferencia directa al propietario. El piso queda bloqueado para ti. <a href="#pagos">Ver importe</a></p><p class="pdet" hidden>Recibes por email el documento de reserva y el enlace de pago. Es parte de la fianza, no un pago extra.</p></div></div>' +
 '<div class="paso"><b>3</b><div><strong>Firma online</strong> <em>· 2-5 días</em><p>Datos y documentación por formulario. Firmáis el contrato desde el móvil.</p><p class="pdet" hidden>Documento de identidad, matrícula o carta de admisión, documentación de solvencia y, en su caso, la documentación del avalista.</p></div></div>' +
 '<div class="paso"><b>4</b><div><strong>Recoge las llaves</strong> <em id="paso4t">· tu fecha de entrada</em><p>Confirmas tu llegada y te entregamos las llaves en el piso.</p><p class="pdet" hidden>Pagas lo pendiente de la entrega de llaves y haces el check-in en el momento.</p></div></div>' +
-'<button type="button" class="pbtn" id="btnPasos">Ver el proceso en detalle</button></div>' +
+'<a href="#" class="plink" id="btnPasos" role="button">Ver el proceso en detalle</a></div>' +
 '<a class="btn main dh-res" href="' + RESERVA + '">QUIERO RESERVAR</a>' +
 '<a class="btn sec" id="btnVisita" href="' + MAIL + '">Solicitar visita o videovisita</a>' +
 '<a id="lnkIdealista" href="' + esc(P.idealista) + '" target="_blank" rel="noopener" style="text-align:center;font-size:14px;font-weight:600">Ver este anuncio en Idealista ↗</a>' +
@@ -147,17 +145,14 @@
   function pintar() {
     function t(id, x) { var e = document.getElementById(id); if (e) e.textContent = x; }
     t("precioTxt", P.alquiler ? eur(P.alquiler) : "Consultar");
-    t("fianzaTxt", P.fianza ? "1 mes · " + eur(P.fianza) : "1 mes");
+    t("fianzaTxt", P.fianza ? eur(P.fianza) : "1 mes");
     t("estanciaTxt", P.estancia || "6 meses");
     var el = P.modalidad === "EASY LIVING";
-    t("resTxt", el ? "30 % de la fianza" : "Fianza completa (es tu reserva)");
-    t("resImp", eur(P.importe));
     var resto = Math.max(0, (P.fianza || 0) - (P.importe || 0));
-    t("restoImp", eur(resto)); document.getElementById("pfResto").hidden = !(el && resto > 0);
-    document.getElementById("pfWifi").hidden = el;
-    document.getElementById("pfHon").hidden = el; t("honImp", P.alquiler ? eur(P.alquiler) : "1 mes");
-    t("pagosNota", "La reserva no es un pago extra: es " + (el ? "una parte de la fianza." : "la fianza por adelantado."));
-    ["chipEL", "pfEL", "bloqueEL"].forEach(function (id) { var e = document.getElementById(id); if (e) e.hidden = !el; });
+    t("fianzaSub", el ? "Se paga en dos partes: " + eur(P.importe) + " al reservar (es tu reserva) y " + eur(resto) + " en la entrega de llaves. La reserva no es un pago aparte." : "Es también tu reserva: la pagas al reservar y no hay ningún pago de reserva aparte.");
+    document.getElementById("plHon").hidden = el; t("honImp", P.alquiler ? eur(P.alquiler) : "1 mes");
+    document.getElementById("filaWifi").hidden = el;
+    ["chipEL", "plEL", "bloqueEL"].forEach(function (id) { var e = document.getElementById(id); if (e) e.hidden = !el; });
     if (P.hab) { t("habTxt", P.hab); document.getElementById("filaHab").hidden = false; }
     if (P.calle) { t("calleTxt", P.calle); document.getElementById("filaCalle").hidden = false; }
     var li = document.getElementById("lnkIdealista"); if (P.idealista) { li.href = P.idealista; li.hidden = false; } else li.hidden = true;
@@ -213,7 +208,7 @@
     var app = document.getElementById("ficha");
     app.innerHTML = pagina(); app.classList.remove("cargando");
     av = document.getElementById("avisoAlq"); b = document.getElementById("btnVisita");
-    var bp = document.getElementById("btnPasos"); if (bp) bp.onclick = function () { var o = bp.dataset.o !== "1"; bp.dataset.o = o ? "1" : "0"; [].forEach.call(document.querySelectorAll(".pdet"), function (x) { x.hidden = !o; }); bp.textContent = o ? "Ocultar el detalle" : "Ver el proceso en detalle"; };
+    var bp = document.getElementById("btnPasos"); if (bp) bp.onclick = function (e) { e.preventDefault(); var o = bp.dataset.o !== "1"; bp.dataset.o = o ? "1" : "0"; [].forEach.call(document.querySelectorAll(".pdet"), function (x) { x.hidden = !o; }); bp.textContent = o ? "Ocultar el detalle" : "Ver el proceso en detalle"; };
     galeria(); pintar();
     av.querySelector(".cerrar").onclick = function () { av.classList.remove("on"); };
     av.addEventListener("click", function (e) { if (e.target === av) av.classList.remove("on"); });
