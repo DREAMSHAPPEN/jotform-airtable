@@ -19,7 +19,7 @@ En Idealista (y en lo que calcula la web) la fecha que se enseña es **Fecha CHE
 ## Datos (Airtable, base DH appmY7jVeBehY5Mz7)
 - **CARTERA INMUEBLES** tbl9wuiEnrJ6lUFDz (manda): REFERENCIA, DIRECCIÓN, Nº HAB, ALQUILER (precio), FIANZA, MODALIDAD, ESTANCIA MÍNIMA (fld5OKrT5VymqLc3W; «Larga estancia» o «Larga duración» = larga estancia), URL ANUNCIO, Fecha CHECK IN (fld5ra1vDpUnOAq74), Fecha CHECK OUT (fldDprgUnME2sUdab), Fecha CHECK OUT ANTERIOR (fldumaAzVTa6afDbs), CONFIRMACION FECHA SALIDA (fldpRhIQzJzb88Y10), RESERVA BLOQUEADA (fórmula fldT7t3dV3aXrTMt9; la mueven PERMITIR NUEVA RESERVA y BLOQUEAR RESERVA), **CAMBIO WEB-IDEALISTA** (fldV6obB6sdq42Rz7: fecha del último cambio de esos campos), BAJA y los campos del anuncio (ver «Campos del anuncio»).
 - **PENDIENTE WEB** tblgyl0G1IdPkpB2t: REFERENCIA fldZ4nIBB7FOMG5gq, ESTADO fldoTquFjY1HqQYV0 (PENDIENTE / HECHO / REVISAR), ORIGEN fldcloOVw0swSJQCb (PAGO RESERVA / RENOVACIÓN / DATOS CONTRATO / CONFIRMAR FECHA SALIDA / DEVOLUCIÓN FIANZA / MANUAL / ALTA / MODIFICACIÓN / BAJA), FECHA ENTRADA fldIcNl2REoKzNZ8e, FECHA SALIDA fldsmkFI04CrjRTG1, CAMBIO fldKWfIfXRGycwujC, FECHA AVISO fld5WPttoKeGkL6cB, NOTA fldloLPLeDM336YfP.
-- **PROMPTS CLAUDE** tblsAWpqdGC5BRcO8, registro /FICHA-WEB-IDEALISTA: **FECHA REVISIÓN** (fldKb3t9vykvObsTQ) = fecha y hora de la última pasada de «pendientes».
+- **PROMPTS CLAUDE** tblsAWpqdGC5BRcO8, registro /FICHA-WEB-IDEALISTA: **FECHA REVISIÓN** (fldKb3t9vykvObsTQ, solo día) = día de la última pasada de «pendientes».
 - Quién crea las filas: Make. PAGO RESERVA / RENOVACIÓN («10.- JF-AT. PAGO RESERVA»; «CAMBIO DE INQUILINO (SIN RENOVAR)» no crea fila); DATOS CONTRATO («07.JF-AT»); CONFIRMAR FECHA SALIDA («04.JF-AT» o «03.DL», forzada); DEVOLUCIÓN FIANZA («05.JF-AT» o «06.DL», forzada); botones Bloquear / Desbloquear reserva del PANEL POR REFERENCIA (MANUAL); formulario ALTA / MODIFICACIÓN / BAJA ANUNCIO (ALTA / MODIFICACIÓN / BAJA). Si hay varias filas del mismo piso, manda la más reciente (FECHA AVISO).
 
 ## A. Filas de PENDIENTE WEB (pagos, renovaciones, contratos, salidas, devoluciones)
@@ -56,9 +56,9 @@ El botón ya desbloquea en Airtable y crea la fila MANUAL en PENDIENTE WEB. Al p
 ## C. Cambios hechos directamente en Airtable (sin fila)
 Precio, larga estancia, fechas o estado que Juan cambia a mano en CARTERA INMUEBLES:
 1. Leer FECHA REVISIÓN del registro /FICHA-WEB-IDEALISTA en PROMPTS CLAUDE.
-2. Coger SOLO los pisos (sin BAJA) con **CAMBIO WEB-IDEALISTA posterior** a esa fecha y sin fila pendiente que ya los cubra.
+2. Coger SOLO los pisos (sin BAJA) con **CAMBIO WEB-IDEALISTA en ese día o después** y sin fila pendiente que ya los cubra (si se repasa alguno ya hecho, no pasa nada: estará igual y no se toca).
 3. Para cada uno, abrir su anuncio de Idealista y comparar: la primera frase (según Airtable: ALQUILADO HASTA / DISPONIBLE / INMEDIATA / LARGA ESTANCIA, con la regla +2) y el **precio**. Corregir lo que no coincida (Oficina online si pasa a rojo; nunca publicar).
-4. Al terminar la pasada, guardar en FECHA REVISIÓN la fecha y hora de inicio de esta pasada.
+4. Al terminar la pasada, guardar en FECHA REVISIÓN el día de hoy.
 
 ## Campos del anuncio (CARTERA INMUEBLES, desde el formulario)
 NOMBRE TARJETA (p. ej. «Molina 22»), Nº HAB, BAÑOS, PLANTA, ASCENSOR, EXTERIOR / INTERIOR, EXTRAS (terraza, piscina, garaje, trastero, aire, calefacción…), METRO / ZONA, PUNTOS FUERTES, ESTANCIA MÍNIMA, DISPONIBLE DESDE, ALQUILER, FIANZA, MODALIDAD, VÍDEO TIKTOK. Fotos y vídeos: en Dropbox «/🟠 DREAMSHAPPEN/ALQUILERES/CARTERA/<DIRECCIÓN>/FOTOS» (los guarda Make; en el orden del formulario).
