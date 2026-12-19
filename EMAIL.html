@@ -44,7 +44,7 @@ textarea,input{width:100%;font:16px/1.4 inherit;padding:8px 10px;border:1px soli
 <script>
 (function(){
 const PIE="ESTE CORREO NO RECIBE RESPUESTAS. ";
-const GH="https://dreamshappen.github.io/jotform-airtable/";
+const GH="https://alquiler.dreamshappen.es/";
 const RTD=["RESUELVE TUS DUDAS",GH+"RESUELVE_TUS_DUDAS.html"];
 const MH=["PORTAL DEL INQUILINO. MYHOME","https://eu.jotform.com/app/dreams-happen_INQUILINOS/myhome"];
 const FAQ=["PREGUNTAS FRECUENTES",GH+"faq.html"];
@@ -123,7 +123,7 @@ const text=fill(e.b).replace("FIRMANTES",firm||"(nombres y emails de los firmant
 const subj=fill(e.s);
 const btn=(n,u)=>'<table role="presentation" cellspacing="0" cellpadding="0" border="0" style="margin:8px 0"><tr><td bgcolor="#982b14" style="background:#982b14;border-radius:6px"><a href="'+u+'" target="_blank" style="display:inline-block;padding:12px 22px;font-family:Arial,Helvetica,sans-serif;font-size:15px;font-weight:bold;color:#ffffff;text-decoration:none">'+esc(n)+'</a></td></tr></table>';
 // Botón «Mi alquiler» (enlace ENLACE ENTRADA / ENLACE SALIDA del piso, parámetro mi)
-const mi=(q.get("mi")||"").trim(), miOk=/^https:\/\/dreamshappen\.github\.io\/jotform-airtable\/MI_ALQUILER\.html\?c=[ES][A-Za-z0-9]{15,39}$/.test(mi);
+const mi=(q.get("mi")||"").trim().replace(/^https:\/\/dreamshappen\.github\.io\/jotform-airtable\//,"https://alquiler.dreamshappen.es/"), miOk=/^https:\/\/alquiler\.dreamshappen\.es\/MI_ALQUILER\.html\?c=[ES][A-Za-z0-9]{15,39}$/.test(mi);
 const miSal=miOk&&/\?c=S/.test(mi), miTxt=miSal?"VER EN QUÉ PUNTO ESTÁ MI SALIDA":"VER EN QUÉ PUNTO ESTÁ MI ALQUILER";
 const miTit=miSal?"¿Quieres saber en qué punto está tu salida?":"¿Quieres saber en qué punto está tu alquiler?";
 const miLinea=miSal?"Desde aquí puedes consultar en cualquier momento cómo va tu salida y la devolución de tu fianza, y resolver cualquier duda que te surja.":"Desde aquí puedes consultar en cualquier momento cómo va el proceso de tu alquiler y resolver cualquier duda que te surja.";
