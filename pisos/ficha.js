@@ -50,7 +50,7 @@
 subHtml(D.sub) +
 '<div class="grid"><div class="media">' +
 '<div class="herow"><button class="hero" id="hero" aria-label="Ver todas las fotos"><img id="heroImg" alt=""><span class="count" id="count"></span></button>' +
-((D.videos || []).length ? '<a class="vbtn" href="#videos"><i aria-hidden="true">▶</i>' + ((D.videos || []).length === 1 ? 'Ver el vídeo' : 'Ver los ' + D.videos.length + ' vídeos') + '</a>' : '') + '</div>' +
+((D.videos || []).length ? '<button type="button" class="vbtn" id="vbtn"><i aria-hidden="true">▶</i>' + ((D.videos || []).length === 1 ? 'Ver el vídeo' : 'Ver los ' + D.videos.length + ' vídeos') + '</button>' : '') + '</div>' +
 '<div class="thumbs" id="thumbs"></div>' +
 '<p style="margin:0;font-size:14px;font-weight:500">Todas las fotos del anuncio, también baño, cocina, escalera, fachada y plano: sin sorpresas al llegar.</p>' +
 '<section class="box ubic"><h2>Ubicación</h2>' + (D.ubicacion ? '<p style="margin:10px 0 0">' + esc(D.ubicacion) + '</p>' : '') +
@@ -84,7 +84,6 @@ subHtml(D.sub) +
 '<div class="note"><strong>Todo online y con contrato.</strong> Puedes reservar sin visitar el piso y seguir cada paso a través de «Mi alquiler».</div>' +
 '<a class="garbox" href="../GARANTIA.html">' + SELLO + '<span><strong>Garantía Dreams Happen</strong>El piso que ves es el piso que recibes. <span style="text-decoration:underline;font-weight:700">Ver qué cubre →</span></span></a>' +
 '</aside></div>' +
-(v ? '<section class="box" id="videos"><h2>Vídeos del piso</h2><div class="videos">' + v + '</div></section>' : '') +
 '<section class="box elbox" id="bloqueEL" hidden><div class="elcab"><img src="../img/easy-living/easy_living_sello_300.png" alt="Easy Living by Dreams Happen"><div><h2>Servicios Easy Living</h2>' +
 '<p>Con este piso puedes contar con Easy Living by Dreams Happen: 36 € por residente y mes.</p></div></div>' +
 '<ul class="elgrid"><li><strong>Vivienda equipada</strong>Menaje y textil completos</li><li><strong>Wi-Fi</strong>Alta y activación incluidas</li>' +
@@ -114,6 +113,9 @@ subHtml(D.sub) +
 '<div class="gar">Garantía Dreams Happen: si al entregarte las llaves el piso no está como en las fotos y vídeos, te devolvemos el dinero de la reserva. <a href="../GARANTIA.html">Ver la garantía →</a></div>' +
 '<a class="btn main" href="' + RESERVA + '">QUIERO RESERVAR</a>' +
 '<button class="cerrar" type="button">Cerrar</button></div></div>' +
+'<div id="vlb" role="dialog" aria-modal="true" aria-label="Vídeos del piso">' +
+'<button class="x" aria-label="Cerrar">×</button><button class="p" aria-label="Vídeo anterior">‹</button><button class="n" aria-label="Vídeo siguiente">›</button>' +
+'<video controls playsinline preload="metadata"></video><div class="cap"></div></div>' +
 '<div id="lb" role="dialog" aria-modal="true" aria-label="Galería de fotos">' +
 '<button class="x" aria-label="Cerrar">×</button><button class="p" aria-label="Foto anterior">‹</button><button class="n" aria-label="Foto siguiente">›</button>' +
 '<img alt=""><div class="cap"></div></div>';
@@ -134,16 +136,22 @@ subHtml(D.sub) +
       var b = document.createElement("button"); b.className = "vthumb"; b.setAttribute("aria-label", "Ver vídeo " + (k + 1));
       b.innerHTML = '<img loading="lazy" alt=""><i aria-hidden="true">▶</i><span>Vídeo</span>';
       b.querySelector("img").src = x.poster;
-      b.onclick = function () {
-        var vs = document.querySelectorAll("#videos video"), el = vs[k] || document.getElementById("videos");
-        if (el) el.scrollIntoView({ behavior: "smooth", block: "center" });
-      };
+      b.onclick = function () { verVideo(k); };
       thumbs.appendChild(b);
     });
     function ver() { var f = F[i]; lb.querySelector("img").src = f.src; lb.querySelector("img").alt = f.tag; lb.querySelector(".cap").textContent = f.tag + " · " + (i + 1) + " / " + F.length; }
     function abrir(k) { i = k; ver(); lb.classList.add("on"); }
     function cerrar() { lb.classList.remove("on"); }
     document.getElementById("hero").onclick = function () { abrir(0); };
+    var V = D.videos || [], vlb = document.getElementById("vlb"), vv = vlb.querySelector("video"), j = 0;
+    function verVideo(k) { j = (k + V.length) % V.length; vv.pause(); vv.poster = V[j].poster; vv.src = V[j].src; vlb.querySelector(".cap").textContent = "Vídeo " + (j + 1) + " / " + V.length; vlb.querySelector(".p").hidden = vlb.querySelector(".n").hidden = V.length < 2; vlb.classList.add("on"); var pr = vv.play(); if (pr && pr.catch) pr.catch(function () {}); }
+    function cerrarVideo() { vv.pause(); vlb.classList.remove("on"); }
+    if (document.getElementById("vbtn")) document.getElementById("vbtn").onclick = function () { verVideo(0); };
+    vlb.querySelector(".x").onclick = cerrarVideo;
+    vlb.querySelector(".p").onclick = function () { verVideo(j - 1); };
+    vlb.querySelector(".n").onclick = function () { verVideo(j + 1); };
+    vlb.addEventListener("click", function (e) { if (e.target === vlb) cerrarVideo(); });
+    document.addEventListener("keydown", function (e) { if (!vlb.classList.contains("on")) return; if (e.key === "Escape") cerrarVideo(); if (e.key === "ArrowRight" && V.length > 1) verVideo(j + 1); if (e.key === "ArrowLeft" && V.length > 1) verVideo(j - 1); });
     lb.querySelector(".x").onclick = cerrar;
     lb.querySelector(".p").onclick = function () { i = (i - 1 + F.length) % F.length; ver(); };
     lb.querySelector(".n").onclick = function () { i = (i + 1) % F.length; ver(); };

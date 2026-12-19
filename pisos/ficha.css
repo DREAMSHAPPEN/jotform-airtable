@@ -131,3 +131,11 @@ a.elver{display:inline-block;margin:0 0 2px;margin-left:0}
 .thumbs .vthumb i{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:38px;height:38px;border-radius:50%;background:rgba(200,78,22,.92);color:#fff;font-style:normal;font-size:15px;display:flex;align-items:center;justify-content:center;padding-left:3px;box-sizing:border-box;box-shadow:0 2px 8px rgba(0,0,0,.35)}
 .thumbs .vthumb span{background:#C84E16}
 #videos{scroll-margin-top:20px}
+.vbtn{border:0;cursor:pointer;font-family:inherit}
+#vlb{position:fixed;inset:0;background:rgba(8,18,34,.95);display:none;align-items:center;justify-content:center;z-index:51;flex-direction:column;gap:10px}
+#vlb.on{display:flex}
+#vlb video{max-width:94vw;max-height:80vh;border-radius:8px;background:#000}
+#vlb .cap{color:#fff;font-weight:700}
+#vlb button{position:absolute;background:#fff;color:#13294B;border:0;border-radius:999px;width:48px;height:48px;font-size:24px;font-weight:700;cursor:pointer}
+#vlb .x{top:16px;right:16px}#vlb .p{left:16px;top:50%}#vlb .n{right:16px;top:50%}
+#vlb button[hidden]{display:none}
