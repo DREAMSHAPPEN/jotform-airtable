@@ -1127,3 +1127,15 @@ Copia del texto anterior en `herramientas/make/backups/`.
 - Sin cambios: MOL22 y Talavera (no están en Airtable).
 - **RC17 (22:45):** Juan puso su foto limpia en IONOS; añadido a `LIMPIA` del mapa de 3 hab. (45). Total 72 tarjetas con cartel automático; solo MOL22 (no está en Airtable) sigue con el cartel en la foto.
 - **MOL22 (22:52):** dado de alta en CARTERA INMUEBLES (`recLKPxXHmLAMvqVc`) solo con lo imprescindible: REFERENCIA, ALQUILER 1300, ESTANCIA MÍNIMA «Larga estancia», Nº HAB 2, DIRECCIÓN «Calle Molina 22, Madrid» y URL ANUNCIO (Idealista 108291023). La web ya lo pinta desde Airtable. A las 22:57 Juan puso la foto limpia y MOL22 se añadió a `LIMPIA` del mapa de 2 hab. (12). Total 73 tarjetas con cartel automático; ya ninguna lleva el cartel pintado en la foto.
+
+## Vista previa al compartir (WhatsApp) — 20/12/2026
+
+Todas las páginas llevan en la cabecera, justo después de `<title>`, un bloque marcado
+`<!-- Vista previa al compartir (WhatsApp, etc.) -->` con las etiquetas `og:` (título, descripción, dirección e imagen).
+No cambia nada de lo que se ve en la página: solo lo que aparece al pegar el enlace en WhatsApp, Telegram, etc.
+
+- Formularios y demás páginas: imagen `og/formularios.jpg`. Mi alquiler: `og/mi-alquiler.jpg`. FAQ: `faq-og/` (ya existía).
+- Se quitaron las etiquetas `og:` que trae el HTML exportado de JotForm (apuntaban a JotForm y a su logo).
+- **Al reexportar un formulario de JotForm**: borrar las etiquetas `og:` de JotForm y volver a poner este bloque, con la dirección `https://alquiler.dreamshappen.es/<ARCHIVO>.html`.
+- Fichas de pisos (`pisos/*.html`): imagen = primera foto del anuncio. De momento solo en SAH2 (prueba).
+- Las imágenes deben ser JPG de 1200×630 y menos de 300 KB, o WhatsApp no las muestra.
