@@ -115,3 +115,5 @@ footer{background:#13294B;color:#fff;padding:22px 0;font-size:14px}footer a{colo
 a.elver{display:inline-block;margin:0 0 2px;margin-left:0}
 .elinc{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.elinc span{font-size:13px;font-weight:700;color:#13294B;text-align:right;max-width:58%}
 .elinc2{margin-top:2px}.elinc2 a.elver{display:inline;margin:0}
+.rows>div>strong{text-align:right}.rows>div>span{flex-shrink:0}.rpago{font-size:14.5px!important;gap:8px!important}.rpago strong{white-space:nowrap}
+.ptit2{text-align:center;background:#13294B;color:#fff!important;border-radius:10px;padding:8px 10px;margin:-2px 0 10px!important;font-size:15px!important;text-transform:uppercase;letter-spacing:1px}

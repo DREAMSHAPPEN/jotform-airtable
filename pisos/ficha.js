@@ -60,7 +60,7 @@
 '<div id="filaCalle" hidden><span>Dirección</span><strong id="calleTxt"></strong></div>' +
 '<div id="filaHab" hidden><span>Habitaciones</span><strong id="habTxt"></strong></div>' +
 '<div><span>Estancia mínima</span><strong id="estanciaTxt">6 meses</strong></div>' +
-'<div><span>Pago de la reserva</span><strong>Directo al propietario</strong></div>' +
+'<div class="rpago"><span>Pago reserva</span><strong>Directa al propietario</strong></div>' +
 '<div><span>Suministros</span><strong>No incluidos</strong></div>' +
 '<div id="filaWifi"><span>Wi-Fi (opcional)</span><strong>19 € / mes</strong></div>' +
 '</div>' +
