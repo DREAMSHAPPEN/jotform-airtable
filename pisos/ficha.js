@@ -105,6 +105,7 @@ subHtml(D.sub) +
 '<a class="btn main dh-res" style="padding:16px 28px" href="' + RESERVA + '">QUIERO RESERVAR</a></div>' +
 '</main>' +
 '<footer><div class="wrap">DreamsHappen · <a href="mailto:info@dreamshappen.es">info@dreamshappen.es</a> · <a href="tel:+34604205083">+34 604 20 50 83</a> · <a href="https://www.dreamshappen.es/">www.dreamshappen.es</a></div></footer>' +
+'<div id="barRes" aria-hidden="true"><div class="wrap"><span class="bp"><strong id="barPrecio"></strong> / mes</span><a class="btn main dh-res" href="' + RESERVA + '">QUIERO RESERVAR</a></div></div>' +
 '<div id="avisoAlq" role="dialog" aria-modal="true" aria-labelledby="avisoTit"><div class="caja">' +
 '<h3 id="avisoTit">Este piso está ahora alquilado</h3>' +
 '<p>Ahora mismo hay inquilinos viviendo en él, así que no se pueden realizar visitas.</p>' +
@@ -120,6 +121,19 @@ subHtml(D.sub) +
 '<img alt=""><div class="cap"></div></div>';
   }
 
+  function barra() {
+    var bar = document.getElementById("barRes"), aside = document.querySelector(".grid aside"), cta = document.querySelector(".cta");
+    if (!bar || !aside || !("IntersectionObserver" in window)) return;
+    var vis = {};
+    function upd() {
+      var ver = !vis.aside && !vis.cta && aside.getBoundingClientRect().bottom < 0;
+      if (ver) { var pt = document.getElementById("precioTxt"); document.getElementById("barPrecio").textContent = pt ? pt.textContent : ""; }
+      bar.classList.toggle("on", ver); bar.setAttribute("aria-hidden", ver ? "false" : "true");
+    }
+    var io = new IntersectionObserver(function (es) { es.forEach(function (e) { vis[e.target === aside ? "aside" : "cta"] = e.isIntersecting; }); upd(); });
+    io.observe(aside); if (cta) io.observe(cta);
+    window.addEventListener("scroll", upd, { passive: true });
+  }
   function galeria() {
     var F = D.fotos || [], thumbs = document.getElementById("thumbs"), lb = document.getElementById("lb"), i = 0;
     if (!F.length) return;
@@ -238,7 +252,7 @@ subHtml(D.sub) +
     app.innerHTML = pagina(); app.classList.remove("cargando");
     av = document.getElementById("avisoAlq"); b = document.getElementById("btnVisita");
     var bp = document.getElementById("btnPasos"); if (bp) bp.onclick = function (e) { e.preventDefault(); var o = bp.dataset.o !== "1"; bp.dataset.o = o ? "1" : "0"; [].forEach.call(document.querySelectorAll(".pdet"), function (x) { x.hidden = !o; }); bp.textContent = o ? "Ocultar el detalle" : "Ver el proceso en detalle"; };
-    galeria(); pintar();
+    galeria(); pintar(); barra();
     av.querySelector(".cerrar").onclick = function () { av.classList.remove("on"); };
     av.addEventListener("click", function (e) { if (e.target === av) av.classList.remove("on"); });
     document.addEventListener("keydown", function (e) { if (e.key === "Escape") av.classList.remove("on"); });

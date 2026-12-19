@@ -27,7 +27,7 @@ h1{font-size:clamp(28px,4vw,42px)}
 .thumbs img{width:100%;height:100%;object-fit:cover;display:block}
 .thumbs span{position:absolute;left:6px;bottom:6px;background:rgba(19,41,75,.88);color:#fff;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px}
 .box{background:#fff;border-radius:18px;padding:24px}
-aside.box{flex:1 1 330px;min-width:0;box-shadow:0 6px 24px rgba(19,41,75,.12);display:flex;flex-direction:column;gap:14px;position:sticky;top:16px}
+aside.box{flex:1 1 330px;min-width:0;box-shadow:0 6px 24px rgba(19,41,75,.12);display:flex;flex-direction:column;gap:14px}
 .price{font-family:'Playfair Display',serif;font-size:40px;font-weight:700}
 .price small{font-family:Inter,sans-serif;font-size:18px;font-weight:600}
 .rows>div{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid #E6ECF5;font-size:15px}
@@ -148,3 +148,9 @@ a.elver{display:inline-block;margin:0 0 2px;margin-left:0}
 .media .mcols{flex-direction:column;gap:12px}
 .media .mcols>.box{flex:none}
 .hero{cursor:pointer}
+#barRes{position:fixed;left:0;right:0;bottom:0;z-index:40;background:#13294B;box-shadow:0 -4px 18px rgba(0,0,0,.25);transform:translateY(110%);transition:transform .25s ease}
+#barRes.on{transform:none}
+#barRes .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px;padding-top:10px;padding-bottom:10px}
+#barRes .bp{color:#fff;font-size:15px;font-weight:600}
+#barRes .bp strong{font-family:'Playfair Display',serif;font-size:24px}
+#barRes .btn{padding:12px 22px;margin:0;width:auto}
