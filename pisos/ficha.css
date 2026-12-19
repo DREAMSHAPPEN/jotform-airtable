@@ -99,3 +99,4 @@ footer{background:#13294B;color:#fff;padding:22px 0;font-size:14px}footer a{colo
 .paso p{margin:2px 0 0;font-size:14px;color:#2B2B2B}.paso p a{color:#C84E16;font-weight:600}
 .paso p.pdet{background:#fff;border-radius:8px;padding:7px 10px;margin-top:6px;color:#13294B}
 .pbtn{width:100%;margin-top:8px;padding:11px;border:2px solid #13294B;background:#fff;color:#13294B;font-weight:700;font-size:15px;border-radius:12px;cursor:pointer;font-family:inherit}
+.pf[hidden],.pagos [hidden]{display:none!important}
