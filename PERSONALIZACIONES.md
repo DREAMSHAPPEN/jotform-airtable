@@ -1084,4 +1084,17 @@ Copia del texto anterior en `herramientas/make/backups/`.
   - El reparto del mapa (`dividir()`) y el dibujo esperan a los datos como mucho 2,5 s (`vivoListo`); si Airtable no responde, se usa lo escrito a mano.
   - Prueba sin tocar Airtable: `www.dreamshappen.es/viviendas-de-alquiler/?dhprueba=libre` (o `alquilado`).
   - Para quitarlo: borrar el bloque y deshacer los dos cambios (`function dividir(){…}` → la línea original `PISOS=(function(L0){…})(PISOS);` y `if(!window.L||!vivoListo)return;if(!dividir.ok){…}` → `if(!window.L)return;`).
-- Pendiente de decidir: extenderlo a todos los pisos (necesita una consulta de dh-datos que devuelva la disponibilidad de todos a la vez y pasar las fotos de la web a la versión limpia).
+- **Sustituido el mismo 19/12 por la versión para todos los pisos (abajo).**
+
+## 19/12/2026 (noche) — Etiquetas en directo y orden por fechas en TODA la web de IONOS
+
+- **dh-datos** (versión 1fc204ef): ruta nueva `GET /disponibilidad` → `{hoy, pisos:{REF:{e:"D"|"A", t:"texto de la etiqueta"}}}` de todos los pisos de CARTERA INMUEBLES en **una sola consulta** (cuenta 1 en el límite por visitante, así que los 40/hora ya no afectan a la web). Sin datos personales; misma regla que `pisos/ficha.js`; se guarda 60 s en memoria. Copia en `herramientas/cloudflare/worker.js`.
+- **IONOS, página Alquiler, los 5 Módulos HTML de mapa (1, 2, 3, 4 y 5 habitaciones):** el bloque «ETIQUETAS EN DIRECTO (19/12/2026)» (copia en `herramientas/ionos/etiquetas_en_directo.js`) va justo después de `var PISOS = [...]`. Sustituye al bloque de prueba de DRC77 (`VIVO`):
+  - Al abrir la página, una consulta a `/disponibilidad` (compartida por los 5 módulos) pone en **todas las tarjetas** el texto y el color de la etiqueta (verde #1b6b34 / rojo #b3261e) y en cada mapa el estado y el texto. Si dh-datos tarda más de 2,5 s, el mapa usa lo escrito a mano en PISOS.
+  - **Orden:** en cada bloque de habitaciones, primero los disponibles (DISPONIBILIDAD INMEDIATA y luego por fecha) y después los alquilados/reservados por la fecha en que quedan libres. Los de 3 habitaciones (3 rejillas) se ordenan como un solo bloque.
+  - Las etiquetas escritas a mano con «LARGA» (ALQUILADO LARGA ESTANCIA / DURACIÓN) y las tarjetas sin referencia en Airtable (p. ej. Talavera) no se tocan y van al final del bloque.
+  - `ALIAS = {SAM44B1:"S44B1"}`: referencias que en la web se escriben distinto que en Airtable.
+  - `LIMPIA = []` en cada módulo: pisos de ese tamaño con la foto de la tarjeta ya sin cartel; a esos el código les pinta «RESERVADO» mientras estén alquilados o reservados y lo quita al quedar libres. Hoy vacío (todas las fotos llevan el cartel de Juan); se irá llenando al cambiar las fotos.
+  - Prueba sin tocar Airtable: `?dhprueba=libre` o `?dhprueba=alquilado`.
+  - Para quitarlo: borrar el bloque de cada módulo y deshacer `function dividir(){…}` → `PISOS=(function(L0){…})(PISOS);` y `if(!window.L||!vivoListo)return;if(!dividir.ok){…}` → `if(!window.L)return;`.
+- Con esto, para la web de IONOS la skill `/ficha-web-idealista` ya no tiene que cambiar etiquetas, mapas ni orden: solo fotos (cartel) mientras no estén en LIMPIA, altas/bajas de pisos y precios. Idealista sigue igual (con la skill).

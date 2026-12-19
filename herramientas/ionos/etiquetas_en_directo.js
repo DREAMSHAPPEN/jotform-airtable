@@ -1,0 +1,76 @@
+/* ===== ETIQUETAS EN DIRECTO (19/12/2026) =====
+   La etiqueta de cada tarjeta (texto y color) y el mapa se calculan al abrir la página con la disponibilidad
+   de Airtable (dh-datos /disponibilidad: una sola consulta para toda la página, misma regla que las fichas).
+   Si dh-datos no responde en 2,5 s, el mapa se pinta con lo escrito en PISOS (abajo, a mano).
+   LIMPIA = pisos de ESTE tamaño cuya foto de tarjeta ya es la versión sin cartel: el código le pinta
+   el cartel RESERVADO mientras esté alquilado o reservado, y lo quita cuando quede libre.
+   Orden: en cada bloque de habitaciones, primero los disponibles por fecha y luego alquilados/reservados por fecha.
+   Los que tienen a mano «ALQUILADO LARGA ESTANCIA/DURACIÓN» se respetan y van al final del bloque.
+   ALIAS = referencias que en la web se escriben distinto que en Airtable.
+   Prueba sin tocar Airtable: añadir ?dhprueba=libre o ?dhprueba=alquilado a la dirección. */
+var LIMPIA=[], vivoListo=false;
+(function(){
+  var W=window, ALIAS={SAM44B1:"S44B1"}; W.DH_LIMPIA=W.DH_LIMPIA||[]; [].push.apply(W.DH_LIMPIA,LIMPIA);
+  var pr=(location.search.match(/dhprueba=(libre|alquilado)/)||[])[1]||"";
+  function prueba(v){ return pr==="libre"?{e:"D",t:"DISPONIBILIDAD INMEDIATA"}:pr==="alquilado"?{e:"A",t:"ALQUILADO"}:v; }
+  if(!W.DHD){ W.DHD=fetch("https://dh-datos.curly-math-056c.workers.dev/disponibilidad").then(function(r){return r.ok?r.json():null}).catch(function(){return null}); }
+  if(!W.DH_pinta){ W.DH_pinta=function(P){
+    if(W.DH_pinta.ok)return; W.DH_pinta.ok=1;
+    var st=document.createElement("style");
+    st.textContent=".dh-cartel{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%) rotate(-8deg);text-align:center;font:800 26px/1.2 Montserrat,Arial,sans-serif;letter-spacing:3px;color:#fff;background:rgba(179,38,30,.88);padding:10px 0;pointer-events:none;z-index:2}";
+    document.head.appendChild(st);
+    Array.prototype.forEach.call(document.querySelectorAll("a.button-ghost-button"),function(a){
+      if(!/^(ALQUILADO|DISPONIB|RESERVADO)/.test(a.textContent.trim()))return;
+      var col=a.closest(".grid-column-root");
+      while(col&&!col.querySelector("img")){ col=col.parentElement?col.parentElement.closest(".grid-column-root"):null; }
+      if(!col||/LARGA/.test(a.textContent))return;
+      var ref=""; Array.prototype.some.call(col.querySelectorAll("strong"),function(s){ var x=s.textContent.trim().toUpperCase(); x=ALIAS[x]||x; if(P[x]){ref=x;return true} return false; });
+      if(!ref)return;
+      var v=prueba(P[ref]);
+      a.textContent=v.t; a.style.color=v.e==="D"?"#1b6b34":"#b3261e"; col.setAttribute("data-dh-vivo",v.t);
+      if(W.DH_LIMPIA.indexOf(ref)>-1){
+        var img=col.querySelector("img"), box=img.parentElement, c=box.querySelector(".dh-cartel");
+        if(v.e==="A"){ if(!c){ c=document.createElement("div"); c.className="dh-cartel"; if(getComputedStyle(box).position==="static")box.style.position="relative"; box.appendChild(c); } c.textContent="RESERVADO"; }
+        else if(c){ c.parentNode.removeChild(c); }
+      }
+    });
+      function dhOrdena(){
+        var clave=function(col){
+          var t=col.getAttribute("data-dh-vivo"), i=+col.getAttribute("data-dh-i");
+          if(!t) return [3,0,i];
+          var m=t.match(/(\d\d)-(\d\d)-(\d{4})/), f=m?+(m[3]+m[2]+m[1]):0;
+          if(/^DISPONIB/.test(t)) return [0,f,i];
+          return m?[1,f,i]:[2,0,i];
+        };
+        var grupos={};
+        Array.prototype.forEach.call(document.querySelectorAll("a.button-ghost-button"),function(a){
+          if(!/^(ALQUILADO|DISPONIB|RESERVADO)/.test(a.textContent.trim()))return;
+          var col=a.closest(".grid-column-root");
+          while(col&&!col.querySelector("img")){ col=col.parentElement?col.parentElement.closest(".grid-column-root"):null; }
+          if(!col||!col.parentElement)return;
+          var sec=col.closest("[id*='HABITACION']"); if(!sec)return;
+          var g=grupos[sec.id]||(grupos[sec.id]={rejillas:[],cols:[]});
+          if(g.cols.indexOf(col)<0){ col.setAttribute("data-dh-i",g.cols.length); g.cols.push(col); }
+          if(g.rejillas.indexOf(col.parentElement)<0) g.rejillas.push(col.parentElement);
+        });
+        Object.keys(grupos).forEach(function(k){
+          var g=grupos[k], cuantos=g.rejillas.map(function(r){return r.children.length;});
+          if(cuantos.reduce(function(a,b){return a+b},0)!==g.cols.length) return;
+          var orden=g.cols.slice().sort(function(x,y){ var a=clave(x),b=clave(y); return a[0]-b[0]||a[1]-b[1]||a[2]-b[2]; });
+          var n=0; g.rejillas.forEach(function(r,ri){ for(var j=0;j<cuantos[ri];j++){ r.appendChild(orden[n++]); } });
+        });
+      }
+      try{ dhOrdena(); }catch(e){}
+  }; }
+  var REFS={}; PISOS.forEach(function(e){ e.pisos.forEach(function(p){ REFS[String(p.ref).toUpperCase()]=p; }); });
+  var hecho=false; function listo(){ if(!hecho){ hecho=true; vivoListo=true; } }
+  setTimeout(listo,2500);
+  W.DHD.then(function(j){
+    if(j&&j.pisos){
+      if(!hecho){ for(var r in REFS){ var v=j.pisos[ALIAS[r]||r]; if(v&&!/LARGA/.test(REFS[r].texto||"")){ v=prueba(v); REFS[r].estado=v.e; REFS[r].texto=v.t; } } }
+      var go=function(){ try{ W.DH_pinta(j.pisos); }catch(e){} };
+      if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",go); else go();
+    }
+    listo();
+  });
+})();
