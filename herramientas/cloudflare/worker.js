@@ -280,7 +280,7 @@ async function disponibilidad(env, ip) {
   let offset = "";
   for (let i = 0; i < 10; i++) {
     const q = new URLSearchParams(); q.set("filterByFormula", "{REFERENCIA}!=''"); q.set("pageSize", "100");
-    ["REFERENCIA", "Fecha CHECK OUT", "CONFIRMACION FECHA SALIDA", "RESERVA BLOQUEADA", "ALQUILER"].forEach(x => q.append("fields[]", x));
+    ["REFERENCIA", "Fecha CHECK OUT", "CONFIRMACION FECHA SALIDA", "RESERVA BLOQUEADA", "ALQUILER", "ESTANCIA MÍNIMA"].forEach(x => q.append("fields[]", x));
     if (offset) q.set("offset", offset);
     const r = await fetch("https://api.airtable.com/v0/" + BASE + "/" + encodeURIComponent("CARTERA INMUEBLES") + "?" + q.toString().replace(/\+/g, "%20"),
       { headers: { "Authorization": "Bearer " + env.AIRTABLE_TOKEN } });
@@ -290,7 +290,8 @@ async function disponibilidad(env, ip) {
       const f = x.fields || {}, ref = String(f["REFERENCIA"] || "").trim().toUpperCase(); if (!ref) return;
       const co = String(f["Fecha CHECK OUT"] || "").slice(0, 10), conf = sel(f["CONFIRMACION FECHA SALIDA"]) === "SI", bloq = sel(f["RESERVA BLOQUEADA"]) === "SI";
       let v;
-      if (co && (bloq || !conf) && co >= hoy) v = { e: "A", t: "ALQUILADO HASTA " + fmtDisp(mas2Disp(co)) };
+      if (/larga/i.test(sel(f["ESTANCIA MÍNIMA"]))) v = { e: "A", t: "ALQUILADO LARGA ESTANCIA", l: 1 };
+      else if (co && (bloq || !conf) && co >= hoy) v = { e: "A", t: "ALQUILADO HASTA " + fmtDisp(mas2Disp(co)) };
       else if (bloq) v = { e: "A", t: "RESERVADO" };
       else { const d = co ? mas2Disp(co) : ""; v = d && d > hoy ? { e: "D", t: "DISPONIBLE " + fmtDisp(d) } : { e: "D", t: "DISPONIBILIDAD INMEDIATA" }; }
       const alq = Number(f["ALQUILER"]); if (alq > 0) v.p = Math.round(alq);
