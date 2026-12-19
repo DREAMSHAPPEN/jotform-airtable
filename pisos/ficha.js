@@ -62,11 +62,11 @@ subHtml(D.sub) +
 '<div><span>Estancia mínima</span><strong id="estanciaTxt">6 meses</strong></div>' +
 '<div class="rpago"><span>Pago reserva</span><strong>Directa al propietario</strong></div>' +
 '<div><span>Suministros</span><strong>No incluidos</strong></div>' +
-'<div id="filaWifi"><span>Wi-Fi (opcional)</span><strong>19 € / mes</strong></div>' +
 '</div>' +
 '<div class="pagos" id="pagos"><p class="ptit2">Lo que pagas</p>' +
 '<div class="pl"><div class="pf"><span>Fianza <small>· una mensualidad</small></span><strong id="fianzaTxt"></strong></div><div class="desg" id="fianzaDesg"><div class="pf"><span><em class="mo">Al reservar</em><i id="resLbl"></i></span><strong id="resImp"></strong></div><div class="pf" id="fRestoF"><span><em class="mo">En la entrega de llaves</em>Resto de la fianza</span><strong id="restoImp"></strong></div></div><p class="ps pchico" id="fianzaSub"></p></div>' +
 '<div class="pl" id="plHon"><div class="pf"><span>Honorarios de agencia <small>· una mensualidad</small></span><strong id="honImp"></strong></div><div class="desg"><div class="pf"><span><em class="mo">En la entrega de llaves</em>Honorarios completos</span></div></div></div>' +
+'<div class="pl" id="plWifi"><div class="pf"><span>Wi-Fi <small>· opcional</small></span><strong>19 € / mes</strong></div><div class="desg"><div class="pf"><span><em class="mo">En la entrega de llaves</em>Todos los meses de la estancia, solo si lo pides.</span></div></div></div>' +
 '<div class="pl" id="plEL" hidden><div class="pf"><span>Easy Living</span><strong>36 € / mes</strong></div><p class="ps elinc2">Incluye Wi-Fi, seguro de hogar y menaje; <a class="elver" href="../EASY_LIVING.html">ver servicios →</a></p><div class="desg"><div class="pf"><span><em class="mo">En la entrega de llaves</em>Por residente y todos los meses del contrato.</span></div></div></div>' +
 '</div>' +
 '<div class="pasos"><p class="ptit">Así se reserva este piso</p>' +
@@ -162,7 +162,7 @@ subHtml(D.sub) +
     t("resLbl", el ? "Tu reserva (30 % de la fianza)" : "Fianza completa: es tu reserva");
     t("resImp", el ? eur(P.importe) : ""); t("restoImp", eur(resto)); document.getElementById("fRestoF").hidden = !(el && resto > 0);
     document.getElementById("plHon").hidden = el; t("honImp", P.alquiler ? eur(P.alquiler) : "1 mes");
-    document.getElementById("filaWifi").hidden = el;
+    document.getElementById("plWifi").hidden = el;
     ["chipEL", "plEL", "bloqueEL"].forEach(function (id) { var e = document.getElementById(id); if (e) e.hidden = !el; });
     if (P.hab) { t("habTxt", P.hab); document.getElementById("filaHab").hidden = false; }
     if (P.calle) { t("calleTxt", P.calle); document.getElementById("filaCalle").hidden = false; }
