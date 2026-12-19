@@ -1,0 +1,103 @@
+<!-- DH BUSCADOR DE PISOS — se pega en un módulo HTML de IONOS. Lee los pisos de la propia página (no hay que mantenerlo). -->
+<div id="dh-buscador" class="notranslate-wrap">
+  <label for="dh-busca-input" class="dh-busca-tit">¿Buscas un piso concreto?</label>
+  <div class="dh-busca-caja">
+    <svg class="dh-busca-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+    <input id="dh-busca-input" type="search" autocomplete="off" spellcheck="false"
+           placeholder="Escribe la referencia, la calle o el metro" aria-label="Buscar piso por referencia, calle o metro">
+  </div>
+  <ul id="dh-busca-res" role="listbox" hidden></ul>
+  <p class="dh-busca-ej">Ejemplos: <a href="#" data-q="PL34">PL34</a> · <a href="#" data-q="Hermosilla">Hermosilla</a> · <a href="#" data-q="Tetuán">Tetuán</a></p>
+</div>
+<style>
+#dh-buscador{max-width:640px;margin:8px auto 22px;font-family:inherit;text-align:left;position:relative}
+.dh-busca-tit{display:block;text-align:center;font-size:15px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#BD4B31;margin-bottom:10px}
+.dh-busca-caja{position:relative}
+.dh-busca-ico{position:absolute;left:18px;top:50%;width:22px;height:22px;transform:translateY(-50%);fill:none;stroke:#BD4B31;stroke-width:2.2;stroke-linecap:round}
+#dh-busca-input{width:100%;box-sizing:border-box;height:58px;padding:0 20px 0 52px;border:2px solid #E7C9BC;border-radius:999px;background:#fff;font-size:17px;color:#16284A;box-shadow:0 6px 22px rgba(22,40,74,.08);outline:0;transition:border-color .15s,box-shadow .15s;-webkit-appearance:none}
+#dh-busca-input::placeholder{color:#8C5A4C;opacity:1}
+#dh-busca-input:focus{border-color:#BD4B31;box-shadow:0 0 0 5px rgba(189,75,49,.14),0 6px 22px rgba(22,40,74,.08)}
+#dh-busca-res{list-style:none;margin:8px 0 0;padding:6px;position:absolute;left:0;right:0;z-index:50;background:#fff;border:1px solid #EAD9CF;border-radius:18px;box-shadow:0 14px 40px rgba(22,40,74,.16);max-height:420px;overflow:auto}
+#dh-busca-res li{display:flex;align-items:center;gap:12px;padding:11px 12px;border-radius:12px;cursor:pointer}
+#dh-busca-res li[aria-selected=true],#dh-busca-res li:hover{background:#FBF1EC}
+.dh-r-ref{flex:0 0 auto;min-width:58px;text-align:center;font-size:13px;font-weight:800;letter-spacing:.04em;color:#fff;background:#16284A;border-radius:8px;padding:6px 8px}
+.dh-r-txt{flex:1;min-width:0;display:flex;flex-direction:column}
+.dh-r-dir{font-size:16px;font-weight:700;color:#16284A;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dh-r-sub{font-size:13.5px;color:#7A4A3D}
+.dh-r-est{flex:0 0 auto;font-size:12px;font-weight:700;border-radius:999px;padding:5px 10px;white-space:nowrap}
+.dh-r-libre{background:#E4F2E8;color:#1B6B34}.dh-r-alq{background:#EEF0F4;color:#3A4560}
+.dh-r-nada{padding:14px;color:#7A4A3D;font-size:15px;text-align:center}
+.dh-busca-ej{text-align:center;margin:10px 0 0;font-size:13.5px;color:#7A4A3D}
+.dh-busca-ej a{color:#BD4B31;font-weight:700;text-decoration:none;border-bottom:1px solid #F0CDBF}
+.dh-destacado{outline:3px solid #BD4B31!important;outline-offset:6px;border-radius:14px;animation:dhLuz 2.4s ease-out 1}
+@keyframes dhLuz{0%{box-shadow:0 0 0 0 rgba(189,75,49,.45)}60%{box-shadow:0 0 0 16px rgba(189,75,49,0)}100%{box-shadow:none}}
+@media(max-width:640px){#dh-busca-input{height:52px;font-size:16px}.dh-r-sub{display:none}.dh-r-ref{min-width:50px}}
+</style>
+<script>
+(function(){
+  var NOMBRES={"1-HABITACION":"1 hab.","2-HABITACIONES":"2 hab.","3-HABITACIONES":"3 hab.","4-HABITACIONES":"4 hab.","5-HABITACIONES":"5 hab.","VACACIONAL":"Vacacional","SANTIAGO-DE-CHILE":"Santiago de Chile"};
+  var pisos=null, sel=-1, vis=[];
+  function norm(s){return String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim();}
+  function indexar(){
+    var vistos={}, out=[];
+    document.querySelectorAll(".section-root h3").forEach(function(h){
+      var c=h; for(var i=0;i<8&&c&&!/Ref\./.test(c.innerText||"");i++)c=c.parentElement;
+      if(!c||!/Ref\./.test(c.innerText||""))return;
+      var t=c.innerText, ref=(t.match(/Ref\.\s*([A-Z0-9]+)/)||[])[1]; if(!ref||vistos[ref])return; vistos[ref]=1;
+      var s=h.closest(".section-root"), sec=s&&s.id||"";
+      var est=(t.split("\n")[0]||"").trim(), libre=!/ALQUILADO/i.test(est);
+      var metro=(t.match(/Metro[^\n]*/)||[""])[0].replace(/,.*$/,"").trim();
+      out.push({ref:ref,dir:h.textContent.trim(),metro:metro,est:est,libre:libre,sec:NOMBRES[sec]||"",nodo:c,
+                clave:norm(ref+" "+h.textContent+" "+metro+" "+(NOMBRES[sec]||""))});
+    });
+    return out;
+  }
+  function buscar(q){
+    var n=norm(q); if(!n)return [];
+    var pal=n.split(" ");
+    return pisos.map(function(p){
+      if(!pal.every(function(w){return p.clave.indexOf(w)>=0;}))return null;
+      var r=norm(p.ref), sc=(r===n?0:r.indexOf(n)===0?1:norm(p.dir).indexOf(n)===0?2:3)+(p.libre?0:.5);
+      return {p:p,sc:sc};
+    }).filter(Boolean).sort(function(a,b){return a.sc-b.sc;}).slice(0,8).map(function(x){return x.p;});
+  }
+  function pintar(lista,q){
+    var ul=document.getElementById("dh-busca-res"); ul.innerHTML=""; vis=lista; sel=lista.length?0:-1;
+    if(!q){ul.hidden=true;return;}
+    if(!lista.length){var v=document.createElement("li");v.className="dh-r-nada";v.textContent="No encontramos ese piso. Prueba con la referencia (p. ej. PL34) o el nombre de la calle.";ul.appendChild(v);ul.hidden=false;return;}
+    lista.forEach(function(p,i){
+      var li=document.createElement("li"); li.setAttribute("role","option"); li.className="notranslate"; li.setAttribute("translate","no");
+      li.innerHTML='<span class="dh-r-ref"></span><span class="dh-r-txt"><span class="dh-r-dir"></span><span class="dh-r-sub"></span></span><span class="dh-r-est"></span>';
+      li.querySelector(".dh-r-ref").textContent=p.ref;
+      li.querySelector(".dh-r-dir").textContent=p.dir;
+      li.querySelector(".dh-r-sub").textContent=[p.sec,p.metro].filter(Boolean).join(" · ");
+      var e=li.querySelector(".dh-r-est"); e.textContent=p.libre?(p.est.replace(/^DISPONIBILIDAD INMEDIATA$/i,"Disponible ya").replace(/^DISPONIBLE\s*/i,"Libre ")||"Disponible"):"Alquilado"; e.className="dh-r-est "+(p.libre?"dh-r-libre":"dh-r-alq");
+      li.addEventListener("mousedown",function(ev){ev.preventDefault();ir(p);});
+      ul.appendChild(li);
+    });
+    marcar(); ul.hidden=false;
+  }
+  function marcar(){document.querySelectorAll("#dh-busca-res li[role=option]").forEach(function(l,i){l.setAttribute("aria-selected",i===sel?"true":"false");});}
+  function ir(p){
+    document.getElementById("dh-busca-res").hidden=true;
+    var y=p.nodo.getBoundingClientRect().top+window.pageYOffset-110;
+    window.scrollTo({top:y,behavior:"smooth"});
+    document.querySelectorAll(".dh-destacado").forEach(function(x){x.classList.remove("dh-destacado");});
+    setTimeout(function(){p.nodo.classList.add("dh-destacado");setTimeout(function(){p.nodo.classList.remove("dh-destacado");},4000);},500);
+  }
+  function iniciar(){
+    var inp=document.getElementById("dh-busca-input"); if(!inp)return;
+    inp.addEventListener("focus",function(){if(!pisos)pisos=indexar();});
+    inp.addEventListener("input",function(){if(!pisos)pisos=indexar();pintar(buscar(inp.value),inp.value.trim());});
+    inp.addEventListener("keydown",function(e){
+      if(e.key==="ArrowDown"&&vis.length){sel=(sel+1)%vis.length;marcar();e.preventDefault();}
+      else if(e.key==="ArrowUp"&&vis.length){sel=(sel-1+vis.length)%vis.length;marcar();e.preventDefault();}
+      else if(e.key==="Enter"&&sel>=0){ir(vis[sel]);e.preventDefault();}
+      else if(e.key==="Escape"){document.getElementById("dh-busca-res").hidden=true;}
+    });
+    inp.addEventListener("blur",function(){setTimeout(function(){document.getElementById("dh-busca-res").hidden=true;},150);});
+    document.querySelectorAll(".dh-busca-ej a").forEach(function(a){a.addEventListener("click",function(e){e.preventDefault();inp.value=a.getAttribute("data-q");inp.focus();inp.dispatchEvent(new Event("input"));});});
+  }
+  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",iniciar);else iniciar();
+})();
+</script>
