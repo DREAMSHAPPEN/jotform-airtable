@@ -84,3 +84,18 @@ footer{background:#13294B;color:#fff;padding:22px 0;font-size:14px}footer a{colo
 .elgrid li{background:#F4F7FB;border-radius:12px;padding:14px;font-size:14.5px;margin:0}
 .elgrid strong{display:block;font-size:16px;color:#13294B}
 .elmy{margin:14px 0;font-size:16px;color:#9E3C0F}
+
+.pagos{border:2px solid #13294B;border-radius:12px;padding:14px 16px;margin:4px 0 2px;scroll-margin-top:80px}
+.pcab{display:flex;justify-content:space-between;font-size:17px;font-weight:700;color:#13294B}
+.pm{margin:12px 0 2px;font-size:13px;font-weight:700;color:#C84E16;text-transform:uppercase;letter-spacing:.4px}
+.pf{display:flex;justify-content:space-between;gap:12px;font-size:15px;padding:4px 0;color:#1B1B1B}.pf strong{white-space:nowrap;color:#13294B}
+.pf a{color:#C84E16;font-weight:600}
+.pn{margin:10px 0 0;font-size:14px;color:#13294B;font-weight:600}
+.pasos{background:#F3F6FB;border-radius:12px;padding:14px 16px}
+.ptit{margin:0 0 6px;font-size:17px;font-weight:700;color:#13294B}
+.paso{display:grid;grid-template-columns:32px minmax(0,1fr);gap:10px;padding:7px 0}
+.paso b{width:30px;height:30px;border-radius:50%;background:#13294B;color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px}
+.paso strong{color:#13294B;font-size:15px}.paso em{font-style:normal;color:#1E7B4F;font-size:13px;font-weight:600}
+.paso p{margin:2px 0 0;font-size:14px;color:#2B2B2B}.paso p a{color:#C84E16;font-weight:600}
+.paso p.pdet{background:#fff;border-radius:8px;padding:7px 10px;margin-top:6px;color:#13294B}
+.pbtn{width:100%;margin-top:8px;padding:11px;border:2px solid #13294B;background:#fff;color:#13294B;font-weight:700;font-size:15px;border-radius:12px;cursor:pointer;font-family:inherit}
