@@ -118,7 +118,7 @@ footer{background:#13294B;color:#fff;padding:22px 0;font-size:14px}footer a{colo
 <div><span>Pago de la reserva</span><strong>Directo al propietario</strong></div>
 <div><span>Suministros</span><strong>No incluidos</strong></div>
 </div>
-<a class="btn main" href="../DATOS_RESERVA.html?referencia=M73A">QUIERO RESERVAR</a>
+<a class="btn main dh-res" href="../DATOS_RESERVA.html?referencia=M73A">QUIERO RESERVAR</a>
 <a class="btn sec" id="btnVisita" href="mailto:info@dreamshappen.es?subject=Visita%20o%20videovisita%20-%20Ref.%20M73A">Solicitar visita o videovisita</a>
 <a href="https://www.idealista.com/inmueble/101002376/" target="_blank" rel="noopener" style="text-align:center;font-size:14px;font-weight:600">Ver este anuncio en Idealista ↗</a>
 <div class="note"><strong>Todo online y con contrato.</strong> Puedes reservar sin visitar el piso y seguir cada paso a través de «Mi alquiler».</div>
@@ -185,7 +185,7 @@ footer{background:#13294B;color:#fff;padding:22px 0;font-size:14px}footer a{colo
 
 <div class="cta">
 <div style="flex:1 1 380px"><h2>¿Te falta ver algo?</h2><p style="margin:6px 0 0">Pídenos un vídeo de lo que quieras: el armario, la ducha, las vistas desde la cama… O mira las <a href="https://www.dreamshappen.es/viviendas-de-alquiler/preguntas-frecuentes/">preguntas frecuentes</a>.</p></div>
-<a class="btn main" style="padding:16px 28px" href="../DATOS_RESERVA.html?referencia=M73A">QUIERO RESERVAR</a>
+<a class="btn main dh-res" style="padding:16px 28px" href="../DATOS_RESERVA.html?referencia=M73A">QUIERO RESERVAR</a>
 </div>
 </main>
 
@@ -226,10 +226,11 @@ var DH_PROXY = "https://dh-datos.curly-math-056c.workers.dev/f/FICHA/";
     document.getElementById("reservaTxt").textContent=(PISO.modalidad==="EASY LIVING"?"30% de la fianza (":"1 mes de fianza (")+eur(PISO.importe)+")";
     var chip=document.getElementById("chipEstado"), dl=document.getElementById("dispLbl"), dt=document.getElementById("dispTxt");
     b.removeEventListener("click",abrirAviso);
+    [].forEach.call(document.querySelectorAll(".dh-res"),function(x){x.removeEventListener("click",abrirAviso);if(PISO.estado==="alquilado")x.addEventListener("click",abrirAviso);});
     if(PISO.estado==="alquilado"){
       chip.className="chip no"; chip.textContent=PISO.hasta?"ALQUILADO HASTA "+fecha(PISO.hasta):"ALQUILADO";
       dl.textContent="Disponible"; dt.textContent=PISO.hasta?"Desde el "+fecha(mas2(PISO.hasta)):"Consultar";
-      b.removeAttribute("href"); b.removeAttribute("target"); b.setAttribute("role","button"); b.style.cursor="pointer";
+      b.setAttribute("href","#"); b.removeAttribute("target"); b.setAttribute("role","button");
       b.addEventListener("click",abrirAviso);
     } else {
       var desde=PISO.desde&&PISO.desde>hoy()?PISO.desde:"";
