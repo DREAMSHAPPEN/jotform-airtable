@@ -102,7 +102,7 @@ subHtml(D.sub) +
 '<div class="no"><strong>Nunca te pediremos</strong>Western Union, criptomonedas, tarjetas regalo ni pagar antes de confirmar disponibilidad.</div>' +
 '<div><strong>Llámanos para comprobarlo</strong><a href="tel:+34604205083">+34 604 20 50 83</a></div>' +
 '</div></section>' +
-'<div class="cta"><div style="flex:1 1 380px"><h2>¿Te falta ver algo?</h2><p style="margin:6px 0 0">Pídenos un vídeo de lo que quieras: el armario, la ducha, las vistas desde la cama… O mira las <a href="' + FAQ + '">preguntas frecuentes</a>.</p></div>' +
+'<div class="cta"><div><h2>¿Te queda alguna duda?</h2><p style="margin:6px 0 0">Consulta las <a href="' + FAQ + '">preguntas frecuentes</a>: reserva, fianza, documentación, contrato y entrega de llaves.</p></div>' +
 '<a class="btn main dh-res" style="padding:16px 28px" href="' + RESERVA + '">QUIERO RESERVAR</a></div>' +
 '</main>' +
 '<footer><div class="wrap">DreamsHappen · <a href="mailto:info@dreamshappen.es">info@dreamshappen.es</a> · <a href="tel:+34604205083">+34 604 20 50 83</a> · <a href="https://www.dreamshappen.es/">www.dreamshappen.es</a></div></footer>' +
