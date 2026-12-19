@@ -160,6 +160,7 @@ La columna «Excepciones» indica lo que se sale de eso.
 |---|---|---|---|---|
 | AGENCIA_AL_INQUILINO | 260466908725365 | `input_414` | 10 | desplegable «¿ENVIAR TAMBIÉN AL PROPIETARIO?» (`input_418`, NO por defecto) y campo oculto ID INCIDENCIA (`input_419`); bloque DH EXTRA INQUILINO Y PROPIETARIO lee `?ref=`, `?propietario=1` e `?incidencia=` (botón «INQUILINO Y PROPIETARIO» del email de COMUNICAR INCIDENCIA) |
 | AGENCIA_AL_PROPIETARIO | 260747140199360 | `input_416` | 8 | — |
+| ALTA_MODIFICACION_BAJA_ANUNCIO | 263526692147060 | `input_3` | 16 | lo rellena la agencia; intermediario `/f/ANUNCIO/` (solo campos del anuncio, sin datos personales); EXTRAS como casillas `q13_q13_checkbox11[]`; ESTANCIA MÍNIMA «larga» → «Larga estancia»; bloque DH EXTRA lee `?referencia=` y `?accion=ALTA|MODIFICACION|BAJA`; los nombres de campo de JotForm son genéricos (`q3_q3_textbox1`…) y el escenario Make «18.JF-AT. ALTA / MODIFICACIÓN / BAJA ANUNCIO» (10376712, webhook 4600787) los usa tal cual: si se recrean campos en JotForm, revisar el escenario. Enlaces: Our App (FORMULARIOS) y PANEL POR REFERENCIA → Formularios → Agencia → «Fichas y anuncio» |
 | REVISION_LIMPIEZA_ALBARAN (antes ALBARAN_FINALIZACION_ALQUILER; la ruta antigua redirige aquí) | 261296771911362 | `input_486` | 8 | — |
 | ALTA_PROPIEDAD | 253353585653363 | `input_135` | 0 | NO bloquea el envío (solo limpia la referencia) |
 | APROBAR_PRESUPUESTO | 260155708263355 | `input_406` | 8 | sin webhook a Make (solo email de JotForm); el widget de referencia antiguo (input_125) queda oculto |
