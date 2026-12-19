@@ -204,7 +204,7 @@ subHtml(D.sub) +
     [].forEach.call(document.querySelectorAll(".dh-res"), function (x) { x.removeEventListener("click", abrirAviso); });
     b.removeEventListener("click", abrirAviso);
     if (P.estado === "alquilado") {
-      chip.className = "chip no"; chip.textContent = P.hasta ? "ALQUILADO HASTA " + fecha(P.hasta) : "ALQUILADO";
+      chip.className = "chip no"; chip.textContent = P.hasta ? "ALQUILADO HASTA " + fecha(mas2(P.hasta)) : "ALQUILADO";
       t("dispTxt", P.hasta ? "Desde el " + fecha(mas2(P.hasta)) : "Consultar");
       t("paso4t", P.hasta ? "· desde el " + fecha(mas2(P.hasta)) : "· cuando quede libre");
       [].forEach.call(document.querySelectorAll(".dh-res"), function (x) { x.addEventListener("click", abrirAviso); });
