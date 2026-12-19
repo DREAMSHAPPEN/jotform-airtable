@@ -47,7 +47,7 @@
 '<a class="chip el" id="chipEL" hidden href="../EASY_LIVING.html"><img src="../img/easy-living/easy_living_reducido_300.png" alt="">EASY LIVING</a>' +
 (D.idiomas ? '<span class="chip lang">' + esc(D.idiomas) + '</span>' : '') + '</div>' +
 '<h1>' + esc(D.titulo) + '</h1>' +
-'<p class="sub">' + esc(D.sub) + '</p>' +
+subHtml(D.sub) +
 '<div class="grid"><div class="media">' +
 '<button class="hero" id="hero" aria-label="Ver todas las fotos"><img id="heroImg" alt=""><span class="count" id="count"></span></button>' +
 '<div class="thumbs" id="thumbs"></div>' +
@@ -140,6 +140,15 @@
     document.addEventListener("keydown", function (e) { if (!lb.classList.contains("on")) return; if (e.key === "Escape") cerrar(); if (e.key === "ArrowRight") lb.querySelector(".n").click(); if (e.key === "ArrowLeft") lb.querySelector(".p").click(); });
   }
 
+  function subHtml(x) {
+    var pz = String(x || "").split(" · "), loc = pz.shift() || "", metro = [], viv = [];
+    pz.forEach(function (q) { (/^(metro|cercan|bus|renfe)/i.test(q) ? metro : viv).push(q); });
+    var ic = { loc: '<svg viewBox="0 0 24 24"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>',
+      metro: '<svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M8 21l2-4M16 21l-2-4"/></svg>',
+      viv: '<svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/></svg>' };
+    function it(k, t) { return t ? '<span class="si si-' + k + '">' + ic[k] + esc(t) + '</span>' : ""; }
+    return '<div class="sub">' + it("loc", loc) + it("metro", metro.join(" · ")) + it("viv", viv.join(" · ")) + '</div>';
+  }
   var av, b;
   function abrirAviso(e) { e.preventDefault(); av.classList.add("on"); }
   function pintar() {
