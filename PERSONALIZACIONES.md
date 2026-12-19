@@ -1125,3 +1125,4 @@ Copia del texto anterior en `herramientas/make/backups/`.
 - **JF1:** ficha nueva `pisos/JF1.html` (Idealista 106020578). En IONOS la foto y «Ver ficha completa» (en negrita) enlazan a la ficha, y se añadió «Ver en Idealista» (14 px, sin negrita). JF1 añadido a `FICHAS` del mapa de 3 hab.
 - Precio de PCH95 en la tarjeta: ahora 1.200 € (el de Airtable).
 - Sin cambios: MOL22 y Talavera (no están en Airtable).
+- **RC17 (22:45):** Juan puso su foto limpia en IONOS; añadido a `LIMPIA` del mapa de 3 hab. (45). Total 72 tarjetas con cartel automático; solo MOL22 (no está en Airtable) sigue con el cartel en la foto.
