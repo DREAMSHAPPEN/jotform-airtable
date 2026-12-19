@@ -48,7 +48,7 @@
   var NOMBRES={"1-HABITACION":"1 hab.","2-HABITACIONES":"2 hab.","3-HABITACIONES":"3 hab.","4-HABITACIONES":"4 hab.","5-HABITACIONES":"5 hab.","VACACIONAL":"Vacacional","SANTIAGO-DE-CHILE":"Santiago de Chile"};
   var pisos=null, cargando=false, espera=function(){};
   function norm(s){return String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim();}
-  var URL_ALQ="/viviendas-de-alquiler/", URL_RES="https://dreamshappen.github.io/jotform-airtable/DATOS_RESERVA.html?referencia=";
+  var URL_ALQ="/viviendas-de-alquiler/", URL_RES="https://alquiler.dreamshappen.es/DATOS_RESERVA.html?referencia=";
   function hojas(n){return [].slice.call(n.querySelectorAll("*")).filter(function(e){return !e.children.length;}).map(function(e){return (e.textContent||"").replace(/\s+/g," ").trim();}).filter(Boolean);}
   function indexar(doc){
     var vistos={}, out=[];
