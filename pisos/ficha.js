@@ -89,7 +89,7 @@
 '<section class="box trust"><h2>Cómo saber que somos nosotros</h2>' +
 '<p style="margin:8px 0 0">Hay anuncios falsos que copian pisos reales. Antes de pagar, comprueba esto:</p><div class="tgrid">' +
 '<div><strong>Solo escribimos desde @dreamshappen.es</strong>info@ y reservas@. Cualquier otro email no es nuestro.</div>' +
-'<div><strong>Nuestra web y formularios</strong>dreamshappen.es y dreamshappen.github.io</div>' +
+'<div><strong>Nuestra web y formularios</strong>dreamshappen.es y alquiler.dreamshappen.es</div>' +
 '<div><strong>La cuenta es del propietario</strong>La reserva se paga directamente al propietario del piso.</div>' +
 '<div class="no"><strong>Nunca te pediremos</strong>Western Union, criptomonedas, tarjetas regalo ni pagar antes de confirmar disponibilidad.</div>' +
 '<div><strong>Llámanos para comprobarlo</strong><a href="tel:+34604205083">+34 604 20 50 83</a></div>' +
