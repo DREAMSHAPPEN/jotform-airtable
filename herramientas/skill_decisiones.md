@@ -45,3 +45,7 @@ Dónde poner el enlace del formulario ALTA / MODIFICACIÓN / BAJA ANUNCIO: «Our
 - Tarea programada «Fichas web · Idealista (diaria · Chrome)» trig_01D4hwecEUvaWxNHQv1uTwjD, todos los días 7:37 Madrid, en el ordenador de Juan, aprobación automática; resumen por email (Make 10369757) solo si hay algo.
 - Pendiente: versión GitHub del formulario con autorrelleno (regla ANUNCIO), escenario de Make, enlaces en Our App (260095299531361) y PANEL POR REFERENCIA, rellenar campos nuevos de los pisos actuales, bloquear reservas de pisos con BAJA en DATOS RESERVA / PAGO RESERVA, manuales y PERSONALIZACIONES.
 - Tarea CM · SISTEMAS-AIRTABLE (7:54): recordatorio cambiado a «🏠 Fichas pisos: las hace la tarea diaria de las 7:37…» (20/12/2026).
+
+## Construido (20/12/2026)
+- Escenario Make **18.JF-AT. ALTA / MODIFICACIÓN / BAJA ANUNCIO → CARTERA INMUEBLES, fotos a Dropbox, PENDIENTE WEB y email a Juan** (id 10376712), webhook JotForm 4600787, «Immediately as data arrives». Rutas: datos del anuncio (si no es BAJA) · BAJA ✓ · ALTA con fecha → Fecha CHECK OUT = fecha − 2 y CONFIRMACION FECHA SALIDA = SI · fotos y vídeos a Dropbox /ALQUILERES/CARTERA/<CARPETA>/FOTOS · fila PENDIENTE WEB (ORIGEN = acción) + email con la orden · aviso si la referencia no existe. Probado con TEST1 (fila de prueba borrada).
+- Enlaces: Our App (FORMULARIOS) y PANEL POR REFERENCIA → Formularios → Agencia → «Fichas y anuncio».
