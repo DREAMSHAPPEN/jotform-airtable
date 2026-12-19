@@ -121,3 +121,4 @@ a.elver{display:inline-block;margin:0 0 2px;margin-left:0}
 .si{display:inline-flex;align-items:center;gap:7px;padding:7px 12px;border-radius:999px;font-size:15px;font-weight:600;line-height:1.3}
 .si svg{width:17px;height:17px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .si-loc{background:#13294B;color:#fff}.si-metro{background:#FDE9DD;color:#9E3C0F}.si-viv{background:#E8EEF7;color:#13294B}
+@media(min-width:900px){.grid>.media{flex:1.2 1 0!important;min-width:0}.grid>aside.box{flex:1 1 0!important;min-width:0}.grid aside .rows>div{font-size:15.5px}.thumbs{grid-template-columns:repeat(auto-fill,minmax(95px,1fr))}}
