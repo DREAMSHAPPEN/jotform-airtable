@@ -10,7 +10,7 @@
           o CÓDIGO SALIDA de CARTERA INMUEBLES y devuelve solo los pasos y fechas: nunca nombres, DNI, emails, teléfonos ni importes.
           Devuelve también easyLiving (true si MODALIDAD = EASY LIVING) para mostrar el enlace a EASY_LIVING.html (16/12/2026).
 */
-const ORIGENES = ["https://dreamshappen.github.io", "https://alquiler.dreamshappen.es"];
+const ORIGENES = ["https://dreamshappen.github.io", "https://alquiler.dreamshappen.es", "https://www.dreamshappen.es", "https://dreamshappen.es"];
 const ORIGEN = ORIGENES[0];
 const BASE = "appmY7jVeBehY5Mz7";
 const TABLAS = { "tbl9wuiEnrJ6lUFDz": "CARTERA INMUEBLES", "tbl9OnyTXRlNl0SA4": "DATOS INQUILINOS", "tblDEOgGd0gJ1sFGb": "DOCUMENTACION INQUILINOS" };
