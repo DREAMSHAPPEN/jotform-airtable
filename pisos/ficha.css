@@ -144,3 +144,7 @@ a.elver{display:inline-block;margin:0 0 2px;margin-left:0}
 .trust .ttel{font-size:15px;font-weight:600}
 .trust .ttel a{font-weight:700;white-space:nowrap}
 @media(min-width:900px){.tgrid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.thumbs[hidden]{display:none}
+.media .mcols{flex-direction:column;gap:12px}
+.media .mcols>.box{flex:none}
+.hero{cursor:pointer}

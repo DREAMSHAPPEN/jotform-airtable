@@ -51,8 +51,12 @@ subHtml(D.sub) +
 '<div class="grid"><div class="media">' +
 '<div class="herow"><button class="hero" id="hero" aria-label="Ver todas las fotos"><img id="heroImg" alt=""><span class="count" id="count"></span></button>' +
 ((D.videos || []).length ? '<button type="button" class="vbtn" id="vbtn"><i aria-hidden="true">▶</i>' + ((D.videos || []).length === 1 ? 'Ver el vídeo' : 'Ver los ' + D.videos.length + ' vídeos') + '</button>' : '') + '</div>' +
-'<div class="thumbs" id="thumbs"></div>' +
+'<div class="thumbs" id="thumbs" hidden></div>' +
 '<p style="margin:0;font-size:14px;font-weight:500">Todas las fotos del anuncio, también baño, cocina, escalera, fachada y plano: sin sorpresas al llegar.</p>' +
+'<div class="cols mcols">' +
+'<section class="box desc"><h2>El piso</h2>' + (D.intro ? '<p>' + esc(D.intro) + '</p>' : '') + (D.puntos && D.puntos.length ? '<ul>' + lis(D.puntos) + '</ul>' : '') + '</section>' +
+(D.caracteristicas && D.caracteristicas.length ? '<section class="box"><h2>Características</h2><ul>' + lis(D.caracteristicas) + '</ul></section>' : '') +
+'</div>' +
 '<section class="box ubic"><h2>Ubicación</h2>' + (D.ubicacion ? '<p style="margin:10px 0 0">' + esc(D.ubicacion) + '</p>' : '') +
 (D.mapa ? '<iframe class="map" loading="lazy" title="Mapa de la zona" src="https://maps.google.com/maps?q=' + esc(D.mapa) + '&z=15&output=embed"></iframe>' : '') + '</section>' +
 '</div>' +
@@ -90,10 +94,6 @@ subHtml(D.sub) +
 '<li><strong>Seguro de hogar</strong>Para las pequeñas incidencias</li><li><strong>Llegada y trámites</strong>Recepción, empadronamiento y cuenta bancaria</li></ul>' +
 '<p class="elmy"><strong>MYHOME:</strong> todo tu alquiler en una sola app.</p>' +
 '<a class="btn sec" href="../EASY_LIVING.html" style="display:inline-block;padding:12px 22px">Ver todos los servicios →</a></section>' +
-'<div class="cols">' +
-'<section class="box desc"><h2>El piso</h2>' + (D.intro ? '<p>' + esc(D.intro) + '</p>' : '') + (D.puntos && D.puntos.length ? '<ul>' + lis(D.puntos) + '</ul>' : '') + '</section>' +
-(D.caracteristicas && D.caracteristicas.length ? '<section class="box"><h2>Características</h2><ul>' + lis(D.caracteristicas) + '</ul></section>' : '') +
-'</div>' +
 '<section class="box trust"><div class="thead"><h2>Cómo saber que somos nosotros</h2><span class="ttel">Llámanos para comprobarlo: <a href="tel:+34604205083">+34 604 20 50 83</a></span></div>' +
 '<p style="margin:8px 0 0">Hay anuncios falsos que copian pisos reales. Antes de pagar, comprueba esto:</p><div class="tgrid">' +
 '<div><strong>Solo escribimos desde @dreamshappen.es</strong>info@ y reservas@. Cualquier otro email no es nuestro.</div>' +
