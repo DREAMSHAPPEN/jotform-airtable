@@ -5,8 +5,8 @@
    LIMPIA = pisos de ESTE tamaño cuya foto de tarjeta ya es la versión sin cartel: el código le pinta
    el cartel RESERVADO (rojo, en diagonal, como el de Juan) mientras esté alquilado o reservado, y lo quita cuando quede libre.
    Orden: en cada bloque de habitaciones, primero los disponibles por fecha y luego alquilados/reservados por fecha.
-   Los que tienen a mano «ALQUILADO LARGA ESTANCIA/DURACIÓN» se respetan y van al final del bloque.
-   Precio: el de la tarjeta y el del mapa se ponen con el ALQUILER de Airtable (también en los de larga estancia).
+   Larga estancia: la decide Airtable (ESTANCIA MÍNIMA = «Larga estancia») y dh-datos devuelve «ALQUILADO LARGA ESTANCIA», sin fecha; van tras los alquilados con fecha. Las tarjetas sin referencia en Airtable no se tocan.
+   Precio: el de la tarjeta y el del mapa se ponen con el ALQUILER de Airtable.
    ALIAS = referencias que en la web se escriben distinto que en Airtable.
    Prueba sin tocar Airtable: añadir ?dhprueba=libre o ?dhprueba=alquilado a la dirección. */
 var LIMPIA=[], vivoListo=false;
@@ -30,7 +30,6 @@ var LIMPIA=[], vivoListo=false;
       var ref=""; Array.prototype.some.call(col.querySelectorAll("strong"),function(s){ var x=s.textContent.trim().toUpperCase(); x=ALIAS[x]||x; if(P[x]){ref=x;return true} return false; });
       if(!ref)return;
       if(P[ref].p){ Array.prototype.forEach.call(col.querySelectorAll("*"),function(el){ if(!el.children.length&&/^\s*[\d.]+\s*€\s*\/\s*mes\s*$/.test(el.textContent)) el.textContent=euros(P[ref].p)+" €/mes"; }); }
-      if(/LARGA/.test(a.textContent))return;
       var v=prueba(P[ref]);
       a.textContent=v.t; a.style.color=v.e==="D"?"#1b6b34":"#b3261e"; col.setAttribute("data-dh-vivo",v.t);
       if(W.DH_LIMPIA.indexOf(ref)>-1){
@@ -73,7 +72,7 @@ var LIMPIA=[], vivoListo=false;
   setTimeout(listo,2500);
   W.DHD.then(function(j){
     if(j&&j.pisos){
-      if(!hecho){ for(var r in REFS){ var v=j.pisos[ALIAS[r]||r]; if(v&&v.p) REFS[r].precio=euros(v.p)+" €/mes"; if(v&&!/LARGA/.test(REFS[r].texto||"")){ v=prueba(v); REFS[r].estado=v.e; REFS[r].texto=v.t; } } }
+      if(!hecho){ for(var r in REFS){ var v=j.pisos[ALIAS[r]||r]; if(v&&v.p) REFS[r].precio=euros(v.p)+" €/mes"; if(v){ v=prueba(v); REFS[r].estado=v.e; REFS[r].texto=v.t; } } }
       var go=function(){ try{ W.DH_pinta(j.pisos); }catch(e){} };
       if(document.readyState==="loading") document.addEventListener("DOMContentLoaded",go); else go();
     }
