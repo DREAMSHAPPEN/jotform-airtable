@@ -1067,3 +1067,10 @@ Página «Garantía Dreams Happen» (propuesta, pendiente de que Juan revise las
 - HONORARIOS: honorarios de agencia de una mensualidad + «Pago de internet por la totalidad de la estancia, en caso de haberlo solicitado».
 - EASY LIVING: resto de la fianza (FIANZA PENDIENTE) + punto aparte «Pago del servicio Easy Living confirmado por cada residente (EASY LIVING POR RESIDENTE € por residente) por la totalidad de los meses del contrato» con el enlace «Qué incluye Easy Living». Sin mención al wifi.
 Copia del texto anterior en `herramientas/make/backups/`.
+
+## 19/12/2026 (tarde) — Coordinación web, Idealista y fichas: 3 arreglos
+
+- **Ficha de GitHub (`pisos/ficha.js`, v=33):** con RESERVA BLOQUEADA = SI el piso nunca sale disponible. Si la Fecha CHECK OUT ya pasó (sale el inquilino anterior y el nuevo aún no ha enviado DATOS CONTRATO), la etiqueta es «RESERVADO» y los botones enseñan el aviso de alquilado. Antes, en ese hueco, salía «DISPONIBILIDAD INMEDIATA».
+- **PANEL POR REFERENCIA:** los botones «Bloquear reserva» / «Desbloquear reserva» crean además una fila PENDIENTE en PENDIENTE WEB (ORIGEN MANUAL, CAMBIO = qué hay que hacer en la web e Idealista), para que la skill /ficha-web-idealista la recoja. Las fichas de GitHub y PAGO RESERVA no la necesitan: leen Airtable en directo.
+- **Make 05.JF-AT. DEVOLUCIÓN DE FIANZA (9271644), módulo 13:** solo crea la fila DEVOLUCIÓN FIANZA en PENDIENTE WEB si la fecha de la franja es distinta de la Fecha CHECK OUT ANTERIOR (o esta está vacía). Con la misma fecha la web no cambia y la fila sobraba (filtro «Solo si la fecha de la franja cambia la salida»).
+- **Quién actualiza qué:** Airtable manda. Fichas de GitHub y bloqueo de PAGO RESERVA = automáticos. Web de IONOS e Idealista = filas de PENDIENTE WEB (10.JF-AT, 07.JF-AT, 04.JF-AT, 03.DL, 05.JF-AT, panel o a mano) + `/ficha-web-idealista pendientes`. Lo que se cambia solo en Idealista (precio, fotos, descripción) no llega a las fichas: los datos se cambian en Airtable y las fotos/descripción se vuelven a copiar a `pisos/REF.html`.
