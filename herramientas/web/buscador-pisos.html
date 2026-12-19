@@ -10,11 +10,11 @@
   <p class="dh-busca-ej">Ejemplos: <a href="#" data-q="PL34">PL34</a> · <a href="#" data-q="Hermosilla">Hermosilla</a> · <a href="#" data-q="Tetuán">Tetuán</a></p>
 </div>
 <style>
-#dh-buscador{max-width:640px;margin:8px auto 22px;font-family:inherit;text-align:left;position:relative}
-.dh-busca-tit{display:block;text-align:center;font-size:15px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#BD4B31;margin-bottom:10px}
+#dh-buscador{max-width:640px;margin:26px auto;font-family:Poppins,sans-serif;text-align:left;position:relative}
+.dh-busca-tit{display:block;font-family:Poppins,sans-serif;text-align:center;font-size:15px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#BD4B31;margin-bottom:10px}
 .dh-busca-caja{position:relative}
 .dh-busca-ico{position:absolute;left:18px;top:50%;width:22px;height:22px;transform:translateY(-50%);fill:none;stroke:#BD4B31;stroke-width:2.2;stroke-linecap:round}
-#dh-busca-input{width:100%;box-sizing:border-box;height:58px;padding:0 20px 0 52px;border:2px solid #E7C9BC;border-radius:999px;background:#fff;font-size:17px;color:#16284A;box-shadow:0 6px 22px rgba(22,40,74,.08);outline:0;transition:border-color .15s,box-shadow .15s;-webkit-appearance:none}
+#dh-busca-input{font-family:Poppins,sans-serif;width:100%;box-sizing:border-box;height:58px;padding:0 20px 0 52px;border:2px solid #E7C9BC;border-radius:999px;background:#fff;font-size:17px;color:#16284A;box-shadow:0 6px 22px rgba(22,40,74,.08);outline:0;transition:border-color .15s,box-shadow .15s;-webkit-appearance:none}
 #dh-busca-input::placeholder{color:#8C5A4C;opacity:1}
 #dh-busca-input:focus{border-color:#BD4B31;box-shadow:0 0 0 5px rgba(189,75,49,.14),0 6px 22px rgba(22,40,74,.08)}
 #dh-busca-res{list-style:none;margin:8px 0 0;padding:6px;position:absolute;left:0;right:0;z-index:50;background:#fff;border:1px solid #EAD9CF;border-radius:18px;box-shadow:0 14px 40px rgba(22,40,74,.16);max-height:420px;overflow:auto}
@@ -45,9 +45,10 @@
       if(!c||!/Ref\./.test(c.innerText||""))return;
       var t=c.innerText, ref=(t.match(/Ref\.\s*([A-Z0-9]+)/)||[])[1]; if(!ref||vistos[ref])return; vistos[ref]=1;
       var s=h.closest(".section-root"), sec=s&&s.id||"";
+      var card=c; while(card.parentElement&&card.parentElement!==s&&card.parentElement.querySelectorAll("h3").length===1)card=card.parentElement;
       var est=(t.split("\n")[0]||"").trim(), libre=!/ALQUILADO/i.test(est);
       var metro=(t.match(/Metro[^\n]*/)||[""])[0].replace(/,.*$/,"").trim();
-      out.push({ref:ref,dir:h.textContent.trim(),metro:metro,est:est,libre:libre,sec:NOMBRES[sec]||"",nodo:c,
+      out.push({ref:ref,dir:h.textContent.trim(),metro:metro,est:est,libre:libre,sec:NOMBRES[sec]||"",nodo:card,
                 clave:norm(ref+" "+h.textContent+" "+metro+" "+(NOMBRES[sec]||""))});
     });
     return out;
@@ -71,7 +72,7 @@
       li.querySelector(".dh-r-ref").textContent=p.ref;
       li.querySelector(".dh-r-dir").textContent=p.dir;
       li.querySelector(".dh-r-sub").textContent=[p.sec,p.metro].filter(Boolean).join(" · ");
-      var e=li.querySelector(".dh-r-est"); e.textContent=p.libre?(p.est.replace(/^DISPONIBILIDAD INMEDIATA$/i,"Disponible ya").replace(/^DISPONIBLE\s*/i,"Libre ")||"Disponible"):"Alquilado"; e.className="dh-r-est "+(p.libre?"dh-r-libre":"dh-r-alq");
+      var e=li.querySelector(".dh-r-est"); e.textContent=p.libre?(p.est.replace(/^DISPONIBILIDAD INMEDIATA$/i,"Disponible ya").replace(/^DISPONIBLE\s*/i,"Libre desde ")||"Disponible"):"Alquilado"; e.className="dh-r-est "+(p.libre?"dh-r-libre":"dh-r-alq");
       li.addEventListener("mousedown",function(ev){ev.preventDefault();ir(p);});
       ul.appendChild(li);
     });
