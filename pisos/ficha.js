@@ -94,13 +94,12 @@ subHtml(D.sub) +
 '<section class="box desc"><h2>El piso</h2>' + (D.intro ? '<p>' + esc(D.intro) + '</p>' : '') + (D.puntos && D.puntos.length ? '<ul>' + lis(D.puntos) + '</ul>' : '') + '</section>' +
 (D.caracteristicas && D.caracteristicas.length ? '<section class="box"><h2>Características</h2><ul>' + lis(D.caracteristicas) + '</ul></section>' : '') +
 '</div>' +
-'<section class="box trust"><h2>Cómo saber que somos nosotros</h2>' +
+'<section class="box trust"><div class="thead"><h2>Cómo saber que somos nosotros</h2><span class="ttel">Llámanos para comprobarlo: <a href="tel:+34604205083">+34 604 20 50 83</a></span></div>' +
 '<p style="margin:8px 0 0">Hay anuncios falsos que copian pisos reales. Antes de pagar, comprueba esto:</p><div class="tgrid">' +
 '<div><strong>Solo escribimos desde @dreamshappen.es</strong>info@ y reservas@. Cualquier otro email no es nuestro.</div>' +
 '<div><strong>Nuestra web y formularios</strong>dreamshappen.es y alquiler.dreamshappen.es</div>' +
 '<div><strong>La cuenta es del propietario</strong>La reserva se paga directamente al propietario del piso.</div>' +
 '<div class="no"><strong>Nunca te pediremos</strong>Western Union, criptomonedas, tarjetas regalo ni pagar antes de confirmar disponibilidad.</div>' +
-'<div><strong>Llámanos para comprobarlo</strong><a href="tel:+34604205083">+34 604 20 50 83</a></div>' +
 '</div></section>' +
 '<div class="cta"><div><h2>¿Te queda alguna duda?</h2><p style="margin:6px 0 0">Consulta las <a href="' + FAQ + '">preguntas frecuentes</a>: reserva, fianza, documentación, contrato y entrega de llaves.</p></div>' +
 '<a class="btn main dh-res" style="padding:16px 28px" href="' + RESERVA + '">QUIERO RESERVAR</a></div>' +
