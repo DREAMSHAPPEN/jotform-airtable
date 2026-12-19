@@ -1,0 +1,75 @@
+/* Estilos comunes de todas las fichas de pisos (pisos/REF.html). Cambiar aquí cambia todas. */
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:#13294B;background:#F4F7FB;line-height:1.5}
+a{color:#C84E16}a:hover{color:#9E3C0F}
+h1,h2{font-family:'Playfair Display',Georgia,serif;margin:0;line-height:1.15}
+.wrap{max-width:1200px;margin:0 auto;padding:0 20px}
+header.top{background:#13294B}
+header.top .wrap{display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;padding-top:12px;padding-bottom:12px}
+header.top img{height:42px;display:block;background:#fff;border-radius:8px;padding:4px 8px}
+header.top nav{display:flex;flex-wrap:wrap;gap:18px}
+header.top nav a{color:#fff;text-decoration:none;font-weight:600;font-size:15px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 14px}
+.chip{font-weight:700;font-size:13px;padding:6px 14px;border-radius:999px}
+.chip.ok{background:#1E8E5A;color:#fff}
+.chip.no{background:#B3261E;color:#fff}
+.chip.ref{background:#fff;border:2px solid #13294B;padding:4px 12px}
+.chip.lang{background:#DCE5F2}
+h1{font-size:clamp(28px,4vw,42px)}
+.sub{font-size:18px;font-weight:500;color:#2B4A7A;margin:6px 0 24px}
+.grid{display:flex;flex-wrap:wrap;gap:28px;align-items:flex-start}
+.media{flex:999 1 560px;min-width:0;display:flex;flex-direction:column;gap:12px}
+.hero{position:relative;width:100%;aspect-ratio:16/10;border-radius:16px;overflow:hidden;background:#0d1d36;cursor:zoom-in;border:0;padding:0;display:block}
+.hero img{width:100%;height:100%;object-fit:cover;display:block}
+.hero .count{position:absolute;right:14px;bottom:14px;background:rgba(19,41,75,.88);color:#fff;font-weight:700;font-size:14px;padding:8px 14px;border-radius:999px}
+.thumbs{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px}
+.thumbs button{position:relative;border:0;padding:0;border-radius:10px;overflow:hidden;aspect-ratio:4/3;cursor:pointer;background:#DCE5F2}
+.thumbs img{width:100%;height:100%;object-fit:cover;display:block}
+.thumbs span{position:absolute;left:6px;bottom:6px;background:rgba(19,41,75,.88);color:#fff;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px}
+.box{background:#fff;border-radius:18px;padding:24px}
+aside.box{flex:1 1 330px;min-width:0;box-shadow:0 6px 24px rgba(19,41,75,.12);display:flex;flex-direction:column;gap:14px;position:sticky;top:16px}
+.price{font-family:'Playfair Display',serif;font-size:40px;font-weight:700}
+.price small{font-family:Inter,sans-serif;font-size:18px;font-weight:600}
+.rows>div{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid #E6ECF5;font-size:15px}
+.btn{display:block;text-align:center;font-weight:700;font-size:17px;padding:16px;border-radius:12px;text-decoration:none}
+.btn.main{background:#C84E16;color:#fff}.btn.main:hover{background:#9E3C0F;color:#fff}
+#avisoAlq{position:fixed;inset:0;background:rgba(19,41,75,.55);display:none;align-items:center;justify-content:center;padding:18px;z-index:60}
+#avisoAlq.on{display:flex}
+#avisoAlq .caja{background:#fff;border-radius:18px;max-width:460px;width:100%;padding:26px 24px;box-shadow:0 20px 60px rgba(0,0,0,.25);text-align:center}
+#avisoAlq h3{margin:0 0 10px;color:#13294B;font-size:20px}
+#avisoAlq p{margin:0 0 12px;color:#2C3344;font-size:15.5px;line-height:1.55}
+#avisoAlq p.dest{background:#FDE9DD;border-left:4px solid #C84E16;border-radius:10px;padding:12px 14px;color:#9E3C0F;font-weight:700;font-size:16.5px;text-align:left}
+#avisoAlq .gar a,.garbox a{color:#1B6B34;font-weight:700;white-space:nowrap}
+.garbox{display:flex;gap:12px;align-items:center;background:#EAF5EE;border:1px solid #BFE0CB;border-radius:12px;padding:12px 14px;font-size:14px;color:#1B6B34;text-decoration:none}
+.garbox svg{flex:0 0 46px;width:46px;height:46px}
+.garbox strong{display:block;font-size:15px}
+#avisoAlq .gar{background:#EAF5EE;border:1px solid #BFE0CB;color:#1B6B34;border-radius:12px;padding:12px 14px;font-weight:600;font-size:14.5px;margin:4px 0 16px}
+#avisoAlq .cerrar{display:inline-block;margin-top:12px;background:none;border:0;color:#13294B;font-weight:600;font-size:14px;text-decoration:underline;cursor:pointer}
+.btn.sec{border:2px solid #13294B;color:#13294B;font-size:15px;padding:12px}
+.note{background:#FDE9DD;border-radius:12px;padding:14px;font-size:14px}
+section{margin-top:28px}
+.videos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:14px}
+video{width:100%;border-radius:12px;background:#0d1d36;display:block}
+.videos video:first-child{grid-column:1/-1;aspect-ratio:16/9}
+.videos video:not(:first-child){height:360px;object-fit:contain}
+.cols{display:flex;flex-wrap:wrap;gap:20px}
+.cols>.box{flex:1 1 320px}
+ul{margin:10px 0 0;padding-left:20px}li{margin:4px 0}
+.desc p{margin:10px 0}
+.map{width:100%;height:280px;border:0;border-radius:12px;margin-top:12px}
+.trust{border:3px solid #C84E16}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin-top:14px}
+.tgrid div{background:#F4F7FB;border-radius:12px;padding:16px;font-size:15px}
+.tgrid strong{display:block;font-size:16px;margin-bottom:2px}
+.tgrid .no{background:#FDE9DD}.tgrid .no strong{color:#9E3C0F}
+.cta{background:#FDE9DD;border-radius:18px;padding:26px;display:flex;flex-wrap:wrap;gap:18px;align-items:center;justify-content:space-between;margin:28px 0 48px}
+footer{background:#13294B;color:#fff;padding:22px 0;font-size:14px}footer a{color:#F7B48C}
+#lb{position:fixed;inset:0;background:rgba(8,18,34,.95);display:none;align-items:center;justify-content:center;z-index:50;flex-direction:column;gap:10px}
+#lb.on{display:flex}
+#lb img{max-width:94vw;max-height:80vh;border-radius:8px}
+#lb .cap{color:#fff;font-weight:700}
+#lb button{position:absolute;background:#fff;color:#13294B;border:0;border-radius:999px;width:48px;height:48px;font-size:24px;font-weight:700;cursor:pointer}
+#lb .x{top:16px;right:16px}#lb .p{left:16px;top:50%}#lb .n{right:16px;top:50%}
+@media(max-width:700px){aside.box{position:static}.videos{grid-template-columns:1fr}}
+.cargando{min-height:60vh}
+
