@@ -210,9 +210,9 @@ footer{background:#13294B;color:#fff;padding:22px 0;font-size:14px}footer a{colo
           CONFIRMACION FECHA SALIDA = SI → libre desde Fecha CHECK OUT + 2 días (o inmediata si ya pasó).
    Reserva: MODALIDAD EASY LIVING → «30% de la fianza (importe)»; si no → «1 mes de fianza (importe)» (importe = IMPORTE RESERVA).
    Prueba sin tocar Airtable: añadir ?prueba=alquilado o ?prueba=libre a la dirección.
-   CAL_URL: enlace de cal.com para pedir visita/videovisita cuando el piso está libre. */
+   CAL_URL: cal.com/dreamshappen/visita-<referencia en minúsculas> (se monta solo con la referencia). */
 var PISO = {ref:"M73A", estado:"libre", modalidad:"HONORARIOS", alquiler:1250, fianza:1250, importe:1250, hasta:""};
-var CAL_URL = "https://cal.com/dreamshappen/visita-m73a?overlayCalendar=true";
+var CAL_URL = "https://cal.com/dreamshappen/visita-"+PISO.ref.toLowerCase()+"?overlayCalendar=true";  // mismo patrón para todos los pisos
 var DH_PROXY = "https://dh-datos.curly-math-056c.workers.dev/f/FICHA/";
 (function(){
   function eur(n){return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,".")+" €";}
