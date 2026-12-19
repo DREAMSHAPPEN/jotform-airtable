@@ -1,16 +1,17 @@
 /* Ficha de piso común (DreamsHappen). Cada pisos/REF.html solo trae DATOS (lo copiado de Idealista: título, fotos, vídeos,
-   descripción, características, ubicación) y este archivo pinta la página. Cambiar aquí el diseño o los textos cambia todas las fichas.
+   descripción, características, ubicación) y este archivo pinta la página. Cambiar aquí el diseño o los textos cambia todas las fichas
+   (subir entonces ?v= de ficha.js / ficha.css en las fichas). Explicación completa en PERSONALIZACIONES.md («Fichas propias de los pisos»).
 
    De Airtable (CARTERA INMUEBLES, a través del intermediario dh-datos, regla FICHA), al abrir la ficha:
-   - ALQUILER → precio · FIANZA → fianza · IMPORTE RESERVA + MODALIDAD → reserva («1 mes de fianza (importe)» / «30% de la fianza (importe)»)
+   - ALQUILER → precio y honorarios · FIANZA · IMPORTE RESERVA + MODALIDAD → bloque «Lo que pagas»
    - Nº HAB → habitaciones · DIRECCIÓN → calle y número (el intermediario quita piso y puerta) · URL ANUNCIO → enlace a Idealista
    - ESTANCIA MÍNIMA → «6 meses» (por defecto) o «Consultar»
-   - Disponibilidad: RESERVA BLOQUEADA = SI o CONFIRMACION FECHA SALIDA ≠ SI → ALQUILADO HASTA Fecha CHECK OUT;
+   - Disponibilidad: RESERVA BLOQUEADA = SI o CONFIRMACION FECHA SALIDA ≠ SI → ALQUILADO HASTA Fecha CHECK OUT (+2 días);
      CONFIRMACION FECHA SALIDA = SI → libre desde Fecha CHECK OUT + 2 días (o inmediata si ya pasó).
    - Si está alquilado, «QUIERO RESERVAR» y «Solicitar visita o videovisita» enseñan primero el aviso; si está libre, la visita va a
      cal.com/dreamshappen/visita-<referencia en minúsculas>.
-   - Wi-Fi: 19 €/mes con HONORARIOS; «Incluido en Easy Living» con EASY LIVING. Con EASY LIVING salen además la etiqueta, la fila
-     «Easy Living · 36 € por residente y mes» y el bloque de servicios, con enlace a EASY_LIVING.html.
+   - «Lo que pagas»: HONORARIOS = fianza (es la reserva) + honorarios de agencia + Wi-Fi 19 €/mes; EASY LIVING = fianza en dos partes
+     (30 % al reservar + resto en llaves) + Easy Living 36 €/mes. Con EASY LIVING salen además la etiqueta y el bloque de servicios.
    Prueba sin tocar Airtable: ?prueba=alquilado, ?prueba=libre, ?prueba=easyliving, ?prueba=honorarios (se combinan con comas). */
 (function () {
   var D = window.DATOS || {};
