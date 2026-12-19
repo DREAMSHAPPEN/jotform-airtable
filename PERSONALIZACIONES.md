@@ -1106,3 +1106,9 @@ Copia del texto anterior en `herramientas/make/backups/`.
 - **dh-datos** (versión f5867196): `/disponibilidad` devuelve también `p` = ALQUILER redondeado de cada piso.
 - **IONOS, los 5 Módulos HTML de mapa:** el bloque «ETIQUETAS EN DIRECTO» pone ese precio en la tarjeta («1.250 €/mes») y en `PISOS[...].precio` del mapa, también en los de larga estancia. Corrigió 6 precios que no coincidían con Airtable (MH36 2.550, S44B4 1.450, HE4B 1.875, CED91 1.800, ALV27-3 1.650, PCH95 1.200). MOL22 y la tarjeta de Talavera no están en Airtable: siguen a mano.
 - Desde ahora, para cambiar el precio de la web basta con cambiar ALQUILER en Airtable (la ficha de GitHub ya lo leía). Idealista sigue a mano.
+
+## 19/12/2026 (noche) — Las 16 fotos que faltaban, limpias
+
+- Juan cambió en IONOS la foto de las 16 tarjetas que aún llevaban el cartel pintado (M72A, CONS1, CAC1, MH21, S44B4, PAL25, MAN58, VILL64, AM58, GP22, HO254, SAM44B1, ML11, MA41D, HE4A, AM6); todas siguen enlazando a su ficha de GitHub.
+- Añadidas a `LIMPIA`: 1 hab. + M72A, CONS1 (13); 2 hab. + CAC1, MH21, S44B4 (9); 3 hab. + PAL25, MAN58, VILL64, AM58, GP22, MA41D, HO254, S44B1 (es SAM44B1 en la web), HE4A, AM6, ML11 (40). Total 64 pisos en LIMPIA; comprobado en la web publicada: 57 carteles pintados por el código (los alquilados).
+- Solo siguen con el cartel en la foto los 9 de larga estancia (HE4B, BEN4, JF1, ESP17, LAC11D, ALO52, PCH95, RC17, MOL22), que no cambian.
