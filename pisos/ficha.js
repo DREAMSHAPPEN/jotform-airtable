@@ -52,6 +52,8 @@ subHtml(D.sub) +
 '<button class="hero" id="hero" aria-label="Ver todas las fotos"><img id="heroImg" alt=""><span class="count" id="count"></span></button>' +
 '<div class="thumbs" id="thumbs"></div>' +
 '<p style="margin:0;font-size:14px;font-weight:500">Todas las fotos del anuncio, también baño, cocina, escalera, fachada y plano: sin sorpresas al llegar.</p>' +
+'<section class="box ubic"><h2>Ubicación</h2>' + (D.ubicacion ? '<p style="margin:10px 0 0">' + esc(D.ubicacion) + '</p>' : '') +
+(D.mapa ? '<iframe class="map" loading="lazy" title="Mapa de la zona" src="https://maps.google.com/maps?q=' + esc(D.mapa) + '&z=15&output=embed"></iframe>' : '') + '</section>' +
 '</div>' +
 '<aside class="box">' +
 '<div class="price"><span id="precioTxt"></span> <small>/ mes</small></div>' +
@@ -92,8 +94,6 @@ subHtml(D.sub) +
 '<section class="box desc"><h2>El piso</h2>' + (D.intro ? '<p>' + esc(D.intro) + '</p>' : '') + (D.puntos && D.puntos.length ? '<ul>' + lis(D.puntos) + '</ul>' : '') + '</section>' +
 (D.caracteristicas && D.caracteristicas.length ? '<section class="box"><h2>Características</h2><ul>' + lis(D.caracteristicas) + '</ul></section>' : '') +
 '</div>' +
-'<section class="box"><h2>Ubicación</h2>' + (D.ubicacion ? '<p style="margin:10px 0 0">' + esc(D.ubicacion) + '</p>' : '') +
-(D.mapa ? '<iframe class="map" loading="lazy" title="Mapa de la zona" src="https://maps.google.com/maps?q=' + esc(D.mapa) + '&z=15&output=embed"></iframe>' : '') + '</section>' +
 '<section class="box trust"><h2>Cómo saber que somos nosotros</h2>' +
 '<p style="margin:8px 0 0">Hay anuncios falsos que copian pisos reales. Antes de pagar, comprueba esto:</p><div class="tgrid">' +
 '<div><strong>Solo escribimos desde @dreamshappen.es</strong>info@ y reservas@. Cualquier otro email no es nuestro.</div>' +
