@@ -1100,3 +1100,9 @@ Copia del texto anterior en `herramientas/make/backups/`.
   - Prueba sin tocar Airtable: `?dhprueba=libre` o `?dhprueba=alquilado`.
   - Para quitarlo: borrar el bloque de cada módulo y deshacer `function dividir(){…}` → `PISOS=(function(L0){…})(PISOS);` y `if(!window.L||!vivoListo)return;if(!dividir.ok){…}` → `if(!window.L)return;`.
 - Con esto, para la web de IONOS la skill `/ficha-web-idealista` ya no tiene que cambiar etiquetas, mapas ni orden: solo fotos (cartel) mientras no estén en LIMPIA, altas/bajas de pisos y precios. Idealista sigue igual (con la skill).
+
+## 19/12/2026 (noche) — Precio de la web de IONOS desde Airtable
+
+- **dh-datos** (versión f5867196): `/disponibilidad` devuelve también `p` = ALQUILER redondeado de cada piso.
+- **IONOS, los 5 Módulos HTML de mapa:** el bloque «ETIQUETAS EN DIRECTO» pone ese precio en la tarjeta («1.250 €/mes») y en `PISOS[...].precio` del mapa, también en los de larga estancia. Corrigió 6 precios que no coincidían con Airtable (MH36 2.550, S44B4 1.450, HE4B 1.875, CED91 1.800, ALV27-3 1.650, PCH95 1.200). MOL22 y la tarjeta de Talavera no están en Airtable: siguen a mano.
+- Desde ahora, para cambiar el precio de la web basta con cambiar ALQUILER en Airtable (la ficha de GitHub ya lo leía). Idealista sigue a mano.
