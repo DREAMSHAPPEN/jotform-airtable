@@ -54,7 +54,7 @@
       var s=h.closest(".section-root"), sec=s&&s.id||"";
       var card=c; while(card.parentElement&&card.parentElement!==s&&card.parentElement.querySelectorAll("h3").length===1)card=card.parentElement;
       var hs=hojas(c), est=hs.filter(function(x){return /^(DISPONIB|ALQUILADO|LIBRE)/i.test(x);})[0]||"", libre=!/ALQUILADO/i.test(est);
-      var metro=(hs.filter(function(x){return /^Metro/i.test(x);})[0]||"").replace(/,.*$/,"");
+      var metro=((t.match(/Metro\s+[^0-9€]+?(?=\s*(\d|Ver ficha|$))/)||[""])[0]).replace(/,.*$/,"").trim();
       out.push({ref:ref,dir:h.textContent.trim(),metro:metro,est:est,libre:libre,sec:NOMBRES[sec]||"",nodo:doc===document?card:null,
                 clave:norm(ref+" "+h.textContent+" "+metro+" "+(NOMBRES[sec]||""))});
     });
@@ -85,7 +85,7 @@
       li.querySelector(".dh-r-ref").textContent=p.ref;
       li.querySelector(".dh-r-dir").textContent=p.dir;
       li.querySelector(".dh-r-sub").textContent=[p.sec,p.metro].filter(Boolean).join(" · ");
-      var e=li.querySelector(".dh-r-est"); e.textContent=p.libre?(p.est.replace(/^DISPONIBILIDAD INMEDIATA$/i,"Disponible ya").replace(/^DISPONIBLE\s*/i,"Libre desde ")||"Disponible"):"Alquilado"; e.className="dh-r-est "+(p.libre?"dh-r-libre":"dh-r-alq");
+      var e=li.querySelector(".dh-r-est"); var fe=(p.est.match(/\d{2}-\d{2}-\d{4}/)||[])[0]; e.textContent=!p.libre?"Alquilado":(fe?"Libre desde "+fe:"Disponible ya"); e.className="dh-r-est "+(p.libre?"dh-r-libre":"dh-r-alq");
       if(!p.nodo&&p.libre){var rb=document.createElement("a");rb.className="dh-r-res";rb.textContent="Reservar";rb.href=URL_RES+encodeURIComponent(p.ref);rb.addEventListener("mousedown",function(ev){ev.preventDefault();ev.stopPropagation();});li.appendChild(rb);}
       li.addEventListener("mousedown",function(ev){if(ev.target.classList.contains("dh-r-res"))return;ev.preventDefault();ir(p);});
       ul.appendChild(li);
