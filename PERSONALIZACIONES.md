@@ -77,9 +77,26 @@ Todo el repositorio (formularios, fichas de pisos en `pisos/`, `MI_ALQUILER.html
   propio esa carpeta no existe.
 - **Borradores del navegador** (DATOS RESERVA, PAGO RESERVA y demás con localStorage): son por dominio; lo guardado en
   github.io no aparece en alquiler.dreamshappen.es.
-- **Pendiente sin prisa:** pasar a la dirección nueva los enlaces de Make, emails, apps de JotForm, web IONOS,
-  Idealista, skills y manuales.
-- **Volver atrás:** Settings → Pages → Custom domain → Remove. Las páginas vuelven a servirse en github.io.
+- **HTTPS:** Settings → Pages → «Enforce HTTPS» activado (19/12/2026); `http://` redirige a `https://`.
+- **Migración de enlaces hecha (19/12/2026).** Todo apunta ya a `https://alquiler.dreamshappen.es/`:
+  - Repositorio: 60 archivos con URL absoluta (commit dd90ca4), `EMAIL.html` (8e0acc9), copia del buscador de IONOS
+    `herramientas/web/buscador-pisos.html` (718a70b).
+  - JotForm: 36 formularios (redirecciones de «gracias», textos, CSS, emails, 2 traducciones al inglés) y las apps
+    MYHOME, MYPROPERTY y OUR. Ojo: `POST /API/form/{id}/translations` **sustituye el idioma entero**; enviar siempre
+    el juego completo de traducciones.
+  - Make: 39 escenarios (blueprint por API con el escenario temporal 10374907, hoy desactivado). No se tocaron los
+    envíos masivos ya enviados (decreto ley y aviso de ventilación).
+  - Airtable: fórmulas ENLACE ENTRADA y ENLACE SALIDA de CARTERA INMUEBLES y 9 prompts de PROMPTS CLAUDE. La tabla
+    RESUMEN conserva direcciones antiguas solo en mensajes ya enviados (historial; siguen funcionando).
+  - Artefacto PANEL POR REFERENCIA.
+  - Web IONOS (22 enlaces): Alquiler (foto y «Ver ficha completa» de M73A, módulo «Selector de alojamientos» con el
+    buscador y módulo «Mapa 1 hab»), Quiero reservar (botón y módulo con buscador + bloques 2-7), MANUALES,
+    Preguntas frecuentes y 5 entradas del blog. Los módulos HTML se guardan **codificados en base64** en la página
+    publicada: para buscar enlaces en la web hay que decodificarlos (una búsqueda de texto normal no los ve).
+- **Lo que queda con github.io a propósito:** `ORIGENES` del worker (debe aceptar los dos orígenes siempre), copias
+  de seguridad (`herramientas/make/`, `herramientas/myhome_backup_*`) y este apartado.
+- **Volver atrás:** Settings → Pages → Custom domain → Remove. Las páginas vuelven a servirse en github.io (los
+  enlaces nuevos dejarían de funcionar; habría que deshacer la migración).
 
 ### Protección de datos (desde 09/12/2026)
 
