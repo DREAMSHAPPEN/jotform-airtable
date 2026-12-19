@@ -22,6 +22,7 @@ header.top nav a{color:#fff;text-decoration:none;font-weight:600;font-size:15px}
 .chips{display:flex;flex-wrap:wrap;gap:10px;margin:24px 0 14px}
 .chip{font-weight:700;font-size:13px;padding:6px 14px;border-radius:999px}
 .chip.ok{background:#1E8E5A;color:#fff}
+.chip.no{background:#B3261E;color:#fff}
 .chip.ref{background:#fff;border:2px solid #13294B;padding:4px 12px}
 .chip.lang{background:#DCE5F2}
 h1{font-size:clamp(28px,4vw,42px)}
@@ -89,7 +90,7 @@ footer{background:#13294B;color:#fff;padding:22px 0;font-size:14px}footer a{colo
 
 <main class="wrap">
 <div class="chips">
-<span class="chip ok">DISPONIBILIDAD INMEDIATA</span>
+<span class="chip ok" id="chipEstado">DISPONIBILIDAD INMEDIATA</span>
 <span class="chip ref">Ref. M73A</span>
 <span class="chip lang">English spoken · On parle français</span>
 </div>
@@ -104,11 +105,11 @@ footer{background:#13294B;color:#fff;padding:22px 0;font-size:14px}footer a{colo
 </div>
 
 <aside class="box">
-<div class="price">1.250 € <small>/ mes</small></div>
+<div class="price"><span id="precioTxt">1.250 €</span> <small>/ mes</small></div>
 <div class="rows">
-<div><span>Disponible</span><strong>Inmediata</strong></div>
+<div><span id="dispLbl">Disponible</span><strong id="dispTxt">Inmediata</strong></div>
 <div><span>Estancia mínima</span><strong>6 meses</strong></div>
-<div><span>Reserva</span><strong id="reservaTxt">1 mes de fianza</strong></div>
+<div><span>Reserva</span><strong id="reservaTxt">1 mes de fianza (1.250 €)</strong></div>
 <div><span>Pago de la reserva</span><strong>Directo al propietario</strong></div>
 <div><span>Suministros</span><strong>No incluidos</strong></div>
 </div>
@@ -197,20 +198,60 @@ footer{background:#13294B;color:#fff;padding:22px 0;font-size:14px}footer a{colo
 </div>
 
 <script>
-/* Datos del piso que cambian: actualizar al cambiar estado o modalidad (Airtable: MODALIDAD).
-   estado: "libre" | "alquilado"  ·  modalidad: "HONORARIOS" | "EASY LIVING"
-   CAL_URL: enlace de cal.com para pedir visita/videovisita cuando el piso está libre */
-var PISO = {ref:"M73A", estado:"libre", modalidad:"HONORARIOS", alquiler:1250};
+/* Disponibilidad, precio y reserva se leen de Airtable (CARTERA INMUEBLES) al abrir la ficha, a través del intermediario dh-datos (regla FICHA).
+   Regla: RESERVA BLOQUEADA = SI o CONFIRMACION FECHA SALIDA ≠ SI → ALQUILADO HASTA Fecha CHECK OUT;
+          CONFIRMACION FECHA SALIDA = SI → libre desde Fecha CHECK OUT + 2 días (o inmediata si ya pasó).
+   Reserva: MODALIDAD EASY LIVING → «30% de la fianza (importe)»; si no → «1 mes de fianza (importe)» (importe = IMPORTE RESERVA).
+   Prueba sin tocar Airtable: añadir ?prueba=alquilado o ?prueba=libre a la dirección.
+   CAL_URL: enlace de cal.com para pedir visita/videovisita cuando el piso está libre. */
+var PISO = {ref:"M73A", estado:"libre", modalidad:"HONORARIOS", alquiler:1250, fianza:1250, importe:1250, hasta:""};
 var CAL_URL = "";
+var DH_PROXY = "https://dh-datos.curly-math-056c.workers.dev/f/FICHA/";
 (function(){
-  var r=document.getElementById("reservaTxt");
-  if(PISO.modalidad==="EASY LIVING"){var imp=Math.round(PISO.alquiler*0.3);r.textContent="30% de la fianza ("+imp.toLocaleString("es-ES")+" €)";}
-  else r.textContent="1 mes de fianza";
-  var b=document.getElementById("btnVisita"), av=document.getElementById("avisoAlq");
-  if(PISO.estado==="alquilado"){
-    b.removeAttribute("href"); b.setAttribute("role","button"); b.style.cursor="pointer";
-    b.addEventListener("click",function(e){e.preventDefault();av.classList.add("on");});
-  } else if(CAL_URL){ b.href=CAL_URL; b.target="_blank"; b.rel="noopener"; }
+  function eur(n){return Math.round(n).toLocaleString("es-ES")+" €";}
+  function fecha(iso){var p=iso.slice(0,10).split("-");return p[2]+"-"+p[1]+"-"+p[0];}
+  function mas2(iso){var d=new Date(iso.slice(0,10)+"T12:00:00");d.setDate(d.getDate()+2);return d.toISOString().slice(0,10);}
+  function hoy(){return new Date(new Date().toLocaleString("en-US",{timeZone:"Europe/Madrid"})).toISOString().slice(0,10);}
+  var b=document.getElementById("btnVisita"), av=document.getElementById("avisoAlq"), visitaMail=b.getAttribute("href");
+  function abrirAviso(e){e.preventDefault();av.classList.add("on");}
+  function pintar(){
+    document.getElementById("precioTxt").textContent=eur(PISO.alquiler);
+    document.getElementById("reservaTxt").textContent=(PISO.modalidad==="EASY LIVING"?"30% de la fianza (":"1 mes de fianza (")+eur(PISO.importe)+")";
+    var chip=document.getElementById("chipEstado"), dl=document.getElementById("dispLbl"), dt=document.getElementById("dispTxt");
+    b.removeEventListener("click",abrirAviso);
+    if(PISO.estado==="alquilado"){
+      chip.className="chip no"; chip.textContent=PISO.hasta?"ALQUILADO HASTA "+fecha(PISO.hasta):"ALQUILADO";
+      dl.textContent="Disponible"; dt.textContent=PISO.hasta?"Desde el "+fecha(mas2(PISO.hasta)):"Consultar";
+      b.removeAttribute("href"); b.removeAttribute("target"); b.setAttribute("role","button"); b.style.cursor="pointer";
+      b.addEventListener("click",abrirAviso);
+    } else {
+      var desde=PISO.desde&&PISO.desde>hoy()?PISO.desde:"";
+      chip.className="chip ok"; chip.textContent=desde?"DISPONIBLE "+fecha(desde):"DISPONIBILIDAD INMEDIATA";
+      dl.textContent="Disponible"; dt.textContent=desde?"Desde el "+fecha(desde):"Inmediata";
+      b.removeAttribute("role"); b.style.cursor="";
+      if(CAL_URL){b.href=CAL_URL;b.target="_blank";b.rel="noopener";} else b.href=visitaMail;
+    }
+  }
+  function aplicarPrueba(){
+    var m=location.search.match(/[?&]prueba=(alquilado|libre)/); if(!m)return;
+    PISO.estado=m[1]; if(m[1]==="alquilado"&&!PISO.hasta){var d=new Date();d.setMonth(d.getMonth()+6);PISO.hasta=d.toISOString().slice(0,10);}
+  }
+  pintar();
+  fetch(DH_PROXY+"v0/appmY7jVeBehY5Mz7/"+encodeURIComponent("CARTERA INMUEBLES")+"?filterByFormula="+encodeURIComponent("{REFERENCIA}='"+PISO.ref+"'")+"&maxRecords=1")
+    .then(function(r){return r.json();})
+    .then(function(d){
+      var f=d.records&&d.records[0]&&d.records[0].fields; if(!f)throw 0;
+      var sv=function(v){return v&&typeof v==="object"?v.name:(v||"");};
+      if(f["ALQUILER"])PISO.alquiler=+f["ALQUILER"];
+      if(f["FIANZA"])PISO.fianza=+f["FIANZA"];
+      PISO.modalidad=sv(f["MODALIDAD"])||"HONORARIOS";
+      PISO.importe=+f["IMPORTE RESERVA"]||(PISO.modalidad==="EASY LIVING"?PISO.alquiler*0.3:PISO.fianza);
+      var co=f["Fecha CHECK OUT"]||"", conf=sv(f["CONFIRMACION FECHA SALIDA"])==="SI", bloq=sv(f["RESERVA BLOQUEADA"])==="SI"||f["RESERVA BLOQUEADA"]==="SI";
+      if(co&&(bloq||!conf)&&co.slice(0,10)>=hoy()){PISO.estado="alquilado";PISO.hasta=co.slice(0,10);}
+      else {PISO.estado="libre";PISO.hasta="";PISO.desde=co?mas2(co):"";}
+    })
+    .catch(function(){})
+    .then(function(){aplicarPrueba();pintar();});
   av.querySelector(".cerrar").onclick=function(){av.classList.remove("on");};
   av.addEventListener("click",function(e){if(e.target===av)av.classList.remove("on");});
   document.addEventListener("keydown",function(e){if(e.key==="Escape")av.classList.remove("on");});
