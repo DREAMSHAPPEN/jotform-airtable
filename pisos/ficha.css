@@ -113,3 +113,4 @@ footer{background:#13294B;color:#fff;padding:22px 0;font-size:14px}footer a{colo
 .pl>.pf>span small{font-size:14px;font-weight:600}.pchico{font-size:13px;margin-top:8px}.pchico strong{color:#13294B;font-weight:800}.desg+.pchico{margin-top:8px}
 .elver{font-size:14px;color:#C84E16;font-weight:700;margin-left:4px;white-space:nowrap}
 a.elver{display:inline-block;margin:0 0 2px;margin-left:0}
+.elinc{display:flex;justify-content:space-between;align-items:flex-start;gap:10px}.elinc span{font-size:13px;font-weight:700;color:#13294B;text-align:right;max-width:58%}
