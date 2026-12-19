@@ -7,6 +7,7 @@
    - Nº HAB → habitaciones · DIRECCIÓN → calle y número (el intermediario quita piso y puerta) · URL ANUNCIO → enlace a Idealista
    - ESTANCIA MÍNIMA → «6 meses» (por defecto) o «Consultar»
    - Disponibilidad: RESERVA BLOQUEADA = SI o CONFIRMACION FECHA SALIDA ≠ SI → ALQUILADO HASTA Fecha CHECK OUT (+2 días);
+     con RESERVA BLOQUEADA = SI y esa fecha ya pasada (aún sin DATOS CONTRATO del nuevo inquilino) → RESERVADO, nunca disponible;
      CONFIRMACION FECHA SALIDA = SI → libre desde Fecha CHECK OUT + 2 días (o inmediata si ya pasó).
    - Si está alquilado, «QUIERO RESERVAR» y «Solicitar visita o videovisita» enseñan primero el aviso; si está libre, la visita va a
      cal.com/dreamshappen/visita-<referencia en minúsculas>.
@@ -205,7 +206,7 @@ subHtml(D.sub) +
     [].forEach.call(document.querySelectorAll(".dh-res"), function (x) { x.removeEventListener("click", abrirAviso); });
     b.removeEventListener("click", abrirAviso);
     if (P.estado === "alquilado") {
-      chip.className = "chip no"; chip.textContent = P.hasta ? "ALQUILADO HASTA " + fecha(mas2(P.hasta)) : "ALQUILADO";
+      chip.className = "chip no"; chip.textContent = P.hasta ? "ALQUILADO HASTA " + fecha(mas2(P.hasta)) : (P.reservado ? "RESERVADO" : "ALQUILADO");
       t("dispTxt", P.hasta ? "Desde el " + fecha(mas2(P.hasta)) : "Consultar");
       t("paso4t", P.hasta ? "· desde el " + fecha(mas2(P.hasta)) : "· cuando quede libre");
       [].forEach.call(document.querySelectorAll(".dh-res"), function (x) { x.addEventListener("click", abrirAviso); });
@@ -244,6 +245,7 @@ subHtml(D.sub) +
         if (/^https:\/\/(www\.)?idealista\.com\//.test(f["URL ANUNCIO"] || "")) P.idealista = f["URL ANUNCIO"];
         var co = (f["Fecha CHECK OUT"] || "").slice(0, 10), conf = sv(f["CONFIRMACION FECHA SALIDA"]) === "SI", bloq = sv(f["RESERVA BLOQUEADA"]) === "SI";
         if (co && (bloq || !conf) && co >= hoy()) { P.estado = "alquilado"; P.hasta = co; P.desde = ""; }
+        else if (bloq) { P.estado = "alquilado"; P.hasta = ""; P.desde = ""; P.reservado = true; }   // reserva pagada y la fecha de salida del inquilino anterior ya pasó (falta el DATOS CONTRATO del nuevo)
         else { P.estado = "libre"; P.hasta = ""; P.desde = co ? mas2(co) : ""; }
       })
       .catch(function () {});
