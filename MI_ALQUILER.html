@@ -127,6 +127,7 @@ h2{margin:0 0 8px;font-family:'DM Serif Display',Georgia,serif;font-weight:400;f
 
   var T = {
     es: {
+      demoT: "EJEMPLO", demoX: "Así verás tu alquiler cuando reserves: cada paso se actualiza solo. Datos ficticios; los botones están desactivados.", demoE: "Entrada (check-in)", demoS: "Salida (check-out)",
       tituloE: "Tu alquiler, paso a paso", tituloS: "Tu salida, paso a paso", cargando: "Cargando…",
       ref: "Ref.", paso: "Vas por el paso {a} de {b}", terminado: "Todo listo",
       sig: "LO SIGUIENTE QUE TIENES QUE HACER", sigEspera: "AHORA NOS TOCA A NOSOTROS",
@@ -198,6 +199,7 @@ h2{margin:0 0 8px;font-family:'DM Serif Display',Georgia,serif;font-weight:400;f
       }
     },
     en: {
+      demoT: "EXAMPLE", demoX: "This is how you will follow your rental once you book: every step updates by itself. Sample data; buttons are disabled.", demoE: "Move-in (check-in)", demoS: "Move-out (check-out)",
       tituloE: "Your rental, step by step", tituloS: "Your move-out, step by step", cargando: "Loading…",
       ref: "Ref.", paso: "You are on step {a} of {b}", terminado: "All done",
       sig: "WHAT YOU NEED TO DO NEXT", sigEspera: "NOW IT'S OUR TURN",
@@ -477,18 +479,35 @@ h2{margin:0 0 8px;font-family:'DM Serif Display',Georgia,serif;font-weight:400;f
     }
     if (!datos) { m.innerHTML = '<div class="cargando">' + t("cargando") + "</div>"; return; }
     document.getElementById("piso").innerHTML = esc(t("ref") + " " + datos.ref) + (datos.direccion ? "<br>" + esc(datos.direccion) : "");
-    m.innerHTML = (datos.tipo === "salida" ? salida(datos) : entrada(datos)) + '<p class="pie">' + t("pie") + "</p>" + otra;
+    m.innerHTML = (datos.tipo === "salida" ? salida(datos) : entrada(datos)) + '<p class="pie">' + t("pie") + "</p>" + (demo ? "" : otra);
+    if (demo) pintaDemo(m);
     enlazaOtra();
   }
   function enlazaOtra() { var o = document.getElementById("otraref"); if (o) o.onclick = function (e) { e.preventDefault(); refPrevia = refActual; refActual = ""; tipoRef = ""; datos = null; error = null; eligiendo = false; pinta(); }; }
 
   var qs = new URLSearchParams(location.search);
+  // Ejemplo sin datos reales (?demo=entrada | ?demo=salida), enlazado desde las fichas de pisos (19/12/2026)
+  var demo = (qs.get("demo") || "").toLowerCase(); if (demo !== "entrada" && demo !== "salida") demo = "";
+  function dia(n) { var x = new Date(); x.setDate(x.getDate() + n); return x.toISOString().slice(0, 10); }
+  function datosDemo(tp) {
+    if (tp === "salida") return { tipo: "salida", ref: "EJEMPLO", direccion: "Calle de ejemplo, Madrid", hoy: dia(0), pasos: { fecha: true, franja: false, checkout: false, fianza: false }, fechas: { salida: dia(25) } };
+    return { tipo: "entrada", caso: "normal", ref: "EJEMPLO", direccion: "Calle de ejemplo, Madrid", hoy: dia(0), easyLiving: true, documentacion: { recibidas: 1, total: 3 }, pasos: { reserva: true, datos: true, documentacion: false, firma: false, llaves: false, checkin: false }, fechas: { llaves: dia(20), hora: "12:00" } };
+  }
+  function pintaDemo(m) {
+    [].forEach.call(m.querySelectorAll("a[href]"), function (a) { a.removeAttribute("href"); a.setAttribute("aria-disabled", "true"); a.style.cursor = "default"; a.style.opacity = ".75"; });
+    var b = document.createElement("section"); b.className = "card demo";
+    b.innerHTML = '<p style="margin:0 0 10px"><b style="background:#C84E16;color:#fff;padding:3px 10px;border-radius:999px;font-size:13px;letter-spacing:.04em">' + t("demoT") + '</b> ' + esc(t("demoX")) + '</p>' +
+      '<div class="btns" style="display:flex;flex-wrap:wrap;gap:8px"><a href="?demo=entrada" style="' + (demo === "entrada" ? "background:#102F46;color:#fff" : "border:2px solid #102F46;color:#102F46") + ';padding:8px 14px;border-radius:10px;font-weight:700;text-decoration:none">' + t("demoE") + '</a>' +
+      '<a href="?demo=salida" style="' + (demo === "salida" ? "background:#102F46;color:#fff" : "border:2px solid #102F46;color:#102F46") + ';padding:8px 14px;border-radius:10px;font-weight:700;text-decoration:none">' + t("demoS") + '</a></div>';
+    m.insertBefore(b, m.firstChild);
+  }
   var codigo = (qs.get("c") || "").trim();
   var agencia = qs.get("ag") === "1";   // abierto desde EMAILS POR REFERENCIA (consulta interna)
   // Sin código: enlace genérico; se entra con la REFERENCIA (?ref=HE4A la rellena y carga) (16/12/2026)
   var modoRef = !codigo, refActual = (qs.get("ref") || "").toUpperCase().replace(/\s+/g, ""), refPrevia = refActual, tipoRef = "", eligiendo = false;
   function carga() {
     error = null; datos = null; eligiendo = false;
+    if (demo) { datos = datosDemo(demo); pinta(); return; }
     if (modoRef && !refActual) { pinta(); return; }
     pinta();
     var q;
