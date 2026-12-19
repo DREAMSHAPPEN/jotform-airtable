@@ -30,6 +30,7 @@ const REGLAS = {
 "CONFIRMAR_FECHA_SALIDA":{"CARTERA INMUEBLES":["DIRECCIÓN","Fecha CHECK OUT","MODALIDAD","NO RENOVAR","REFERENCIA"]},
 "CONTACTO_PROPIEDAD":{"CARTERA INMUEBLES":["DIRECCIÓN","REFERENCIA"]},
 "DATOS_CONTRATO":{"CARTERA INMUEBLES":["ALQUILER","ALQUILER LETRA","BANCO","COMPAÑIA SUMINISTRADORA GAS","COMPAÑIA SUMINISTRADORA LUZ","DIRECCIÓN","DIRECCIÓN P1","DIRECCIÓN P2","DIRECCIÓN P3","DNI P1","DNI P2","DNI P3","DNI TITULAR GAS","DNI TITULAR LUZ","EMAIL P1","EMAIL P2","EMAIL P3","FOTO ANUNCIO","IBAN","NOMBRE P1","NOMBRE P2","NOMBRE P3","NOMBRE TITULAR GAS","NOMBRE TITULAR LUZ","Nº CUPS GAS","Nº CUPS LUZ","REF. CATASTRAL","REFERENCIA","SWIFT/BIC","TELÉFONO P1","TELÉFONO P2","TELÉFONO P3","TITULAR PROPIEDAD","URL ANUNCIO","MODALIDAD"]},
+"ANUNCIO":{"CARTERA INMUEBLES":["ALQUILER","ASCENSOR","BAJA","BAÑOS","DIRECCIÓN","ESTANCIA MÍNIMA","EXTERIOR / INTERIOR","EXTRAS","FIANZA","METRO / ZONA","METROS CUADRADOS","MODALIDAD","NOMBRE TARJETA","Nº HAB","PLANTA","PUNTOS FUERTES","REFERENCIA","URL ANUNCIO","VÍDEO TIKTOK"]},
 "FICHA":{"CARTERA INMUEBLES":["ALQUILER","CONFIRMACION FECHA SALIDA","DIRECCIÓN","ESTANCIA MÍNIMA","FIANZA","Fecha CHECK OUT","IMPORTE RESERVA","MODALIDAD","Nº HAB","REFERENCIA","RESERVA BLOQUEADA","URL ANUNCIO"]},
 "DATOS_RESERVA":{"CARTERA INMUEBLES":["AGENTE","ALQUILER","BANCO","DIRECCIÓN","DNI P1","EMAIL P1","EMAIL P2","EMAIL P3","FOTO ANUNCIO","IBAN","IMPORTE RESERVA","MODALIDAD","NOMBRE P1","REF. CATASTRAL","REFERENCIA","RESERVA BLOQUEADA","SWIFT/BIC","TITULAR PROPIEDAD","URL ANUNCIO"]},
 "DATOS_SUMINISTROS":{"CARTERA INMUEBLES":["DIRECCIÓN","REFERENCIA"]},
@@ -280,14 +281,14 @@ async function disponibilidad(env, ip) {
   let offset = "";
   for (let i = 0; i < 10; i++) {
     const q = new URLSearchParams(); q.set("filterByFormula", "{REFERENCIA}!=''"); q.set("pageSize", "100");
-    ["REFERENCIA", "Fecha CHECK OUT", "CONFIRMACION FECHA SALIDA", "RESERVA BLOQUEADA", "ALQUILER", "ESTANCIA MÍNIMA"].forEach(x => q.append("fields[]", x));
+    ["REFERENCIA", "Fecha CHECK OUT", "CONFIRMACION FECHA SALIDA", "RESERVA BLOQUEADA", "ALQUILER", "ESTANCIA MÍNIMA", "BAJA"].forEach(x => q.append("fields[]", x));
     if (offset) q.set("offset", offset);
     const r = await fetch("https://api.airtable.com/v0/" + BASE + "/" + encodeURIComponent("CARTERA INMUEBLES") + "?" + q.toString().replace(/\+/g, "%20"),
       { headers: { "Authorization": "Bearer " + env.AIRTABLE_TOKEN } });
     if (!r.ok) throw new Error("Airtable " + r.status);
     const j = await r.json();
     (j.records || []).forEach(x => {
-      const f = x.fields || {}, ref = String(f["REFERENCIA"] || "").trim().toUpperCase(); if (!ref) return;
+      const f = x.fields || {}, ref = String(f["REFERENCIA"] || "").trim().toUpperCase(); if (!ref || f["BAJA"]) return;
       const co = String(f["Fecha CHECK OUT"] || "").slice(0, 10), conf = sel(f["CONFIRMACION FECHA SALIDA"]) === "SI", bloq = sel(f["RESERVA BLOQUEADA"]) === "SI";
       let v;
       if (/larga/i.test(sel(f["ESTANCIA MÍNIMA"]))) v = { e: "A", t: "ALQUILADO LARGA ESTANCIA", l: 1 };
