@@ -208,7 +208,7 @@ var PISO = {ref:"M73A", estado:"libre", modalidad:"HONORARIOS", alquiler:1250, f
 var CAL_URL = "";
 var DH_PROXY = "https://dh-datos.curly-math-056c.workers.dev/f/FICHA/";
 (function(){
-  function eur(n){return Math.round(n).toLocaleString("es-ES")+" €";}
+  function eur(n){return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g,".")+" €";}
   function fecha(iso){var p=iso.slice(0,10).split("-");return p[2]+"-"+p[1]+"-"+p[0];}
   function mas2(iso){var d=new Date(iso.slice(0,10)+"T12:00:00");d.setDate(d.getDate()+2);return d.toISOString().slice(0,10);}
   function hoy(){return new Date(new Date().toLocaleString("en-US",{timeZone:"Europe/Madrid"})).toISOString().slice(0,10);}
