@@ -154,3 +154,13 @@ a.elver{display:inline-block;margin:0 0 2px;margin-left:0}
 #barRes .bp{color:#fff;font-size:15px;font-weight:600}
 #barRes .bp strong{font-family:'Playfair Display',serif;font-size:24px}
 #barRes .btn{padding:12px 22px;margin:0;width:auto}
+@media(min-width:900px){
+.grid{align-items:stretch}
+.grid>aside.box{justify-content:space-between}
+.media{gap:10px}
+.media .box{padding:18px 20px}
+.media .ubic{margin-top:0}
+.media li{margin:2px 0}
+.media .desc p{margin:8px 0}
+.media .map{height:220px;margin-top:10px}
+}
