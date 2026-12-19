@@ -26,6 +26,7 @@
 .dh-r-sub{font-size:13.5px;color:#7A4A3D}
 .dh-r-est{flex:0 0 auto;font-size:12px;font-weight:700;border-radius:999px;padding:5px 10px;white-space:nowrap}
 .dh-r-libre{background:#E4F2E8;color:#1B6B34}.dh-r-alq{background:#EEF0F4;color:#3A4560}
+.dh-r-res{flex:0 0 auto;font-size:12.5px;font-weight:700;color:#fff!important;background:#BD4B31;border-radius:999px;padding:6px 12px;text-decoration:none}
 .dh-r-nada{padding:14px;color:#7A4A3D;font-size:15px;text-align:center}
 .dh-busca-ej{text-align:center;margin:10px 0 0;font-size:13.5px;color:#7A4A3D}
 .dh-busca-ej a{color:#BD4B31;font-weight:700;text-decoration:none;border-bottom:1px solid #F0CDBF}
@@ -36,22 +37,30 @@
 <script>
 (function(){
   var NOMBRES={"1-HABITACION":"1 hab.","2-HABITACIONES":"2 hab.","3-HABITACIONES":"3 hab.","4-HABITACIONES":"4 hab.","5-HABITACIONES":"5 hab.","VACACIONAL":"Vacacional","SANTIAGO-DE-CHILE":"Santiago de Chile"};
-  var pisos=null, sel=-1, vis=[];
+  var pisos=null, cargando=false, sel=-1, vis=[];
   function norm(s){return String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[^a-z0-9 ]/g," ").replace(/\s+/g," ").trim();}
-  function indexar(){
+  var URL_ALQ="/viviendas-de-alquiler/", URL_RES="https://dreamshappen.github.io/jotform-airtable/DATOS_RESERVA.html?referencia=";
+  function hojas(n){return [].slice.call(n.querySelectorAll("*")).filter(function(e){return !e.children.length;}).map(function(e){return (e.textContent||"").replace(/\s+/g," ").trim();}).filter(Boolean);}
+  function indexar(doc){
     var vistos={}, out=[];
-    document.querySelectorAll(".section-root h3").forEach(function(h){
-      var c=h; for(var i=0;i<8&&c&&!/Ref\./.test(c.innerText||"");i++)c=c.parentElement;
-      if(!c||!/Ref\./.test(c.innerText||""))return;
-      var t=c.innerText, ref=(t.match(/Ref\.\s*([A-Z0-9]+)/)||[])[1]; if(!ref||vistos[ref])return; vistos[ref]=1;
+    doc.querySelectorAll(".section-root h3").forEach(function(h){
+      var c=h; for(var i=0;i<8&&c&&!/Ref\./.test(c.textContent||"");i++)c=c.parentElement;
+      if(!c||!/Ref\./.test(c.textContent||""))return;
+      var t=c.textContent.replace(/\s+/g," "), ref=(t.match(/Ref\.\s*([A-Z0-9]+)/)||[])[1]; if(!ref||vistos[ref])return; vistos[ref]=1;
       var s=h.closest(".section-root"), sec=s&&s.id||"";
       var card=c; while(card.parentElement&&card.parentElement!==s&&card.parentElement.querySelectorAll("h3").length===1)card=card.parentElement;
-      var est=(t.split("\n")[0]||"").trim(), libre=!/ALQUILADO/i.test(est);
-      var metro=(t.match(/Metro[^\n]*/)||[""])[0].replace(/,.*$/,"").trim();
-      out.push({ref:ref,dir:h.textContent.trim(),metro:metro,est:est,libre:libre,sec:NOMBRES[sec]||"",nodo:card,
+      var hs=hojas(c), est=hs.filter(function(x){return /^(DISPONIB|ALQUILADO|LIBRE)/i.test(x);})[0]||"", libre=!/ALQUILADO/i.test(est);
+      var metro=(hs.filter(function(x){return /^Metro/i.test(x);})[0]||"").replace(/,.*$/,"");
+      out.push({ref:ref,dir:h.textContent.trim(),metro:metro,est:est,libre:libre,sec:NOMBRES[sec]||"",nodo:doc===document?card:null,
                 clave:norm(ref+" "+h.textContent+" "+metro+" "+(NOMBRES[sec]||""))});
     });
     return out;
+  }
+  function cargar(cb){
+    if(pisos)return cb();
+    if(document.querySelector(".section-root h3")&&/Ref\./.test(document.body.textContent)){var l=indexar(document);if(l.length){pisos=l;return cb();}}
+    if(cargando)return; cargando=true;
+    fetch(URL_ALQ,{credentials:"same-origin"}).then(function(r){return r.text();}).then(function(h){pisos=indexar(new DOMParser().parseFromString(h,"text/html"));cb();}).catch(function(){pisos=[];cb();});
   }
   function buscar(q){
     var n=norm(q); if(!n)return [];
@@ -73,23 +82,34 @@
       li.querySelector(".dh-r-dir").textContent=p.dir;
       li.querySelector(".dh-r-sub").textContent=[p.sec,p.metro].filter(Boolean).join(" · ");
       var e=li.querySelector(".dh-r-est"); e.textContent=p.libre?(p.est.replace(/^DISPONIBILIDAD INMEDIATA$/i,"Disponible ya").replace(/^DISPONIBLE\s*/i,"Libre desde ")||"Disponible"):"Alquilado"; e.className="dh-r-est "+(p.libre?"dh-r-libre":"dh-r-alq");
-      li.addEventListener("mousedown",function(ev){ev.preventDefault();ir(p);});
+      if(!p.nodo&&p.libre){var rb=document.createElement("a");rb.className="dh-r-res";rb.textContent="Reservar";rb.href=URL_RES+encodeURIComponent(p.ref);rb.addEventListener("mousedown",function(ev){ev.preventDefault();ev.stopPropagation();});li.appendChild(rb);}
+      li.addEventListener("mousedown",function(ev){if(ev.target.classList.contains("dh-r-res"))return;ev.preventDefault();ir(p);});
       ul.appendChild(li);
     });
     marcar(); ul.hidden=false;
   }
   function marcar(){document.querySelectorAll("#dh-busca-res li[role=option]").forEach(function(l,i){l.setAttribute("aria-selected",i===sel?"true":"false");});}
-  function ir(p){
-    document.getElementById("dh-busca-res").hidden=true;
-    var y=p.nodo.getBoundingClientRect().top+window.pageYOffset-110;
+  function resaltar(nodo){
+    var y=nodo.getBoundingClientRect().top+window.pageYOffset-110;
     window.scrollTo({top:y,behavior:"smooth"});
     document.querySelectorAll(".dh-destacado").forEach(function(x){x.classList.remove("dh-destacado");});
-    setTimeout(function(){p.nodo.classList.add("dh-destacado");setTimeout(function(){p.nodo.classList.remove("dh-destacado");},4000);},500);
+    setTimeout(function(){nodo.classList.add("dh-destacado");setTimeout(function(){nodo.classList.remove("dh-destacado");},4000);},500);
+  }
+  function ir(p){
+    document.getElementById("dh-busca-res").hidden=true;
+    if(p.nodo)resaltar(p.nodo); else location.href=URL_ALQ+"#piso-"+encodeURIComponent(p.ref);
+  }
+  // Al llegar a Alquiler con #piso-REF (desde otra página), baja a esa ficha
+  function desdeEnlace(){
+    var m=location.hash.match(/^#piso-([A-Za-z0-9]+)/); if(!m)return;
+    var l=indexar(document), p=l.filter(function(x){return x.ref.toUpperCase()===m[1].toUpperCase();})[0];
+    if(p&&p.nodo)setTimeout(function(){resaltar(p.nodo);},600);
   }
   function iniciar(){
+    desdeEnlace();
     var inp=document.getElementById("dh-busca-input"); if(!inp)return;
-    inp.addEventListener("focus",function(){if(!pisos)pisos=indexar();});
-    inp.addEventListener("input",function(){if(!pisos)pisos=indexar();pintar(buscar(inp.value),inp.value.trim());});
+    inp.addEventListener("focus",function(){cargar(function(){});});
+    inp.addEventListener("input",function(){cargar(function(){pintar(buscar(inp.value),inp.value.trim());});});
     inp.addEventListener("keydown",function(e){
       if(e.key==="ArrowDown"&&vis.length){sel=(sel+1)%vis.length;marcar();e.preventDefault();}
       else if(e.key==="ArrowUp"&&vis.length){sel=(sel-1+vis.length)%vis.length;marcar();e.preventDefault();}
