@@ -68,6 +68,7 @@
 '<p class="pm">En la entrega de llaves</p>' +
 '<div class="pf" id="pfResto" hidden><span>Resto de la fianza</span><strong id="restoImp"></strong></div>' +
 '<div class="pf" id="pfEL" hidden><span>Easy Living, todos los meses del contrato (Wi-Fi incluido) · <a href="../EASY_LIVING.html">Ver servicios →</a></span><strong>36 € / residente y mes</strong></div>' +
+'<div class="pf" id="pfHon"><span>Honorarios de agencia (1 mensualidad)</span><strong id="honImp"></strong></div>' +
 '<div class="pf" id="pfWifi"><span>Wi-Fi, si lo pides</span><strong>19 € / mes</strong></div>' +
 '<p class="pn" id="pagosNota"></p></div>' +
 '<div class="pasos"><p class="ptit">Así se reserva este piso</p>' +
@@ -154,6 +155,7 @@
     var resto = Math.max(0, (P.fianza || 0) - (P.importe || 0));
     t("restoImp", eur(resto)); document.getElementById("pfResto").hidden = !(el && resto > 0);
     document.getElementById("pfWifi").hidden = el;
+    document.getElementById("pfHon").hidden = el; t("honImp", P.alquiler ? eur(P.alquiler) : "1 mes");
     t("pagosNota", "La reserva no es un pago extra: es " + (el ? "una parte de la fianza." : "la fianza por adelantado."));
     ["chipEL", "pfEL", "bloqueEL"].forEach(function (id) { var e = document.getElementById(id); if (e) e.hidden = !el; });
     if (P.hab) { t("habTxt", P.hab); document.getElementById("filaHab").hidden = false; }
