@@ -73,3 +73,14 @@ footer{background:#13294B;color:#fff;padding:22px 0;font-size:14px}footer a{colo
 @media(max-width:700px){aside.box{position:static}.videos{grid-template-columns:1fr}}
 .cargando{min-height:60vh}
 
+.chip.el{display:inline-flex;align-items:center;gap:6px;background:#FFF1E8;color:#9E3C0F;border:2px solid #C84E16;text-decoration:none;padding:3px 12px 3px 4px}
+.chip.el img{width:22px;height:22px;border-radius:50%}
+.chip[hidden],.rows>div[hidden],.box[hidden]{display:none}
+.elbox{margin-top:28px;border:3px solid #13294B}
+.elcab{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
+.elcab img{width:84px;height:84px}
+.elcab p{margin:6px 0 0;font-size:16px;font-weight:500}
+.elgrid{list-style:none;padding:0;margin:16px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.elgrid li{background:#F4F7FB;border-radius:12px;padding:14px;font-size:14.5px;margin:0}
+.elgrid strong{display:block;font-size:16px;color:#13294B}
+.elmy{margin:14px 0;font-size:16px;color:#9E3C0F}

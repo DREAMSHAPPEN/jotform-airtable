@@ -9,7 +9,9 @@
      CONFIRMACION FECHA SALIDA = SI → libre desde Fecha CHECK OUT + 2 días (o inmediata si ya pasó).
    - Si está alquilado, «QUIERO RESERVAR» y «Solicitar visita o videovisita» enseñan primero el aviso; si está libre, la visita va a
      cal.com/dreamshappen/visita-<referencia en minúsculas>.
-   Prueba sin tocar Airtable: añadir ?prueba=alquilado o ?prueba=libre a la dirección. */
+   - Wi-Fi: 19 €/mes con HONORARIOS; «Incluido en Easy Living» con EASY LIVING. Con EASY LIVING salen además la etiqueta, la fila
+     «Easy Living · 36 € por residente y mes» y el bloque de servicios, con enlace a EASY_LIVING.html.
+   Prueba sin tocar Airtable: ?prueba=alquilado, ?prueba=libre, ?prueba=easyliving, ?prueba=honorarios (se combinan con comas). */
 (function () {
   var D = window.DATOS || {};
   var REF = D.ref;
@@ -42,6 +44,7 @@
 '<a href="' + FAQ + '">Preguntas frecuentes</a></nav></div></header>' +
 '<main class="wrap">' +
 '<div class="chips"><span class="chip ok" id="chipEstado">DISPONIBILIDAD INMEDIATA</span><span class="chip ref">Ref. ' + esc(REF) + '</span>' +
+'<a class="chip el" id="chipEL" hidden href="../EASY_LIVING.html"><img src="../img/easy-living/easy_living_reducido_300.png" alt="">EASY LIVING</a>' +
 (D.idiomas ? '<span class="chip lang">' + esc(D.idiomas) + '</span>' : '') + '</div>' +
 '<h1>' + esc(D.titulo) + '</h1>' +
 '<p class="sub">' + esc(D.sub) + '</p>' +
@@ -61,6 +64,8 @@
 '<div><span>Reserva</span><strong id="reservaTxt"></strong></div>' +
 '<div><span>Pago de la reserva</span><strong>Directo al propietario</strong></div>' +
 '<div><span>Suministros</span><strong>No incluidos</strong></div>' +
+'<div><span>Wi-Fi</span><strong id="wifiTxt">19 € / mes</strong></div>' +
+'<div id="filaEL" hidden><span>Easy Living</span><strong>36 € por residente y mes · <a href="../EASY_LIVING.html">Ver servicios →</a></strong></div>' +
 '</div>' +
 '<a class="btn main dh-res" href="' + RESERVA + '">QUIERO RESERVAR</a>' +
 '<a class="btn sec" id="btnVisita" href="' + MAIL + '">Solicitar visita o videovisita</a>' +
@@ -69,6 +74,12 @@
 '<a class="garbox" href="../GARANTIA.html">' + SELLO + '<span><strong>Garantía Dreams Happen</strong>El piso que ves es el piso que recibes. <span style="text-decoration:underline;font-weight:700">Ver qué cubre →</span></span></a>' +
 '</aside></div>' +
 (v ? '<section class="box"><h2>Vídeos del piso</h2><div class="videos">' + v + '</div></section>' : '') +
+'<section class="box elbox" id="bloqueEL" hidden><div class="elcab"><img src="../img/easy-living/easy_living_sello_300.png" alt="Easy Living by Dreams Happen"><div><h2>Servicios Easy Living</h2>' +
+'<p>Con este piso puedes contar con Easy Living by Dreams Happen: 36 € por residente y mes.</p></div></div>' +
+'<ul class="elgrid"><li><strong>Vivienda equipada</strong>Menaje y textil completos</li><li><strong>Wi-Fi</strong>Alta y activación incluidas</li>' +
+'<li><strong>Seguro de hogar</strong>Para las pequeñas incidencias</li><li><strong>Llegada y trámites</strong>Recepción, empadronamiento y cuenta bancaria</li></ul>' +
+'<p class="elmy"><strong>MYHOME:</strong> todo tu alquiler en una sola app.</p>' +
+'<a class="btn sec" href="../EASY_LIVING.html" style="display:inline-block;padding:12px 22px">Ver todos los servicios →</a></section>' +
 '<div class="cols">' +
 '<section class="box desc"><h2>El piso</h2>' + (D.intro ? '<p>' + esc(D.intro) + '</p>' : '') + (D.puntos && D.puntos.length ? '<ul>' + lis(D.puntos) + '</ul>' : '') + '</section>' +
 (D.caracteristicas && D.caracteristicas.length ? '<section class="box"><h2>Características</h2><ul>' + lis(D.caracteristicas) + '</ul></section>' : '') +
@@ -129,6 +140,9 @@
     t("fianzaTxt", P.fianza ? "1 mes (" + eur(P.fianza) + ")" : "1 mes");
     t("reservaTxt", (P.modalidad === "EASY LIVING" ? "30% de la fianza (" : "1 mes de fianza (") + eur(P.importe) + ")");
     t("estanciaTxt", P.estancia || "6 meses");
+    var el = P.modalidad === "EASY LIVING";
+    t("wifiTxt", el ? "Incluido en Easy Living" : "19 € / mes");
+    ["chipEL", "filaEL", "bloqueEL"].forEach(function (id) { var e = document.getElementById(id); if (e) e.hidden = !el; });
     if (P.hab) { t("habTxt", P.hab); document.getElementById("filaHab").hidden = false; }
     if (P.calle) { t("calleTxt", P.calle); document.getElementById("filaCalle").hidden = false; }
     var li = document.getElementById("lnkIdealista"); if (P.idealista) { li.href = P.idealista; li.hidden = false; } else li.hidden = true;
@@ -149,9 +163,12 @@
     }
   }
   function prueba() {
-    var m = location.search.match(/[?&]prueba=(alquilado|libre)/); if (!m) return;
-    P.estado = m[1];
-    if (m[1] === "alquilado" && !P.hasta) { var d = new Date(); d.setMonth(d.getMonth() + 6); P.hasta = d.toISOString().slice(0, 10); }
+    var m = location.search.match(/[?&]prueba=([a-z,]+)/); if (!m) return;
+    var q = m[1].split(",");
+    if (q.indexOf("easyliving") >= 0) { P.modalidad = "EASY LIVING"; P.importe = Math.round(P.alquiler * 0.3); }
+    if (q.indexOf("honorarios") >= 0) { P.modalidad = "HONORARIOS"; P.importe = P.fianza; }
+    if (q.indexOf("libre") >= 0) { P.estado = "libre"; P.hasta = ""; }
+    if (q.indexOf("alquilado") >= 0) { P.estado = "alquilado"; if (!P.hasta) { var d = new Date(); d.setMonth(d.getMonth() + 6); P.hasta = d.toISOString().slice(0, 10); } }
   }
   function airtable() {
     return fetch(PROXY + "v0/appmY7jVeBehY5Mz7/" + encodeURIComponent("CARTERA INMUEBLES") + "?filterByFormula=" +
