@@ -1074,3 +1074,14 @@ Copia del texto anterior en `herramientas/make/backups/`.
 - **PANEL POR REFERENCIA:** los botones «Bloquear reserva» / «Desbloquear reserva» crean además una fila PENDIENTE en PENDIENTE WEB (ORIGEN MANUAL, CAMBIO = qué hay que hacer en la web e Idealista), para que la skill /ficha-web-idealista la recoja. Las fichas de GitHub y PAGO RESERVA no la necesitan: leen Airtable en directo.
 - **Make 05.JF-AT. DEVOLUCIÓN DE FIANZA (9271644), módulo 13:** solo crea la fila DEVOLUCIÓN FIANZA en PENDIENTE WEB si la fecha de la franja es distinta de la Fecha CHECK OUT ANTERIOR (o esta está vacía). Con la misma fecha la web no cambia y la fila sobraba (filtro «Solo si la fecha de la franja cambia la salida»).
 - **Quién actualiza qué:** Airtable manda. Fichas de GitHub y bloqueo de PAGO RESERVA = automáticos. Web de IONOS e Idealista = filas de PENDIENTE WEB (10.JF-AT, 07.JF-AT, 04.JF-AT, 03.DL, 05.JF-AT, panel o a mano) + `/ficha-web-idealista pendientes`. Lo que se cambia solo en Idealista (precio, fotos, descripción) no llega a las fichas: los datos se cambian en Airtable y las fotos/descripción se vuelven a copiar a `pisos/REF.html`.
+
+## 19/12/2026 (noche) — Prueba: etiqueta en directo en la web de IONOS (solo DRC77)
+
+- **dh-datos** (Cloudflare, versión 52556434): `ORIGENES` acepta también `https://www.dreamshappen.es` y `https://dreamshappen.es` (copia en `herramientas/cloudflare/worker.js`). Límite sin cambiar: 40 referencias por hora y visitante, por eso la prueba es con un piso.
+- **IONOS, página Alquiler, Módulo HTML del mapa de «1 habitación»:** bloque nuevo «EN DIRECTO DESDE AIRTABLE» justo después de `var PISOS = [...]`:
+  - `VIVO = ["DRC77"]`: para esos pisos lee CARTERA INMUEBLES (regla FICHA) al abrir la página y pone en la tarjeta el texto y el color de la etiqueta (verde #1b6b34 / rojo #b3261e) y en el mapa el estado y el texto. Misma regla que las fichas de GitHub (RESERVA BLOQUEADA o salida sin confirmar → ALQUILADO HASTA salida + 2; RESERVADO si esa fecha ya pasó; salida confirmada → DISPONIBLE salida + 2 o DISPONIBILIDAD INMEDIATA).
+  - `LIMPIA = []`: pisos cuya foto de la tarjeta es ya la limpia; a esos el código les pinta el cartel RESERVADO (rojo, diagonal, borde blanco). DRC77 no está porque su foto lleva el cartel de Juan.
+  - El reparto del mapa (`dividir()`) y el dibujo esperan a los datos como mucho 2,5 s (`vivoListo`); si Airtable no responde, se usa lo escrito a mano.
+  - Prueba sin tocar Airtable: `www.dreamshappen.es/viviendas-de-alquiler/?dhprueba=libre` (o `alquilado`).
+  - Para quitarlo: borrar el bloque y deshacer los dos cambios (`function dividir(){…}` → la línea original `PISOS=(function(L0){…})(PISOS);` y `if(!window.L||!vivoListo)return;if(!dividir.ok){…}` → `if(!window.L)return;`).
+- Pendiente de decidir: extenderlo a todos los pisos (necesita una consulta de dh-datos que devuelva la disponibilidad de todos a la vez y pasar las fotos de la web a la versión limpia).
