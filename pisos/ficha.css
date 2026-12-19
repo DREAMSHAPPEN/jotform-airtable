@@ -108,4 +108,4 @@ footer{background:#13294B;color:#fff;padding:22px 0;font-size:14px}footer a{colo
 .plink{display:inline-block;margin-top:6px;color:#C84E16;font-weight:700;font-size:15px;text-decoration:underline}
 .pagos [hidden],#filaWifi[hidden]{display:none!important}
 .desg{margin:6px 0 0 10px;padding-left:10px;border-left:3px solid #C84E16}.desg .pf{font-size:14px;padding:2px 0}.desg .pf span{font-weight:400}
-.pl>.pf>span{white-space:nowrap;font-size:16px;color:#13294B;font-weight:700}.pl>.pf>strong{font-size:16px;text-align:right}
+.pl>.pf>span{font-size:16px;color:#13294B;font-weight:700}.pl>.pf>strong{font-size:16px;text-align:right}
