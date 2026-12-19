@@ -1112,3 +1112,16 @@ Copia del texto anterior en `herramientas/make/backups/`.
 - Juan cambió en IONOS la foto de las 16 tarjetas que aún llevaban el cartel pintado (M72A, CONS1, CAC1, MH21, S44B4, PAL25, MAN58, VILL64, AM58, GP22, HO254, SAM44B1, ML11, MA41D, HE4A, AM6); todas siguen enlazando a su ficha de GitHub.
 - Añadidas a `LIMPIA`: 1 hab. + M72A, CONS1 (13); 2 hab. + CAC1, MH21, S44B4 (9); 3 hab. + PAL25, MAN58, VILL64, AM58, GP22, MA41D, HO254, S44B1 (es SAM44B1 en la web), HE4A, AM6, ML11 (40). Total 64 pisos en LIMPIA; comprobado en la web publicada: 57 carteles pintados por el código (los alquilados).
 - Solo siguen con el cartel en la foto los 9 de larga estancia (HE4B, BEN4, JF1, ESP17, LAC11D, ALO52, PCH95, RC17, MOL22), que no cambian.
+
+## 19/12/2026 (noche) — Larga estancia desde Airtable, fotos limpias y ficha JF1
+
+- **Regla nueva:** «ALQUILADO LARGA ESTANCIA» (sin fecha) sale solo si en Airtable, CARTERA INMUEBLES, **ESTANCIA MÍNIMA** dice «Larga estancia» (vale cualquier opción que contenga «larga», también la antigua «Larga duración»). Ya no se respeta la etiqueta escrita a mano en IONOS.
+- **Airtable:** ESTANCIA MÍNIMA = «Larga estancia» (opción nueva) en HE4B, BEN4, ESP17, LAC11D, ALO52, PCH95, RC17 y JF1. Para quitarlo, volver a «6 meses» u otra opción: la web pasa sola a ALQUILADO HASTA / DISPONIBLE.
+- **dh-datos** (`/disponibilidad`, desplegado con permiso de Juan): pide también ESTANCIA MÍNIMA; si contiene «larga» devuelve `{e:"A", t:"ALQUILADO LARGA ESTANCIA", l:1}` antes de mirar fechas.
+- **Fichas GitHub** (`pisos/ficha.js`, v34 en las 73 fichas): con «Larga estancia» el estado es ALQUILADO LARGA ESTANCIA, «Disponible: Consultar» y «Estancia mínima: Larga estancia».
+- **IONOS, 5 módulos de mapa:** quitada la excepción `/LARGA/` del bloque «ETIQUETAS EN DIRECTO» (copia en `herramientas/ionos/etiquetas_en_directo.js`); la etiqueta, el precio y el cartel salen de Airtable igual que en el resto. Los de larga estancia van tras los alquilados con fecha.
+- **Fotos limpias** puestas en las tarjetas de HE4B, BEN4, ESP17, LAC11D, ALO52 y PCH95 (JF1 ya la tenía). Añadidas a `LIMPIA`: 2 hab. + HE4B, BEN4 (11); 3 hab. + JF1, ESP17, LAC11D, PCH95 (44); 4 hab. + ALO52 (3). Total 71 tarjetas con cartel automático.
+- **RC17:** no hay versión limpia de su foto en la biblioteca de IONOS; sigue con el cartel pintado en la foto y fuera de `LIMPIA`. Para pasarlo: subir la foto limpia, ponerla en la tarjeta y añadir RC17 a `LIMPIA` del módulo de 3 hab.
+- **JF1:** ficha nueva `pisos/JF1.html` (Idealista 106020578). En IONOS la foto y «Ver ficha completa» (en negrita) enlazan a la ficha, y se añadió «Ver en Idealista» (14 px, sin negrita). JF1 añadido a `FICHAS` del mapa de 3 hab.
+- Precio de PCH95 en la tarjeta: ahora 1.200 € (el de Airtable).
+- Sin cambios: MOL22 y Talavera (no están en Airtable).
