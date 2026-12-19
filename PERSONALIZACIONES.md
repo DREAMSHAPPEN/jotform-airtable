@@ -1046,6 +1046,15 @@ Páginas propias para que el interesado pueda reservar sin visitar el piso (foto
 - **Airtable:** campo nuevo **ESTANCIA MÍNIMA** (`fld5OKrT5VymqLc3W`, desplegable: 1 mes … 12 meses, Consultar, Larga duración); todos los pisos en «6 meses» por defecto. Descripción de **MODALIDAD** (`fldnPqMeHe8w237Fz`) actualizada: la pone Juan a mano, manda en todos los sitios y ningún escenario de Make la cambia.
 - **dh-datos:** regla `FICHA` y la línea que recorta la DIRECCIÓN, desplegadas en Cloudflare. **La copia `herramientas/cloudflare/worker.js` puede no estar al día respecto a lo desplegado** (la regla DATOS_RESERVA desplegada tiene más campos): antes de editar el worker, partir del código desplegado, no de la copia.
 
+### Enlaces a las fichas en la web (IONOS, publicado 19/12/2026)
+- **Tarjetas de Alquiler** de los 17 pisos con ficha: la **foto** y **«Ver ficha completa»** (en negrita) llevan a `alquiler.dreamshappen.es/pisos/REF.html`; debajo, párrafo nuevo **«Ver en Idealista»** (14 px, sin negrita) al anuncio. El chip de la etiqueta se ha dejado como estaba (sin enlace, salvo M72B → ficha). Verificado en la web publicada: 17/17 con foto y texto a la ficha y 17 «Ver en Idealista».
+- **Mapas:** en el Módulo HTML «Mapa 1 hab» y en el de 3 habitaciones hay `var FICHAS = {"REF":"…/pisos/REF.html"}` y, al principio de `function ficha(el,ref){`, `if(FICHAS[ref]){window.open(FICHAS[ref],'_blank');return}`: al pulsar el piso en el mapa se abre su ficha. 1 hab.: M73A, M72B, PL34, M71B, HER78, MA43D, DRC77, TV9BD, M72A, CONS1, M7BJ, M71A, TV9BI. 3 hab.: BAR15, PB24, SR7, LP11.
+- El campo `url` de PISOS (mapa) y el número del anuncio para VIDEOS siguen siendo de Idealista (sacar el número de «Ver en Idealista»).
+- `/ficha-web-idealista` (prompt en Airtable PROMPTS CLAUDE) actualizado: lista de los 17 pisos, la ficha no se toca al cambiar fechas o precio (los lee de Airtable), cómo crear una ficha nueva y enlazarla en IONOS.
+
+### «Mi alquiler» de ejemplo (`MI_ALQUILER.html?demo=entrada|salida`)
+Modo de ejemplo sin datos (ref «EJEMPLO», «Calle de ejemplo, Madrid»), con los enlaces desactivados y una tarjeta EJEMPLO con botones Entrada / Salida. Con `&el=1` enseña Easy Living; sin él, no (pisos con honorarios). La ficha añade `&el=1` solo si el piso es Easy Living.
+
 ### Buscador de pisos en la web (IONOS)
 - Código en `herramientas/web/buscador-pisos.html` (copia de lo publicado). Busca por referencia, calle o metro y lleva a la tarjeta del piso (`#piso-REF`, que la resalta).
 - Publicado en: Alquiler (módulo «Selector de alojamientos», bajo «Tipos de alojamiento» y antes de los botones de nº de habitaciones, para el móvil), encima de cada uno de los 5 mapas (buscador pequeño; reintenta hasta que IONOS pinta el mapa) y arriba del módulo HTML de Quiero reservar (con botón «Reservar» para los libres → DATOS_RESERVA con la referencia). Fuera de Alquiler lee la página de Alquiler para buscar.
