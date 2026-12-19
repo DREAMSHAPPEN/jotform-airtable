@@ -42,6 +42,13 @@ aside.box{flex:1 1 330px;min-width:0;box-shadow:0 6px 24px rgba(19,41,75,.12);di
 .rows div{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px solid #E6ECF5;font-size:15px}
 .btn{display:block;text-align:center;font-weight:700;font-size:17px;padding:16px;border-radius:12px;text-decoration:none}
 .btn.main{background:#C84E16;color:#fff}.btn.main:hover{background:#9E3C0F;color:#fff}
+#avisoAlq{position:fixed;inset:0;background:rgba(19,41,75,.55);display:none;align-items:center;justify-content:center;padding:18px;z-index:60}
+#avisoAlq.on{display:flex}
+#avisoAlq .caja{background:#fff;border-radius:18px;max-width:460px;width:100%;padding:26px 24px;box-shadow:0 20px 60px rgba(0,0,0,.25);text-align:center}
+#avisoAlq h3{margin:0 0 10px;color:#13294B;font-size:20px}
+#avisoAlq p{margin:0 0 12px;color:#2C3344;font-size:15.5px;line-height:1.55}
+#avisoAlq .gar{background:#EAF5EE;border:1px solid #BFE0CB;color:#1B6B34;border-radius:12px;padding:12px 14px;font-weight:600;font-size:14.5px;margin:4px 0 16px}
+#avisoAlq .cerrar{display:inline-block;margin-top:12px;background:none;border:0;color:#13294B;font-weight:600;font-size:14px;text-decoration:underline;cursor:pointer}
 .btn.sec{border:2px solid #13294B;color:#13294B;font-size:15px;padding:12px}
 .note{background:#FDE9DD;border-radius:12px;padding:14px;font-size:14px}
 section{margin-top:28px}
@@ -101,12 +108,12 @@ footer{background:#13294B;color:#fff;padding:22px 0;font-size:14px}footer a{colo
 <div class="rows">
 <div><span>Disponible</span><strong>Inmediata</strong></div>
 <div><span>Estancia mínima</span><strong>6 meses</strong></div>
-<div><span>Reserva</span><strong>1 mes de fianza</strong></div>
+<div><span>Reserva</span><strong id="reservaTxt">1 mes de fianza</strong></div>
 <div><span>Pago de la reserva</span><strong>Directo al propietario</strong></div>
 <div><span>Suministros</span><strong>No incluidos</strong></div>
 </div>
 <a class="btn main" href="../DATOS_RESERVA.html?referencia=M73A">QUIERO RESERVAR</a>
-<a class="btn sec" href="mailto:info@dreamshappen.es?subject=V%C3%ADdeo%20o%20videollamada%20-%20Ref.%20M73A">Pedir un vídeo o videollamada</a>
+<a class="btn sec" id="btnVisita" href="mailto:info@dreamshappen.es?subject=Visita%20o%20videovisita%20-%20Ref.%20M73A">Solicitar visita o videovisita</a>
 <a href="https://www.idealista.com/inmueble/101002376/" target="_blank" rel="noopener" style="text-align:center;font-size:14px;font-weight:600">Ver este anuncio en Idealista ↗</a>
 <div class="note"><strong>Todo online y con contrato.</strong> Reservas sin visitar el piso y sigues cada paso en «Mi alquiler».</div>
 </aside>
@@ -177,12 +184,37 @@ footer{background:#13294B;color:#fff;padding:22px 0;font-size:14px}footer a{colo
 
 <footer><div class="wrap">DreamsHappen · <a href="mailto:info@dreamshappen.es">info@dreamshappen.es</a> · <a href="tel:+34604205083">+34 604 20 50 83</a> · <a href="https://www.dreamshappen.es/">www.dreamshappen.es</a></div></footer>
 
+<div id="avisoAlq" role="dialog" aria-modal="true" aria-labelledby="avisoTit"><div class="caja">
+<h3 id="avisoTit">Este piso ya está alquilado</h3>
+<p>Ahora mismo hay inquilinos viviendo en él, así que <strong>no se puede visitar</strong>. Puedes <strong>reservarlo igualmente online</strong> para la fecha en que quede libre.</p>
+<div class="gar">Garantía Dreams Happen: si al entregarte las llaves el piso no está como en las fotos y vídeos, te devolvemos el dinero de la reserva.</div>
+<a class="btn main" href="../DATOS_RESERVA.html?referencia=M73A">QUIERO RESERVAR</a>
+<button class="cerrar" type="button">Cerrar</button>
+</div></div>
 <div id="lb" role="dialog" aria-modal="true" aria-label="Galería de fotos">
 <button class="x" aria-label="Cerrar">×</button><button class="p" aria-label="Foto anterior">‹</button><button class="n" aria-label="Foto siguiente">›</button>
 <img alt=""><div class="cap"></div>
 </div>
 
 <script>
+/* Datos del piso que cambian: actualizar al cambiar estado o modalidad (Airtable: MODALIDAD).
+   estado: "libre" | "alquilado"  ·  modalidad: "HONORARIOS" | "EASY LIVING"
+   CAL_URL: enlace de cal.com para pedir visita/videovisita cuando el piso está libre */
+var PISO = {ref:"M73A", estado:"libre", modalidad:"HONORARIOS", alquiler:1250};
+var CAL_URL = "";
+(function(){
+  var r=document.getElementById("reservaTxt");
+  if(PISO.modalidad==="EASY LIVING"){var imp=Math.round(PISO.alquiler*0.3);r.textContent="30% de la fianza ("+imp.toLocaleString("es-ES")+" €)";}
+  else r.textContent="1 mes de fianza";
+  var b=document.getElementById("btnVisita"), av=document.getElementById("avisoAlq");
+  if(PISO.estado==="alquilado"){
+    b.removeAttribute("href"); b.setAttribute("role","button"); b.style.cursor="pointer";
+    b.addEventListener("click",function(e){e.preventDefault();av.classList.add("on");});
+  } else if(CAL_URL){ b.href=CAL_URL; b.target="_blank"; b.rel="noopener"; }
+  av.querySelector(".cerrar").onclick=function(){av.classList.remove("on");};
+  av.addEventListener("click",function(e){if(e.target===av)av.classList.remove("on");});
+  document.addEventListener("keydown",function(e){if(e.key==="Escape")av.classList.remove("on");});
+})();
 var FOTOS = [{"src": "https://img4.idealista.com/blur/WEB_DETAIL/0/id.pro.es.image.master/49/25/3c/1115563225.jpg", "tag": "Terraza"}, {"src": "https://img4.idealista.com/blur/WEB_DETAIL/0/id.pro.es.image.master/51/66/f9/1115563209.jpg", "tag": "Terraza"}, {"src": "https://img4.idealista.com/blur/WEB_DETAIL/0/id.pro.es.image.master/6d/ed/64/1115563204.jpg", "tag": "Cocina"}, {"src": "https://img4.idealista.com/blur/WEB_DETAIL/0/id.pro.es.image.master/88/35/6d/1498439316.jpg", "tag": "Cocina"}, {"src": "https://img4.idealista.com/blur/WEB_DETAIL/0/id.pro.es.image.master/97/ba/79/1498439312.jpg", "tag": "Salón"}, {"src": "https://img4.idealista.com/blur/WEB_DETAIL/0/id.pro.es.image.master/d5/36/b2/1115563187.jpg", "tag": "Cocina"}, {"src": "https://img4.idealista.com/blur/WEB_DETAIL/0/id.pro.es.image.master/54/2b/37/1115563207.jpg", "tag": "Cocina"}, {"src": "https://img4.idealista.com/blur/WEB_DETAIL/0/id.pro.es.image.master/9e/ec/09/1115563224.jpg", "tag": "Salón"}, {"src": "https://img4.idealista.com/blur/WEB_DETAIL/0/id.pro.es.image.master/2f/d9/c6/1115563162.jpg", "tag": "Baño"}, {"src": "https://img4.idealista.com/blur/WEB_DETAIL/0/id.pro.es.image.master/bc/65/67/1498439325.jpg", "tag": "Baño"}, {"src": "https://img4.idealista.com/blur/WEB_DETAIL/0/id.pro.es.image.master/1e/ea/72/1115563223.jpg", "tag": "Baño"}, {"src": "https://img4.idealista.com/blur/WEB_DETAIL/0/id.pro.es.image.master/82/dd/03/1498439314.jpg", "tag": "Baño"}, {"src": "https://img4.idealista.com/blur/WEB_DETAIL/0/id.pro.es.image.master/96/a2/30/1498439317.jpg", "tag": "Baño"}, {"src": "https://img4.idealista.com/blur/WEB_DETAIL/0/id.pro.es.image.master/22/9c/3a/1115563234.jpg", "tag": "Cocina"}, {"src": "https://img4.idealista.com/blur/WEB_DETAIL/0/id.pro.es.image.master/da/b4/27/1115563208.jpg", "tag": "Cocina"}, {"src": "https://img4.idealista.com/blur/WEB_DETAIL/0/id.pro.es.image.master/aa/c5/28/1115563210.jpg", "tag": "Terraza"}, {"src": "https://img4.idealista.com/blur/WEB_DETAIL/0/id.pro.es.image.master/6e/49/cb/1115563226.jpg", "tag": "Vistas"}, {"src": "https://img4.idealista.com/blur/WEB_DETAIL/0/id.pro.es.image.master/92/81/60/1115563236.jpg", "tag": "Vistas"}, {"src": "https://img4.idealista.com/blur/WEB_DETAIL/0/id.pro.es.image.master/d7/73/cc/1115563243.jpg", "tag": "Detalles"}, {"src": "https://img4.idealista.com/blur/WEB_DETAIL/0/id.pro.es.image.master/bc/88/0a/1498439318.jpg", "tag": "Dormitorio"}, {"src": "https://img4.idealista.com/blur/WEB_DETAIL/0/id.pro.es.image.master/bd/8c/45/1115563245.jpg", "tag": "Dormitorio"}, {"src": "https://img4.idealista.com/blur/WEB_DETAIL/0/id.pro.es.image.master/75/13/04/1115563239.jpg", "tag": "Dormitorio"}, {"src": "https://img4.idealista.com/blur/WEB_DETAIL/0/id.pro.es.image.master/8c/1c/6e/1115563228.jpg", "tag": "Detalles"}, {"src": "https://img4.idealista.com/blur/WEB_DETAIL/0/id.pro.es.image.master/be/28/39/1115563247.jpg", "tag": "Dormitorio"}, {"src": "https://img4.idealista.com/blur/WEB_DETAIL/0/id.pro.es.image.master/a2/27/14/1115563263.jpg", "tag": "Terraza"}, {"src": "https://img4.idealista.com/blur/WEB_DETAIL/0/id.pro.es.image.master/4e/94/19/1115563248.jpg", "tag": "Terraza"}, {"src": "https://img4.idealista.com/blur/WEB_DETAIL/0/id.pro.es.image.master/65/ba/07/1115563249.jpg", "tag": "Fachada"}, {"src": "https://img4.idealista.com/blur/WEB_DETAIL/0/id.pro.es.image.master/60/9b/92/1115563231.jpg", "tag": "Escalera"}, {"src": "https://img4.idealista.com/blur/WEB_DETAIL/0/id.pro.es.image.master/18/59/5e/1115563250.jpg", "tag": "Vistas"}, {"src": "https://img4.idealista.com/blur/WEB_DETAIL/0/id.pro.es.image.master/c3/80/47/1115563273.jpg", "tag": "Vistas"}, {"src": "https://img4.idealista.com/blur/WEB_DETAIL/0/id.pro.es.image.master/28/6d/40/1106653291.jpg", "tag": "Plano"}];
 (function(){
   var thumbs=document.getElementById('thumbs'), lb=document.getElementById('lb'), i=0;
