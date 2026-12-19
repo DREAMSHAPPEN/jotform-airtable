@@ -149,7 +149,7 @@
     t("estanciaTxt", P.estancia || "6 meses");
     var el = P.modalidad === "EASY LIVING";
     var resto = Math.max(0, (P.fianza || 0) - (P.importe || 0));
-    t("fianzaSub", el ? "Se paga en dos partes (la reserva no es un pago extra) y se te devuelve al finalizar el contrato:" : "Es también tu reserva: la pagas al reservar, no es un pago extra. Se te devuelve al finalizar el contrato.");
+    t("fianzaSub", el ? "Se paga en dos partes (la reserva no es un pago extra) y se devuelve al finalizar el alquiler, según contrato:" : "Es también tu reserva: la pagas al reservar, no es un pago extra. Se devuelve al finalizar el alquiler, según contrato.");
     document.getElementById("fianzaDesg").hidden = !el; t("resImp", eur(P.importe)); t("restoImp", eur(resto));
     document.getElementById("plHon").hidden = el; t("honImp", P.alquiler ? eur(P.alquiler) : "1 mes");
     document.getElementById("filaWifi").hidden = el;
