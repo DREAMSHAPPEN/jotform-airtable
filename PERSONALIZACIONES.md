@@ -38,7 +38,7 @@ Formulario (GitHub)  →  dh-datos.curly-math-056c.workers.dev/f/<FORMULARIO>/..
   Copia del código en `herramientas/cloudflare/worker.js`.
 - **Token:** «DH-DATOS Cloudflare», de **solo lectura** (`data.records:read`, solo base DH), guardado como
   secreto `AIRTABLE_TOKEN` en dh-datos → Settings → Variables and Secrets. No está en ningún HTML ni manual.
-- **Qué protege:** solo responde a páginas de `https://dreamshappen.github.io`; solo busca **por REFERENCIA**
+- **Qué protege:** solo responde a páginas de `https://alquiler.dreamshappen.es` y `https://dreamshappen.github.io` (lista `ORIGENES` de `worker.js`, desde el 19/12/2026); solo busca **por REFERENCIA**
   (una ficha cada vez, nunca listados); cada formulario recibe **solo los campos de su lista** (`REGLAS` en
   `worker.js`); limita las consultas por persona (60 por minuto y 40 referencias distintas por hora).
 - **Tablas permitidas:** CARTERA INMUEBLES, DATOS INQUILINOS (solo con CHECK IN HECHO) y DOCUMENTACION INQUILINOS
@@ -57,6 +57,29 @@ Formulario (GitHub)  →  dh-datos.curly-math-056c.workers.dev/f/<FORMULARIO>/..
 
 `reconstruir.py` no necesita cambios: el bloque DH EXTRA PROXY lleva la marca «DH EXTRA», así que se copia
 solo al HTML nuevo cuando se reexporta un formulario.
+
+### Dominio propio alquiler.dreamshappen.es — desde el 19/12/2026
+
+Todo el repositorio (formularios, fichas de pisos en `pisos/`, `MI_ALQUILER.html`, `faq.html` y `faq/`) se sirve en
+**`https://alquiler.dreamshappen.es/<PÁGINA>.html`**, sin `/jotform-airtable/` en la ruta.
+
+- **Enlaces antiguos:** `https://dreamshappen.github.io/jotform-airtable/<PÁGINA>.html?…` siguen funcionando. GitHub los
+  redirige a la dirección nueva con la misma ruta y los mismos parámetros (`?referencia=`, `?ref=`, `?c=`, `?lang=`).
+  Probado el 19/12/2026: DATOS_RESERVA con `?referencia=M73A` (autorrelleno completo desde el dominio nuevo),
+  `pisos/M73A.html`, `MI_ALQUILER.html?ref=M73A` y `faq.html`.
+- **Archivo `CNAME`** en la raíz (contenido: `alquiler.dreamshappen.es`). Lo creó GitHub al poner el dominio en
+  Settings → Pages (commit 8f82398). **No borrarlo ni renombrarlo**: sin él se pierde el dominio.
+- **DNS:** en IONOS (dreamshappen.es → DNS) un registro `CNAME` `alquiler` → `dreamshappen.github.io`.
+- **dh-datos:** acepta los dos orígenes (`ORIGENES` en `herramientas/cloudflare/worker.js`) y devuelve en
+  `Access-Control-Allow-Origin` el que pregunta. Versión desplegada 0cec87de; la anterior, 3623b8b4.
+- **Enlaces dentro de las páginas:** usar rutas relativas (`../DATOS_RESERVA.html?referencia=M73A`,
+  `faq/descuentos/`) o la dirección nueva. No poner `/jotform-airtable/` en rutas que empiecen por `/`: con el dominio
+  propio esa carpeta no existe.
+- **Borradores del navegador** (DATOS RESERVA, PAGO RESERVA y demás con localStorage): son por dominio; lo guardado en
+  github.io no aparece en alquiler.dreamshappen.es.
+- **Pendiente sin prisa:** pasar a la dirección nueva los enlaces de Make, emails, apps de JotForm, web IONOS,
+  Idealista, skills y manuales.
+- **Volver atrás:** Settings → Pages → Custom domain → Remove. Las páginas vuelven a servirse en github.io.
 
 ### Protección de datos (desde 09/12/2026)
 
