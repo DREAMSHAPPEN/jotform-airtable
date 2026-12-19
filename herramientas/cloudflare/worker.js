@@ -267,7 +267,7 @@ async function atender(req, env) {
 }
 
 // ───────── Disponibilidad de todos los pisos para la web de IONOS (19/12/2026) ─────────
-// GET /disponibilidad → { hoy, pisos: { REF: { e: "D"|"A", t: "texto de la etiqueta" } } }
+// GET /disponibilidad → { hoy, pisos: { REF: { e: "D"|"A", t: "texto de la etiqueta", p: precio (ALQUILER, desde 19/12/2026 noche) } } }
 // Una sola consulta para toda la página (cuenta como 1 en el límite por visitante). Sin datos personales:
 // solo referencia y disponibilidad. Misma regla que pisos/ficha.js. Se guarda 60 s en memoria.
 let DISP = { t: 0, d: null };
@@ -280,7 +280,7 @@ async function disponibilidad(env, ip) {
   let offset = "";
   for (let i = 0; i < 10; i++) {
     const q = new URLSearchParams(); q.set("filterByFormula", "{REFERENCIA}!=''"); q.set("pageSize", "100");
-    ["REFERENCIA", "Fecha CHECK OUT", "CONFIRMACION FECHA SALIDA", "RESERVA BLOQUEADA"].forEach(x => q.append("fields[]", x));
+    ["REFERENCIA", "Fecha CHECK OUT", "CONFIRMACION FECHA SALIDA", "RESERVA BLOQUEADA", "ALQUILER"].forEach(x => q.append("fields[]", x));
     if (offset) q.set("offset", offset);
     const r = await fetch("https://api.airtable.com/v0/" + BASE + "/" + encodeURIComponent("CARTERA INMUEBLES") + "?" + q.toString().replace(/\+/g, "%20"),
       { headers: { "Authorization": "Bearer " + env.AIRTABLE_TOKEN } });
@@ -293,6 +293,7 @@ async function disponibilidad(env, ip) {
       if (co && (bloq || !conf) && co >= hoy) v = { e: "A", t: "ALQUILADO HASTA " + fmtDisp(mas2Disp(co)) };
       else if (bloq) v = { e: "A", t: "RESERVADO" };
       else { const d = co ? mas2Disp(co) : ""; v = d && d > hoy ? { e: "D", t: "DISPONIBLE " + fmtDisp(d) } : { e: "D", t: "DISPONIBILIDAD INMEDIATA" }; }
+      const alq = Number(f["ALQUILER"]); if (alq > 0) v.p = Math.round(alq);
       pisos[ref] = v;
     });
     offset = j.offset || ""; if (!offset) break;
