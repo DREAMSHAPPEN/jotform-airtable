@@ -172,8 +172,9 @@ input:focus{outline:none;border-color:var(--n)}
       estT: "Durante tu estancia", algoNo: "ALGO NO FUNCIONA", pagos: "PAGOS", escribir: "ESCRIBIR A…",
       inc: "Tengo una incidencia o un aviso", incD: "Primero, soluciones rápidas. Si no se arregla, la comunicas ahí mismo.",
       just: "Enviar justificante de pago", justD: "La renta y el agua de cada mes.",
-      ag: "La agencia", agD: "Contrato, pagos, fechas o cualquier duda.", prop: "El propietario", propD: "Cartas, avisos de la comunidad o de las compañías.",
-      quien: "¿A quién escribo?", quienX: "Contrato, pagos o fechas → <b>agencia</b>. Algo que el propietario debe saber de su piso → <b>propietario</b>. Una avería → <b>incidencia</b>.",
+      ag: "La agencia", agD: "Contrato, pagos, fechas o cualquier duda.", prop: "El propietario", propD: "Cartas, avisos de la comunidad o de las compañías. No para averías.",
+      quien: "¿A quién escribo?", quienX: "1. Una avería o incidencia → <b>Comunicar incidencia</b>, nunca al propietario.<br>2. Contrato, pagos o fechas → <b>agencia</b>.<br>3. Cartas o avisos de la comunidad o de las compañías → <b>propietario</b>.",
+      incEsc: "¿Tienes una avería o una incidencia?", incEscD: "No escribas al propietario: comunícala aquí. Primero verás soluciones rápidas y, si no se arregla, la envías.",
       // suministros
       suT: "Suministros", suSub: "Luz y gas a tu nombre, en 3 pasos",
       su1: "Cómo cambiar el titular", su1D: "La guía paso a paso.", su2: "Avisar de que ya lo has cambiado", su2D: "Adjunta la factura o el documento de alta de luz y gas.",
@@ -237,8 +238,9 @@ input:focus{outline:none;border-color:var(--n)}
       estT: "During your stay", algoNo: "SOMETHING ISN'T WORKING", pagos: "PAYMENTS", escribir: "WRITE TO…",
       inc: "I have an issue or a notice", incD: "First, quick fixes. If it isn't solved, report it right there.",
       just: "Send proof of payment", justD: "Rent and water every month.",
-      ag: "The agency", agD: "Contract, payments, dates or any question.", prop: "The owner", propD: "Letters, building or utility notices.",
-      quien: "Who do I write to?", quienX: "Contract, payments or dates → <b>agency</b>. Something the owner should know about the flat → <b>owner</b>. A breakdown → <b>issue</b>.",
+      ag: "The agency", agD: "Contract, payments, dates or any question.", prop: "The owner", propD: "Letters, building or utility notices. Not for breakdowns.",
+      quien: "Who do I write to?", quienX: "1. A breakdown or issue → <b>Report an issue</b>, never to the owner.<br>2. Contract, payments or dates → <b>agency</b>.<br>3. Letters or notices from the building or utility companies → <b>owner</b>.",
+      incEsc: "Do you have a breakdown or an issue?", incEscD: "Don't write to the owner: report it here. You'll see quick fixes first and, if it isn't solved, you send it.",
       suT: "Utilities", suSub: "Electricity and gas in your name, in 3 steps",
       su1: "How to change the account holder", su1D: "Step-by-step guide.", su2: "Tell us you've changed it", su2D: "Attach the bill or the electricity and gas sign-up document.",
       su3: "Request bills", su3D: "Ask the owner for electricity or gas bills still in their name.", suAgua: "Water isn't transferred: you pay it monthly with the rent, as per your contract.",
@@ -434,7 +436,7 @@ input:focus{outline:none;border-color:var(--n)}
     return cab(true, t("estT"), D.ref) + '<main class="vista">' +
       '<section class="sec"><span class="eti2">' + esc(t("algoNo")) + "</span>" + fila("emergencias", "llave", true, t("inc"), t("incD"), true) + "</section>" +
       '<section class="sec"><span class="eti2">' + esc(t("pagos")) + "</span>" + fila(form("INFORMAR_PROPIETARIO", "que=pago"), "doc", false, t("just"), t("justD")) + "</section>" +
-      '<section class="sec"><span class="eti2">' + esc(t("escribir")) + '</span><div class="grid">' +
+      '<section class="sec"><span class="eti2">' + esc(t("escribir")) + "</span>" + fila("emergencias", "aviso", true, t("incEsc"), t("incEscD"), true) + '<div class="grid">' +
       '<a href="' + esc(form("INQUILINO_A_LA_AGENCIA")) + '" target="_blank" rel="noopener" class="mc osc">' + ico("msg", 26, "#F3C9B3") + '<span class="mt">' + esc(t("ag")) + '</span><span class="md">' + esc(t("agD")) + "</span></a>" +
       '<a href="' + esc(form("INFORMAR_PROPIETARIO")) + '" target="_blank" rel="noopener" class="mc" style="border:2px solid var(--n)">' + ico("casa", 26, "#C84E16") + '<span class="mt">' + esc(t("prop")) + '</span><span class="md">' + esc(t("propD")) + "</span></a></div>" +
       '<div class="nota"><b>' + esc(t("quien")) + "</b><br>" + t("quienX") + "</div></section></main>";
