@@ -211,7 +211,7 @@ async function myhome(url, env, ip) {
   if (demasiadas(ip, "MH:" + ref)) return resp(429, { error: "muchas" });
   const piso = await at(env, "CARTERA INMUEBLES", "UPPER(TRIM({REFERENCIA}))='" + ref + "'",
     ["REFERENCIA", "DIRECCIÓN", "EMAIL INQUILINO", "EMAIL HASTA CHECK IN", "MODALIDAD", "CÓDIGO ENTRADA", "CÓDIGO SALIDA",
-     "CONFIRMACION CAMBIO SUMINISTROS", "Fecha CHECK OUT"]);
+     "CONFIRMACION CAMBIO SUMINISTROS", "Fecha CHECK OUT", "Fecha CHECK IN"]);
   if (piso.length !== 1) return resp(404, { error: "noref" });
   const p = piso[0];
   const inq = await at(env, "DATOS INQUILINOS", "AND(UPPER(TRIM({REFERENCIA}))='" + ref + "', LOWER(TRIM({EMAIL INQUILINO}))='" + email + "')",
@@ -235,6 +235,11 @@ async function myhome(url, env, ip) {
     if (f && Math.abs(new Date(f) - new Date(miSalida)) <= 5 * DIA) { fase = "salida"; pasos = s; }
   }
   if (fase === "estancia" && ce && !checkin) { const e = await pasosDe(ce); if (e) { fase = "entrada"; pasos = e; } }
+  // «reserva»: inquilino nuevo (su email es el EMAIL HASTA CHECK IN), sin check-in hecho y sin entrada en marcha todavía
+  if (fase === "estancia" && !checkin && (p["EMAIL HASTA CHECK IN"] || "").toLowerCase().split(/[\s,;]+/).includes(email)) {
+    const fci = String(p["Fecha CHECK IN"] || "").slice(0, 10);
+    if (!fci || new Date(fci) >= new Date(Date.now() - 3 * DIA)) fase = "reserva";
+  }
   return resp(200, { ref: p["REFERENCIA"], direccion: (p["DIRECCIÓN"] || "").split("\n")[0].trim(), nombre, fase,
     easyLiving: sel(p["MODALIDAD"]) === "EASY LIVING", suministros: sel(p["CONFIRMACION CAMBIO SUMINISTROS"]) === "SI",
     salidaContrato: inq.length ? (inq[0]["FECHA SALIDA"] || p["Fecha CHECK OUT"] || null) : (p["Fecha CHECK OUT"] || null),
