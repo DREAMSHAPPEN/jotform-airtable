@@ -1,0 +1,47 @@
+import sys,json; sys.path.insert(0,'/home/claude/scripts')
+from wa_data import D
+B='https://alquiler.dreamshappen.es/'
+SECS=[("inq","Inquilino","#C84E16",[
+  ("Reserva",["DATOS_RESERVA","PAGO_RESERVA","RESUELVE_TUS_DUDAS"]),
+  ("Contrato",["DATOS_CONTRATO","DOCUMENTACION_CONTRATO"]),
+  ("Entrada",["CONFIRMAR_FECHA_ENTRADA","CHECK-IN","CAMBIO_SUMINISTROS"]),
+  ("Durante el alquiler",["MYHOME","COMUNICAR_INCIDENCIA","INQUILINO_A_LA_AGENCIA","SOLICITUD_SUMINISTROS","CONTACTO_PROPIEDAD","CAMBIO_INQUILINO"]),
+  ("Salida",["CONFIRMAR_FECHA_SALIDA","DEVOLUCION_DE_FIANZA","CHECK-OUT","RESCISION"])]),
+ ("int","Interesados","#7B3FA0",[
+  ("El piso y la reserva",["FICHA","QUIERO_RESERVAR","DISPONIBLES","FAQ","GARANTIA","EASY_LIVING","MI_ALQUILER"])]),
+ ("prop","Propietario","#1E7A46",[
+  ("Alta y datos",["ALTA_PROPIEDAD","AUTORIZACION_COMERCIALIZACION","MODIFICAR_DATOS"]),
+  ("Suministros",["DATOS_SUMINISTROS","ENVIO_SUMINISTROS"]),
+  ("Incidencias",["RESOLVER_INCIDENCIA","APROBAR_PRESUPUESTO"]),
+  ("Información",["INFORME_SOLVENCIA","encargo-tratamiento","MYPROPERTY"])]),
+ ("age","Agencia","#3B6EA5",[
+  ("Anuncio y contrato",["ALTA_MODIFICACION_BAJA_ANUNCIO","VERIFICACION_PERFIL_SOLVENCIA"]),
+  ("Comunicaciones",["AGENCIA_AL_INQUILINO","INFORMAR_INQUILINO","AGENCIA_AL_PROPIETARIO","INFORMAR_PROPIETARIO","RESOLVEMOS_TUS_DUDAS"]),
+  ("Incidencias",["ENVIAR_INCIDENCIA","ENVIAR_PRESUPUESTO","FINALIZAR_INCIDENCIA"]),
+  ("Salida y fianza",["REVISION_Y_LIMPIEZA","REVISION_LIMPIEZA_ALBARAN","LIQUIDACION","CALCULAR_DEVOLUCION_FIANZA"])])]
+X={ # enlaces que no son formularios con ?referencia=
+ "FICHA":{"e":"🏠","t":"Ficha del piso","d":"Fotos, vídeos, precio y disponibilidad","u":B+"pisos/{REF}.html","need":1,
+   "m":"Aquí tienes toda la información del piso *{REF}*: fotos, vídeos, precio, disponibilidad y ubicación."},
+ "QUIERO_RESERVAR":{"e":"🗝️","t":"Quiero reservar","d":"Cómo reservar paso a paso","u":"https://www.dreamshappen.es/reservar",
+   "m":"Así funciona la reserva: todo online, sin visitas y con total garantía."},
+ "DISPONIBLES":{"e":"🏙️","t":"Pisos disponibles","d":"Todos nuestros pisos en Madrid","u":"https://www.dreamshappen.es/viviendas-de-alquiler/",
+   "m":"Estos son todos nuestros pisos de alquiler en Madrid, con su disponibilidad al día."},
+ "FAQ":{"e":"❓","t":"Preguntas frecuentes","d":"Reserva, pagos, contrato, llegada y salida","u":B+"faq.html",
+   "m":"Aquí tienes las respuestas a las preguntas más habituales: reserva, pagos, contrato, llegada, estancia y salida. También en inglés."},
+ "MYHOME":{"e":"📲","t":"Portal del inquilino MYHOME","d":"Pagos, incidencias y consultas","u":"https://eu.jotform.com/app/dreams-happen_INQUILINOS/myhome",
+   "m":"Durante tu alquiler, todo se gestiona desde el Portal del inquilino MYHOME: justificantes de pago, incidencias, emergencias y consultas. Añádelo a la pantalla de inicio de tu móvil."},
+ "MYPROPERTY":{"e":"📲","t":"Portal del propietario MYPROPERTY","d":"Toda la información de tu propiedad","u":"https://eu.jotform.com/app/260064682561356",
+   "m":"Desde el Portal del propietario MYPROPERTY puedes consultar y gestionar todo lo de tu propiedad. Añádelo a la pantalla de inicio de tu móvil."},
+}
+items={}
+for k,(who,em,t,d,m) in D.items():
+    u=B+k+".html"+("?ejemplo" if k=="INFORME_SOLVENCIA" else "")
+    items[k]={"e":em,"t":t,"d":d,"u":u,"m":m,"ref":k not in("EASY_LIVING","GARANTIA","encargo-tratamiento","INFORME_SOLVENCIA","MI_ALQUILER")}
+for k,v in X.items(): items[k]=dict(v,ref=False)
+data={"secs":[{"id":a,"n":b,"c":c,"g":[{"n":gn,"k":ks} for gn,ks in g]} for a,b,c,g in SECS],"items":items}
+for s in SECS:
+    for _,ks in s[3]:
+        for k in ks: assert k in items,k
+tpl=open('/home/claude/scripts/enviar_tpl.html',encoding='utf-8').read()
+open('/home/claude/jotform-airtable/enviar.html','w',encoding='utf-8').write(tpl.replace('/*DATA*/null',json.dumps(data,ensure_ascii=False)))
+print('ok',len(items))

@@ -1145,3 +1145,14 @@ No cambia nada de lo que se ve en la página: solo lo que aparece al pegar el en
 
 - Vistas nuevas: 🏠 RESUMEN PISOS, 👤 PROPIETARIO, 🏦 PROPIETARIO · BANCO Y DOCUMENTOS, ⚡ SUMINISTROS, 📢 ANUNCIO WEB + IDEALISTA, 💶 CONDICIONES ECONÓMICAS (antes EASY LIVING), 🔑 ALQUILERES (antes ALQUILER / INQUILINO), 📨 CAMPAÑAS PROPIETARIOS, ⚙️ AJUSTES, 🤖 CONTROL DEL SISTEMA y Grid view (todos los campos, por bloques). Detalle en el Manual 1, apartado 2.
 - Ninguna página de este repositorio, ni `worker.js` (dh-datos), ni `ficha.js` usa vistas: leen los campos por nombre o ID, así que no cambia nada aquí. Si una página nueva lee Airtable, que no dependa de una vista.
+
+## ENVIAR por WhatsApp (enviar.html) — 20/12/2026
+
+- `enviar.html`: página-app para el móvil (Safari → Compartir → Añadir a pantalla de inicio). Referencia opcional arriba;
+  cada enlace tiene **WhatsApp** (abre WhatsApp con el mensaje escrito: emoji, título en negrita, explicación y enlace) y **Copiar**.
+  Pestañas Inquilino, Interesados, Propietario y Agencia, y buscador.
+- Cada formulario tiene su propia imagen de vista previa `og/<FORMULARIO>.jpg` (emoji, título y público: naranja inquilino,
+  verde propietario, azul agencia) y su `og:title` / `og:description`.
+- Textos de los mensajes y de las imágenes: `herramientas/whatsapp/wa_data.py`. Para cambiar un texto o añadir un formulario:
+  editar wa_data.py, ejecutar `og_forms.py CLAVE` (imagen) y `build_enviar.py` (página), y poner las etiquetas og: en el HTML.
+- MYHOME, MYPROPERTY (apps de JotForm) y las páginas de www.dreamshappen.es (IONOS) muestran la vista previa que ellos tengan.
