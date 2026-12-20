@@ -55,8 +55,8 @@ button.enviar:hover{background:#A83F10}
 <button type="button" id="btnLang">EN</button>
 </div></header>
 <main class="wrap">
-<h1 data-t="tit">Propón otra fecha o pregúntanos</h1>
-<p class="intro" data-t="intro">Te contestamos por email en el día.</p>
+<h1 data-t="tit">Propón una fecha o pregúntanos</h1>
+<p class="intro" data-t="intro">Dinos cuándo podrías visitar el piso (o tu duda) y te lo confirmamos por email en el día.</p>
 <a class="ficha" id="lnkFicha" href="#" hidden></a>
 
 <form id="f" action="https://eu-submit.jotform.com/submit/263536567758070" method="post" accept-charset="utf-8" novalidate>
@@ -75,7 +75,7 @@ button.enviar:hover{background:#A83F10}
 <input type="text" id="ref" name="q3_textbox1" autocomplete="off" placeholder="M73A"></div>
 
 <fieldset><legend><span data-t="motivo">¿Qué necesitas?</span> <span class="req">*</span></legend><div class="op">
-<label><input type="radio" name="q4_radio2" value="Proponer otra fecha de visita" id="mVis"><span data-t="mvis">Proponer otra fecha de visita</span></label>
+<label><input type="radio" name="q4_radio2" value="Proponer otra fecha de visita" id="mVis"><span data-t="mvis">Proponer una fecha para visitar el piso</span></label>
 <label><input type="radio" name="q4_radio2" value="Tengo una duda sobre este piso" id="mDud"><span data-t="mdud">Tengo una duda sobre este piso</span></label>
 </div></fieldset>
 
@@ -119,8 +119,8 @@ button.enviar:hover{background:#A83F10}
 <script>
 (function () {
   var q = new URLSearchParams(location.search), f = document.getElementById("f");
-  var EN = { tit: "Suggest another date or ask us", intro: "We reply by email the same day.", ref: "Flat reference", motivo: "What do you need?",
-    mvis: "Suggest another viewing date", mdud: "I have a question about this flat", cuando: "When could you do the viewing?",
+  var EN = { tit: "Suggest a date or ask us", intro: "Tell us when you could view the flat (or your question) and we will confirm it by email the same day.", ref: "Flat reference", motivo: "What do you need?",
+    mvis: "Suggest a date to view the flat", mdud: "I have a question about this flat", cuando: "When could you do the viewing?",
     pcuando: "For example: Tuesday or Thursday afternoon, from 5 pm", tipo: "Type of viewing", pres: "In-person viewing",
     video: "WhatsApp video call (we call you)", duda: "Your question", nfaq: 'Many answers are already in our <a href="faq.html?lang=en" target="_blank" rel="noopener">FAQ</a>.',
     nombre: "Name", email: "Email", tel: "Phone", fent: "Planned move-in date", fsal: "Planned move-out date", pers: "Number of people",

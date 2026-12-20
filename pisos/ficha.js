@@ -10,7 +10,7 @@
      con RESERVA BLOQUEADA = SI y esa fecha ya pasada (aún sin DATOS CONTRATO del nuevo inquilino) → RESERVADO, nunca disponible;
      CONFIRMACION FECHA SALIDA = SI → libre desde Fecha CHECK OUT + 2 días (o inmediata si ya pasó).
    - Si está alquilado, «QUIERO RESERVAR» y «Solicitar visita o videovisita» enseñan primero el aviso; si está libre, la visita va a
-     cal.com/dreamshappen/visita?referencia=REF (evento único para todos los pisos); «Propón otra fecha» va al formulario PROPONER_O_PREGUNTAR.
+     cal.com/dreamshappen/visita-<ref> si el piso está en CON_CAL; si no, al formulario PROPONER_O_PREGUNTAR («Propón una fecha»).
    - Aviso de piso no disponible (21/12/2026): título y texto según alquilado hasta / reservado / larga estancia; QUIERO RESERVAR solo
      si está alquilado con fecha; debajo, hasta 4 pisos disponibles (dh-datos /disponibilidad + pisos/indice.js) y «Ver todos los pisos».
    - «Lo que pagas»: HONORARIOS = fianza (es la reserva) + honorarios de agencia + Wi-Fi 19 €/mes; EASY LIVING = fianza en dos partes
@@ -21,12 +21,14 @@
   var REF = D.ref;
   var PROXY = "https://dh-datos.curly-math-056c.workers.dev/f/FICHA/";
   var RESERVA = "../DATOS_RESERVA.html?referencia=" + encodeURIComponent(REF);
-  // Visitas (21/12/2026): UN SOLO evento de cal.com para todos los pisos («Visita a un piso», cal.com/dreamshappen/visita) con la
-  // pregunta «Referencia del piso» (identificador referencia) rellenada desde aquí. Ya no hay un evento por piso ni lista CON_CAL.
-  var CAL = "https://cal.com/dreamshappen/visita?referencia=" + encodeURIComponent(String(REF).toUpperCase()) + "&overlayCalendar=true";
+  // Visitas (21/12/2026, opción B de Juan): cada piso tiene SU evento de cal.com (cal.com/dreamshappen/visita-<ref>) con sus días y
+  // horas, que crea Juan cuando tiene fechas. Los pisos con evento van en CON_CAL (la tarea diaria /ficha-web-idealista la mantiene al
+  // día leyendo los eventos de cal.com). Un piso libre SIN evento lleva a «Propón una fecha» (formulario), nunca a un calendario.
+  var CAL = "https://cal.com/dreamshappen/visita-" + String(REF).toLowerCase() + "?overlayCalendar=true";
+  var CON_CAL = ["M73A", "LP11"];
   // Formulario «Proponer otra fecha o preguntar» (21/12/2026): va a la Bandeja › Web, nunca al email ni a WhatsApp.
   var FORM = "../PROPONER_O_PREGUNTAR.html?ref=" + encodeURIComponent(REF);
-  var MAIL = FORM + "&m=visita";   // pisos libres sin evento en cal.com: proponer fecha (antes, email a info@)
+  var MAIL = FORM + "&m=visita";   // pisos libres sin evento en cal.com: «Propón una fecha» (antes, email a info@)
   var DISP = "https://dh-datos.curly-math-056c.workers.dev/disponibilidad";
 
   var FAQ = "https://www.dreamshappen.es/viviendas-de-alquiler/preguntas-frecuentes/";
@@ -252,8 +254,10 @@ subHtml(D.sub) +
       t("paso4t", "· tu fecha de entrada");
       chip.className = "chip ok"; chip.textContent = desde ? "DISPONIBLE " + fecha(desde) : "DISPONIBILIDAD INMEDIATA";
       t("dispTxt", desde ? "Desde el " + fecha(desde) : "Inmediata");
-      b.removeAttribute("role"); document.getElementById("lnkOtra").hidden = false;
-      b.href = CAL; b.target = "_blank"; b.rel = "noopener";
+      b.removeAttribute("role");
+      var conCal = CON_CAL.indexOf(String(REF).toUpperCase()) >= 0;
+      if (conCal) { b.href = CAL; b.target = "_blank"; b.rel = "noopener"; } else { b.href = MAIL; b.removeAttribute("target"); }
+      document.getElementById("lnkOtra").hidden = !conCal;   // sin calendario el botón ya lleva a «Propón una fecha»
     }
   }
   function prueba() {
