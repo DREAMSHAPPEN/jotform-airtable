@@ -172,7 +172,8 @@ function forms(q,all){
   const secs=all?DATA.secs:DATA.secs.filter(s=>s.id===SEC);
   return secs.map(s=>s.g.map(g=>{const ks=g.k.filter(k=>{const it=DATA.items[k];return !q.length||hit(q,it.t,it.d,k)});
     if(!ks.length)return "";return '<div style="--c:'+s.c+'"><h2>'+esc(all&&q.length?s.n+" · "+g.n:g.n)+"</h2>"+ks.map(k=>card(k,s.c)).join("")+"</div>"}).join("")).join("")}
-function render(){
+function render(){try{render0()}catch(err){$("list").innerHTML='<div class="vbar"><b>⚠️ Algo ha fallado al mostrar esta pestaña</b><span class="vmsg">'+esc((err&&err.message)||err)+'</span><button class="vb" data-v="lock">🔒 Bloquear</button></div>';console.error(err)}}
+function render0(){
   const q=norm($("q").value).trim().split(/\s+/).filter(Boolean);
   document.querySelectorAll(".main button").forEach(b=>b.setAttribute("aria-selected",String(!q.length&&b.dataset.tab===TAB)));
   const hint=REF?'<p class="hint">Formularios con la referencia <b>'+esc(REF)+'</b> ya puesta.</p>':'<p class="hint">Escribe la referencia para que los formularios vayan con ella ya puesta.</p>';
