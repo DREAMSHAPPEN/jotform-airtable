@@ -55,18 +55,36 @@ for s in SECS:
         for k in ks: assert k in items,k
 
 # ---------- ACCESOS (sin usuarios ni contraseñas: van en la app Contraseñas / gestor de contraseñas) ----------
-ACCESOS=[("Herramientas","#102F46",[
-  ("🖥️","Servidor","NAS Synology · QuickConnect","http://quickconnect.to/juancampos","servidor"),
+ACCESOS=[("Herramientas","#C84E16",[
   ("🗂️","Airtable","Base DH · cartera e inquilinos","https://airtable.com","airtable"),
   ("📝","JotForm","Formularios, apps y firmas","https://eu.jotform.com","jotform"),
-  ("🌐","IONOS","Web y correo","https://www.ionos.es","ionos"),
-  ("🏢","Idealista","Anuncios y mensajes","https://www.idealista.com","idealista")]),
- ("Redes sociales","#C84E16",[
+  ("🌐","IONOS","Web y dominio","https://www.ionos.es","ionos"),
+  ("🏢","Idealista","Anuncios y mensajes","https://www.idealista.com","idealista"),
+  ("📦","Dropbox","Documentos y copias","https://www.dropbox.com","dropbox"),
+  ("📅","Cal.com","Visitas a pisos","https://app.cal.com","calcom"),
+  ("☎️","Zadarma","Centralita y buzón de voz","https://my.zadarma.com","zadarma"),
+  ("📐","Cubicasa","Planos de los pisos","https://www.cubi.casa","cubicasa"),
   ("📸","Instagram","@dreams_happen_homes","https://www.instagram.com/dreams_happen_homes/","instagram"),
   ("🎵","TikTok","@dreamshappen1","https://www.tiktok.com/@dreamshappen1","tiktok"),
   ("👍","Facebook","DreamsHappen Homes",FACEBOOK,"facebook"),
   ("💼","LinkedIn","DreamsHappen Homes","https://www.linkedin.com/company/dreamshappen-homes/","linkedin"),
-  ("▶️","YouTube","@dreamshappen-homes","https://www.youtube.com/@dreamshappen-homes","youtube")])]
+  ("▶️","YouTube","@dreamshappen-homes","https://www.youtube.com/@dreamshappen-homes","youtube")]),
+ ("Técnicas","#102F46",[
+  ("✉️","Correo info@","Webmail IONOS","https://mail.ionos.es","mail_info"),
+  ("✉️","Correo reservas@","Webmail IONOS","https://mail.ionos.es","mail_reservas"),
+  ("✉️","Correo incidencias@","Webmail IONOS","https://mail.ionos.es","mail_incidencias"),
+  ("✉️","Correo juancampos@","Webmail IONOS","https://mail.ionos.es","mail_juan"),
+  ("⚙️","Make","Automatizaciones","https://eu2.make.com","make"),
+  ("🐙","GitHub","Páginas y formularios","https://github.com/DREAMSHAPPEN","github"),
+  ("☁️","Cloudflare","Intermediario dh-datos","https://dash.cloudflare.com","cloudflare"),
+  ("🤖","Claude","Skills y tareas","https://claude.ai","claude"),
+  ("📱","O2","Línea eSIM de la agencia","https://www.o2online.es","o2"),
+  ("📧","Hotmail","Cuenta de acceso a IONOS","https://outlook.live.com","hotmail"),
+  ("🍎","Apple ID","iCloud y calendario VISITAS","https://account.apple.com","apple"),
+  ("🔑","API key JotForm","Para Make y Claude","https://eu.jotform.com/myaccount/api","key_jotform"),
+  ("🔑","API key Make","BACKUP MAKE","https://eu2.make.com","key_make"),
+  ("🔑","Clave de solvencia","CLAVE_SOLVENCIA (enlace ?clave=)","","key_solvencia"),
+  ("🔑","Códigos de recuperación","Verificación en dos pasos","","key_recuperacion")])]
 # ---------- PROCESOS (claves de items = también se pueden enviar) ----------
 PROCESOS=[("Manual","#1E7A46",[("📘","Manual de procesos","PDF actual · se abre sin cuenta","https://www.dropbox.com/scl/fi/9mn4c6qwm9f6xfmh69027/01-MANUAL-DE-PROCESOS.pdf?rlkey=cinrheysa4uwd08g4gqp21469&dl=0")]),
  ("Portales y estado del piso","#1E7A46",["MYHOME","MYPROPERTY","MI_ALQUILER"])]

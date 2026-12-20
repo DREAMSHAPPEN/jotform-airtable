@@ -151,7 +151,7 @@ const hit=(q,...a)=>{const t=norm(a.join(" "));return q.every(w=>t.includes(w))}
 function card(k,c){const it=DATA.items[k],off=it.need&&!REF;
   return '<div class="it'+(off?" off":"")+'" data-k="'+k+'" style="--c:'+c+'"><div class="top"><span class="em">'+it.e+'</span><div><div class="tt">'+esc(it.t)+'</div><div class="dd">'+esc(off?"Escribe la referencia arriba":it.d)+'</div></div><a class="op" href="'+esc(off?"#":urlOf(it))+'" target="_blank" rel="noopener">Abrir ↗</a></div>'+
   '<div class="bt"><button class="wa" data-act="wa">'+WA_SVG+'WhatsApp</button><button class="ml" data-act="ml">✉️ Email</button><button class="cp" data-act="cp">Copiar</button><button class="vw" data-act="vw" aria-label="Ver el mensaje">👁</button></div><div class="pv">'+(off?"":waFmt(msgOf(it)))+"</div></div>"}
-function tile(x,c){return '<a class="tile" style="--c:'+c+'" href="'+esc(x.u)+'" target="_blank" rel="noopener"><span class="em">'+x.e+'</span><b>'+esc(x.t)+'</b><small>'+esc(x.d)+'</small></a>'}
+function tile(x,c){const in_='<span class="em">'+x.e+'</span><b>'+esc(x.t)+'</b><small>'+esc(x.d)+'</small>';return x.u?'<a class="tile" style="--c:'+c+'" href="'+esc(x.u)+'" target="_blank" rel="noopener">'+in_+'</a>':'<div class="tile" style="--c:'+c+'">'+in_+'</div>'}
 function block(groups,q){ /* Accesos / Procesos */
   return groups.map(g=>{const t=g.l.filter(x=>typeof x!=="string"&&(!q.length||hit(q,x.t,x.d))),k=g.l.filter(x=>typeof x==="string"&&(!q.length||hit(q,DATA.items[x].t,DATA.items[x].d,x)));
     if(!t.length&&!k.length)return "";
@@ -209,17 +209,21 @@ function vaultBar(){
   return "";
 }
 function credList(){
-  return DATA.acc.map(g=>'<div style="--c:'+g.c+'"><h2>'+esc(g.n)+"</h2>"+g.l.map(x=>{const d=(V.data.a||{})[x.k]||{};
-    return '<div class="cr" style="--c:'+g.c+'"><div class="top"><span class="em">'+x.e+'</span><div><div class="tt">'+esc(x.t)+'</div><div class="dd">'+esc(x.d)+'</div></div><a class="op" href="'+esc(x.u)+'" target="_blank" rel="noopener">Abrir ↗</a></div>'+
+  const X=(V.data.x||[]),extra=X.length?{n:"Otros accesos",c:"#7B3FA0",l:X.map((x,i)=>({e:"🔹",t:x.t||"Acceso",d:x.url?x.url.replace(/^https?:\/\//,"").split("/")[0]:"",u:x.url||"",k:"x"+i}))}:null;
+  V.data.a=V.data.a||{};X.forEach((x,i)=>V.data.a["x"+i]={u:x.u,p:x.p,n:x.n});
+  return (extra?DATA.acc.concat([extra]):DATA.acc).map(g=>'<div style="--c:'+g.c+'"><h2>'+esc(g.n)+"</h2>"+g.l.map(x=>{const d=(V.data.a||{})[x.k]||{};
+    return '<div class="cr" style="--c:'+g.c+'"><div class="top"><span class="em">'+x.e+'</span><div><div class="tt">'+esc(x.t)+'</div><div class="dd">'+esc(x.d)+'</div></div>'+(x.u?'<a class="op" href="'+esc(x.u)+'" target="_blank" rel="noopener">Abrir ↗</a>':"")+'</div>'+
       (d.u?'<div class="cl"><span>Usuario</span><code>'+esc(d.u)+'</code><button data-cp="u" data-k="'+x.k+'" aria-label="Copiar usuario">📋</button><span></span></div>':"")+
       (d.p?'<div class="cl"><span>Contraseña</span><code data-pw="'+x.k+'">••••••••</code><button data-show="'+x.k+'" aria-label="Ver contraseña">👁</button><button data-cp="p" data-k="'+x.k+'" aria-label="Copiar contraseña">📋</button></div>':"")+
       (d.n?'<div class="cl"><span>Nota</span><code style="font-family:Inter,sans-serif">'+esc(d.n)+'</code><span></span><span></span></div>':"")+
       (!d.u&&!d.p?'<p class="dd" style="margin:8px 0 0">Sin datos guardados: pulsa ✏️ Editar.</p>':"")+"</div>"}).join("")+"</div>").join("");
 }
+function xrow(x){x=x||{};return '<div class="row xrow" style="--c:#7B3FA0"><input data-f="t" placeholder="Nombre (p. ej. Gestoría)" value="'+esc(x.t||"")+'"><div><input data-f="url" placeholder="Enlace (opcional)" value="'+esc(x.url||"")+'"></div><div><input data-f="u" placeholder="Usuario o email" autocomplete="off" value="'+esc(x.u||"")+'"></div><div><input data-f="p" type="password" placeholder="Contraseña" autocomplete="new-password" value="'+esc(x.p||"")+'"><button type="button" class="vb sec" data-togx aria-label="Ver contraseña">👁</button></div><div><input data-f="n" placeholder="Nota: dónde llega el código de verificación, quién lo usa…" value="'+esc(x.n||"")+'"><button type="button" class="vb sec" data-delx aria-label="Quitar acceso">🗑</button></div></div>'}
 function editor(){
   const a=(V.data&&V.data.a)||{},pre=V.pre||{},nuevo=!V.key;
   return '<form class="ed" id="vedit"><h2 style="--c:var(--navy)">'+(nuevo?"Configurar usuarios y contraseñas":"Editar usuarios y contraseñas")+'</h2><p>Se cifran aquí, en tu navegador. Las contraseñas no salen nunca de esta página sin cifrar.</p>'+
-    allAcc().map(x=>{const d=a[x.k]||{};return '<div class="row" style="--c:'+x.c+'"><b>'+x.e+" "+esc(x.t)+'</b><input name="u_'+x.k+'" placeholder="Usuario o email" autocomplete="off" value="'+esc(d.u||pre[x.k]||"")+'"><div><input name="p_'+x.k+'" type="password" placeholder="Contraseña" autocomplete="new-password" value="'+esc(d.p||"")+'"><button type="button" class="vb sec" data-tog="p_'+x.k+'" aria-label="Ver contraseña">👁</button></div><div><input name="n_'+x.k+'" placeholder="Nota (opcional)" autocomplete="off" value="'+esc(d.n||"")+'"></div></div>'}).join("")+
+    DATA.acc.map(g=>'<h2 style="--c:'+g.c+'">'+esc(g.n)+'</h2>'+g.l.map(x0=>{const x=Object.assign({c:g.c},x0),d=a[x.k]||{};return '<div class="row" style="--c:'+x.c+'"><b>'+x.e+" "+esc(x.t)+'</b><input name="u_'+x.k+'" placeholder="Usuario o email" autocomplete="off" value="'+esc(d.u||pre[x.k]||"")+'"><div><input name="p_'+x.k+'" type="password" placeholder="Contraseña" autocomplete="new-password" value="'+esc(d.p||"")+'"><button type="button" class="vb sec" data-tog="p_'+x.k+'" aria-label="Ver contraseña">👁</button></div><div><input name="n_'+x.k+'" placeholder="Nota: dónde llega el código de verificación, quién lo usa…" autocomplete="off" value="'+esc(d.n||"")+'"></div></div>'}).join("")).join("")+
+    '<h2 style="--c:#7B3FA0">Otros accesos</h2><div id="xrows">'+((V.data&&V.data.x)||[]).map(xrow).join("")+'</div><button type="button" class="vb sec" data-v="addx" style="width:100%;margin-bottom:10px">+ Añadir acceso</button>'+
     '<div class="row" style="--c:var(--acc)"><b>🔑 Clave maestra'+(nuevo?"":" (déjala vacía para mantener la actual)")+'</b><input name="m1" type="password" placeholder="Clave maestra (mínimo 12 caracteres)" autocomplete="new-password"><div><input name="m2" type="password" placeholder="Repite la clave maestra" autocomplete="new-password"></div><p style="margin:8px 0 0;font-size:13px">Usa una frase larga que recordéis Olga y tú (p. ej. 4 palabras). <b style="color:var(--acc)">Si se olvida, no hay forma de recuperar los datos.</b></p></div>'+
     '<div style="display:flex;gap:8px;margin:10px 0"><button class="vb ok" style="flex:1">Cifrar y preparar</button><button type="button" class="vb sec" data-v="cancel">Cancelar</button></div>'+(V.msg?'<p class="vmsg">'+esc(V.msg)+"</p>":"")+
     (V.out?'<div class="row" style="--c:var(--wa)"><b>✅ Listo. Copia este texto cifrado y pégaselo a Claude en el chat para que lo suba:</b><textarea rows="5" readonly id="vout">'+esc(V.out)+'</textarea><div><button type="button" class="vb ok" data-v="cpout" style="flex:1">Copiar texto cifrado</button></div><p style="margin:8px 0 0;font-size:13px">Es seguro compartirlo: sin la clave maestra no se puede leer.</p></div>':"")+"</form>";
@@ -230,19 +234,23 @@ document.addEventListener("submit",async e=>{
   let pass=V.key&&V.key.pass;
   if(m1||m2||!pass){if(m1.length<12){V.msg="La clave maestra debe tener al menos 12 caracteres.";V.out="";render();return}if(m1!==m2){V.msg="Las dos claves maestras no coinciden.";V.out="";render();return}pass=m1}
   const a={};allAcc().forEach(x=>{const u=f["u_"+x.k].value.trim(),p=f["p_"+x.k].value,n=f["n_"+x.k].value.trim();if(u||p||n)a[x.k]={u,p,n}});
+  const X=[...f.querySelectorAll(".xrow")].map(r=>{const o={};r.querySelectorAll("[data-f]").forEach(i=>o[i.dataset.f]=i.dataset.f==="p"?i.value:i.value.trim());return o}).filter(o=>o.t||o.u||o.p);
   const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12)),k=await kdf(pass,salt,ITER);
-  const ct=await crypto.subtle.encrypt({name:"AES-GCM",iv},k,te.encode(JSON.stringify({v:1,a,fecha:new Date().toISOString().slice(0,10)})));
+  const ct=await crypto.subtle.encrypt({name:"AES-GCM",iv},k,te.encode(JSON.stringify({v:1,a,x:X,fecha:new Date().toISOString().slice(0,10)})));
   V.out=JSON.stringify({v:1,alg:"AES-GCM-256/PBKDF2-SHA256",iter:ITER,salt:b64(salt),iv:b64(iv),ct:b64(ct)});
-  V.data={v:1,a};V.key={pass,salt:b64(salt)};V.msg="";V.pre=null;render();setTimeout(()=>{const o=$("vout");if(o)o.scrollIntoView({behavior:"smooth",block:"center"})},50);
+  V.data={v:1,a,x:X};V.key={pass,salt:b64(salt)};V.msg="";V.pre=null;render();setTimeout(()=>{const o=$("vout");if(o)o.scrollIntoView({behavior:"smooth",block:"center"})},50);
 });
 document.addEventListener("click",async e=>{
   const v=e.target.closest("[data-v]");
   if(v){e.preventDefault();const a=v.dataset.v;
+    if(a==="addx"){$("xrows").insertAdjacentHTML("beforeend",xrow());$("xrows").lastElementChild.querySelector("input").focus();return}
     if(a==="lock")lock();
     if(a==="new"||a==="edit"){V.edit=true;V.out="";V.msg="";render()}
     if(a==="cancel"){V.edit=false;V.out="";V.msg="";if(!V.file){V.data=null;V.key=null;V.st="none"}else if(V.st!=="open"){V.data=null;V.key=null}render()}
     if(a==="cpout")toast(await copy(V.out)?"Texto cifrado copiado: pégaselo a Claude":"No se pudo copiar: selecciónalo a mano");
     return}
+  const dx=e.target.closest("[data-delx]");if(dx){dx.closest(".xrow").remove();return}
+  const tx=e.target.closest("[data-togx]");if(tx){const i=tx.parentNode.querySelector("input");i.type=i.type==="password"?"text":"password";return}
   const t=e.target.closest("[data-tog]");if(t){const i=document.querySelector('[name="'+t.dataset.tog+'"]');i.type=i.type==="password"?"text":"password";return}
   const sh=e.target.closest("[data-show]");if(sh){const c=document.querySelector('[data-pw="'+sh.dataset.show+'"]'),p=V.data.a[sh.dataset.show].p;c.textContent=c.textContent===p?"••••••••":p;return}
   const cp=e.target.closest("[data-cp]");if(cp&&V.data){const d=V.data.a[cp.dataset.k]||{};toast(await copy(cp.dataset.cp==="p"?d.p:d.u)?(cp.dataset.cp==="p"?"Contraseña copiada":"Usuario copiado"):"No se pudo copiar")}
