@@ -9,6 +9,7 @@
     Ruta: /estado?c=<CÓDIGO>  o  /estado?ref=<REFERENCIA>[&t=entrada|salida] (desde 16/12)  (página «Mi alquiler», MI_ALQUILER.html, desde 14/12/2026). Busca el código en CÓDIGO ENTRADA
           o CÓDIGO SALIDA de CARTERA INMUEBLES y devuelve solo los pasos y fechas: nunca nombres, DNI, emails, teléfonos ni importes.
           Devuelve también easyLiving (true si MODALIDAD = EASY LIVING) para mostrar el enlace a EASY_LIVING.html (16/12/2026).
+    Ruta: /myhome?ref=<REFERENCIA>&email=<EMAIL> (20/12/2026): portal My Home (myhome/index.html). Solo con el email de un inquilino actual.
 */
 const ORIGENES = ["https://dreamshappen.github.io", "https://alquiler.dreamshappen.es", "https://www.dreamshappen.es", "https://dreamshappen.es"];
 const ORIGEN = ORIGENES[0];
@@ -197,6 +198,49 @@ async function estado(url, env, ip) {
   }));
 }
 
+// ───────── «My Home» (20/12/2026) ─────────
+// /myhome?ref=<REFERENCIA>&email=<EMAIL>. Entra solo si el email es el de un inquilino actual del piso
+// (DATOS INQUILINOS, fila que Make borra al pasar la FECHA SALIDA) o el EMAIL INQUILINO / EMAIL HASTA CHECK IN de CARTERA.
+// Devuelve fase (entrada | estancia | salida), pasos de «Mi alquiler» si hay entrada o salida en marcha,
+// suministros cambiados y Easy Living. Nunca nombres completos, DNI, teléfonos ni importes (solo el nombre de pila del que entra).
+async function myhome(url, env, ip) {
+  const ref = limpiaRef(url.searchParams.get("ref"));
+  const email = (url.searchParams.get("email") || "").trim().toLowerCase();
+  if (!ref) return resp(400, { error: "noref" });
+  if (!/^[^\s@'"\\]{1,64}@[^\s@'"\\]{1,190}\.[a-z]{2,}$/.test(email)) return resp(400, { error: "noemail" });
+  if (demasiadas(ip, "MH:" + ref)) return resp(429, { error: "muchas" });
+  const piso = await at(env, "CARTERA INMUEBLES", "UPPER(TRIM({REFERENCIA}))='" + ref + "'",
+    ["REFERENCIA", "DIRECCIÓN", "EMAIL INQUILINO", "EMAIL HASTA CHECK IN", "MODALIDAD", "CÓDIGO ENTRADA", "CÓDIGO SALIDA",
+     "CONFIRMACION CAMBIO SUMINISTROS", "Fecha CHECK OUT"]);
+  if (piso.length !== 1) return resp(404, { error: "noref" });
+  const p = piso[0];
+  const inq = await at(env, "DATOS INQUILINOS", "AND(UPPER(TRIM({REFERENCIA}))='" + ref + "', LOWER(TRIM({EMAIL INQUILINO}))='" + email + "')",
+    ["INQUILINO", "CHECK IN HECHO", "FECHA SALIDA"]);
+  const enCartera = [p["EMAIL INQUILINO"], p["EMAIL HASTA CHECK IN"]].some(x => (x || "").toLowerCase().split(/[\s,;]+/).includes(email));
+  if (!inq.length && !enCartera) return resp(403, { error: "noacceso" });
+  const nombre = inq.length ? ((inq[0]["INQUILINO"] || "").trim().split(/\s+/)[0] || "") : "";
+  const checkin = inq.some(x => x["CHECK IN HECHO"]);
+  const cs = (p["CÓDIGO SALIDA"] || "").trim(), ce = (p["CÓDIGO ENTRADA"] || "").trim();
+  const pasosDe = async c => {
+    const u = new URL("https://x/estado"); u.searchParams.set("c", c);
+    const r = await estado(u, env, ip);
+    return r.status === 200 ? await r.json() : null;
+  };
+  let fase = "estancia", pasos = null;
+  // CÓDIGO SALIDA dura hasta la siguiente salida: solo es «salida» si la fecha de salida en marcha es la de este inquilino (±5 días)
+  const miSalida = inq.length ? (inq[0]["FECHA SALIDA"] || "") : "";
+  if (cs && miSalida) {
+    const s = await pasosDe(cs);
+    const f = s && s.fechas && s.fechas.salida;
+    if (f && Math.abs(new Date(f) - new Date(miSalida)) <= 5 * DIA) { fase = "salida"; pasos = s; }
+  }
+  if (fase === "estancia" && ce && !checkin) { const e = await pasosDe(ce); if (e) { fase = "entrada"; pasos = e; } }
+  return resp(200, { ref: p["REFERENCIA"], direccion: (p["DIRECCIÓN"] || "").split("\n")[0].trim(), nombre, fase,
+    easyLiving: sel(p["MODALIDAD"]) === "EASY LIVING", suministros: sel(p["CONFIRMACION CAMBIO SUMINISTROS"]) === "SI",
+    salidaContrato: inq.length ? (inq[0]["FECHA SALIDA"] || p["Fecha CHECK OUT"] || null) : (p["Fecha CHECK OUT"] || null),
+    hoy: hoyMadrid(), pasos });
+}
+
 export default {
   async fetch(req, env) {
     const res = await atender(req, env);
@@ -215,6 +259,10 @@ async function atender(req, env) {
     const url = new URL(req.url);
     if (url.pathname === "/estado" || url.pathname === "/estado/") {
       try { return await estado(url, env, req.headers.get("CF-Connecting-IP") || "?"); }
+      catch (e) { return resp(502, { error: "No se pudo consultar. Inténtalo en unos minutos." }); }
+    }
+    if (url.pathname === "/myhome" || url.pathname === "/myhome/") {
+      try { return await myhome(url, env, req.headers.get("CF-Connecting-IP") || "?"); }
       catch (e) { return resp(502, { error: "No se pudo consultar. Inténtalo en unos minutos." }); }
     }
     if (url.pathname === "/disponibilidad" || url.pathname === "/disponibilidad/") {
