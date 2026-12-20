@@ -6,7 +6,7 @@ Lo que sí haces tú:
 3. Comprobar que Airtable cuadra con lo que dicen las filas de PENDIENTE WEB.
 
 ## Órdenes
-- `/ficha-web-idealista pendientes` (o sin nada) → lo que lanza la **tarea programada diaria de las 7:37** («Fichas web · Idealista (diaria · Chrome)», en el Mac de Juan; desde el 20/12/2026 ya no la lanza CM · SISTEMAS-AIRTABLE): (A) filas de PENDIENTE WEB con ESTADO = PENDIENTE que NO sean de ORIGEN ALTA / MODIFICACIÓN / BAJA, y (B) pisos cambiados en Airtable desde la última pasada. Juan también puede lanzarla a mano para adelantarla.
+- `/ficha-web-idealista pendientes` (o sin nada) → lo que lanza la **tarea programada diaria de las 7:37** («Fichas web · Idealista (diaria · Chrome)», en el Mac de Juan; desde el 20/12/2026 ya no la lanza CM · SISTEMAS-AIRTABLE): (A) filas de PENDIENTE WEB con ESTADO = PENDIENTE que NO sean de ORIGEN ALTA / MODIFICACIÓN / BAJA, y (B) pisos cambiados en Airtable desde la última pasada y (C.4) calendarios de cal.com nuevos o quitados. Juan también puede lanzarla a mano para adelantarla.
 - `/ficha-web-idealista REF → alta` → alta de un piso nuevo (ver «D. Alta»). Viene en el email que manda Make al enviar el formulario.
 - `/ficha-web-idealista REF → modificación` → aplicar los cambios del formulario (ver «E. Modificación»).
 - `/ficha-web-idealista REF → baja` → baja del piso (ver «G. Baja»).
@@ -58,7 +58,8 @@ Precio, larga estancia, fechas o estado que Juan cambia a mano en CARTERA INMUEB
 1. Leer FECHA REVISIÓN del registro /FICHA-WEB-IDEALISTA en PROMPTS CLAUDE.
 2. Coger SOLO los pisos (sin BAJA) con **CAMBIO WEB-IDEALISTA en ese día o después** y sin fila pendiente que ya los cubra (si se repasa alguno ya hecho, no pasa nada: estará igual y no se toca).
 3. Para cada uno, abrir su anuncio de Idealista y comparar: la primera frase (según Airtable: ALQUILADO HASTA / DISPONIBLE / INMEDIATA / LARGA ESTANCIA, con la regla +2) y el **precio**. Corregir lo que no coincida (Oficina online si pasa a rojo; nunca publicar).
-4. Al terminar la pasada, guardar **SIEMPRE** en FECHA REVISIÓN el día de hoy, también si no había nada pendiente o si algo quedó en REVISAR: es la señal de que la tarea de las 7:37 ha terminado (la miran /sistemas, el Cuadro de Mando y el Panel de Control). No guardarla solo si la pasada no se pudo hacer (sin Chrome o sin sesión en Idealista o IONOS).
+4. **Calendarios de visita (cal.com):** abrir https://app.cal.com/event-types y apuntar los eventos `visita-<ref>` que estén visibles (no «Oculto»). Compararlos con `var CON_CAL` de pisos/ficha.js: si falta alguno, añadirlo; si sobra alguno (evento oculto o borrado), quitarlo; si cambia, subir ?v= de ficha.js en todas las fichas y hacer commit. Los eventos los crea Juan copiando uno existente (ubicaciones: presencial, número de teléfono del asistente y Cal Video; descripción con «¿Ningún horario te encaja? Propón otra fecha desde la ficha del piso»). El evento general «Visita a un piso» (slug visita) está oculto y no se usa. En el resumen, qué pisos se han añadido o quitado.
+5. Al terminar la pasada, guardar **SIEMPRE** en FECHA REVISIÓN el día de hoy, también si no había nada pendiente o si algo quedó en REVISAR: es la señal de que la tarea de las 7:37 ha terminado (la miran /sistemas, el Cuadro de Mando y el Panel de Control). No guardarla solo si la pasada no se pudo hacer (sin Chrome o sin sesión en Idealista o IONOS).
 
 ## Campos del anuncio (CARTERA INMUEBLES, desde el formulario)
 NOMBRE TARJETA (p. ej. «Molina 22»), Nº HAB, BAÑOS, PLANTA, ASCENSOR, EXTERIOR / INTERIOR, EXTRAS (terraza, piscina, garaje, trastero, aire, calefacción…), METRO / ZONA, PUNTOS FUERTES, ESTANCIA MÍNIMA, DISPONIBLE DESDE, ALQUILER, FIANZA, MODALIDAD, VÍDEO TIKTOK. Fotos y vídeos: en Dropbox «/🟠 DREAMSHAPPEN/ALQUILERES/CARTERA/<DIRECCIÓN>/FOTOS» (los guarda Make; en el orden del formulario).
@@ -72,7 +73,7 @@ Datos: fila ALTA de PENDIENTE WEB + CARTERA INMUEBLES (lo del propietario de ALT
 3. **Tarjeta de IONOS:** subir a la biblioteca la **primera foto** (sin cartel) y crear la tarjeta en el bloque de su nº de habitaciones copiando una tarjeta existente del mismo bloque: foto (enlace a la ficha), etiqueta (botón; el texto da igual, lo pone el código), NOMBRE TARJETA, «Ref. **REF** · N hab. · N baños · extras», metro, precio, «**Ver ficha completa**» (negrita, → ficha) · «Volver al mapa», «Ver en Idealista» (14 px, sin negrita, → anuncio), QUIERO RESERVAR (mismo enlace que las demás). Da igual la posición: el orden lo pone el código. Si la rejilla está llena (16), en la siguiente rejilla del mismo tamaño.
 4. **Mapa de su tamaño** (Módulo HTML bajo el título): añadir su línea en `var PISOS` (ref, coordenadas sacadas del anuncio de Idealista, url del anuncio, estado y texto cualquiera), su entrada en `var FICHAS` y su referencia en `var LIMPIA`.
 5. **Vídeo de la tarjeta** (ver «Vídeo al pasar el cursor»).
-6. **Listado de pisos:** ejecutar `python3 herramientas/generar_indice_pisos.py` y subir pisos/indice.js junto con la ficha (sin eso el piso no sale en alquiler.dreamshappen.es/pisos/ ni en «Pisos disponibles» del aviso de las fichas). **cal.com: nada que hacer** (desde el 21/12/2026 hay un solo evento «Visita a un piso», cal.com/dreamshappen/visita, que la ficha abre con la referencia ya puesta).
+6. **Listado de pisos:** ejecutar `python3 herramientas/generar_indice_pisos.py` y subir pisos/indice.js junto con la ficha (sin eso el piso no sale en alquiler.dreamshappen.es/pisos/ ni en «Pisos disponibles» del aviso de las fichas). **cal.com: no crear nada.** El evento de visita del piso (visita-<ref>) lo crea Juan cuando tiene fechas; mientras no exista, la ficha lleva a «Propón una fecha».
 7. Publicar IONOS, comprobar web publicada (tarjeta, etiqueta, cartel si está alquilado, mapa, vídeo) y ficha. Fila HECHO.
 8. Preguntar «¿Lo publico en idealista?».
 
@@ -91,7 +92,7 @@ El formulario marca BAJA en CARTERA INMUEBLES. Entonces:
 1. IONOS: borrar la tarjeta; en el mapa de su tamaño quitarla de PISOS, FICHAS y LIMPIA; quitar su línea de VIDEOS (y GIRAR).
 2. GitHub: sustituir pisos/REF.html por una página «Este piso ya no está disponible» con enlace a www.dreamshappen.es/viviendas-de-alquiler.
 3. Idealista: **desactivar** el anuncio (no borrarlo).
-4. Listado: volver a ejecutar `python3 herramientas/generar_indice_pisos.py` y subir pisos/indice.js (el piso dado de baja ya no sale porque dh-datos no lo devuelve). cal.com: nada que hacer.
+4. Listado: volver a ejecutar `python3 herramientas/generar_indice_pisos.py` y subir pisos/indice.js (el piso dado de baja ya no sale porque dh-datos no lo devuelve). cal.com: si existe el evento visita-<ref>, ocultarlo (no borrarlo) y quitar la REF de `var CON_CAL` de pisos/ficha.js (subir ?v=).
 5. Airtable: el registro NO se borra. Publicar y comprobar. Fila HECHO.
 
 ## Cómo está hecha la página Alquiler (IONOS)
@@ -133,5 +134,5 @@ Al final del Módulo HTML del mapa de «1 habitación», bloque «VIDEO AL PASAR
 4. Hacer copia de seguridad antes de cambiar código (módulos de IONOS, worker), pero no mandársela a Juan.
 
 ## Resumen final
-Una línea por piso: REF → qué se comprobó / cambió (Airtable, Idealista con frase antigua y nueva, ficha, listado, tarjeta, mapa, vídeo, borrado) → HECHO o REVISAR. Después, las preguntas pendientes (¿qué manda?, ¿lo publico en idealista?, ¿cambia el precio?). **En la tarea programada**, mandar el resumen a Juan solo si hay algo hecho o algo que decidir; si no había nada pendiente, terminar sin avisar. Si Chrome no estaba abierto o no había sesión en Idealista o IONOS, decirlo: se hará en la pasada siguiente.
+Una línea por piso: REF → qué se comprobó / cambió (Airtable, Idealista con frase antigua y nueva, ficha, listado, calendario, tarjeta, mapa, vídeo, borrado) → HECHO o REVISAR. Después, las preguntas pendientes (¿qué manda?, ¿lo publico en idealista?, ¿cambia el precio?). **En la tarea programada**, mandar el resumen a Juan solo si hay algo hecho o algo que decidir; si no había nada pendiente, terminar sin avisar. Si Chrome no estaba abierto o no había sesión en Idealista o IONOS, decirlo: se hará en la pasada siguiente.
 
