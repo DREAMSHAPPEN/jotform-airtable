@@ -72,7 +72,7 @@ Datos: fila ALTA de PENDIENTE WEB + CARTERA INMUEBLES (lo del propietario de ALT
 3. **Tarjeta de IONOS:** subir a la biblioteca la **primera foto** (sin cartel) y crear la tarjeta en el bloque de su nº de habitaciones copiando una tarjeta existente del mismo bloque: foto (enlace a la ficha), etiqueta (botón; el texto da igual, lo pone el código), NOMBRE TARJETA, «Ref. **REF** · N hab. · N baños · extras», metro, precio, «**Ver ficha completa**» (negrita, → ficha) · «Volver al mapa», «Ver en Idealista» (14 px, sin negrita, → anuncio), QUIERO RESERVAR (mismo enlace que las demás). Da igual la posición: el orden lo pone el código. Si la rejilla está llena (16), en la siguiente rejilla del mismo tamaño.
 4. **Mapa de su tamaño** (Módulo HTML bajo el título): añadir su línea en `var PISOS` (ref, coordenadas sacadas del anuncio de Idealista, url del anuncio, estado y texto cualquiera), su entrada en `var FICHAS` y su referencia en `var LIMPIA`.
 5. **Vídeo de la tarjeta** (ver «Vídeo al pasar el cursor»).
-6. **cal.com:** crear el evento de visita `visita-<ref en minúsculas>` copiando uno existente.
+6. **cal.com:** crear el evento de visita `visita-<ref en minúsculas>` copiando uno existente (con la pregunta obligatoria «Tipo de visita»: Visita presencial / Videovisita por WhatsApp; la videollamada la hace Juan por WhatsApp, sin enlace de videollamada). Después añadir la REF a `var CON_CAL` de pisos/ficha.js y subir ?v= de ficha.js en todas las fichas: sin eso, el botón «Solicitar visita o videovisita» de la ficha va al email info@.
 7. Publicar IONOS, comprobar web publicada (tarjeta, etiqueta, cartel si está alquilado, mapa, vídeo) y ficha. Fila HECHO.
 8. Preguntar «¿Lo publico en idealista?».
 
@@ -91,7 +91,7 @@ El formulario marca BAJA en CARTERA INMUEBLES. Entonces:
 1. IONOS: borrar la tarjeta; en el mapa de su tamaño quitarla de PISOS, FICHAS y LIMPIA; quitar su línea de VIDEOS (y GIRAR).
 2. GitHub: sustituir pisos/REF.html por una página «Este piso ya no está disponible» con enlace a www.dreamshappen.es/viviendas-de-alquiler.
 3. Idealista: **desactivar** el anuncio (no borrarlo).
-4. cal.com: desactivar el evento visita-<ref>.
+4. cal.com: desactivar el evento visita-<ref> y quitar la REF de `var CON_CAL` de pisos/ficha.js.
 5. Airtable: el registro NO se borra. Publicar y comprobar. Fila HECHO.
 
 ## Cómo está hecha la página Alquiler (IONOS)
