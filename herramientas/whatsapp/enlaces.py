@@ -55,15 +55,17 @@ for s in SECS:
         for k in ks: assert k in items,k
 
 # ---------- ACCESOS (sin usuarios ni contraseñas: van en la app Contraseñas / gestor de contraseñas) ----------
-ACCESOS=[("Herramientas","#C84E16",[
+ACCESOS=[("Teléfono","#1E7A46",[
+  ("☎️","Zadarma","Centralita, llamadas y buzón de voz","https://my.zadarma.com","zadarma")]),
+ ("Herramientas","#C84E16",[
   ("🗂️","Airtable","Base DH · cartera e inquilinos","https://airtable.com","airtable"),
   ("📝","JotForm","Formularios, apps y firmas","https://eu.jotform.com","jotform"),
   ("🌐","IONOS","Web y dominio","https://www.ionos.es","ionos"),
   ("🏢","Idealista","Anuncios y mensajes","https://www.idealista.com","idealista"),
   ("📦","Dropbox","Documentos y copias","https://www.dropbox.com","dropbox"),
   ("📅","Cal.com","Visitas a pisos","https://app.cal.com","calcom"),
-  ("☎️","Zadarma","Centralita y buzón de voz","https://my.zadarma.com","zadarma"),
-  ("📐","Cubicasa","Planos de los pisos","https://www.cubi.casa","cubicasa"),
+  ("📐","Cubicasa","Planos de los pisos","https://www.cubi.casa","cubicasa")]),
+ ("Redes sociales","#7B3FA0",[
   ("📸","Instagram","@dreams_happen_homes","https://www.instagram.com/dreams_happen_homes/","instagram"),
   ("🎵","TikTok","@dreamshappen1","https://www.tiktok.com/@dreamshappen1","tiktok"),
   ("👍","Facebook","DreamsHappen Homes",FACEBOOK,"facebook"),
