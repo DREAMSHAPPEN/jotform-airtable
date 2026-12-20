@@ -10,7 +10,7 @@
      con RESERVA BLOQUEADA = SI y esa fecha ya pasada (aún sin DATOS CONTRATO del nuevo inquilino) → RESERVADO, nunca disponible;
      CONFIRMACION FECHA SALIDA = SI → libre desde Fecha CHECK OUT + 2 días (o inmediata si ya pasó).
    - Si está alquilado, «QUIERO RESERVAR» y «Solicitar visita o videovisita» enseñan primero el aviso; si está libre, la visita va a
-     cal.com/dreamshappen/visita-<referencia en minúsculas>.
+     cal.com/dreamshappen/visita-<referencia en minúsculas> si el piso está en CON_CAL, y si no al email info@dreamshappen.es.
    - «Lo que pagas»: HONORARIOS = fianza (es la reserva) + honorarios de agencia + Wi-Fi 19 €/mes; EASY LIVING = fianza en dos partes
      (30 % al reservar + resto en llaves) + Easy Living 36 €/mes. Con EASY LIVING salen además la etiqueta y el bloque de servicios.
    Prueba sin tocar Airtable: ?prueba=alquilado, ?prueba=libre, ?prueba=easyliving, ?prueba=honorarios (se combinan con comas). */
@@ -21,6 +21,9 @@
   var RESERVA = "../DATOS_RESERVA.html?referencia=" + encodeURIComponent(REF);
   var CAL = "https://cal.com/dreamshappen/visita-" + String(REF).toLowerCase() + "?overlayCalendar=true";
   var MAIL = "mailto:info@dreamshappen.es?subject=" + encodeURIComponent("Visita o videovisita - Ref. " + REF);
+  // Pisos que tienen evento de visita en cal.com (cal.com/dreamshappen/visita-<ref>). Al crear el evento de un piso, añadir aquí su
+  // referencia y subir ?v= de ficha.js en las fichas. Los demás pisos libres llevan la visita al email info@ (nunca a una página 404).
+  var CON_CAL = ["M73A", "LP11"];
   var FAQ = "https://www.dreamshappen.es/viviendas-de-alquiler/preguntas-frecuentes/";
   var P = { estado: "libre", modalidad: "HONORARIOS", alquiler: D.alquiler || 0, fianza: D.alquiler || 0, importe: D.alquiler || 0,
             hasta: "", desde: "", estancia: "6 meses", hab: null, calle: "", idealista: D.idealista || "" };
@@ -217,7 +220,8 @@ subHtml(D.sub) +
       t("paso4t", "· tu fecha de entrada");
       chip.className = "chip ok"; chip.textContent = desde ? "DISPONIBLE " + fecha(desde) : "DISPONIBILIDAD INMEDIATA";
       t("dispTxt", desde ? "Desde el " + fecha(desde) : "Inmediata");
-      b.removeAttribute("role"); b.href = CAL; b.target = "_blank"; b.rel = "noopener";
+      b.removeAttribute("role");
+      if (CON_CAL.indexOf(String(REF).toUpperCase()) >= 0) { b.href = CAL; b.target = "_blank"; b.rel = "noopener"; } else { b.href = MAIL; b.removeAttribute("target"); }
     }
   }
   function prueba() {
