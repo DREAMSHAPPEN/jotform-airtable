@@ -94,6 +94,11 @@ h2.ctr{text-align:center}
 .vmsg{flex:1 1 100%;font-weight:700;font-size:13.5px;color:var(--acc)}
 .cr{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--c);border-radius:16px;padding:11px 12px;margin-bottom:9px;box-shadow:0 2px 8px rgba(16,47,70,.06)}
 .cr .top a.op{margin-left:auto}
+button.tile{font:inherit;cursor:pointer;width:100%}
+.tile.on{outline:3px solid var(--c);outline-offset:-1px}
+.tile.empty{opacity:.6}
+.cr.det{border:3px solid var(--c);border-left-width:8px;margin:6px 0 14px;scroll-margin-top:240px}
+.xcl{flex:none;border:0;background:#fff;font-size:20px;color:var(--navy);margin-left:6px;width:36px;height:36px;border-radius:50%}
 .cl{display:grid;grid-template-columns:86px 1fr 40px 40px;gap:6px;align-items:center;margin-top:7px}
 .cl span{font-size:12.5px;font-weight:800;color:var(--sub);text-transform:uppercase;letter-spacing:.03em}
 .cl code{font:700 15px ui-monospace,Menlo,monospace;color:var(--navy);background:#F1F5FA;border-radius:8px;padding:7px 9px;overflow-wrap:anywhere}
@@ -172,8 +177,9 @@ function render(){
   document.querySelectorAll(".main button").forEach(b=>b.setAttribute("aria-selected",String(!q.length&&b.dataset.tab===TAB)));
   const hint=REF?'<p class="hint">Formularios con la referencia <b>'+esc(REF)+'</b> ya puesta.</p>':'<p class="hint">Escribe la referencia para que los formularios vayan con ella ya puesta.</p>';
   let h="";
-  if(q.length){h=block(DATA.acc,q)+block(DATA.pro,q)+forms(q,true);h=h?hint+h:'<p class="none">Nada coincide con «'+esc($("q").value)+'».</p>'}
-  else if(TAB==="acc")h=V.edit?editor():vaultBar()+(V.st==="open"?credList():block(DATA.acc,q));
+  if(q.length&&TAB==="acc"&&V.st==="open"&&!V.edit){h=vaultBar()+credList(q)}
+  else if(q.length){h=block(DATA.acc,q)+block(DATA.pro,q)+forms(q,true);h=h?hint+h:'<p class="none">Nada coincide con «'+esc($("q").value)+'».</p>'}
+  else if(TAB==="acc")h=V.edit?editor():vaultBar()+(V.st==="open"?credList(q):block(DATA.acc,q));
   else if(TAB==="pro")h=block(DATA.pro,q);
   else h='<div class="pills" role="tablist">'+DATA.secs.map(s=>'<button role="tab" style="--c:'+s.c+'" data-sec="'+s.id+'" aria-selected="'+(s.id===SEC)+'">'+esc(s.n)+"</button>").join("")+"</div>"+hint+forms(q,false);
   $("list").innerHTML=h;
@@ -203,7 +209,7 @@ const b64=a=>btoa(String.fromCharCode(...new Uint8Array(a))),ub64=s=>Uint8Array.
 async function kdf(pass,salt,iter){const b=await crypto.subtle.importKey("raw",te.encode(pass),"PBKDF2",false,["deriveKey"]);return crypto.subtle.deriveKey({name:"PBKDF2",salt,iterations:iter,hash:"SHA-256"},b,{name:"AES-GCM",length:256},false,["encrypt","decrypt"])}
 async function loadVault(){try{const r=await fetch("vault.json?nc="+Date.now(),{cache:"no-store"});if(!r.ok)throw 0;V.file=await r.json();V.st="locked"}catch(_){V.file=null;V.st="none"}if(TAB==="acc")render()}
 async function unlock(pass){V.msg="Comprobando…";render();try{const f=V.file,salt=ub64(f.salt),k=await kdf(pass,salt,f.iter||ITER);const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:ub64(f.iv)},k,ub64(f.ct));V.data=JSON.parse(td.decode(pt));V.key={pass,salt:f.salt};V.st="open";V.msg="";arm()}catch(_){V.msg="Clave incorrecta"}render()}
-function lock(){V.data=null;V.key=null;V.edit=false;V.st=V.file?"locked":"none";V.msg="";clearTimeout(V.timer);render()}
+function lock(){V.sel=null;V.data=null;V.key=null;V.edit=false;V.st=V.file?"locked":"none";V.msg="";clearTimeout(V.timer);render()}
 function arm(){clearTimeout(V.timer);V.timer=setTimeout(lock,15*60*1000)}
 ["click","keydown","touchstart"].forEach(ev=>document.addEventListener(ev,()=>{if(V.st==="open")arm()},{passive:true}));
 document.addEventListener("visibilitychange",()=>{if(document.hidden&&V.st==="open"){V.hid=Date.now()}else if(V.hid&&Date.now()-V.hid>5*60*1000){V.hid=0;lock()}});
@@ -215,15 +221,24 @@ function vaultBar(){
   if(V.st==="open")return '<div class="vbar"><b>🔓 Desbloqueado <span style="font-weight:600;font-size:13px;color:var(--sub)">· se bloquea solo a los 15 min</span></b><button class="vb sec" data-v="edit">✏️ Editar</button><button class="vb" data-v="lock">🔒 Bloquear</button></div>';
   return "";
 }
-function credList(){
+function accGroups(){
   const X=(V.data.x||[]),extra=X.length?{n:"Otros accesos",c:"#7B3FA0",l:X.map((x,i)=>({e:"🔹",t:x.t||"Acceso",d:x.url?x.url.replace(/^https?:\/\//,"").split("/")[0]:"",u:x.url||"",k:"x"+i}))}:null;
   V.data.a=V.data.a||{};X.forEach((x,i)=>V.data.a["x"+i]={u:x.u,p:x.p,n:x.n});
-  return (extra?DATA.acc.concat([extra]):DATA.acc).map(g=>'<div style="--c:'+g.c+'"><h2>'+esc(g.n)+"</h2>"+g.l.map(x=>{const d=(V.data.a||{})[x.k]||{};
-    return '<div class="cr" style="--c:'+g.c+'"><div class="top"><span class="em">'+x.e+'</span><div><div class="tt">'+esc(x.t)+'</div><div class="dd">'+esc(x.d)+'</div></div>'+(x.u?'<a class="op" href="'+esc(x.u)+'" target="_blank" rel="noopener">Abrir ↗</a>':"")+'</div>'+
-      (d.u?'<div class="cl"><span>Usuario</span><code>'+esc(d.u)+'</code><button data-cp="u" data-k="'+x.k+'" aria-label="Copiar usuario">📋</button><span></span></div>':"")+
-      (d.p?'<div class="cl"><span>Contraseña</span><code data-pw="'+x.k+'">••••••••</code><button data-show="'+x.k+'" aria-label="Ver contraseña">👁</button><button data-cp="p" data-k="'+x.k+'" aria-label="Copiar contraseña">📋</button></div>':"")+
-      (d.n?'<div class="cl"><span>Nota</span><code style="font-family:Inter,sans-serif">'+esc(d.n)+'</code><span></span><span></span></div>':"")+
-      (!d.u&&!d.p?'<p class="dd" style="margin:8px 0 0">Sin datos guardados: pulsa ✏️ Editar.</p>':"")+"</div>"}).join("")+"</div>").join("");
+  return extra?DATA.acc.concat([extra]):DATA.acc;
+}
+function credCard(x,c){const d=(V.data.a||{})[x.k]||{};
+  return '<div class="cr det" id="vdet" style="--c:'+c+'"><div class="top"><span class="em">'+x.e+'</span><div><div class="tt">'+esc(x.t)+'</div><div class="dd">'+esc(x.d)+'</div></div>'+(x.u?'<a class="op" href="'+esc(x.u)+'" target="_blank" rel="noopener">Abrir ↗</a>':"")+'<button class="xcl" data-sel="" aria-label="Cerrar">✕</button></div>'+
+    (d.u?'<div class="cl"><span>Usuario</span><code>'+esc(d.u)+'</code><button data-cp="u" data-k="'+x.k+'" aria-label="Copiar usuario">📋</button><span></span></div>':"")+
+    (d.p?'<div class="cl"><span>Contraseña</span><code data-pw="'+x.k+'">••••••••</code><button data-show="'+x.k+'" aria-label="Ver contraseña">👁</button><button data-cp="p" data-k="'+x.k+'" aria-label="Copiar contraseña">📋</button></div>':"")+
+    (d.n?'<div class="cl"><span>Nota</span><code style="font-family:Inter,sans-serif">'+esc(d.n)+'</code><span></span><span></span></div>':"")+
+    (!d.u&&!d.p?'<p class="dd" style="margin:8px 0 0">Sin datos guardados: pulsa ✏️ Editar.</p>':"")+"</div>"}
+function credList(q){
+  q=q||[];const G=accGroups();let det="";
+  if(V.sel){G.forEach(g=>g.l.forEach(x=>{if(x.k===V.sel)det=credCard(x,g.c)}))}
+  const body=G.map(g=>{const l=g.l.filter(x=>!q.length||hit(q,x.t,x.d,((V.data.a||{})[x.k]||{}).u||""));if(!l.length)return "";const solo=l.length===1&&!q.length&&g.l.length===1;
+    return '<div style="--c:'+g.c+'"><h2'+(solo?' class="ctr"':'')+'>'+esc(g.n)+'</h2><div class="grid'+(solo?' solo':'')+'">'+l.map(x=>{const d=(V.data.a||{})[x.k]||{},has=d.u||d.p;
+      return '<button type="button" class="tile'+(x.k===V.sel?' on':'')+(has?'':' empty')+'" style="--c:'+g.c+'" data-sel="'+x.k+'"><span class="em">'+x.e+'</span><b>'+esc(x.t)+'</b><small>'+esc(has?(d.u||"Contraseña guardada"):"Sin datos")+'</small></button>'}).join("")+"</div></div>"}).join("");
+  return det+(body||'<p class="none">Ningún acceso coincide.</p>');
 }
 function xrow(x){x=x||{};return '<div class="row xrow" style="--c:#7B3FA0"><input data-f="t" placeholder="Nombre (p. ej. Gestoría)" value="'+esc(x.t||"")+'"><div><input data-f="url" placeholder="Enlace (opcional)" value="'+esc(x.url||"")+'"></div><div><input data-f="u" placeholder="Usuario o email" autocomplete="off" value="'+esc(x.u||"")+'"></div><div><input data-f="p" type="password" placeholder="Contraseña" autocomplete="new-password" value="'+esc(x.p||"")+'"><button type="button" class="vb sec" data-togx aria-label="Ver contraseña">👁</button></div><div><input data-f="n" placeholder="Nota: dónde llega el código de verificación, quién lo usa…" value="'+esc(x.n||"")+'"><button type="button" class="vb sec" data-delx aria-label="Quitar acceso">🗑</button></div></div>'}
 function editor(){
@@ -259,6 +274,7 @@ document.addEventListener("click",async e=>{
   const dx=e.target.closest("[data-delx]");if(dx){dx.closest(".xrow").remove();return}
   const tx=e.target.closest("[data-togx]");if(tx){const i=tx.parentNode.querySelector("input");i.type=i.type==="password"?"text":"password";return}
   const t=e.target.closest("[data-tog]");if(t){const i=document.querySelector('[name="'+t.dataset.tog+'"]');i.type=i.type==="password"?"text":"password";return}
+  const se=e.target.closest("[data-sel]");if(se){V.sel=se.dataset.sel||null;render();if(V.sel){const d=$("vdet");if(d)d.scrollIntoView({behavior:"smooth",block:"start"})}return}
   const sh=e.target.closest("[data-show]");if(sh){const c=document.querySelector('[data-pw="'+sh.dataset.show+'"]'),p=V.data.a[sh.dataset.show].p;c.textContent=c.textContent===p?"••••••••":p;return}
   const cp=e.target.closest("[data-cp]");if(cp&&V.data){const d=V.data.a[cp.dataset.k]||{};toast(await copy(cp.dataset.cp==="p"?d.p:d.u)?(cp.dataset.cp==="p"?"Contraseña copiada":"Usuario copiado"):"No se pudo copiar")}
 });
