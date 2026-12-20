@@ -56,22 +56,22 @@ for s in SECS:
 
 # ---------- ACCESOS (sin usuarios ni contraseñas: van en la app Contraseñas / gestor de contraseñas) ----------
 ACCESOS=[("Herramientas","#102F46",[
-  ("🖥️","Servidor","NAS Synology · QuickConnect","http://quickconnect.to/juancampos"),
-  ("🗂️","Airtable","Base DH · cartera e inquilinos","https://airtable.com"),
-  ("📝","JotForm","Formularios, apps y firmas","https://eu.jotform.com"),
-  ("🌐","IONOS","Web y correo","https://www.ionos.es"),
-  ("🏢","Idealista","Anuncios y mensajes","https://www.idealista.com")]),
+  ("🖥️","Servidor","NAS Synology · QuickConnect","http://quickconnect.to/juancampos","servidor"),
+  ("🗂️","Airtable","Base DH · cartera e inquilinos","https://airtable.com","airtable"),
+  ("📝","JotForm","Formularios, apps y firmas","https://eu.jotform.com","jotform"),
+  ("🌐","IONOS","Web y correo","https://www.ionos.es","ionos"),
+  ("🏢","Idealista","Anuncios y mensajes","https://www.idealista.com","idealista")]),
  ("Redes sociales","#C84E16",[
-  ("📸","Instagram","@dreams_happen_homes","https://www.instagram.com/dreams_happen_homes/"),
-  ("🎵","TikTok","@dreamshappen1","https://www.tiktok.com/@dreamshappen1"),
-  ("👍","Facebook","DreamsHappen Homes",FACEBOOK),
-  ("💼","LinkedIn","DreamsHappen Homes","https://www.linkedin.com/company/dreamshappen-homes/"),
-  ("▶️","YouTube","@dreamshappen-homes","https://www.youtube.com/@dreamshappen-homes")])]
+  ("📸","Instagram","@dreams_happen_homes","https://www.instagram.com/dreams_happen_homes/","instagram"),
+  ("🎵","TikTok","@dreamshappen1","https://www.tiktok.com/@dreamshappen1","tiktok"),
+  ("👍","Facebook","DreamsHappen Homes",FACEBOOK,"facebook"),
+  ("💼","LinkedIn","DreamsHappen Homes","https://www.linkedin.com/company/dreamshappen-homes/","linkedin"),
+  ("▶️","YouTube","@dreamshappen-homes","https://www.youtube.com/@dreamshappen-homes","youtube")])]
 # ---------- PROCESOS (claves de items = también se pueden enviar) ----------
 PROCESOS=[("Manual","#1E7A46",[("📘","Manual de procesos","PDF actual · se abre sin cuenta","https://www.dropbox.com/scl/fi/9mn4c6qwm9f6xfmh69027/01-MANUAL-DE-PROCESOS.pdf?rlkey=cinrheysa4uwd08g4gqp21469&dl=0")]),
  ("Portales y estado del piso","#1E7A46",["MYHOME","MYPROPERTY","MI_ALQUILER"])]
 
 def data():
     return {"secs":[{"id":a,"n":b,"c":c,"g":[{"n":gn,"k":ks} for gn,ks in g]} for a,b,c,g in SECS],"items":items,
-            "acc":[{"n":n,"c":c,"l":[{"e":e,"t":t,"d":d,"u":u} for e,t,d,u in l]} for n,c,l in ACCESOS],
+            "acc":[{"n":n,"c":c,"l":[{"e":x[0],"t":x[1],"d":x[2],"u":x[3],"k":x[4]} for x in l]} for n,c,l in ACCESOS],
             "pro":[{"n":n,"c":c,"l":[x if isinstance(x,str) else {"e":x[0],"t":x[1],"d":x[2],"u":x[3]} for x in l]} for n,c,l in PROCESOS]}

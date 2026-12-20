@@ -24,7 +24,7 @@
 <!--
   OUR · DreamsHappen (20/12/2026) — app interna de la agencia (sustituye a la app OUR de JotForm y a ENVIAR).
   Pestañas: Accesos · Procesos · Formularios. Formularios = mismos enlaces que la pestaña Formularios del PANEL POR REFERENCIA,
-  cada uno con Abrir, WhatsApp, Email y Copiar. Sin usuarios ni contraseñas (página pública).
+  cada uno con Abrir, WhatsApp, Email y Copiar. Usuarios y contraseñas SOLO cifrados en vault.json (clave maestra; se descifran en el navegador).
   NO EDITAR A MANO: los datos salen de herramientas/whatsapp/enlaces.py + wa_data.py y la página se genera con build_our.py.
 -->
 <style>
@@ -80,6 +80,25 @@ h2{margin:18px 2px 8px;font:700 19px "Playfair Display",Georgia,serif;color:var(
 .toast.on{opacity:1;transform:translateX(-50%)}
 .foot{margin:26px 4px 0;font-size:14px;font-weight:600;color:var(--navy)}
 .foot b{color:var(--acc)}
+.vbar{background:#fff;border:2px solid var(--navy);border-radius:16px;padding:12px;margin:4px 0 6px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.vbar b{color:var(--navy);font-size:15px;flex:1 1 100%}
+.vbar input,.ed input{flex:1;min-width:0;font:700 16px Inter,sans-serif;padding:10px 12px;border:2px solid var(--line);border-radius:12px;color:var(--navy)}
+.vb{border:0;border-radius:12px;min-height:44px;padding:0 14px;font:800 14.5px Inter,sans-serif;background:var(--navy);color:#fff}
+.vb.sec{background:#fff;color:var(--navy);border:2px solid var(--navy)}
+.vb.ok{background:var(--wa)}
+.vmsg{flex:1 1 100%;font-weight:700;font-size:13.5px;color:var(--acc)}
+.cr{background:var(--card);border:1px solid var(--line);border-left:6px solid var(--c);border-radius:16px;padding:11px 12px;margin-bottom:9px;box-shadow:0 2px 8px rgba(16,47,70,.06)}
+.cr .top a.op{margin-left:auto}
+.cl{display:grid;grid-template-columns:86px 1fr 40px 40px;gap:6px;align-items:center;margin-top:7px}
+.cl span{font-size:12.5px;font-weight:800;color:var(--sub);text-transform:uppercase;letter-spacing:.03em}
+.cl code{font:700 15px ui-monospace,Menlo,monospace;color:var(--navy);background:#F1F5FA;border-radius:8px;padding:7px 9px;overflow-wrap:anywhere}
+.cl button{height:38px;border-radius:10px;border:2px solid var(--line);background:#fff;font-size:16px}
+.ed .row{background:#fff;border:1px solid var(--line);border-left:6px solid var(--c);border-radius:14px;padding:10px;margin-bottom:8px}
+.ed .row>input{width:100%}
+.ed .row b{display:block;color:var(--navy);margin-bottom:6px}
+.ed .row div{display:flex;gap:6px;margin-top:6px}
+.ed textarea{width:100%;font:13px ui-monospace,Menlo,monospace;border:2px solid var(--line);border-radius:12px;padding:10px;color:var(--navy)}
+.ed p{font-weight:600;color:var(--navy);font-size:14px}
 .none{font-weight:700;color:var(--acc);margin:16px 4px}
 </style>
 </head>
@@ -147,11 +166,11 @@ function render(){
   const hint=REF?'<p class="hint">Formularios con la referencia <b>'+esc(REF)+'</b> ya puesta.</p>':'<p class="hint">Escribe la referencia para que los formularios vayan con ella ya puesta.</p>';
   let h="";
   if(q.length){h=block(DATA.acc,q)+block(DATA.pro,q)+forms(q,true);h=h?hint+h:'<p class="none">Nada coincide con «'+esc($("q").value)+'».</p>'}
-  else if(TAB==="acc")h=block(DATA.acc,q);
+  else if(TAB==="acc")h=V.edit?editor():vaultBar()+(V.st==="open"?credList():block(DATA.acc,q));
   else if(TAB==="pro")h=block(DATA.pro,q);
   else h='<div class="pills" role="tablist">'+DATA.secs.map(s=>'<button role="tab" style="--c:'+s.c+'" data-sec="'+s.id+'" aria-selected="'+(s.id===SEC)+'">'+esc(s.n)+"</button>").join("")+"</div>"+hint+forms(q,false);
   $("list").innerHTML=h;
-  $("foot").innerHTML=TAB==="acc"&&!q.length?"Los usuarios y contraseñas no están aquí: guárdalos en la app <b>Contraseñas</b> (o tu gestor de contraseñas).<br><br>Para tenerla como app: en Safari, Compartir → <b>Añadir a pantalla de inicio</b>.":"<b>WhatsApp</b> abre el chat con el mensaje escrito (con foto de vista previa). <b>Email</b> abre un correo con asunto y texto listos: solo pon el destinatario. <b>Copiar</b> copia el mensaje. El ojo 👁 enseña el mensaje antes de enviarlo.";
+  $("foot").innerHTML=TAB==="acc"&&!q.length?"Los usuarios y contraseñas van <b>cifrados</b>: solo se ven con la clave maestra, en este navegador, y se vuelven a bloquear solos.<br><br>Para tenerla como app: en Safari, Compartir → <b>Añadir a pantalla de inicio</b>.":"<b>WhatsApp</b> abre el chat con el mensaje escrito (con foto de vista previa). <b>Email</b> abre un correo con asunto y texto listos: solo pon el destinatario. <b>Copiar</b> copia el mensaje. El ojo 👁 enseña el mensaje antes de enviarlo.";
 }
 function toast(t){const e=$("toast");e.textContent=t;e.classList.add("on");clearTimeout(toast.h);toast.h=setTimeout(()=>e.classList.remove("on"),2200)}
 async function copy(t){try{await navigator.clipboard.writeText(t);return true}catch(_){const a=document.createElement("textarea");a.value=t;a.setAttribute("readonly","");a.style.cssText="position:fixed;left:-9999px;font-size:16px";document.body.appendChild(a);a.select();a.setSelectionRange(0,t.length);let ok=false;try{ok=document.execCommand("copy")}catch(_){}a.remove();return ok}}
@@ -168,6 +187,69 @@ document.addEventListener("click",async e=>{
 document.addEventListener("click",e=>{const a=e.target.closest(".it.off .op");if(a){e.preventDefault();toast("Escribe primero la referencia")}},true);
 $("ref").addEventListener("input",e=>{REF=e.target.value.toUpperCase().replace(/[^A-Z0-9-]/g,"");e.target.value=REF;S("dh-our-ref",REF);render()});
 $("q").addEventListener("input",render);
+
+/* ===== CAJA CIFRADA de usuarios y contraseñas (vault.json en GitHub, cifrado AES-GCM 256 con clave maestra; PBKDF2-SHA256).
+   Las contraseñas solo se descifran en este navegador con la clave maestra; nunca se guardan sin cifrar ni en localStorage. ===== */
+const V={st:"?",data:null,key:null,file:null,edit:false,timer:0,msg:""};
+const ITER=600000,te=new TextEncoder(),td=new TextDecoder();
+const b64=a=>btoa(String.fromCharCode(...new Uint8Array(a))),ub64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
+async function kdf(pass,salt,iter){const b=await crypto.subtle.importKey("raw",te.encode(pass),"PBKDF2",false,["deriveKey"]);return crypto.subtle.deriveKey({name:"PBKDF2",salt,iterations:iter,hash:"SHA-256"},b,{name:"AES-GCM",length:256},false,["encrypt","decrypt"])}
+async function loadVault(){try{const r=await fetch("vault.json?nc="+Date.now(),{cache:"no-store"});if(!r.ok)throw 0;V.file=await r.json();V.st="locked"}catch(_){V.file=null;V.st="none"}if(TAB==="acc")render()}
+async function unlock(pass){V.msg="Comprobando…";render();try{const f=V.file,salt=ub64(f.salt),k=await kdf(pass,salt,f.iter||ITER);const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:ub64(f.iv)},k,ub64(f.ct));V.data=JSON.parse(td.decode(pt));V.key={pass,salt:f.salt};V.st="open";V.msg="";arm()}catch(_){V.msg="Clave incorrecta"}render()}
+function lock(){V.data=null;V.key=null;V.edit=false;V.st=V.file?"locked":"none";V.msg="";clearTimeout(V.timer);render()}
+function arm(){clearTimeout(V.timer);V.timer=setTimeout(lock,15*60*1000)}
+["click","keydown","touchstart"].forEach(ev=>document.addEventListener(ev,()=>{if(V.st==="open")arm()},{passive:true}));
+document.addEventListener("visibilitychange",()=>{if(document.hidden&&V.st==="open"){V.hid=Date.now()}else if(V.hid&&Date.now()-V.hid>5*60*1000){V.hid=0;lock()}});
+const allAcc=()=>DATA.acc.flatMap(g=>g.l.map(x=>Object.assign({c:g.c},x)));
+function vaultBar(){
+  if(V.edit)return "";
+  if(V.st==="none")return '<div class="vbar"><b>🔐 Usuarios y contraseñas cifrados</b><span class="vmsg" style="color:var(--navy)">Todavía no hay ninguno guardado.</span><button class="vb" data-v="new">Configurar</button></div>';
+  if(V.st==="locked")return '<form class="vbar" id="vform"><b>🔒 Usuarios y contraseñas</b><input type="password" id="vpass" placeholder="Clave maestra" autocomplete="current-password" aria-label="Clave maestra"><button class="vb">Desbloquear</button>'+(V.msg?'<span class="vmsg">'+esc(V.msg)+"</span>":"")+"</form>";
+  if(V.st==="open")return '<div class="vbar"><b>🔓 Desbloqueado <span style="font-weight:600;font-size:13px;color:var(--sub)">· se bloquea solo a los 15 min</span></b><button class="vb sec" data-v="edit">✏️ Editar</button><button class="vb" data-v="lock">🔒 Bloquear</button></div>';
+  return "";
+}
+function credList(){
+  return DATA.acc.map(g=>'<div style="--c:'+g.c+'"><h2>'+esc(g.n)+"</h2>"+g.l.map(x=>{const d=(V.data.a||{})[x.k]||{};
+    return '<div class="cr" style="--c:'+g.c+'"><div class="top"><span class="em">'+x.e+'</span><div><div class="tt">'+esc(x.t)+'</div><div class="dd">'+esc(x.d)+'</div></div><a class="op" href="'+esc(x.u)+'" target="_blank" rel="noopener">Abrir ↗</a></div>'+
+      (d.u?'<div class="cl"><span>Usuario</span><code>'+esc(d.u)+'</code><button data-cp="u" data-k="'+x.k+'" aria-label="Copiar usuario">📋</button><span></span></div>':"")+
+      (d.p?'<div class="cl"><span>Contraseña</span><code data-pw="'+x.k+'">••••••••</code><button data-show="'+x.k+'" aria-label="Ver contraseña">👁</button><button data-cp="p" data-k="'+x.k+'" aria-label="Copiar contraseña">📋</button></div>':"")+
+      (d.n?'<div class="cl"><span>Nota</span><code style="font-family:Inter,sans-serif">'+esc(d.n)+'</code><span></span><span></span></div>':"")+
+      (!d.u&&!d.p?'<p class="dd" style="margin:8px 0 0">Sin datos guardados: pulsa ✏️ Editar.</p>':"")+"</div>"}).join("")+"</div>").join("");
+}
+function editor(){
+  const a=(V.data&&V.data.a)||{},pre=V.pre||{},nuevo=!V.key;
+  return '<form class="ed" id="vedit"><h2 style="--c:var(--navy)">'+(nuevo?"Configurar usuarios y contraseñas":"Editar usuarios y contraseñas")+'</h2><p>Se cifran aquí, en tu navegador. Las contraseñas no salen nunca de esta página sin cifrar.</p>'+
+    allAcc().map(x=>{const d=a[x.k]||{};return '<div class="row" style="--c:'+x.c+'"><b>'+x.e+" "+esc(x.t)+'</b><input name="u_'+x.k+'" placeholder="Usuario o email" autocomplete="off" value="'+esc(d.u||pre[x.k]||"")+'"><div><input name="p_'+x.k+'" type="password" placeholder="Contraseña" autocomplete="new-password" value="'+esc(d.p||"")+'"><button type="button" class="vb sec" data-tog="p_'+x.k+'" aria-label="Ver contraseña">👁</button></div><div><input name="n_'+x.k+'" placeholder="Nota (opcional)" autocomplete="off" value="'+esc(d.n||"")+'"></div></div>'}).join("")+
+    '<div class="row" style="--c:var(--acc)"><b>🔑 Clave maestra'+(nuevo?"":" (déjala vacía para mantener la actual)")+'</b><input name="m1" type="password" placeholder="Clave maestra (mínimo 12 caracteres)" autocomplete="new-password"><div><input name="m2" type="password" placeholder="Repite la clave maestra" autocomplete="new-password"></div><p style="margin:8px 0 0;font-size:13px">Usa una frase larga que recordéis Olga y tú (p. ej. 4 palabras). <b style="color:var(--acc)">Si se olvida, no hay forma de recuperar los datos.</b></p></div>'+
+    '<div style="display:flex;gap:8px;margin:10px 0"><button class="vb ok" style="flex:1">Cifrar y preparar</button><button type="button" class="vb sec" data-v="cancel">Cancelar</button></div>'+(V.msg?'<p class="vmsg">'+esc(V.msg)+"</p>":"")+
+    (V.out?'<div class="row" style="--c:var(--wa)"><b>✅ Listo. Copia este texto cifrado y pégaselo a Claude en el chat para que lo suba:</b><textarea rows="5" readonly id="vout">'+esc(V.out)+'</textarea><div><button type="button" class="vb ok" data-v="cpout" style="flex:1">Copiar texto cifrado</button></div><p style="margin:8px 0 0;font-size:13px">Es seguro compartirlo: sin la clave maestra no se puede leer.</p></div>':"")+"</form>";
+}
+document.addEventListener("submit",async e=>{
+  if(e.target.id==="vform"){e.preventDefault();const p=$("vpass").value;if(p)unlock(p);return}
+  if(e.target.id!=="vedit")return;e.preventDefault();const f=e.target,m1=f.m1.value,m2=f.m2.value;
+  let pass=V.key&&V.key.pass;
+  if(m1||m2||!pass){if(m1.length<12){V.msg="La clave maestra debe tener al menos 12 caracteres.";V.out="";render();return}if(m1!==m2){V.msg="Las dos claves maestras no coinciden.";V.out="";render();return}pass=m1}
+  const a={};allAcc().forEach(x=>{const u=f["u_"+x.k].value.trim(),p=f["p_"+x.k].value,n=f["n_"+x.k].value.trim();if(u||p||n)a[x.k]={u,p,n}});
+  const salt=crypto.getRandomValues(new Uint8Array(16)),iv=crypto.getRandomValues(new Uint8Array(12)),k=await kdf(pass,salt,ITER);
+  const ct=await crypto.subtle.encrypt({name:"AES-GCM",iv},k,te.encode(JSON.stringify({v:1,a,fecha:new Date().toISOString().slice(0,10)})));
+  V.out=JSON.stringify({v:1,alg:"AES-GCM-256/PBKDF2-SHA256",iter:ITER,salt:b64(salt),iv:b64(iv),ct:b64(ct)});
+  V.data={v:1,a};V.key={pass,salt:b64(salt)};V.msg="";V.pre=null;render();setTimeout(()=>{const o=$("vout");if(o)o.scrollIntoView({behavior:"smooth",block:"center"})},50);
+});
+document.addEventListener("click",async e=>{
+  const v=e.target.closest("[data-v]");
+  if(v){e.preventDefault();const a=v.dataset.v;
+    if(a==="lock")lock();
+    if(a==="new"||a==="edit"){V.edit=true;V.out="";V.msg="";render()}
+    if(a==="cancel"){V.edit=false;V.out="";V.msg="";if(!V.file){V.data=null;V.key=null;V.st="none"}else if(V.st!=="open"){V.data=null;V.key=null}render()}
+    if(a==="cpout")toast(await copy(V.out)?"Texto cifrado copiado: pégaselo a Claude":"No se pudo copiar: selecciónalo a mano");
+    return}
+  const t=e.target.closest("[data-tog]");if(t){const i=document.querySelector('[name="'+t.dataset.tog+'"]');i.type=i.type==="password"?"text":"password";return}
+  const sh=e.target.closest("[data-show]");if(sh){const c=document.querySelector('[data-pw="'+sh.dataset.show+'"]'),p=V.data.a[sh.dataset.show].p;c.textContent=c.textContent===p?"••••••••":p;return}
+  const cp=e.target.closest("[data-cp]");if(cp&&V.data){const d=V.data.a[cp.dataset.k]||{};toast(await copy(cp.dataset.cp==="p"?d.p:d.u)?(cp.dataset.cp==="p"?"Contraseña copiada":"Usuario copiado"):"No se pudo copiar")}
+});
+/* Enlace de configuración con usuarios ya puestos: our.html#editar=<base64 JSON>. El fragmento (#) no se envía a ningún servidor. */
+try{const m=location.hash.match(/^#editar=(.+)$/);if(m){V.pre=JSON.parse(decodeURIComponent(escape(atob(decodeURIComponent(m[1])))));TAB="acc";V.edit=true;history.replaceState(null,"",location.pathname+location.search+"#accesos")}}catch(_){}
+loadVault();
 render();
 </script>
 </body>
