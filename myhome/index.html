@@ -499,7 +499,7 @@ input:focus{outline:none;border-color:var(--n)}
     var ref = D ? D.ref : (qs.get("ref") || qs.get("referencia") || (acceso && acceso.ref) || "").toUpperCase().replace(/\s+/g, "");
     var dentro = D && (D.fase === "estancia" || D.fase === "salida");
     var q = "?referencia=" + encodeURIComponent(ref) + (lang === "en" ? "&lang=en" : "");
-    var dest = dentro ? GH + "INQUILINO_A_LA_AGENCIA.html" + q : GH + "RESUELVE_TUS_DUDAS.html" + q;
+    var dest = dentro ? GH + "INQUILINO_A_LA_AGENCIA.html" + q : GH + "RESUELVE_TUS_DUDAS.html" + q + "&directo=1";
     var F = GH + "faq.html#" + (lang === "en" ? "en-" : "");
     var h = cab(!!D, t("dudT"), t("dudSub")).replace(' class="con-tarjeta"', "") + '<main class="vista">' +
       '<section class="sec"><h3>' + esc(t("dudFaqT")) + "</h3>" +

@@ -1184,3 +1184,9 @@ No cambia nada de lo que se ve en la página: solo lo que aparece al pegar el en
 - Los formularios se abren con `?referencia=`. Textos ES/EN dentro de la página (objeto `T`). Soluciones rápidas = las del Manual de soluciones rápidas de la web.
 - Enlaces a la app de JotForm cambiados a la nueva dirección en: faq, our, EASY_LIVING, EMAIL, MI_ALQUILER, RESUELVE_TUS_DUDAS (también hay que cambiarlo en el formulario de JotForm antes de reexportarlo) y panel_forms.json.
 - Intermediario: la versión publicada en Cloudflare el 20/12/2026 (cb60cbd6) es la que había publicada + la ruta `/myhome`; `herramientas/cloudflare/worker.js` puede diferir en algunas líneas de comentarios/rutas antiguas respecto a la publicada.
+
+## RESUELVE TUS DUDAS dentro de My Home · 20/12/2026
+- `RESUELVE_TUS_DUDAS.html`: script al principio del `<head>` que redirige a `myhome/?v=dudas&ref=XXX` salvo que la dirección lleve `directo=1`. Así cualquier enlace antiguo (emails, web, manuales) pasa primero por la vista «Resuelve tus dudas» de My Home (preguntas frecuentes por tema y botón «Escribir mi duda»). **Al reexportar el formulario de JotForm hay que volver a poner este script.**
+- My Home (`?v=dudas`) abre el formulario con `&directo=1`; si el inquilino ya ha hecho el check-in, el botón lleva a INQUILINO_A_LA_AGENCIA.
+- `faq.html` enlaza con `?directo=1` (quien está en la FAQ va directo al formulario).
+- Fase «reserva» en My Home (intermediario `/myhome`): email = EMAIL HASTA CHECK IN, sin check-in hecho, sin CÓDIGO ENTRADA y Fecha CHECK IN no pasada (margen 3 días).
