@@ -59,7 +59,7 @@ ACCESOS=[("Teléfono","#1E7A46",[
   ("☎️","Zadarma","Centralita, llamadas y buzón de voz","https://my.zadarma.com","zadarma")]),
  ("Herramientas","#C84E16",[
   ("🗂️","Airtable","Base DH · cartera e inquilinos","https://airtable.com","airtable"),
-  ("📝","JotForm","Formularios, apps y firmas","https://eu.jotform.com","jotform"),
+  ("📝","JotForm","Formularios y firmas · API keys en Settings › API (no borrar)","https://eu.jotform.com","jotform"),
   ("🌐","IONOS","Web y dominio","https://www.ionos.es","ionos"),
   ("🏢","Idealista","Anuncios y mensajes","https://www.idealista.com","idealista"),
   ("📦","Dropbox","Documentos y copias","https://www.dropbox.com","dropbox"),
@@ -76,17 +76,14 @@ ACCESOS=[("Teléfono","#1E7A46",[
   ("✉️","Correo reservas@","Webmail IONOS","https://mail.ionos.es","mail_reservas"),
   ("✉️","Correo incidencias@","Webmail IONOS","https://mail.ionos.es","mail_incidencias"),
   ("✉️","Correo juancampos@","Webmail IONOS","https://mail.ionos.es","mail_juan"),
-  ("⚙️","Make","Automatizaciones","https://eu2.make.com","make"),
+  ("⚙️","Make","Automatizaciones · API key en Profile › API (BACKUP MAKE, no borrar)","https://eu2.make.com","make"),
   ("🐙","GitHub","Páginas y formularios","https://github.com/DREAMSHAPPEN","github"),
   ("☁️","Cloudflare","Intermediario dh-datos","https://dash.cloudflare.com","cloudflare"),
   ("🤖","Claude","Skills y tareas","https://claude.ai","claude"),
   ("📱","O2","Línea eSIM de la agencia","https://www.o2online.es","o2"),
   ("📧","Hotmail","Cuenta de acceso a IONOS","https://outlook.live.com","hotmail"),
   ("🍎","Apple ID","iCloud y calendario VISITAS","https://account.apple.com","apple"),
-  ("🔑","API key JotForm","Para Make y Claude","https://eu.jotform.com/myaccount/api","key_jotform"),
-  ("🔑","API key Make","BACKUP MAKE","https://eu2.make.com","key_make"),
-  ("🔑","Clave de solvencia","CLAVE_SOLVENCIA (enlace ?clave=)","","key_solvencia"),
-  ("🔑","Códigos de recuperación","Verificación en dos pasos","","key_recuperacion")])]
+  ("🔑","Clave de solvencia","CLAVE_SOLVENCIA (enlace ?clave=)","","key_solvencia")])]
 # ---------- PROCESOS (claves de items = también se pueden enviar) ----------
 PROCESOS=[("Manual","#1E7A46",[("📘","Manual de procesos","PDF actual · se abre sin cuenta","https://www.dropbox.com/scl/fi/9mn4c6qwm9f6xfmh69027/01-MANUAL-DE-PROCESOS.pdf?rlkey=cinrheysa4uwd08g4gqp21469&dl=0")]),
  ("Portales y estado del piso","#1E7A46",["MYHOME","MYPROPERTY","MI_ALQUILER"])]

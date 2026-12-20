@@ -153,8 +153,10 @@ function mailOf(it){
 function waFmt(s){return esc(s).replace(/\*([^*\n]+)\*/g,"<b>$1</b>").replace(/(^|\s)_([^_\n]+)_/g,"$1<i>$2</i>").replace(/(https:\/\/[^\s<]+)/g,'<a>$1</a>')}
 const norm=s=>String(s||"").normalize("NFD").replace(/[\u0300-\u036f]/g,"").toLowerCase();
 const hit=(q,...a)=>{const t=norm(a.join(" "));return q.every(w=>t.includes(w))};
+/* VERIFICACIÓN PERFIL SOLVENCIA: con OUR desbloqueada, «Abrir» añade la clave de solvencia (solo al abrir; nunca en WhatsApp, email ni Copiar) */
+function abrirUrl(k,it){let u=urlOf(it);const cl=k==="VERIFICACION_PERFIL_SOLVENCIA"&&typeof V!=="undefined"&&V.st==="open"&&V.data&&V.data.a&&V.data.a.key_solvencia&&V.data.a.key_solvencia.p;if(cl)u+=(u.includes("?")?"&":"?")+"clave="+encodeURIComponent(cl);return u}
 function card(k,c){const it=DATA.items[k],off=it.need&&!REF;
-  return '<div class="it'+(off?" off":"")+'" data-k="'+k+'" style="--c:'+c+'"><div class="top"><span class="em">'+it.e+'</span><div><div class="tt">'+esc(it.t)+'</div><div class="dd">'+esc(off?"Escribe la referencia arriba":it.d)+'</div></div><a class="op" href="'+esc(off?"#":urlOf(it))+'" target="_blank" rel="noopener">Abrir ↗</a></div>'+
+  return '<div class="it'+(off?" off":"")+'" data-k="'+k+'" style="--c:'+c+'"><div class="top"><span class="em">'+it.e+'</span><div><div class="tt">'+esc(it.t)+'</div><div class="dd">'+esc(off?"Escribe la referencia arriba":it.d)+'</div></div><a class="op" href="'+esc(off?"#":abrirUrl(k,it))+'" target="_blank" rel="noopener">Abrir ↗</a></div>'+
   '<div class="bt"><button class="wa" data-act="wa">'+WA_SVG+'WhatsApp</button><button class="ml" data-act="ml">✉️ Email</button><button class="cp" data-act="cp">Copiar</button><button class="vw" data-act="vw" aria-label="Ver el mensaje">👁</button></div><div class="pv">'+(off?"":waFmt(msgOf(it)))+"</div></div>"}
 function tile(x,c){const in_='<span class="em">'+x.e+'</span><b>'+esc(x.t)+'</b><small>'+esc(x.d)+'</small>';return x.u?'<a class="tile" style="--c:'+c+'" href="'+esc(x.u)+'" target="_blank" rel="noopener">'+in_+'</a>':'<div class="tile" style="--c:'+c+'">'+in_+'</div>'}
 function block(groups,q){ /* Accesos / Procesos */
