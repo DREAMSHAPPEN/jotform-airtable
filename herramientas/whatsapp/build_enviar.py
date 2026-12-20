@@ -8,7 +8,7 @@ SECS=[("inq","Inquilino","#C84E16",[
   ("Durante el alquiler",["MYHOME","COMUNICAR_INCIDENCIA","INQUILINO_A_LA_AGENCIA","SOLICITUD_SUMINISTROS","CONTACTO_PROPIEDAD","CAMBIO_INQUILINO"]),
   ("Salida",["CONFIRMAR_FECHA_SALIDA","DEVOLUCION_DE_FIANZA","CHECK-OUT","RESCISION"])]),
  ("int","Interesados","#7B3FA0",[
-  ("El piso y la reserva",["FICHA","QUIERO_RESERVAR","DISPONIBLES","FAQ","GARANTIA","EASY_LIVING","MI_ALQUILER"])]),
+  ("El piso y la reserva",["FICHA","QUIERO_RESERVAR","DISPONIBLES","WEB","FAQ","GARANTIA","EASY_LIVING","MI_ALQUILER"])]),
  ("prop","Propietario","#1E7A46",[
   ("Alta y datos",["ALTA_PROPIEDAD","AUTORIZACION_COMERCIALIZACION","MODIFICAR_DATOS"]),
   ("Suministros",["DATOS_SUMINISTROS","ENVIO_SUMINISTROS"]),
@@ -18,16 +18,21 @@ SECS=[("inq","Inquilino","#C84E16",[
   ("Anuncio y contrato",["ALTA_MODIFICACION_BAJA_ANUNCIO","VERIFICACION_PERFIL_SOLVENCIA"]),
   ("Comunicaciones",["AGENCIA_AL_INQUILINO","INFORMAR_INQUILINO","AGENCIA_AL_PROPIETARIO","INFORMAR_PROPIETARIO","RESOLVEMOS_TUS_DUDAS"]),
   ("Incidencias",["ENVIAR_INCIDENCIA","ENVIAR_PRESUPUESTO","FINALIZAR_INCIDENCIA"]),
-  ("Salida y fianza",["REVISION_Y_LIMPIEZA","REVISION_LIMPIEZA_ALBARAN","LIQUIDACION","CALCULAR_DEVOLUCION_FIANZA"])])]
+  ("Salida y fianza",["REVISION_Y_LIMPIEZA","REVISION_LIMPIEZA_ALBARAN","LIQUIDACION","CALCULAR_DEVOLUCION_FIANZA"]),
+  ("App",["OUR"])])]
 X={ # enlaces que no son formularios con ?referencia=
  "FICHA":{"e":"🏠","t":"Ficha del piso","d":"Fotos, vídeos, precio y disponibilidad","u":B+"pisos/{REF}.html","need":1,
    "m":"Aquí tienes toda la información del piso *{REF}*: fotos, vídeos, precio, disponibilidad y ubicación."},
  "QUIERO_RESERVAR":{"e":"🗝️","t":"Quiero reservar","d":"Cómo reservar paso a paso","u":"https://www.dreamshappen.es/reservar",
    "m":"Así funciona la reserva: todo online, sin visitas y con total garantía."},
- "DISPONIBLES":{"e":"🏙️","t":"Pisos disponibles","d":"Todos nuestros pisos en Madrid","u":"https://www.dreamshappen.es/viviendas-de-alquiler/",
+ "DISPONIBLES":{"e":"🏙️","t":"Pisos disponibles","d":"Todos nuestros pisos en Madrid","u":"https://www.dreamshappen.es/viviendas-de-alquiler/#Tipos-de-alojamientos",
    "m":"Estos son todos nuestros pisos de alquiler en Madrid, con su disponibilidad al día."},
  "FAQ":{"e":"❓","t":"Preguntas frecuentes","d":"Reserva, pagos, contrato, llegada y salida","u":B+"faq.html",
    "m":"Aquí tienes las respuestas a las preguntas más habituales: reserva, pagos, contrato, llegada, estancia y salida. También en inglés."},
+ "WEB":{"e":"🌐","t":"Web DreamsHappen","d":"Alquiler, gestión y venta de pisos en Madrid","u":"https://www.dreamshappen.es",
+   "m":"Esta es nuestra web: pisos de alquiler en Madrid, gestión integral para propietarios y venta de pisos."},
+ "OUR":{"e":"📲","t":"App de la agencia OUR","d":"Uso interno · agencia","u":"https://eu.jotform.com/app/260095299531361",
+   "m":"App interna de la agencia OUR."},
  "MYHOME":{"e":"📲","t":"Portal del inquilino MYHOME","d":"Pagos, incidencias y consultas","u":"https://eu.jotform.com/app/dreams-happen_INQUILINOS/myhome",
    "m":"Durante tu alquiler, todo se gestiona desde el Portal del inquilino MYHOME: justificantes de pago, incidencias, emergencias y consultas. Añádelo a la pantalla de inicio de tu móvil."},
  "MYPROPERTY":{"e":"📲","t":"Portal del propietario MYPROPERTY","d":"Toda la información de tu propiedad","u":"https://eu.jotform.com/app/260064682561356",
