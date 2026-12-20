@@ -125,7 +125,7 @@ input:focus{outline:none;border-color:var(--n)}
   var qs = new URLSearchParams(location.search);
   var lang = "es"; try { lang = localStorage.getItem("dh_lang") || (navigator.language || "es").slice(0, 2); } catch (e) {}
   if (lang !== "en") lang = "es";
-  var D = null, acceso = null, vista = "inicio", errLogin = "", cargando = false, problema = "luz";
+  var D = null, acceso = null, vista = qs.get("v") === "dudas" ? "dudas" : "inicio", errLogin = "", cargando = false, problema = "luz";
 
   // ───────── Textos ES / EN ─────────
   var T = {
@@ -178,6 +178,15 @@ input:focus{outline:none;border-color:var(--n)}
       suT: "Suministros", suSub: "Luz y gas a tu nombre, en 3 pasos",
       su1: "Cómo cambiar el titular", su1D: "La guía paso a paso.", su2: "Avisar de que ya lo has cambiado", su2D: "Adjunta la factura o el documento de alta de luz y gas.",
       su3: "Pedir facturas", su3D: "Pide al propietario las facturas de luz o gas que sigan a su nombre.", suAgua: "El agua no se cambia de titular: la pagas cada mes junto con la renta, según tu contrato.",
+      // dudas
+      dudT: "Resuelve tus dudas", dudSub: "Te respondemos por email en 24-48 h", dudFaqT: "Mira primero aquí: muchas dudas ya tienen respuesta",
+      dq1: "Reserva y pagos", dq1D: "Reserva, fianza, primer pago y recibos", dq2: "Contrato", dq2D: "Datos, documentación, avalista y firma",
+      dq3: "Llegada y check-in", dq3D: "Entrega de llaves, horarios y primer día", dq4: "Durante la estancia", dq4D: "Pagos mensuales, suministros y averías",
+      dq5: "Salida y fianza", dq5D: "Fecha de salida, check-out y devolución",
+      dudEscT: "¿No encuentras la respuesta?", dudEscX: "Escríbenos tu duda y te contestaremos por email en 24-48 h.", dudEscB: "Escribir mi duda",
+      dudEscX2: "Como ya vives en el piso, escríbenos directamente a la agencia.", dudEscB2: "Escribir a la agencia",
+      dudYa: "¿Ya vives en el piso? Entra en My Home", dudMi: "Resuelve tus dudas", dudMiD: "Preguntas frecuentes y escribirnos",
+      resT: "Tu reserva está en marcha", resX: "Te iremos avisando por email de cada paso: datos del contrato, documentación y firma. Si tienes cualquier duda, te ayudamos aquí.", resB: "Resolver una duda",
       // ayuda
       ayT: "Ayuda", faqD: "Respuestas a las dudas más habituales", contrato: "¿Buscas tu contrato?", contratoD: "Lo tienes en el email de Jotform Sign que recibiste al firmar.", siguenos: "Síguenos",
       // easy living
@@ -233,6 +242,14 @@ input:focus{outline:none;border-color:var(--n)}
       suT: "Utilities", suSub: "Electricity and gas in your name, in 3 steps",
       su1: "How to change the account holder", su1D: "Step-by-step guide.", su2: "Tell us you've changed it", su2D: "Attach the bill or the electricity and gas sign-up document.",
       su3: "Request bills", su3D: "Ask the owner for electricity or gas bills still in their name.", suAgua: "Water isn't transferred: you pay it monthly with the rent, as per your contract.",
+      dudT: "Questions? We'll help", dudSub: "We reply by email within 24-48 h", dudFaqT: "Look here first: most questions are already answered",
+      dq1: "Booking and payments", dq1D: "Booking, deposit, first payment and receipts", dq2: "Contract", dq2D: "Details, documents, guarantor and signing",
+      dq3: "Arrival and check-in", dq3D: "Key handover, times and first day", dq4: "During your stay", dq4D: "Monthly payments, utilities and repairs",
+      dq5: "Move-out and deposit", dq5D: "Move-out date, check-out and refund",
+      dudEscT: "Can't find the answer?", dudEscX: "Send us your question and we'll reply by email within 24-48 h.", dudEscB: "Ask my question",
+      dudEscX2: "As you already live in the flat, write directly to the agency.", dudEscB2: "Write to the agency",
+      dudYa: "Already living in the flat? Sign in to My Home", dudMi: "Questions? We'll help", dudMiD: "FAQ and writing to us",
+      resT: "Your booking is under way", resX: "We'll email you at every step: contract details, documents and signing. If you have any question, we'll help you here.", resB: "Ask a question",
       ayT: "Help", faqD: "Answers to the most common questions", contrato: "Looking for your contract?", contratoD: "It's in the Jotform Sign email you received when you signed.", siguenos: "Follow us",
       elT: "Your included services", elSub: "with Easy Living by Dreams Happen", el1: "Wi-Fi: set-up and activation", el2: "Help on arrival and paperwork", el3: "Home insurance", el4: "Equipped home: kitchenware and linen", elB: "See all services",
       problemas: {
@@ -356,6 +373,7 @@ input:focus{outline:none;border-color:var(--n)}
   function vInicio() {
     var h = cabPiso() + '<main class="vista">';
     if (D.fase === "entrada") return h + vEntrada() + pie() + "</main>";
+    if (D.fase === "reserva") return h + siguiente("", t("resT"), t("resX"), t("resB"), irA("dudas")) + pie() + "</main>";
     // Lo siguiente
     if (D.fase === "salida" && D.pasos) {
       var p = D.pasos.pasos || {};
@@ -394,7 +412,7 @@ input:focus{outline:none;border-color:var(--n)}
       '<section class="card"><h2 style="font-size:18px;margin-bottom:10px">' + esc(t("entT")) + '</h2><div class="pasos">' + listaPasos(orden, ok, nom, subs) + "</div>" +
       '<div style="margin-top:12px">' + ext(mi, "boton bl") + esc(t("verDetalle")) + "</a></div></section>" +
       '<section class="nota" style="display:flex;flex-direction:column;gap:10px"><b>' + esc(t("entDudas")) + '</b><div class="grid">' +
-      ext(GH + "faq.html", "boton bl") + esc(t("faq")) + "</a>" + ext(GH + "RESUELVE_TUS_DUDAS.html?referencia=" + encodeURIComponent(D.ref), "boton az") + esc(t("resuelve")) + "</a></div><span>" + esc(t("entNota")) + "</span></section>";
+      ext(GH + "faq.html", "boton bl") + esc(t("faq")) + "</a>" + irA("dudas").replace('class="boton"', 'class="boton az"') + esc(t("resuelve")) + "</a></div><span>" + esc(t("entNota")) + "</span></section>";
   }
 
   function vEmergencias() {
@@ -460,6 +478,7 @@ input:focus{outline:none;border-color:var(--n)}
 
   function vAyuda() {
     return cab(true, t("ayT"), "") + '<main class="vista">' +
+      fila("dudas", "ayuda", true, t("dudMi"), t("dudMiD"), true) +
       fila(GH + "faq.html#" + (lang === "en" ? "en-" : "") + "estancia", "ayuda", false, t("faq"), t("faqD")) +
       '<div class="fila" style="cursor:default"><div class="ic">' + ico("doc") + '</div><span class="ft"><strong>' + esc(t("contrato")) + '</strong><span class="d">' + esc(t("contratoD")) + "</span></span></div>" +
       (D.easyLiving ? '<a href="#" data-v="easy" class="fila">' + '<div class="sello" style="width:44px;height:44px;font-size:8px;color:var(--o)">EASY<br>LIVING</div><span class="ft"><strong>' + esc(t("mEl")) + '</strong><span class="d">' + esc(t("mElD")) + '</span></span><span class="flecha">' + ico("flecha", 18) + "</span></a>" : "") +
@@ -476,14 +495,33 @@ input:focus{outline:none;border-color:var(--n)}
       ext(GH + "EASY_LIVING.html") + esc(t("elB")) + "</a></section></main>";
   }
 
+  function vDudas() {
+    var ref = D ? D.ref : (qs.get("ref") || qs.get("referencia") || (acceso && acceso.ref) || "").toUpperCase().replace(/\s+/g, "");
+    var dentro = D && (D.fase === "estancia" || D.fase === "salida");
+    var q = "?referencia=" + encodeURIComponent(ref) + (lang === "en" ? "&lang=en" : "");
+    var dest = dentro ? GH + "INQUILINO_A_LA_AGENCIA.html" + q : GH + "RESUELVE_TUS_DUDAS.html" + q;
+    var F = GH + "faq.html#" + (lang === "en" ? "en-" : "");
+    var h = cab(!!D, t("dudT"), t("dudSub")).replace(' class="con-tarjeta"', "") + '<main class="vista">' +
+      '<section class="sec"><h3>' + esc(t("dudFaqT")) + "</h3>" +
+      fila(F + "reserva", "doc", false, t("dq1"), t("dq1D")) + fila(F + "contrato", "doc", false, t("dq2"), t("dq2D")) +
+      fila(F + "checkin", "casa", false, t("dq3"), t("dq3D")) + fila(F + "estancia", "rayo", false, t("dq4"), t("dq4D")) +
+      fila(F + "fianza", "salida", false, t("dq5"), t("dq5D")) + "</section>" +
+      '<section class="card" style="display:flex;flex-direction:column;gap:10px"><h2 style="font-size:18px;margin:0">' + esc(t("dudEscT")) + '</h2><p style="margin:0;font-size:15px;line-height:1.5">' +
+      esc(dentro ? t("dudEscX2") : t("dudEscX")) + "</p>" + ext(dest) + esc(dentro ? t("dudEscB2") : t("dudEscB")) + "</a></section>";
+    if (!D) h += '<p class="pie"><a href="#" data-v="inicio" style="font-weight:700;color:var(--o2)">' + esc(t("dudYa")) + "</a></p>";
+    return h + "</main>";
+  }
+
   // ───────── Pintar ─────────
   function pinta() {
     var app = document.getElementById("app");
     document.documentElement.lang = lang;
+    if (vista === "dudas" && !D) { app.innerHTML = vDudas(); enlaza(); return; }
     if (!D) { app.innerHTML = acceso && cargando ? '<div class="cargando">' + esc(t("entrando")) + "</div>" : vAcceso(); enlaza(); return; }
     if (vista === "easy" && !D.easyLiving) vista = "inicio";
-    if (D.fase === "entrada" && vista !== "inicio" && vista !== "emergencias") vista = "inicio";
-    app.innerHTML = { inicio: vInicio, emergencias: vEmergencias, estancia: vEstancia, suministros: vSuministros, salida: vSalida, ayuda: vAyuda, easy: vEasy }[vista]();
+    if (D.fase === "entrada" && ["inicio", "emergencias", "dudas"].indexOf(vista) < 0) vista = "inicio";
+    if (D.fase === "reserva" && ["inicio", "dudas"].indexOf(vista) < 0) vista = "inicio";
+    app.innerHTML = { inicio: vInicio, emergencias: vEmergencias, estancia: vEstancia, suministros: vSuministros, salida: vSalida, ayuda: vAyuda, easy: vEasy, dudas: vDudas }[vista]();
     enlaza();
   }
   function ir(v) { vista = v; try { history.pushState({ v: v }, ""); } catch (e) {} pinta(); window.scrollTo(0, 0); }

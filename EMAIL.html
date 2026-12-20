@@ -55,8 +55,8 @@ textarea,input{width:100%;font:16px/1.4 inherit;padding:8px 10px;border:1px soli
 (function(){
 const PIE="ESTE CORREO NO RECIBE RESPUESTAS. ";
 const GH="https://alquiler.dreamshappen.es/";
-const RTD=["RESUELVE TUS DUDAS",GH+"RESUELVE_TUS_DUDAS.html"];
-const MH=["PORTAL DEL INQUILINO. MYHOME","https://alquiler.dreamshappen.es/myhome"];
+const RTD=["RESUELVE TUS DUDAS",GH+"myhome/?v=dudas&ref={REF}"];
+const MH=["PORTAL DEL INQUILINO. MYHOME",GH+"myhome/?ref={REF}"];
 const FAQ=["PREGUNTAS FRECUENTES",GH+"faq.html"];
 const E={
  dudas:{t:"Antes del check-in: tus dudas, por RESUELVE TUS DUDAS",
@@ -102,7 +102,7 @@ const E={
  checkin:{t:"Reenviar el email de CHECK IN",
   s:"REF - CHECK IN",
   b:"Te confirmamos el check in para el día FECHA_LLAVES a las HORA_LLAVESh.\n\nSe ruega puntualidad. En caso de retraso debe comunicarse lo antes posible para poder intentar coordinar un nuevo día/hora con el agente.\n\nRecuerda que el día del check-in necesitarás:\n\n1) El justificante del pago de la renta del mes y de la cuota de agua mensual fija, a la cuenta bancaria que aparece en contrato.\n\n2) Un número de cuenta bancaria ESPAÑOLA, y el titular y swift/bic de la misma, imprescindible para los suministros. Debes abrir una cuenta española si no la tienes antes de la fecha del check in. Más abajo tienes el enlace CÓMO ABRIR UNA CUENTA CON IBAN ESPAÑOL.\n\n3) {{PAGO_LLAVES}}\n\n4) Pago de internet por la totalidad de los meses de la estancia, en caso de haberlo solicitado, a pagar SOLO en la entrega de llaves.\n\n‼️Para poder hacer la entrega de llaves se deberá llevar todo preparado en el momento del check in y enviarlo en ese momento a través del enlace CHECK IN más abajo‼️\n\nSi tienes cualquier duda, consulta las PREGUNTAS FRECUENTES o ESCRÍBENOS AQUÍ, en los enlaces más abajo.\n\nUn saludo\n\nEquipo DreamsHappen",
-  l:[["CHECK IN (A REALIZAR EN EL MOMENTO DE LA ENTREGA DE LLAVES)",GH+"CHECK-IN.html"],["CÓMO ABRIR UNA CUENTA CON IBAN ESPAÑOL",GH+"faq.html#cuenta"],["PREGUNTAS FRECUENTES",GH+"faq.html#checkin"],["ESCRÍBENOS AQUÍ",GH+"RESUELVE_TUS_DUDAS.html"]]},
+  l:[["CHECK IN (A REALIZAR EN EL MOMENTO DE LA ENTREGA DE LLAVES)",GH+"CHECK-IN.html"],["CÓMO ABRIR UNA CUENTA CON IBAN ESPAÑOL",GH+"faq.html#cuenta"],["PREGUNTAS FRECUENTES",GH+"faq.html#checkin"],["ESCRÍBENOS AQUÍ",GH+"myhome/?v=dudas&ref={REF}"]]},
  llaves:{t:"Confirmar la fecha de entrega de llaves",
   s:"REF - DEBES CONFIRMAR LA FECHA DE ENTREGA DE LLAVES.",
   b:PIE+"Para resolver tus dudas, utiliza el enlace más abajo RESUELVE TUS DUDAS.\n\nHola,\n\nTe escribimos desde DreamsHappen. Por favor debes indicarnos la fecha de entrega de llaves en el link más abajo.\n\nGracias por tu colaboración.\n\nEquipo DreamsHappen",
@@ -131,6 +131,7 @@ if(!e){$("err").hidden=false;return}
 const fill=s=>s.split("REF").join(ref||"REF");
 const text=fill(e.b).replace("FIRMANTES",firm||"(nombres y emails de los firmantes)").replace("FECHA_LLAVES",(q.get("fecha")||"").trim()||"(fecha)").replace("HORA_LLAVES",(q.get("hora")||"").trim()||"(hora)").replace(/\{\{(\w+)\}\}/g,(m,k)=>(q.get("v_"+k)||"").trim()||"("+k.toLowerCase().replace(/_/g," ")+")");
 const subj=fill(e.s);
+const conRef=u=>u.split("{REF}").join(encodeURIComponent(ref));
 const btn=(n,u)=>'<table role="presentation" cellspacing="0" cellpadding="0" border="0" style="margin:8px 0"><tr><td bgcolor="#982b14" style="background:#982b14;border-radius:6px"><a href="'+u+'" target="_blank" style="display:inline-block;padding:12px 22px;font-family:Arial,Helvetica,sans-serif;font-size:15px;font-weight:bold;color:#ffffff;text-decoration:none">'+esc(n)+'</a></td></tr></table>';
 // Botón «Mi alquiler» (enlace ENLACE ENTRADA / ENLACE SALIDA del piso, parámetro mi)
 const mi=(q.get("mi")||"").trim().replace(/^https:\/\/dreamshappen\.github\.io\/jotform-airtable\//,"https://alquiler.dreamshappen.es/"), miOk=/^https:\/\/alquiler\.dreamshappen\.es\/MI_ALQUILER\.html\?c=[ES][A-Za-z0-9]{15,39}$/.test(mi);
@@ -140,8 +141,8 @@ const miLinea=miSal?"Desde aquí puedes consultar en cualquier momento cómo va 
 const miHtml=miOk?'<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:560px;margin:28px auto 8px;border-collapse:separate"><tr><td align="center" bgcolor="#FDF0E9" style="background:#FDF0E9;border:2px solid #C84E16;border-radius:12px;padding:20px 16px;text-align:center;font-family:Arial,Helvetica,sans-serif"><p style="margin:0 0 14px;font-size:17px;font-weight:bold;color:#102F46">'+miTit+'</p><table role="presentation" cellspacing="0" cellpadding="0" border="0" align="center" style="margin:0 auto"><tr><td align="center" bgcolor="#102F46" style="background:#102F46;border-radius:999px"><a href="'+esc(mi)+'" target="_blank" style="display:inline-block;padding:15px 30px;font-family:Arial,Helvetica,sans-serif;font-size:16px;font-weight:bold;color:#ffffff;text-decoration:none">'+miTxt+'</a></td></tr></table><p style="margin:14px 0 0;font-size:15px;color:#8a3510">'+miLinea+'</p></td></tr></table>':'';
 const cutI=text.lastIndexOf("\n\nUn saludo"), body=cutI>=0?text.slice(0,cutI):text, firma=cutI>=0?text.slice(cutI+2):"";
 const paras=t=>t?t.split(/\n\n+/).map(p=>'<p style="margin:0 0 12px">'+esc(p).replace(/\n/g,'<br>')+'</p>').join(''):'';
-const html='<div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5;color:#222222">'+paras(body)+e.l.map(([n,u])=>btn(n,u)).join('')+miHtml+(firma?'<div style="margin-top:16px">'+paras(firma)+'</div>':'')+'</div>';
-const plain=body+"\n\n"+e.l.map(([n,u])=>n+": "+u).join("\n")+(miOk?"\n"+miTxt+": "+mi:"")+(firma?"\n\n"+firma:"");
+const html='<div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5;color:#222222">'+paras(body)+e.l.map(([n,u])=>btn(n,conRef(u))).join('')+miHtml+(firma?'<div style="margin-top:16px">'+paras(firma)+'</div>':'')+'</div>';
+const plain=body+"\n\n"+e.l.map(([n,u])=>n+": "+conRef(u)).join("\n")+(miOk?"\n"+miTxt+": "+mi:"")+(firma?"\n\n"+firma:"");
 document.title=(ref?ref+" · ":"")+e.t;
 $("t").textContent=e.t; $("ref").textContent=ref?("Referencia "+ref):"";
 $("to").value=(q.get("to")||"").split(/[,;\s]+/).filter(Boolean).join(", ");

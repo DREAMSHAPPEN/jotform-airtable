@@ -340,7 +340,7 @@ h2{margin:0 0 8px;font-family:'DM Serif Display',Georgia,serif;font-weight:400;f
   function ayuda(tipo, ref) {
     var h = '<section class="card ayuda"><h2>' + t("ayudaT") + "</h2><p>" + t(tipo === "entrada" ? "ayudaE" : tipo === "estancia" ? "ayudaM" : "ayudaS") + '</p><div class="btns"><a href="' + FAQ + (lang === "en" ? "#en-reserva" : "") + '" target="_blank" rel="noopener">' + t("faqTodas") + "</a>";
     // Hasta el check-in: RESUELVE TUS DUDAS y reservas@. Después del check-in (estancia y salida): solo MY HOME (16/12/2026)
-    if (tipo === "entrada") return h + '<a class="lin" href="' + form("RESUELVE_TUS_DUDAS", ref) + '">' + t("resuelve") + '</a></div><a class="mail" href="mailto:' + MAIL + '">' + MAIL + "</a></section>";
+    if (tipo === "entrada") return h + '<a class="lin" href="' + BASE + "myhome/?v=dudas&ref=" + encodeURIComponent(ref) + '">' + t("resuelve") + '</a></div><a class="mail" href="mailto:' + MAIL + '">' + MAIL + "</a></section>";
     return h + '<a class="lin" href="' + MYHOME + '">MY HOME</a></div></section>';
   }
 
