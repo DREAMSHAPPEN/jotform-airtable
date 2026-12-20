@@ -309,9 +309,15 @@ input:focus{outline:none;border-color:var(--n)}
     if (titulo) h += '<div class="piso"><h1>' + esc(titulo) + "</h1>" + (sub ? "<p>" + esc(sub) + "</p>" : "") + "</div>";
     return h + "</header>";
   }
+  // Dirección de Airtable (en mayúsculas) → «Paseo Direccion 320, 3J»: calle y piso, sin código postal ni ciudad
+  function dir(d) {
+    var p = String(d || "").split(",").map(function (x) { return x.trim(); }).filter(function (x) { return x && !/^\d{5}\b/.test(x); }).slice(0, 2);
+    return p.map(function (x) { return x.toLowerCase().replace(/(^|\s)([a-záéíóúñü])/g, function (m, a, b) { return a + b.toUpperCase(); })
+      .replace(/\b(De|Del|La|Las|Los|El|Y)\b/g, function (m) { return m.toLowerCase(); }).replace(/\b(\d+[a-z])\b/gi, function (m) { return m.toUpperCase(); }); }).join(", ");
+  }
   function cabPiso() {
     var sub = D.nombre ? t("hola").replace("{n}", D.nombre) : "";
-    return cab(false, "", "").replace("</header>", '<div class="piso"><small>' + esc(sub || t("tuPiso")) + "</small><h1>" + esc(D.ref + (D.direccion ? " · " + D.direccion : "")) + "</h1></div></header>");
+    return cab(false, "", "").replace("</header>", '<div class="piso"><small>' + esc(sub || t("tuPiso")) + "</small><h1>" + esc(D.ref + (D.direccion ? " · " + dir(D.direccion) : "")) + "</h1></div></header>");
   }
   function siguiente(et, titulo, texto, boton, accion) {
     return '<section class="card sig"><span class="eti">' + esc(et || t("sigE")) + "</span><h2>" + esc(titulo) + "</h2>" + (texto ? '<p class="txt">' + esc(texto) + "</p>" : "") +
