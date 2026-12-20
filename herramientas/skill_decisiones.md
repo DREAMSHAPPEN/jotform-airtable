@@ -43,7 +43,7 @@ Dónde poner el enlace del formulario ALTA / MODIFICACIÓN / BAJA ANUNCIO: «Our
 - Skill /FICHA-WEB-IDEALISTA nueva guardada en PROMPTS CLAUDE (recqk5yi1FO2eVo27) el 20/12/2026 00:30, aprobada por Juan; copia de la anterior en herramientas/backup/.
 - dh-datos versión 2bb23d5a (con permiso de Juan): regla ANUNCIO (campos del anuncio, sin datos personales) y /disponibilidad excluye pisos con BAJA.
 - Tarea programada «Fichas web · Idealista (diaria · Chrome)» trig_01D4hwecEUvaWxNHQv1uTwjD, todos los días 7:37 Madrid, en el ordenador de Juan, aprobación automática; resumen por email (Make 10369757) solo si hay algo.
-- Pendiente: versión GitHub del formulario con autorrelleno (regla ANUNCIO), escenario de Make, enlaces en Our App (260095299531361) y PANEL POR REFERENCIA, rellenar campos nuevos de los pisos actuales, bloquear reservas de pisos con BAJA en DATOS RESERVA / PAGO RESERVA, manuales y PERSONALIZACIONES.
+- Pendiente: versión GitHub del formulario con autorrelleno (regla ANUNCIO), escenario de Make, enlaces en OUR (our.html, generada desde herramientas/whatsapp/enlaces.py) y PANEL POR REFERENCIA, rellenar campos nuevos de los pisos actuales, bloquear reservas de pisos con BAJA en DATOS RESERVA / PAGO RESERVA, manuales y PERSONALIZACIONES.
 - Tarea CM · SISTEMAS-AIRTABLE (7:54): recordatorio cambiado a «🏠 Fichas pisos: las hace la tarea diaria de las 7:37…» (20/12/2026).
 
 ## Construido (20/12/2026)
