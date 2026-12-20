@@ -1175,3 +1175,4 @@ No cambia nada de lo que se ve en la página: solo lo que aparece al pegar el en
 - (20/12/2026) Redes sociales empieza con «Web DreamsHappen» (www.dreamshappen.es). Quitado Dropbox de Herramientas.
 - (20/12/2026) O2 pasa de Técnicas a Teléfono, junto a Zadarma (dos cajitas grandes lado a lado).
 - (20/12/2026) Nuevo bloque Correos (info@, reservas@, incidencias@, juancampos@, Hotmail y Apple ID), sacados de Técnicas. Orden: Teléfono · Herramientas · Redes sociales · Correos · Técnicas.
+- (20/12/2026) Arreglo: el autorrellenado de contraseñas del navegador podía escribir el usuario en «Buscar» al desbloquear, filtrando todo y ocultando las pestañas. Ahora el formulario de la clave lleva un usuario oculto, «Buscar» no se autorrellena y se vacía al desbloquear. Si algo falla al pintar una pestaña, sale un aviso en pantalla.

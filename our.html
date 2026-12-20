@@ -117,7 +117,7 @@ button.tile{font:inherit;cursor:pointer;width:100%}
   <div class="brand"><img src="img/logo-dh.png" alt=""><div><h1>Dreams<span>Happen</span> · OUR</h1><p>Plataforma de gestión de la agencia</p></div></div>
   <div class="ctl">
     <input id="ref" placeholder="Referencia" autocomplete="off" autocapitalize="characters" aria-label="Referencia del piso">
-    <input id="q" type="search" placeholder="Buscar en todo…" aria-label="Buscar">
+    <input id="q" type="search" name="buscar-our" placeholder="Buscar en todo…" aria-label="Buscar" autocomplete="off" autocorrect="off" spellcheck="false">
   </div>
   <nav class="main" role="tablist">
     <button role="tab" data-tab="acc"><span>🔐</span>Accesos</button>
@@ -209,7 +209,7 @@ const ITER=600000,te=new TextEncoder(),td=new TextDecoder();
 const b64=a=>btoa(String.fromCharCode(...new Uint8Array(a))),ub64=s=>Uint8Array.from(atob(s),c=>c.charCodeAt(0));
 async function kdf(pass,salt,iter){const b=await crypto.subtle.importKey("raw",te.encode(pass),"PBKDF2",false,["deriveKey"]);return crypto.subtle.deriveKey({name:"PBKDF2",salt,iterations:iter,hash:"SHA-256"},b,{name:"AES-GCM",length:256},false,["encrypt","decrypt"])}
 async function loadVault(){try{const r=await fetch("vault.json?nc="+Date.now(),{cache:"no-store"});if(!r.ok)throw 0;V.file=await r.json();V.st="locked"}catch(_){V.file=null;V.st="none"}if(TAB==="acc")render()}
-async function unlock(pass){V.msg="Comprobando…";render();try{const f=V.file,salt=ub64(f.salt),k=await kdf(pass,salt,f.iter||ITER);const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:ub64(f.iv)},k,ub64(f.ct));V.data=JSON.parse(td.decode(pt));V.key={pass,salt:f.salt};V.st="open";V.msg="";arm()}catch(_){V.msg="Clave incorrecta"}render()}
+async function unlock(pass){V.msg="Comprobando…";render();try{const f=V.file,salt=ub64(f.salt),k=await kdf(pass,salt,f.iter||ITER);const pt=await crypto.subtle.decrypt({name:"AES-GCM",iv:ub64(f.iv)},k,ub64(f.ct));V.data=JSON.parse(td.decode(pt));{const qi=$("q");if(qi)qi.value=""}V.key={pass,salt:f.salt};V.st="open";V.msg="";arm()}catch(_){V.msg="Clave incorrecta"}render()}
 function lock(){V.sel=null;V.data=null;V.key=null;V.edit=false;V.st=V.file?"locked":"none";V.msg="";clearTimeout(V.timer);render()}
 function arm(){clearTimeout(V.timer);V.timer=setTimeout(lock,15*60*1000)}
 ["click","keydown","touchstart"].forEach(ev=>document.addEventListener(ev,()=>{if(V.st==="open")arm()},{passive:true}));
@@ -218,7 +218,7 @@ const allAcc=()=>DATA.acc.flatMap(g=>g.l.map(x=>Object.assign({c:g.c},x)));
 function vaultBar(){
   if(V.edit)return "";
   if(V.st==="none")return '<div class="vbar"><b>🔐 Usuarios y contraseñas cifrados</b><span class="vmsg" style="color:var(--navy)">Todavía no hay ninguno guardado.</span><button class="vb" data-v="new">Configurar</button></div>';
-  if(V.st==="locked")return '<form class="vbar" id="vform"><b>🔒 Usuarios y contraseñas</b><input type="password" id="vpass" placeholder="Clave maestra" autocomplete="current-password" aria-label="Clave maestra"><button class="vb">Desbloquear</button>'+(V.msg?'<span class="vmsg">'+esc(V.msg)+"</span>":"")+"</form>";
+  if(V.st==="locked")return '<form class="vbar" id="vform"><b>🔒 Usuarios y contraseñas</b><input type="text" name="username" value="OUR DreamsHappen" autocomplete="username" hidden aria-hidden="true"><input type="password" id="vpass" placeholder="Clave maestra" autocomplete="current-password" aria-label="Clave maestra"><button class="vb">Desbloquear</button>'+(V.msg?'<span class="vmsg">'+esc(V.msg)+"</span>":"")+"</form>";
   if(V.st==="open")return '<div class="vbar"><b>🔓 Desbloqueado <span style="font-weight:600;font-size:13px;color:var(--sub)">· se bloquea solo a los 15 min</span></b><button class="vb sec" data-v="edit">✏️ Editar</button><button class="vb" data-v="lock">🔒 Bloquear</button></div>';
   return "";
 }
