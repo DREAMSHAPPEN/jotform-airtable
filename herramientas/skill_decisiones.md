@@ -49,3 +49,5 @@ Dónde poner el enlace del formulario ALTA / MODIFICACIÓN / BAJA ANUNCIO: «Our
 ## Construido (20/12/2026)
 - Escenario Make **18.JF-AT. ALTA / MODIFICACIÓN / BAJA ANUNCIO → CARTERA INMUEBLES, fotos a Dropbox, PENDIENTE WEB y email a Juan** (id 10376712), webhook JotForm 4600787, «Immediately as data arrives». Rutas: datos del anuncio (si no es BAJA) · BAJA ✓ · ALTA con fecha → Fecha CHECK OUT = fecha − 2 y CONFIRMACION FECHA SALIDA = SI · fotos y vídeos a Dropbox /ALQUILERES/CARTERA/<CARPETA>/FOTOS · fila PENDIENTE WEB (ORIGEN = acción) + email a info@ «REF ACCIÓN ANUNCIO» con la orden · aviso si la referencia no existe. Probado con TEST1 (fila de prueba borrada).
 - Enlaces: Our App (FORMULARIOS) y PANEL POR REFERENCIA → Formularios → Agencia → «Fichas y anuncio».
+- dh-datos 280704e3: DATOS_RESERVA y PAGO_RESERVA no encuentran pisos con BAJA (probado con TEST1).
+- Campos del anuncio de los pisos antiguos: NO se rellenan de golpe. Regla en la skill: en alta/modificación, si un campo está vacío en CARTERA se saca del anuncio actual de Idealista y se guarda; un campo vacío nunca borra nada de Idealista, ficha ni tarjeta (Juan: «ok», 20/12/2026).
