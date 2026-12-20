@@ -58,7 +58,7 @@ Precio, larga estancia, fechas o estado que Juan cambia a mano en CARTERA INMUEB
 1. Leer FECHA REVISIÓN del registro /FICHA-WEB-IDEALISTA en PROMPTS CLAUDE.
 2. Coger SOLO los pisos (sin BAJA) con **CAMBIO WEB-IDEALISTA en ese día o después** y sin fila pendiente que ya los cubra (si se repasa alguno ya hecho, no pasa nada: estará igual y no se toca).
 3. Para cada uno, abrir su anuncio de Idealista y comparar: la primera frase (según Airtable: ALQUILADO HASTA / DISPONIBLE / INMEDIATA / LARGA ESTANCIA, con la regla +2) y el **precio**. Corregir lo que no coincida (Oficina online si pasa a rojo; nunca publicar).
-4. Al terminar la pasada, guardar en FECHA REVISIÓN el día de hoy.
+4. Al terminar la pasada, guardar **SIEMPRE** en FECHA REVISIÓN el día de hoy, también si no había nada pendiente o si algo quedó en REVISAR: es la señal de que la tarea de las 7:37 ha terminado (la miran /sistemas, el Cuadro de Mando y el Panel de Control). No guardarla solo si la pasada no se pudo hacer (sin Chrome o sin sesión en Idealista o IONOS).
 
 ## Campos del anuncio (CARTERA INMUEBLES, desde el formulario)
 NOMBRE TARJETA (p. ej. «Molina 22»), Nº HAB, BAÑOS, PLANTA, ASCENSOR, EXTERIOR / INTERIOR, EXTRAS (terraza, piscina, garaje, trastero, aire, calefacción…), METRO / ZONA, PUNTOS FUERTES, ESTANCIA MÍNIMA, DISPONIBLE DESDE, ALQUILER, FIANZA, MODALIDAD, VÍDEO TIKTOK. Fotos y vídeos: en Dropbox «/🟠 DREAMSHAPPEN/ALQUILERES/CARTERA/<DIRECCIÓN>/FOTOS» (los guarda Make; en el orden del formulario).
