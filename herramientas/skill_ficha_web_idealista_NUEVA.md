@@ -66,7 +66,7 @@ NOMBRE TARJETA (p. ej. «Molina 22»), Nº HAB, BAÑOS, PLANTA, ASCENSOR, EXTERI
 ## D. Alta (`REF → alta`)
 Datos: fila ALTA de PENDIENTE WEB + CARTERA INMUEBLES (lo del propietario de ALTA PROPIEDAD y lo de Juan del formulario) + fotos y vídeos de Dropbox. Todo en una sola pasada:
 1. **Idealista:** crear el anuncio (alquiler, vivienda) con dirección, características, precio, referencia interna = REF, sitio web dreamshappen.es, la **plantilla única de descripción** rellenada con los datos (estancia mínima, reserva y fianza, suministros no incluidos, remitir a la web, Quiero reservar y preguntas frecuentes; nunca «en suite»; primera frase de disponibilidad según Airtable), fotos en orden, vídeos (si hay vídeo de TikTok, como segundo vídeo con audio). Dejarlo en **Oficina online, sin publicar**. Si pide Consumo / Emisiones: 0,1. Si un vídeo es demasiado pesado para subirlo, seguir sin él y decirlo en el resumen (lo sube Juan). Apuntar el número del anuncio en URL ANUNCIO.
-2. **Ficha de GitHub:** crear pisos/REF.html (plantilla pisos/M73A.html) con DATOS sacados del anuncio recién creado (fotos y vídeos de Idealista, descripción sin precio). Subirla.
+2. **Ficha de GitHub:** crear pisos/REF.html (plantilla pisos/M73A.html) con DATOS sacados del anuncio recién creado (fotos y vídeos de Idealista, descripción sin precio). Poner también la vista previa de WhatsApp (ver «Fichas de GitHub»). Subirla.
 3. **Tarjeta de IONOS:** subir a la biblioteca la **primera foto** (sin cartel) y crear la tarjeta en el bloque de su nº de habitaciones copiando una tarjeta existente del mismo bloque: foto (enlace a la ficha), etiqueta (botón; el texto da igual, lo pone el código), NOMBRE TARJETA, «Ref. **REF** · N hab. · N baños · extras», metro, precio, «**Ver ficha completa**» (negrita, → ficha) · «Volver al mapa», «Ver en Idealista» (14 px, sin negrita, → anuncio), QUIERO RESERVAR (mismo enlace que las demás). Da igual la posición: el orden lo pone el código. Si la rejilla está llena (16), en la siguiente rejilla del mismo tamaño.
 4. **Mapa de su tamaño** (Módulo HTML bajo el título): añadir su línea en `var PISOS` (ref, coordenadas sacadas del anuncio de Idealista, url del anuncio, estado y texto cualquiera), su entrada en `var FICHAS` y su referencia en `var LIMPIA`.
 5. **Vídeo de la tarjeta** (ver «Vídeo al pasar el cursor»).
@@ -77,7 +77,7 @@ Datos: fila ALTA de PENDIENTE WEB + CARTERA INMUEBLES (lo del propietario de ALT
 ## E. Modificación (`REF → modificación`)
 Con los datos nuevos de CARTERA INMUEBLES y, si en el formulario se eligió «Sustituir todas» o «Añadir», las fotos / vídeos nuevos de Dropbox:
 1. **Idealista:** actualizar características, precio y descripción (regenerada con la plantilla única); fotos y vídeos según la opción (Sustituir todas: borrar las anteriores y subir las nuevas en orden; Añadir: al final; No cambiar: nada).
-2. **Ficha de GitHub:** volver a sacar DATOS del anuncio y actualizar pisos/REF.html.
+2. **Ficha de GitHub:** volver a sacar DATOS del anuncio y actualizar pisos/REF.html (y su vista previa de WhatsApp si cambió la primera foto, el título o la descripción).
 3. **Tarjeta de IONOS:** corregir solo los textos fijos que hayan cambiado (nombre, línea Ref · hab. · baños · extras, metro). La foto de la tarjeta NO se cambia salvo que Juan lo pida.
 4. Vídeo de la tarjeta si cambió el primer vídeo. Publicar, comprobar, fila HECHO.
 
@@ -120,6 +120,7 @@ Al final del Módulo HTML del mapa de «1 habitación», bloque «VIDEO AL PASAR
 
 ## Fichas de GitHub (alquiler.dreamshappen.es/pisos/REF.html)
 - Repositorio DREAMSHAPPEN/jotform-airtable, carpeta pisos/. Cada REF.html solo lleva `var DATOS = {…}` (título, sub, fotos, vídeos, intro, puntos, características, ubicación, mapa) copiado del anuncio de Idealista (script `var config`: fullScreenGalleryPics y videos; descripción sin precio). Diseño común en pisos/ficha.js y pisos/ficha.css (al cambiarlos, subir ?v= en todas).
+- **Vista previa de WhatsApp (desde 20/12/2026):** cada REF.html lleva en la cabecera, tras `<title>`, las etiquetas `og:title` (= `<title>`), `og:description` (= `<meta name="description">`), `og:url` (= https://alquiler.dreamshappen.es/pisos/REF.html) y `og:image` (= la PRIMERA foto de `fotos` en DATOS). Al crear una ficha desde la plantilla M73A, cambiarlas TODAS por las del piso nuevo (si no, saldría en WhatsApp la foto de M73A); al cambiar fotos o textos, actualizarlas. No cambian nada de lo que se ve en la página.
 - Precio, fianza, reserva, estado (con +2 días y larga estancia), modalidad y estancia mínima los lee la ficha de Airtable (dh-datos, regla FICHA): no se escriben en la ficha.
 - En la tarjeta de IONOS: foto y «Ver ficha completa» → ficha; «Ver en Idealista» → anuncio. En el mapa, `var FICHAS`.
 
