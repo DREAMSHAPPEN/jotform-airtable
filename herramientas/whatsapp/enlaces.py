@@ -1,5 +1,11 @@
-import sys,json; sys.path.insert(0,'/home/claude/scripts')
+# Lista ÚNICA de enlaces de DreamsHappen (20/12/2026).
+# La usan: our.html (app OUR: Accesos · Procesos · Formularios), enviar.html (redirige a OUR › Formularios)
+# y la pestaña Formularios del PANEL POR REFERENCIA (build_our.py imprime su bloque FORMS).
+# Si cambia un enlace, se cambia AQUÍ y se vuelve a ejecutar build_our.py.
+import os,sys; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from wa_data import D
+# Facebook: falta la dirección exacta del perfil (la de Our App lleva ?id=…); mientras, la búsqueda del perfil
+FACEBOOK="https://www.facebook.com/search/top?q=DreamsHappen%20Homes"
 B='https://alquiler.dreamshappen.es/'
 SECS=[("inq","Inquilino","#C84E16",[
   ("Reserva",["DATOS_RESERVA","PAGO_RESERVA","RESUELVE_TUS_DUDAS"]),
@@ -31,22 +37,41 @@ X={ # enlaces que no son formularios con ?referencia=
    "m":"Aquí tienes las respuestas a las preguntas más habituales: reserva, pagos, contrato, llegada, estancia y salida. También en inglés."},
  "WEB":{"e":"🌐","t":"Web DreamsHappen","d":"Alquiler, gestión y venta de pisos en Madrid","u":"https://www.dreamshappen.es",
    "m":"Esta es nuestra web: pisos de alquiler en Madrid, gestión integral para propietarios y venta de pisos."},
- "OUR":{"e":"📲","t":"App de la agencia OUR","d":"Uso interno · agencia","u":"https://eu.jotform.com/app/260095299531361",
+ "OUR":{"e":"📲","t":"App de la agencia OUR","d":"Uso interno · agencia","u":B+"our.html",
    "m":"App interna de la agencia OUR."},
  "MYHOME":{"e":"📲","t":"Portal del inquilino MYHOME","d":"Pagos, incidencias y consultas","u":"https://eu.jotform.com/app/dreams-happen_INQUILINOS/myhome",
    "m":"Durante tu alquiler, todo se gestiona desde el Portal del inquilino MYHOME: justificantes de pago, incidencias, emergencias y consultas. Añádelo a la pantalla de inicio de tu móvil."},
  "MYPROPERTY":{"e":"📲","t":"Portal del propietario MYPROPERTY","d":"Toda la información de tu propiedad","u":"https://eu.jotform.com/app/260064682561356",
    "m":"Desde el Portal del propietario MYPROPERTY puedes consultar y gestionar todo lo de tu propiedad. Añádelo a la pantalla de inicio de tu móvil."},
 }
+
 items={}
 for k,(who,em,t,d,m) in D.items():
     u=B+k+".html"+("?ejemplo" if k=="INFORME_SOLVENCIA" else "")
     items[k]={"e":em,"t":t,"d":d,"u":u,"m":m,"ref":k not in("EASY_LIVING","GARANTIA","encargo-tratamiento","INFORME_SOLVENCIA","MI_ALQUILER")}
 for k,v in X.items(): items[k]=dict(v,ref=False)
-data={"secs":[{"id":a,"n":b,"c":c,"g":[{"n":gn,"k":ks} for gn,ks in g]} for a,b,c,g in SECS],"items":items}
 for s in SECS:
     for _,ks in s[3]:
         for k in ks: assert k in items,k
-tpl=open('/home/claude/scripts/enviar_tpl.html',encoding='utf-8').read()
-open('/home/claude/jotform-airtable/enviar.html','w',encoding='utf-8').write(tpl.replace('/*DATA*/null',json.dumps(data,ensure_ascii=False)))
-print('ok',len(items))
+
+# ---------- ACCESOS (sin usuarios ni contraseñas: van en la app Contraseñas / gestor de contraseñas) ----------
+ACCESOS=[("Herramientas","#102F46",[
+  ("🖥️","Servidor","NAS Synology · QuickConnect","http://quickconnect.to/juancampos"),
+  ("🗂️","Airtable","Base DH · cartera e inquilinos","https://airtable.com"),
+  ("📝","JotForm","Formularios, apps y firmas","https://eu.jotform.com"),
+  ("🌐","IONOS","Web y correo","https://www.ionos.es"),
+  ("🏢","Idealista","Anuncios y mensajes","https://www.idealista.com")]),
+ ("Redes sociales","#C84E16",[
+  ("📸","Instagram","@dreams_happen_homes","https://www.instagram.com/dreams_happen_homes/"),
+  ("🎵","TikTok","@dreamshappen1","https://www.tiktok.com/@dreamshappen1"),
+  ("👍","Facebook","DreamsHappen Homes",FACEBOOK),
+  ("💼","LinkedIn","DreamsHappen Homes","https://www.linkedin.com/company/dreamshappen-homes/"),
+  ("▶️","YouTube","@dreamshappen-homes","https://www.youtube.com/@dreamshappen-homes")])]
+# ---------- PROCESOS (claves de items = también se pueden enviar) ----------
+PROCESOS=[("Manual","#1E7A46",[("📘","Manual de procesos","PDF actual · se abre sin cuenta","https://www.dropbox.com/scl/fi/9mn4c6qwm9f6xfmh69027/01-MANUAL-DE-PROCESOS.pdf?rlkey=cinrheysa4uwd08g4gqp21469&dl=0")]),
+ ("Portales y estado del piso","#1E7A46",["MYHOME","MYPROPERTY","MI_ALQUILER"])]
+
+def data():
+    return {"secs":[{"id":a,"n":b,"c":c,"g":[{"n":gn,"k":ks} for gn,ks in g]} for a,b,c,g in SECS],"items":items,
+            "acc":[{"n":n,"c":c,"l":[{"e":e,"t":t,"d":d,"u":u} for e,t,d,u in l]} for n,c,l in ACCESOS],
+            "pro":[{"n":n,"c":c,"l":[x if isinstance(x,str) else {"e":x[0],"t":x[1],"d":x[2],"u":x[3]} for x in l]} for n,c,l in PROCESOS]}

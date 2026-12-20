@@ -1161,3 +1161,10 @@ No cambia nada de lo que se ve en la página: solo lo que aparece al pegar el en
   pone las etiquetas og: del piso. Prompt anterior en Dropbox /PROCESOS/PROMPTS CLAUDE/ANTES VISTAS-FICHAS 2026-12-20/.
 - Manuales al día (20/12/2026): Manual 1 apartado 4 «Enviar enlaces por WhatsApp», Manual 2 apartado 5 «Vista previa en WhatsApp», Manual 3 registro.
 - 20/12/2026: **misma estructura que la pestaña Formularios del PANEL POR REFERENCIA** (secciones Inquilino · Interesados · Propietario · Agencia, mismos grupos, mismo orden y mismos nombres). Añadidos «Web DreamsHappen» (Interesados) y el grupo «App» con OUR (Agencia); «Pisos disponibles» abre en `#Tipos-de-alojamientos`. El panel lleva la lista copiada de `build_enviar.py` (const FORMS): si se cambia una, cambiar la otra. Cambia solo la presentación: aquí, WhatsApp con imagen, emoji y texto; en el panel, enlaces para email con «Copiar enlace».
+
+## OUR (our.html) — app interna de la agencia — 20/12/2026
+- `our.html` sustituye a la app OUR de JotForm y absorbe la app ENVIAR. Pestañas: **Accesos** (herramientas y redes, SIN usuarios ni contraseñas) · **Procesos** (Manual de procesos en PDF, MYHOME, MYPROPERTY, Mi alquiler) · **Formularios** (Inquilino · Interesados · Propietario · Agencia).
+- Cada formulario: **Abrir** (con `?referencia=`), **WhatsApp** (mensaje + foto de vista previa), **Email** (`mailto:` con asunto «REF - TÍTULO» y el texto; solo falta el destinatario), **Copiar** y 👁 (ver mensaje). Referencia y buscador (en todo) arriba; recuerda pestaña y referencia.
+- `enviar.html` ya no es una app: redirige a `our.html?ref=…#form` (los enlaces enviados siguen funcionando).
+- **Lista ÚNICA de enlaces:** `herramientas/whatsapp/enlaces.py` (+ textos en `wa_data.py`). Tras cambiarla: `python3 herramientas/whatsapp/build_our.py` → genera `our.html`, `enviar.html` y `panel_forms.json` (pegar como `const FORMS=` en la pestaña Formularios del PANEL POR REFERENCIA). No editar `our.html` a mano. `build_enviar.py` retirado; `enviar_tpl_ANTIGUO.html` solo como referencia.
+- Quitados a petición de Juan (no los usa): ENVIAR CONTRATOS A FIRMAR, RESERVA VACACIONAL y MANUAL INTERNO DE PROCESOS.
