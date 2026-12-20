@@ -10,7 +10,9 @@
      con RESERVA BLOQUEADA = SI y esa fecha ya pasada (aún sin DATOS CONTRATO del nuevo inquilino) → RESERVADO, nunca disponible;
      CONFIRMACION FECHA SALIDA = SI → libre desde Fecha CHECK OUT + 2 días (o inmediata si ya pasó).
    - Si está alquilado, «QUIERO RESERVAR» y «Solicitar visita o videovisita» enseñan primero el aviso; si está libre, la visita va a
-     cal.com/dreamshappen/visita-<referencia en minúsculas> si el piso está en CON_CAL, y si no al email info@dreamshappen.es.
+     cal.com/dreamshappen/visita-<referencia en minúsculas> si el piso está en CON_CAL, y si no al formulario PROPONER_O_PREGUNTAR.
+   - Aviso de piso no disponible (21/12/2026): título y texto según alquilado hasta / reservado / larga estancia; QUIERO RESERVAR solo
+     si está alquilado con fecha; debajo, hasta 4 pisos disponibles (dh-datos /disponibilidad + pisos/indice.js) y «Ver todos los pisos».
    - «Lo que pagas»: HONORARIOS = fianza (es la reserva) + honorarios de agencia + Wi-Fi 19 €/mes; EASY LIVING = fianza en dos partes
      (30 % al reservar + resto en llaves) + Easy Living 36 €/mes. Con EASY LIVING salen además la etiqueta y el bloque de servicios.
    Prueba sin tocar Airtable: ?prueba=alquilado, ?prueba=libre, ?prueba=easyliving, ?prueba=honorarios (se combinan con comas). */
@@ -20,9 +22,12 @@
   var PROXY = "https://dh-datos.curly-math-056c.workers.dev/f/FICHA/";
   var RESERVA = "../DATOS_RESERVA.html?referencia=" + encodeURIComponent(REF);
   var CAL = "https://cal.com/dreamshappen/visita-" + String(REF).toLowerCase() + "?overlayCalendar=true";
-  var MAIL = "mailto:info@dreamshappen.es?subject=" + encodeURIComponent("Visita o videovisita - Ref. " + REF);
+  // Formulario «Proponer otra fecha o preguntar» (21/12/2026): va a la Bandeja › Web, nunca al email ni a WhatsApp.
+  var FORM = "../PROPONER_O_PREGUNTAR.html?ref=" + encodeURIComponent(REF);
+  var MAIL = FORM + "&m=visita";   // pisos libres sin evento en cal.com: proponer fecha (antes, email a info@)
+  var DISP = "https://dh-datos.curly-math-056c.workers.dev/disponibilidad";
   // Pisos que tienen evento de visita en cal.com (cal.com/dreamshappen/visita-<ref>). Al crear el evento de un piso, añadir aquí su
-  // referencia y subir ?v= de ficha.js en las fichas. Los demás pisos libres llevan la visita al email info@ (nunca a una página 404).
+  // referencia y subir ?v= de ficha.js en las fichas. Los demás pisos libres llevan la visita al formulario (nunca a una página 404).
   var CON_CAL = ["M73A", "LP11"];
   var FAQ = "https://www.dreamshappen.es/viviendas-de-alquiler/preguntas-frecuentes/";
   var P = { estado: "libre", modalidad: "HONORARIOS", alquiler: D.alquiler || 0, fianza: D.alquiler || 0, importe: D.alquiler || 0,
@@ -89,6 +94,7 @@ subHtml(D.sub) +
 '<a href="#" class="plink" id="btnPasos" role="button">Ver el proceso en detalle</a></div>' +
 '<a class="btn main dh-res" href="' + RESERVA + '">QUIERO RESERVAR</a>' +
 '<a class="btn sec" id="btnVisita" href="' + MAIL + '">Solicitar visita o videovisita</a>' +
+'<p class="vlinks"><a id="lnkOtra" href="' + FORM + '&m=visita">¿Ningún horario te encaja? Propón otra fecha</a><a id="lnkDuda" href="' + FORM + '&m=duda">¿Tienes una duda sobre este piso? Pregúntanos</a></p>' +
 '<a id="lnkIdealista" href="' + esc(P.idealista) + '" target="_blank" rel="noopener" style="text-align:center;font-size:14px;font-weight:600">Ver este anuncio en Idealista ↗</a>' +
 '<div class="note"><strong>Todo online y con contrato.</strong> Puedes reservar sin visitar el piso y seguir cada paso a través de «Mi alquiler». <a id="lnkDemo" href="../MI_ALQUILER.html?demo=entrada" target="_blank" rel="noopener" style="font-weight:700;white-space:nowrap">Ver un ejemplo →</a></div>' +
 '<a class="garbox" href="../GARANTIA.html">' + SELLO + '<span><strong>Garantía Dreams Happen</strong>El piso que ves es el piso que recibes. <span style="text-decoration:underline;font-weight:700">Ver qué cubre →</span></span></a>' +
@@ -113,10 +119,11 @@ subHtml(D.sub) +
 '<div id="barRes" aria-hidden="true"><div class="wrap"><span class="bp"><strong id="barPrecio"></strong> / mes</span><a class="btn main dh-res" href="' + RESERVA + '">QUIERO RESERVAR</a></div></div>' +
 '<div id="avisoAlq" role="dialog" aria-modal="true" aria-labelledby="avisoTit"><div class="caja">' +
 '<h3 id="avisoTit">Este piso está ahora alquilado</h3>' +
-'<p>Ahora mismo hay inquilinos viviendo en él, así que no se pueden realizar visitas.</p>' +
-'<p class="dest">Puedes reservarlo igualmente online para la fecha en la que queda libre.</p>' +
-'<div class="gar">Garantía Dreams Happen: si al entregarte las llaves el piso no está como en las fotos y vídeos, te devolvemos el dinero de la reserva. <a href="../GARANTIA.html">Ver la garantía →</a></div>' +
-'<a class="btn main" href="' + RESERVA + '">QUIERO RESERVAR</a>' +
+'<p id="avisoTxt">Ahora mismo hay inquilinos viviendo en él, así que no se pueden realizar visitas: nunca molestamos a nuestros inquilinos.</p>' +
+'<p class="dest" id="avisoDest">Puedes reservarlo igualmente online para la fecha en la que queda libre.</p>' +
+'<div class="gar" id="avisoGar">Garantía Dreams Happen: si al entregarte las llaves el piso no está como en las fotos y vídeos, te devolvemos el dinero de la reserva. <a href="../GARANTIA.html">Ver la garantía →</a></div>' +
+'<a class="btn main" id="avisoRes" href="' + RESERVA + '">QUIERO RESERVAR</a>' +
+'<div class="otros" id="avisoOtros" hidden><p class="otit">Pisos disponibles</p><div id="otrosLista"></div><a class="todos" href="./">Ver todos los pisos →</a></div>' +
 '<button class="cerrar" type="button">Cerrar</button></div></div>' +
 '<div id="vlb" role="dialog" aria-modal="true" aria-label="Vídeos del piso">' +
 '<button class="x" aria-label="Cerrar">×</button><button class="p" aria-label="Vídeo anterior">‹</button><button class="n" aria-label="Vídeo siguiente">›</button>' +
@@ -187,7 +194,26 @@ subHtml(D.sub) +
     return '<div class="sub">' + it("loc", loc) + it("metro", metro.join(" · ")) + it("viv", viv.join(" · ")) + '</div>';
   }
   var av, b;
-  function abrirAviso(e) { e.preventDefault(); av.classList.add("on"); }
+  function abrirAviso(e) { e.preventDefault(); av.classList.add("on"); otros(); }
+  // Pisos disponibles para el aviso de piso no disponible (se cargan al abrirlo, una sola vez)
+  var otrosHecho = false;
+  function otros() {
+    if (otrosHecho) return; otrosHecho = true;
+    var cargaIdx = window.DH_INDICE ? Promise.resolve() : new Promise(function (ok) {
+      var sc = document.createElement("script"); sc.src = "indice.js?v=1"; sc.onload = ok; sc.onerror = ok; document.head.appendChild(sc); });
+    Promise.all([cargaIdx, fetch(DISP).then(function (r) { return r.json(); })]).then(function (x) {
+      var idx = window.DH_INDICE || {}, ps = (x[1] && x[1].pisos) || {}, L = [];
+      Object.keys(ps).forEach(function (r) { var v = ps[r]; if (v.e === "D" && r !== String(REF).toUpperCase() && idx[r]) L.push({ r: r, v: v, i: idx[r] }); });
+      function k(o) { var m = o.v.t.match(/(\d{2})-(\d{2})-(\d{4})/); return m ? m[3] + m[2] + m[1] : "0"; }
+      L.sort(function (a, c) { return k(a) < k(c) ? -1 : k(a) > k(c) ? 1 : 0; });
+      if (!L.length) return;
+      document.getElementById("otrosLista").innerHTML = L.slice(0, 4).map(function (o) {
+        return '<a class="otro" href="' + esc(o.r) + '.html"><img loading="lazy" alt="" src="' + esc(o.i.f) + '"><span><strong>' + esc(o.i.t) + '</strong>' +
+          '<em>' + esc(o.v.t.charAt(0) + o.v.t.slice(1).toLowerCase()) + (o.v.p ? ' · ' + eur(o.v.p) + '/mes' : '') + '</em></span></a>';
+      }).join("");
+      document.getElementById("avisoOtros").hidden = false;
+    }).catch(function () {});
+  }
   function pintar() {
     function t(id, x) { var e = document.getElementById(id); if (e) e.textContent = x; }
     t("precioTxt", P.alquiler ? eur(P.alquiler) : "Consultar");
@@ -210,6 +236,12 @@ subHtml(D.sub) +
     b.removeEventListener("click", abrirAviso);
     if (P.estado === "alquilado") {
       chip.className = "chip no"; chip.textContent = P.larga ? "ALQUILADO LARGA ESTANCIA" : P.hasta ? "ALQUILADO HASTA " + fecha(mas2(P.hasta)) : (P.reservado ? "RESERVADO" : "ALQUILADO");
+      var conFecha = !!P.hasta && !P.larga;
+      t("avisoTit", P.larga ? "Este piso está alquilado en larga estancia" : conFecha ? "Este piso está alquilado hasta el " + fecha(P.hasta) : "Este piso ya está reservado");
+      t("avisoTxt", conFecha ? "Ahora mismo hay inquilinos viviendo en él, así que no hacemos visitas: nunca molestamos a nuestros inquilinos." : "Ya no está disponible para nuevas reservas.");
+      t("avisoDest", conFecha ? "Queda libre el " + fecha(mas2(P.hasta)) + ". Puedes reservarlo online para esa fecha, con garantía." : "Mira estos otros pisos disponibles.");
+      ["avisoGar", "avisoRes"].forEach(function (id) { document.getElementById(id).hidden = !conFecha; });
+      document.getElementById("lnkOtra").hidden = true;
       t("dispTxt", P.hasta ? "Desde el " + fecha(mas2(P.hasta)) : "Consultar");
       t("paso4t", P.hasta ? "· desde el " + fecha(mas2(P.hasta)) : "· cuando quede libre");
       [].forEach.call(document.querySelectorAll(".dh-res"), function (x) { x.addEventListener("click", abrirAviso); });
@@ -220,7 +252,7 @@ subHtml(D.sub) +
       t("paso4t", "· tu fecha de entrada");
       chip.className = "chip ok"; chip.textContent = desde ? "DISPONIBLE " + fecha(desde) : "DISPONIBILIDAD INMEDIATA";
       t("dispTxt", desde ? "Desde el " + fecha(desde) : "Inmediata");
-      b.removeAttribute("role");
+      b.removeAttribute("role"); document.getElementById("lnkOtra").hidden = false;
       if (CON_CAL.indexOf(String(REF).toUpperCase()) >= 0) { b.href = CAL; b.target = "_blank"; b.rel = "noopener"; } else { b.href = MAIL; b.removeAttribute("target"); }
     }
   }

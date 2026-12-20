@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Pisos de alquiler temporal en Madrid · DreamsHappen</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="DreamsHappen">
+<meta property="og:title" content="Pisos de alquiler temporal en Madrid · DreamsHappen">
+<meta property="og:description" content="Todos nuestros pisos con la fecha exacta en que quedan libres. Reserva online, con garantía.">
+<meta property="og:url" content="https://alquiler.dreamshappen.es/pisos/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@400;500;600;700&display=swap">
+<!-- Listado de pisos (21/12/2026). Disponibilidad y precio en vivo desde dh-datos /disponibilidad (misma regla que las fichas);
+     título, zona y foto desde pisos/indice.js (herramientas/generar_indice_pisos.py). Se enlaza desde las plantillas 06 y 07 de
+     Idealista y de la Bandeja, y desde el aviso de piso no disponible de las fichas. -->
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Inter,system-ui,sans-serif;color:#13294B;background:#F4F7FB;line-height:1.5}
+a{color:inherit}
+header.top{background:#13294B}
+header.top .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:12px;padding-bottom:12px;flex-wrap:wrap}
+header.top img{height:44px;display:block}
+header.top nav{display:flex;gap:18px;flex-wrap:wrap}
+header.top nav a{color:#fff;text-decoration:none;font-weight:600;font-size:15px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+h1{font-family:'Playfair Display',Georgia,serif;font-size:clamp(28px,4vw,40px);margin:28px 0 6px;line-height:1.15}
+.intro{font-size:17px;color:#2B4A7A;margin:0 0 18px;font-weight:500}
+.filtros{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 20px}
+.filtros button{font:inherit;font-weight:700;font-size:14px;border:2px solid #13294B;background:#fff;color:#13294B;border-radius:999px;padding:8px 16px;cursor:pointer}
+.filtros button[aria-pressed="true"]{background:#13294B;color:#fff}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px;margin-bottom:40px}
+.card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 4px 18px rgba(19,41,75,.08);text-decoration:none;display:flex;flex-direction:column;border:2px solid transparent}
+.card:hover{border-color:#C84E16}
+.card img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;background:#DCE4EF}
+.card .b{padding:14px 16px 16px;display:flex;flex-direction:column;gap:6px;flex:1}
+.card h2{font-family:'Playfair Display',Georgia,serif;font-size:19px;margin:0;line-height:1.25}
+.card .s{font-size:14px;color:#2B4A7A;margin:0}
+.card .pie{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:auto;padding-top:8px;flex-wrap:wrap}
+.chip{font-weight:700;font-size:12.5px;padding:5px 12px;border-radius:999px}
+.chip.ok{background:#E3F4E8;color:#1B6B34}
+.chip.no{background:#FDE9DD;color:#9E3C0F}
+.precio{font-weight:700;font-size:18px}
+.ref{font-size:12.5px;font-weight:700;color:#C84E16}
+.msg{background:#fff;border-radius:14px;padding:18px;font-weight:600;color:#2B4A7A}
+footer{background:#13294B;color:#fff;font-size:14px;padding:18px 0}
+footer a{color:#fff}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap">
+<a href="https://www.dreamshappen.es/"><img src="../img/logo-dh.png" alt="DreamsHappen"></a>
+<nav><a href="https://www.dreamshappen.es/viviendas-de-alquiler/quiero-reservar/">Cómo reservar</a>
+<a href="../faq.html">Preguntas frecuentes</a></nav></div></header>
+<main class="wrap">
+<h1>Pisos de alquiler temporal en Madrid</h1>
+<p class="intro">Cada piso con la fecha exacta en que queda libre. Entra en el que te interese para ver fotos, vídeos, precio final, pedir visita o reservarlo online.</p>
+<div class="filtros" role="group" aria-label="Filtrar">
+<button type="button" data-f="todos" aria-pressed="true">Todos</button>
+<button type="button" data-f="ya" aria-pressed="false">Libres ya</button>
+<button type="button" data-f="pronto" aria-pressed="false">Quedan libres más adelante</button>
+</div>
+<div id="lista" class="grid"><p class="msg">Cargando los pisos…</p></div>
+</main>
+<footer><div class="wrap">DreamsHappen · alquiler temporal en Madrid · <a href="https://www.dreamshappen.es/">www.dreamshappen.es</a></div></footer>
+<script src="indice.js?v=1"></script>
+<script>
+(function () {
+  var IDX = window.DH_INDICE || {}, L = [], filtro = "todos";
+  function esc(t) { return String(t == null ? "" : t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  function eur(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ".") + " €"; }
+  function clave(t) { var m = t.match(/(\d{2})-(\d{2})-(\d{4})/); return m ? m[3] + m[2] + m[1] : "00000000"; }
+  function pintar() {
+    var V = L.filter(function (o) { return filtro === "todos" || (filtro === "ya" ? o.ya : !o.ya); });
+    document.getElementById("lista").innerHTML = V.length ? V.map(function (o) {
+      return '<a class="card" href="' + esc(o.r) + '.html"><img loading="lazy" alt="" src="' + esc(o.i.f) + '"><div class="b">' +
+        '<span class="ref">Ref. ' + esc(o.r) + '</span><h2>' + esc(o.i.t) + '</h2><p class="s">' + esc(String(o.i.s).split(" · ")[0]) + '</p>' +
+        '<div class="pie"><span class="chip ' + (o.v.e === "D" ? "ok" : "no") + '">' + esc(o.v.t) + '</span>' +
+        (o.v.p ? '<span class="precio">' + eur(o.v.p) + '/mes</span>' : '') + '</div></div></a>';
+    }).join("") : '<p class="msg">No hay pisos con este filtro ahora mismo.</p>';
+  }
+  [].forEach.call(document.querySelectorAll(".filtros button"), function (b) {
+    b.onclick = function () { filtro = b.dataset.f; [].forEach.call(document.querySelectorAll(".filtros button"), function (x) { x.setAttribute("aria-pressed", x === b ? "true" : "false"); }); pintar(); };
+  });
+  fetch("https://dh-datos.curly-math-056c.workers.dev/disponibilidad").then(function (r) { return r.json(); }).then(function (d) {
+    var ps = (d && d.pisos) || {};
+    Object.keys(ps).forEach(function (r) {
+      var v = ps[r]; if (!IDX[r]) return;
+      if (v.e !== "D" && !/^ALQUILADO HASTA/.test(v.t)) return;   // reservados y larga estancia no se listan
+      L.push({ r: r, v: v, i: IDX[r], ya: v.t === "DISPONIBILIDAD INMEDIATA", k: v.t === "DISPONIBILIDAD INMEDIATA" ? "00000000" : clave(v.t) });
+    });
+    L.sort(function (a, b) { return a.k < b.k ? -1 : a.k > b.k ? 1 : a.r < b.r ? -1 : 1; });
+    pintar();
+  }).catch(function () {
+    document.getElementById("lista").innerHTML = '<p class="msg">No se pudo cargar la disponibilidad. Vuelve a intentarlo en unos minutos o mira los pisos en <a href="https://www.dreamshappen.es/viviendas-de-alquiler/">www.dreamshappen.es</a>.</p>';
+  });
+})();
+</script>
+</body>
+</html>
