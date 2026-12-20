@@ -72,17 +72,18 @@ ACCESOS=[("Teléfono","#1E7A46",[
   ("👍","Facebook","DreamsHappen Homes",FACEBOOK,"facebook"),
   ("💼","LinkedIn","DreamsHappen Homes","https://www.linkedin.com/company/dreamshappen-homes/","linkedin"),
   ("▶️","YouTube","@dreamshappen-homes","https://www.youtube.com/@dreamshappen-homes","youtube")]),
- ("Técnicas","#102F46",[
+ ("Correos","#1F5FAD",[
   ("✉️","Correo info@","Webmail IONOS","https://mail.ionos.es","mail_info"),
   ("✉️","Correo reservas@","Webmail IONOS","https://mail.ionos.es","mail_reservas"),
   ("✉️","Correo incidencias@","Webmail IONOS","https://mail.ionos.es","mail_incidencias"),
   ("✉️","Correo juancampos@","Webmail IONOS","https://mail.ionos.es","mail_juan"),
+  ("📧","Hotmail","Cuenta de acceso a IONOS","https://outlook.live.com","hotmail"),
+  ("🍎","Apple ID","iCloud y calendario VISITAS","https://account.apple.com","apple")]),
+ ("Técnicas","#102F46",[
   ("⚙️","Make","Automatizaciones · API key en Profile › API (BACKUP MAKE, no borrar)","https://eu2.make.com","make"),
   ("🐙","GitHub","Páginas y formularios","https://github.com/DREAMSHAPPEN","github"),
   ("☁️","Cloudflare","Intermediario dh-datos","https://dash.cloudflare.com","cloudflare"),
   ("🤖","Claude","Skills y tareas","https://claude.ai","claude"),
-  ("📧","Hotmail","Cuenta de acceso a IONOS","https://outlook.live.com","hotmail"),
-  ("🍎","Apple ID","iCloud y calendario VISITAS","https://account.apple.com","apple"),
   ("🔑","Clave de solvencia","CLAVE_SOLVENCIA (enlace ?clave=)","","key_solvencia")])]
 # ---------- PROCESOS (claves de items = también se pueden enviar) ----------
 PROCESOS=[("Manual","#1E7A46",[("📘","Manual de procesos","PDF actual · se abre sin cuenta","https://www.dropbox.com/scl/fi/9mn4c6qwm9f6xfmh69027/01-MANUAL-DE-PROCESOS.pdf?rlkey=cinrheysa4uwd08g4gqp21469&dl=0")]),
