@@ -295,6 +295,7 @@ async function atender(req, env) {
 
     let formula = "{REFERENCIA}='" + ref + "'";
     if (tabla === "DATOS INQUILINOS") formula = "AND(" + formula + ",{CHECK IN HECHO})";
+    if (tabla === "CARTERA INMUEBLES" && (form === "DATOS_RESERVA" || form === "PAGO_RESERVA")) formula = "AND(" + formula + ",NOT({BAJA}))";  // pisos dados de baja: no se pueden reservar (20/12/2026)
     if (tabla === "DOCUMENTACION INQUILINOS") {
       const md = f.match(/DATEADD\(NOW\(\),\s*-(\d{1,3}),\s*'days'\)/); const dias = md ? Math.min(+md[1], 365) : 60;
       formula = "AND(" + formula + ", NOT({USADO EN INFORME}), IS_AFTER({FECHA ENVÍO}, DATEADD(NOW(), -" + dias + ", 'days')))";

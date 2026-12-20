@@ -196,6 +196,8 @@ La columna «Excepciones» indica lo que se sale de eso.
 | REVISION_Y_LIMPIEZA | 253404965104353 | `input_399` | 8 | — |
 | SOLICITUD_SUMINISTROS | 253294271940358 | `input_387` | 8 | desplegable «CONFIRMA QUE ERES EL INQUILINO ACTUAL» (`input_389`, SÍ por defecto): con «NO, YA HE SALIDO DEL PISO» se oculta el formulario y el botón y aparece aviso con enlace a info@dreamshappen.es (condición de JotForm); bloque DH EXTRA MAIL ANTIGUO INQUILINO pone en el asunto del email «REFERENCIA - ANTIGUO INQUILINO» |
 
+**Pisos dados de baja (desde 20/12/2026):** si en CARTERA INMUEBLES está marcada la casilla BAJA, dh-datos (versión 280704e3) no devuelve el piso a DATOS_RESERVA ni a PAGO_RESERVA: GUARDA REFERENCIA muestra ❌ y no deja enviar. Los demás formularios lo siguen encontrando. Probado con TEST1.
+
 ## 4. Problemas encontrados en la revisión (no afectan al envío)
 
 - **ALTA_PROPIEDAD**: contiene un bloque de autorrelleno copiado de otra plantilla que apunta a `input_378` (no existe aquí). No hace nada; se puede borrar.
