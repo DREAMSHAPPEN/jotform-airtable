@@ -56,7 +56,8 @@ for s in SECS:
 
 # ---------- ACCESOS (sin usuarios ni contraseñas: van en la app Contraseñas / gestor de contraseñas) ----------
 ACCESOS=[("Teléfono","#1E7A46",[
-  ("☎️","Zadarma","Centralita, llamadas y buzón de voz","https://my.zadarma.com","zadarma")]),
+  ("☎️","Zadarma","Centralita, llamadas y buzón de voz","https://my.zadarma.com","zadarma"),
+  ("📱","O2","Línea móvil eSIM de la agencia","https://www.o2online.es","o2")]),
  ("Herramientas","#C84E16",[
   ("🗂️","Airtable","Base DH · cartera e inquilinos","https://airtable.com","airtable"),
   ("📝","JotForm","Formularios y firmas · API keys en Settings › API (no borrar)","https://eu.jotform.com","jotform"),
@@ -80,7 +81,6 @@ ACCESOS=[("Teléfono","#1E7A46",[
   ("🐙","GitHub","Páginas y formularios","https://github.com/DREAMSHAPPEN","github"),
   ("☁️","Cloudflare","Intermediario dh-datos","https://dash.cloudflare.com","cloudflare"),
   ("🤖","Claude","Skills y tareas","https://claude.ai","claude"),
-  ("📱","O2","Línea eSIM de la agencia","https://www.o2online.es","o2"),
   ("📧","Hotmail","Cuenta de acceso a IONOS","https://outlook.live.com","hotmail"),
   ("🍎","Apple ID","iCloud y calendario VISITAS","https://account.apple.com","apple"),
   ("🔑","Clave de solvencia","CLAVE_SOLVENCIA (enlace ?clave=)","","key_solvencia")])]
