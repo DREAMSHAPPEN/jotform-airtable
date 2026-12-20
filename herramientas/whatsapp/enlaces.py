@@ -4,8 +4,8 @@
 # Si cambia un enlace, se cambia AQUÍ y se vuelve a ejecutar build_our.py.
 import os,sys; sys.path.insert(0,os.path.dirname(os.path.abspath(__file__)))
 from wa_data import D
-# Facebook: falta la dirección exacta del perfil (la de Our App lleva ?id=…); mientras, la búsqueda del perfil
-FACEBOOK="https://www.facebook.com/search/top?q=DreamsHappen%20Homes"
+# Facebook: perfil de DreamsHappen (dado por Juan el 20/12/2026)
+FACEBOOK="https://www.facebook.com/profile.php?id=61575547782332"
 B='https://alquiler.dreamshappen.es/'
 SECS=[("inq","Inquilino","#C84E16",[
   ("Reserva",["DATOS_RESERVA","PAGO_RESERVA","RESUELVE_TUS_DUDAS"]),
