@@ -1156,4 +1156,8 @@ No cambia nada de lo que se ve en la página: solo lo que aparece al pegar el en
 - Textos de los mensajes y de las imágenes: `herramientas/whatsapp/wa_data.py`. Para cambiar un texto o añadir un formulario:
   editar wa_data.py, ejecutar `og_forms.py CLAVE` (imagen) y `build_enviar.py` (página), y poner las etiquetas og: en el HTML.
 - MYHOME, MYPROPERTY (apps de JotForm) y las páginas de www.dreamshappen.es (IONOS) muestran la vista previa que ellos tengan.
+- PANEL POR REFERENCIA (artefacto de Claude), pestaña Formularios: botón verde «📱 Enviar por WhatsApp» → `enviar.html?ref=REF`.
+- Skill /ficha-web-idealista (PROMPTS CLAUDE, registro /FICHA-WEB-IDEALISTA): al crear una ficha desde M73A o cambiar fotos o textos,
+  pone las etiquetas og: del piso. Prompt anterior en Dropbox /PROCESOS/PROMPTS CLAUDE/ANTES VISTAS-FICHAS 2026-12-20/.
+- Manuales al día (20/12/2026): Manual 1 apartado 4 «Enviar enlaces por WhatsApp», Manual 2 apartado 5 «Vista previa en WhatsApp», Manual 3 registro.
 - 20/12/2026: **misma estructura que la pestaña Formularios del PANEL POR REFERENCIA** (secciones Inquilino · Interesados · Propietario · Agencia, mismos grupos, mismo orden y mismos nombres). Añadidos «Web DreamsHappen» (Interesados) y el grupo «App» con OUR (Agencia); «Pisos disponibles» abre en `#Tipos-de-alojamientos`. El panel lleva la lista copiada de `build_enviar.py` (const FORMS): si se cambia una, cambiar la otra. Cambia solo la presentación: aquí, WhatsApp con imagen, emoji y texto; en el panel, enlaces para email con «Copiar enlace».
