@@ -237,9 +237,9 @@ subHtml(D.sub) +
     if (P.estado === "alquilado") {
       chip.className = "chip no"; chip.textContent = P.larga ? "ALQUILADO LARGA ESTANCIA" : P.hasta ? "ALQUILADO HASTA " + fecha(mas2(P.hasta)) : (P.reservado ? "RESERVADO" : "ALQUILADO");
       var conFecha = !!P.hasta && !P.larga;
-      t("avisoTit", P.larga ? "Este piso está alquilado en larga estancia" : conFecha ? "Este piso está alquilado hasta el " + fecha(P.hasta) : "Este piso ya está reservado");
+      t("avisoTit", P.larga ? "Este piso está alquilado en larga estancia" : conFecha ? "Este piso está alquilado hasta el " + fecha(mas2(P.hasta)) : "Este piso ya está reservado");
       t("avisoTxt", conFecha ? "Ahora mismo hay inquilinos viviendo en él, así que no hacemos visitas: nunca molestamos a nuestros inquilinos." : "Ya no está disponible para nuevas reservas.");
-      t("avisoDest", conFecha ? "Queda libre el " + fecha(mas2(P.hasta)) + ". Puedes reservarlo online para esa fecha, con garantía." : "Mira estos otros pisos disponibles.");
+      t("avisoDest", conFecha ? "Puedes reservarlo online para esa fecha, con garantía." : "Mira estos otros pisos disponibles.");
       ["avisoGar", "avisoRes"].forEach(function (id) { document.getElementById(id).hidden = !conFecha; });
       document.getElementById("lnkOtra").hidden = true;
       t("dispTxt", P.hasta ? "Desde el " + fecha(mas2(P.hasta)) : "Consultar");
