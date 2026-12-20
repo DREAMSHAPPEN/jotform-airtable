@@ -1138,5 +1138,5 @@ No cambia nada de lo que se ve en la página: solo lo que aparece al pegar el en
 - Formularios y demás páginas: imagen `og/formularios.jpg`. Mi alquiler: `og/mi-alquiler.jpg`. FAQ: `faq-og/` (ya existía).
 - Se quitaron las etiquetas `og:` que trae el HTML exportado de JotForm (apuntaban a JotForm y a su logo).
 - **Al reexportar un formulario de JotForm**: borrar las etiquetas `og:` de JotForm y volver a poner este bloque, con la dirección `https://alquiler.dreamshappen.es/<ARCHIVO>.html`.
-- Fichas de pisos (`pisos/*.html`): imagen = primera foto del anuncio. De momento solo en SAH2 (prueba).
+- Fichas de pisos (`pisos/*.html`, todas desde 20/12/2026): `og:image` = la primera foto de `fotos` en DATOS; título y descripción = los de `<title>` y `<meta name="description">`. **Al crear una ficha copiando otra (p. ej. M73A) o al cambiar sus fotos, actualizar también `og:title`, `og:description`, `og:url` y `og:image`** para que no salga la foto de otro piso.
 - Las imágenes deben ser JPG de 1200×630 y menos de 300 KB, o WhatsApp no las muestra.
