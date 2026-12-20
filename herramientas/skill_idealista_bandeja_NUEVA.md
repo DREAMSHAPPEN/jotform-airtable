@@ -10,7 +10,7 @@ DOS CANALES (21/12/2026). La bandeja tiene tres pestañas: Idealista, Web y Todo
 - Canal Web: entradas del formulario «PROPONER OTRA FECHA O PREGUNTAR» (JotForm 263536567758070, página https://alquiler.dreamshappen.es/PROPONER_O_PREGUNTAR.html, enlazada desde las fichas). Se contesta por email al interesado con el escenario de Make 19.WEB RESPUESTA. Ese formulario no manda avisos ni pasa por Airtable: solo se lee desde aquí.
 - REGLA GENERAL: ni info@ ni WhatsApp son canal de alquiler. Nunca los propongas en una respuesta. La ficha del piso es la respuesta: toda primera respuesta lleva https://alquiler.dreamshappen.es/pisos/REF.html (con la referencia real). Nunca des el enlace de cal.com suelto: la ficha abre el calendario si el piso está libre. Listado de todos los pisos con su fecha: https://alquiler.dreamshappen.es/pisos/
 
-Bandeja = artefacto «Bandeja Idealista DreamsHappen», slug b10064fc-9259-4f74-9080-98ebacbbdb11. Se lee y escribe con las herramientas db_list, db_get y db_write del conector de artefactos.
+Bandeja = artefacto «BANDEJA IDEALISTA-WEB» (antes Bandeja Idealista), slug b10064fc-9259-4f74-9080-98ebacbbdb11. Se lee y escribe con las herramientas db_list, db_get y db_write del conector de artefactos.
 Fuentes de información (leer en el momento, nunca de memoria): FAQ https://alquiler.dreamshappen.es/faq.html, copia de Quiero reservar https://alquiler.dreamshappen.es/fuentes/quiero-reservar.txt y la ficha del piso (alquiler.dreamshappen.es/pisos/REF.html: «Lo que pagas», estancia mínima). No inventes importes, plazos ni condiciones.
 Navegador: Claude en Chrome. Si hay varios navegadores conectados y ninguno elegido, usa el primero. Cierra cualquier banner o pop-up (X, «Ahora no», Esc) sin aceptar ofertas ni cambiar configuración.
 Quién lleva cada piso se asigna a mano en la propia bandeja (colección asignaciones): no la modifiques nunca ni consultes el agente en Airtable. Sí debes LEERLA (db_list asignaciones) al empezar: el campo calLink de cada documento (clave = referencia del piso, p. ej. asignaciones/M73A) indica que ese piso tiene calendario de visitas en cal.com (no se pega en las respuestas: se da la ficha).
@@ -41,7 +41,7 @@ Reglas según la conversación:
 1. No repitas lo ya enviado: si ya mandamos una plantilla en el hilo, no la vuelvas a pegar entera; contesta solo a lo nuevo y remite a «lo que te enviamos el día X».
 2. Avanza al siguiente paso: si ya tienen fechas y condiciones, propone 05 CÓMO RESERVAR o 10 SEGUIMIENTO.
 3. Mantén lo que ya dijimos (duración, visita, precio). Si lo que piden ahora lo contradice, needsPerson true y explica qué hay que decidir.
-4. Nunca WhatsApp, móviles personales ni info@. Si hace falta hablar, ofrece llamar a la hora que diga el interesado.
+4. Nunca WhatsApp, móviles personales ni info@. Si hace falta hablar, ofrece llamar a la hora que diga el interesado. Las plantillas 14–16 (contacto con teléfono) solo las pone una persona al revisar: tú no las propongas nunca.
 5. Lo que solo puede decidir una persona (negociar precio o duración, aceptar mascotas o más personas de las que caben, visitas concretas, documentación adjunta, quejas, cualquier cosa fuera de FAQ y Quiero reservar): redacta igualmente una respuesta completa con el hueco entre corchetes [ASÍ] y marca needsPerson true con el motivo en reason.
 6. urgent true si hay una visita, entrada o cita en las próximas 48 h, o lleva más de 48 h esperando.
 7. Primera respuesta: piso libre → 01; piso alquilado → 02 (con la fecha en que queda libre = fecha de salida + 2 días, como la ficha). Piso alquilado y piden visitarlo → 03. Piso libre y quieren verlo → 10 (la cita se pide en la ficha; si no le encaja ningún horario, en la misma ficha propone otra fecha). Sus fechas no encajan → 06; quiere entrar más tarde que la fecha del piso libre → 07. Pisos reservados o en larga estancia → 06. Cambia siempre [REF] y [FECHA] por los datos reales: la respuesta final no lleva esos corchetes.
@@ -166,6 +166,15 @@ Es normal preguntarlo: hay anuncios falsos que copian pisos reales. Nunca te ped
 En las preguntas frecuentes tienes todo el proceso, de la reserva a la salida: https://alquiler.dreamshappen.es/faq.html
 Si tu duda no está ahí, pregúntanos por aquí y te contestamos en el día.
 
+### 14 CONTACTO OLGA
+Si prefieres hablarlo, puedes llamarme o escribirme por WhatsApp al +34 675 89 87 93. Olga · DreamsHappen
+
+### 15 CONTACTO JUAN
+Si prefieres hablarlo, puedes llamarme o escribirme por WhatsApp al +34 696 99 63 50. Juan · DreamsHappen
+
+### 16 CONTACTO AGENCIA
+Si prefieres hablarlo, puedes llamarnos o escribirnos por WhatsApp al +34 604 20 50 83. DreamsHappen
+
 ### EN 01 FLAT AND DATES
 Thanks for your message. Here you have all the information about the flat, with photos, videos, final price and availability: https://alquiler.dreamshappen.es/pisos/[REF].html
 
@@ -233,3 +242,12 @@ Did you get a chance to look at the information? The flat is still available for
 ### EN 13 MORE QUESTIONS
 Our FAQ covers the whole process, from booking to moving out: https://alquiler.dreamshappen.es/faq.html?lang=en
 If your question isn't there, ask us here and we'll reply the same day.
+
+### EN 14 CONTACT OLGA
+If you'd rather talk, you can call me or message me on WhatsApp at +34 675 89 87 93. Olga · DreamsHappen
+
+### EN 15 CONTACT JUAN
+If you'd rather talk, you can call me or message me on WhatsApp at +34 696 99 63 50. Juan · DreamsHappen
+
+### EN 16 CONTACT AGENCY
+If you'd rather talk, you can call us or message us on WhatsApp at +34 604 20 50 83. DreamsHappen
