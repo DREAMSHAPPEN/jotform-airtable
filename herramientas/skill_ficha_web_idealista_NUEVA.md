@@ -6,7 +6,7 @@ Lo que sí haces tú:
 3. Comprobar que Airtable cuadra con lo que dicen las filas de PENDIENTE WEB.
 
 ## Órdenes
-- `/ficha-web-idealista pendientes` (o sin nada) → lo que lanza la **tarea programada diaria de las 8:00**: (A) filas de PENDIENTE WEB con ESTADO = PENDIENTE que NO sean de ORIGEN ALTA / MODIFICACIÓN / BAJA, y (B) pisos cambiados en Airtable desde la última pasada. Juan también puede lanzarla a mano para adelantarla.
+- `/ficha-web-idealista pendientes` (o sin nada) → lo que lanza la **tarea programada diaria de las 7:37** («Fichas web · Idealista (diaria · Chrome)», en el Mac de Juan; desde el 20/12/2026 ya no la lanza CM · SISTEMAS-AIRTABLE): (A) filas de PENDIENTE WEB con ESTADO = PENDIENTE que NO sean de ORIGEN ALTA / MODIFICACIÓN / BAJA, y (B) pisos cambiados en Airtable desde la última pasada. Juan también puede lanzarla a mano para adelantarla.
 - `/ficha-web-idealista REF → alta` → alta de un piso nuevo (ver «D. Alta»). Viene en el email que manda Make al enviar el formulario.
 - `/ficha-web-idealista REF → modificación` → aplicar los cambios del formulario (ver «E. Modificación»).
 - `/ficha-web-idealista REF → baja` → baja del piso (ver «G. Baja»).
@@ -62,6 +62,8 @@ Precio, larga estancia, fechas o estado que Juan cambia a mano en CARTERA INMUEB
 
 ## Campos del anuncio (CARTERA INMUEBLES, desde el formulario)
 NOMBRE TARJETA (p. ej. «Molina 22»), Nº HAB, BAÑOS, PLANTA, ASCENSOR, EXTERIOR / INTERIOR, EXTRAS (terraza, piscina, garaje, trastero, aire, calefacción…), METRO / ZONA, PUNTOS FUERTES, ESTANCIA MÍNIMA, DISPONIBLE DESDE, ALQUILER, FIANZA, MODALIDAD, VÍDEO TIKTOK. Fotos y vídeos: en Dropbox «/🟠 DREAMSHAPPEN/ALQUILERES/CARTERA/<DIRECCIÓN>/FOTOS» (los guarda Make; en el orden del formulario).
+
+**Campos vacíos (pisos antiguos, regla del 20/12/2026):** los pisos dados de alta antes del 20/12/2026 tienen estos campos vacíos en CARTERA INMUEBLES. En una alta o modificación, si un campo del anuncio está vacío en CARTERA, **sacarlo del anuncio actual de Idealista y guardarlo en CARTERA** (solo los que estén vacíos; nunca sobrescribir uno relleno). Un campo vacío **nunca** borra ni deja en blanco nada de Idealista, de la ficha ni de la tarjeta: lo que no venga en CARTERA se deja como está. En el resumen, decir qué campos se han completado así.
 
 ## D. Alta (`REF → alta`)
 Datos: fila ALTA de PENDIENTE WEB + CARTERA INMUEBLES (lo del propietario de ALTA PROPIEDAD y lo de Juan del formulario) + fotos y vídeos de Dropbox. Todo en una sola pasada:
