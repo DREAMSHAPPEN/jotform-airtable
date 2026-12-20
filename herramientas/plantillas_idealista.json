@@ -1,0 +1,130 @@
+[
+ {
+  "nombre": "01 FICHA Y FECHAS",
+  "texto": "Hola,\n\nGracias por escribirnos. Aquí tienes toda la información del piso, con fotos, vídeos, precio final y disponibilidad: https://alquiler.dreamshappen.es/pisos/[REF].html\n\nDesde esa página puedes pedir visita o videovisita en el calendario y reservarlo online.\n\nPara confirmarte que te encaja, cuéntanos tu fecha de entrada y de salida, cuántas personas seréis y si venís a estudiar o a trabajar."
+ },
+ {
+  "nombre": "02 FICHA PISO ALQUILADO",
+  "texto": "Hola,\n\nGracias por escribirnos. Este piso queda libre el [FECHA]. Aquí tienes toda la información, con fotos, vídeos, precio final y cómo reservarlo: https://alquiler.dreamshappen.es/pisos/[REF].html\n\nCuéntanos tu fecha de entrada y de salida, cuántas personas seréis y si venís a estudiar o a trabajar, y te decimos si te encaja."
+ },
+ {
+  "nombre": "03 RESERVA SIN VISITA",
+  "texto": "Hola,\n\nEste piso está alquilado y no lo visitamos: nunca molestamos a nuestros inquilinos (tampoco lo haríamos contigo). Casi todos nuestros pisos se reservan antes de quedar libres, con estas garantías:\n• Pagas la reserva directamente al propietario, a una cuenta de la que tenemos su certificado de titularidad.\n• El acuerdo de reserva garantiza por escrito que el piso se entrega igual que en las fotos y vídeos; si no, te devolvemos la reserva.\n• El contrato se firma online y todo queda por escrito.\nLa garantía, explicada: https://alquiler.dreamshappen.es/GARANTIA.html\nCómo reservar: https://www.dreamshappen.es/viviendas-de-alquiler/quiero-reservar/"
+ },
+ {
+  "nombre": "04 CONDICIONES Y PAGOS",
+  "texto": "Hola,\n\nTe resumo lo que se paga y cuándo:\n• Al reservar: la fianza (una mensualidad), por transferencia directa al propietario. El piso queda bloqueado para ti.\n• En la entrega de llaves: el mes en curso y lo que indica la ficha del piso en «Lo que pagas».\n• Cada mes: la renta y la cuota fija de agua (20 € al mes por piso, salvo excepciones). Luz y gas, a vuestro nombre.\n• El piso se entrega amueblado y equipado, con menaje y textil de hogar.\nImportes exactos de este piso: https://alquiler.dreamshappen.es/pisos/[REF].html\nDudas sobre pagos: https://alquiler.dreamshappen.es/faq/pagos/"
+ },
+ {
+  "nombre": "05 CÓMO RESERVAR",
+  "texto": "Hola,\n\nAsí se reserva, todo online:\n1) Envía el formulario de reserva y paga la reserva al propietario. Te lo confirmamos el mismo día y el piso queda bloqueado para ti.\n2) En 2-5 días tenéis el contrato: cada inquilino y avalista envía su documentación y firmáis desde el móvil.\n3) Una semana antes de entrar te enviamos las instrucciones de llegada y te entregamos las llaves en el piso.\nEmpieza aquí: https://www.dreamshappen.es/viviendas-de-alquiler/quiero-reservar/\nPuedes seguir cada paso en «Mi alquiler»."
+ },
+ {
+  "nombre": "06 OTROS PISOS",
+  "texto": "Hola,\n\nLas fechas que buscas no encajan con este piso. Aquí tienes todos nuestros pisos con la fecha exacta en que quedan libres: https://alquiler.dreamshappen.es/pisos/\nSi te interesa alguno, escríbenos por aquí con su referencia."
+ },
+ {
+  "nombre": "07 PISO LIBRE AHORA",
+  "texto": "Hola,\n\nEste piso está libre ya y no puede esperar hasta tu fecha de entrada. Para la fecha que buscas tienes otros pisos, cada uno con el día en que queda libre: https://alquiler.dreamshappen.es/pisos/"
+ },
+ {
+  "nombre": "08 DURACIÓN Y RENOVACIÓN",
+  "texto": "Hola,\n\nSon contratos de temporada. La duración depende del piso y de tus fechas, con un máximo de 12 meses. La renovación la valora el propietario según cómo vaya el alquiler y la normativa vigente en ese momento."
+ },
+ {
+  "nombre": "09 DOCUMENTACIÓN Y AVALISTA",
+  "texto": "Hola,\n\nDespués de reservar, cada inquilino envía online:\n• DNI, NIE o pasaporte.\n• Si estudia: matrícula o carta de admisión. Si trabaja: solvencia (nóminas, contrato…).\n• Documentación de su avalista, que acredita la solvencia (cada inquilino debe tener solvencia propia o avalista).\nMás información: https://alquiler.dreamshappen.es/faq/contrato/"
+ },
+ {
+  "nombre": "10 VISITA",
+  "texto": "Hola,\n\nElige día y hora para la visita o la videovisita en la ficha del piso, botón «Solicitar visita o videovisita»: https://alquiler.dreamshappen.es/pisos/[REF].html\nAl reservar la cita te llega un email con la confirmación; si es presencial, con la dirección. Si ningún horario te encaja, en esa misma página puedes proponernos otra fecha."
+ },
+ {
+  "nombre": "11 SOMOS NOSOTROS",
+  "texto": "Hola,\n\nEs normal preguntarlo: hay anuncios falsos que copian pisos reales. Nunca te pediremos pagar antes de confirmar la disponibilidad, ni Western Union, criptomonedas o tarjetas regalo; la reserva se paga siempre al propietario, con su certificado de titularidad. En la ficha tienes cómo comprobarlo: https://alquiler.dreamshappen.es/pisos/[REF].html"
+ },
+ {
+  "nombre": "12 SEGUIMIENTO",
+  "texto": "Hola,\n\n¿Pudiste ver la información? El piso sigue disponible por ahora, pero en temporada alta se reservan rápido. Si quieres reservarlo o tienes cualquier duda, dímelo por aquí."
+ },
+ {
+  "nombre": "13 MÁS DUDAS",
+  "texto": "Hola,\n\nEn las preguntas frecuentes tienes todo el proceso, de la reserva a la salida: https://alquiler.dreamshappen.es/faq.html\nSi tu duda no está ahí, pregúntanos por aquí y te contestamos en el día."
+ },
+ {
+  "nombre": "14 CONTACTO OLGA",
+  "texto": "Si prefieres hablarlo, puedes llamarme o escribirme por WhatsApp al +34 675 89 87 93. Olga · DreamsHappen"
+ },
+ {
+  "nombre": "15 CONTACTO JUAN",
+  "texto": "Si prefieres hablarlo, puedes llamarme o escribirme por WhatsApp al +34 696 99 63 50. Juan · DreamsHappen"
+ },
+ {
+  "nombre": "16 CONTACTO AGENCIA",
+  "texto": "Si prefieres hablarlo, puedes llamarnos o escribirnos por WhatsApp al +34 604 20 50 83. DreamsHappen"
+ },
+ {
+  "nombre": "EN 01 FLAT AND DATES",
+  "texto": "Hi,\n\nThanks for your message. Here you have all the information about the flat, with photos, videos, final price and availability: https://alquiler.dreamshappen.es/pisos/[REF].html\n\nFrom that page you can book a viewing or a video viewing in the calendar and book the flat online.\n\nTo confirm it suits you, please tell us your move-in and move-out dates, how many people you are and whether you are coming to study or to work."
+ },
+ {
+  "nombre": "EN 02 RENTED FLAT",
+  "texto": "Hi,\n\nThanks for your message. This flat becomes free on [DATE]. Here you have all the information, with photos, videos, final price and how to book it: https://alquiler.dreamshappen.es/pisos/[REF].html\n\nPlease tell us your move-in and move-out dates, how many people you are and whether you are coming to study or to work, and we'll tell you if it suits you."
+ },
+ {
+  "nombre": "EN 03 BOOKING WITHOUT VIEWING",
+  "texto": "Hi,\n\nThis flat is currently rented and we don't arrange viewings: we never disturb our tenants (we wouldn't disturb you either). Most of our flats are booked before they become free, with these guarantees:\n• You pay the booking straight to the owner, into an account whose ownership certificate we hold.\n• The booking agreement guarantees in writing that the flat is handed over exactly as in the photos and videos; if not, we refund your booking.\n• The contract is signed online and everything is in writing.\nThe guarantee, explained: https://alquiler.dreamshappen.es/GARANTIA.html\nHow to book: https://www.dreamshappen.es/viviendas-de-alquiler/quiero-reservar/"
+ },
+ {
+  "nombre": "EN 04 CONDITIONS AND PAYMENTS",
+  "texto": "Hi,\n\nHere is what you pay and when:\n• To book: the deposit (one month's rent), by bank transfer straight to the owner. The flat is blocked for you.\n• At key handover: the current month and what the flat's page shows under «Lo que pagas» (what you pay).\n• Every month: the rent and the fixed water fee (€20 per month per flat, with some exceptions). Electricity and gas in your name.\n• The flat is furnished and equipped, with kitchenware and household linen.\nExact amounts for this flat: https://alquiler.dreamshappen.es/pisos/[REF].html\nPayment FAQ: https://alquiler.dreamshappen.es/faq/en/pagos/"
+ },
+ {
+  "nombre": "EN 05 HOW TO BOOK",
+  "texto": "Hi,\n\nBooking is all online:\n1) Send the booking form and pay the booking to the owner. We confirm it the same day and the flat is blocked for you.\n2) Within 2-5 days you get the contract: each tenant and guarantor sends their documents and you sign from your phone.\n3) One week before move-in we send you the arrival instructions and hand you the keys at the flat.\nStart here: https://www.dreamshappen.es/viviendas-de-alquiler/quiero-reservar/\nYou can follow every step in «Mi alquiler»."
+ },
+ {
+  "nombre": "EN 06 OTHER FLATS",
+  "texto": "Hi,\n\nThe dates you are looking for don't match this flat. Here are all our flats with the exact date each one becomes free: https://alquiler.dreamshappen.es/pisos/\nIf you like one, write to us here with its reference."
+ },
+ {
+  "nombre": "EN 07 FLAT FREE NOW",
+  "texto": "Hi,\n\nThis flat is free now and can't wait until your move-in date. For your dates you have other flats, each with the day it becomes free: https://alquiler.dreamshappen.es/pisos/"
+ },
+ {
+  "nombre": "EN 08 LENGTH AND RENEWAL",
+  "texto": "Hi,\n\nThese are seasonal contracts. The length depends on the flat and your dates, up to 12 months. Renewal is up to the owner, depending on how the tenancy goes and the regulations in force at that time."
+ },
+ {
+  "nombre": "EN 09 DOCUMENTS AND GUARANTOR",
+  "texto": "Hi,\n\nAfter booking, each tenant sends online:\n• ID card, NIE or passport.\n• If studying: enrolment or admission letter. If working: proof of income (payslips, contract…).\n• Their guarantor's documents, proving solvency (each tenant needs their own solvency or a guarantor).\nMore information: https://alquiler.dreamshappen.es/faq/en/contrato/"
+ },
+ {
+  "nombre": "EN 10 VIEWING",
+  "texto": "Hi,\n\nChoose a day and time for the viewing or video viewing on the flat's page, button «Solicitar visita o videovisita»: https://alquiler.dreamshappen.es/pisos/[REF].html\nAfter booking you get a confirmation email; for an in-person viewing, with the address. If no time suits you, you can suggest another date on the same page."
+ },
+ {
+  "nombre": "EN 11 IS IT REALLY US",
+  "texto": "Hi,\n\nIt's normal to ask: there are fake ads copying real flats. We will never ask you to pay before confirming availability, nor by Western Union, crypto or gift cards; the booking is always paid to the owner, with their account ownership certificate. The flat's page shows how to check it: https://alquiler.dreamshappen.es/pisos/[REF].html"
+ },
+ {
+  "nombre": "EN 12 FOLLOW-UP",
+  "texto": "Hi,\n\nDid you get a chance to look at the information? The flat is still available for now, but in high season they get booked quickly. If you want to book it or have any question, just tell me here."
+ },
+ {
+  "nombre": "EN 13 MORE QUESTIONS",
+  "texto": "Hi,\n\nOur FAQ covers the whole process, from booking to moving out: https://alquiler.dreamshappen.es/faq.html?lang=en\nIf your question isn't there, ask us here and we'll reply the same day."
+ },
+ {
+  "nombre": "EN 14 CONTACT OLGA",
+  "texto": "If you'd rather talk, you can call me or message me on WhatsApp at +34 675 89 87 93. Olga · DreamsHappen"
+ },
+ {
+  "nombre": "EN 15 CONTACT JUAN",
+  "texto": "If you'd rather talk, you can call me or message me on WhatsApp at +34 696 99 63 50. Juan · DreamsHappen"
+ },
+ {
+  "nombre": "EN 16 CONTACT AGENCY",
+  "texto": "If you'd rather talk, you can call us or message us on WhatsApp at +34 604 20 50 83. DreamsHappen"
+ }
+]
