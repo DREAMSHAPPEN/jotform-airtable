@@ -48,7 +48,7 @@ header a{color:#fff;font-weight:700;text-decoration:none;border:2px solid #fff;b
   document.getElementById("volver").href = REF ? REF + ".html" : "./";
   if (!P || !window.THREE) { document.getElementById("wrap").innerHTML = '<p class="msg">Este piso aún no tiene plano 3D.</p>'; return; }
   document.getElementById("tit").textContent = "Plano 3D · Ref. " + REF;
-  var COL = { dormitorio: 0xE9C79A, bano: 0x9FD3E6, cocina: 0xF2D27A, salon: 0xC9DFA8, paso: 0xE6DCCB };
+  var COL = { dormitorio: 0xD9A15E, bano: 0x4FB3D9, cocina: 0xF2B632, salon: 0x7DBE55, paso: 0xC9B48F };
   var NOM = { dormitorio: "Dormitorio", bano: "Baño", cocina: "Cocina", salon: "Salón", paso: "Paso" };
   var s = P.escala, ox = P.origen[0], oy = P.origen[1];
   function X(px) { return (px - ox) * s; } function Z(py) { return (py - oy) * s; }
@@ -71,7 +71,7 @@ header a{color:#fff;font-weight:700;text-decoration:none;border:2px solid #fff;b
   var usados = {};
   P.estancias.forEach(function (e) {
     var w = X(e[3]) - X(e[1]), d = Z(e[4]) - Z(e[2]);
-    var m = new THREE.Mesh(new THREE.BoxGeometry(w, 0.04, d), new THREE.MeshLambertMaterial({ color: COL[e[5]] || 0xdddddd }));
+    var m = new THREE.Mesh(new THREE.BoxGeometry(w, 0.04, d), new THREE.MeshBasicMaterial({ color: COL[e[5]] || 0xdddddd }));
     m.position.set(X(e[1]) + w / 2, 0, Z(e[2]) + d / 2); E.add(m); usados[e[5]] = 1;
     if (e[0]) etiqueta(e[0] + "\n≈ " + Math.round(w * d) + " m²", X(e[1]) + w / 2, Z(e[2]) + d / 2);
   });
@@ -112,12 +112,12 @@ header a{color:#fff;font-weight:700;text-decoration:none;border:2px solid #fff;b
     g.textAlign = "center"; g.fillStyle = "#13294B"; g.font = "700 64px Inter, sans-serif"; g.fillText(l[0], 256, 96);
     g.fillStyle = "#C84E16"; g.font = "700 52px Inter, sans-serif"; g.fillText(l[1] || "", 256, 162);
     var sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), depthTest: false }));
-    sp.scale.set(1.9, 0.75, 1); sp.position.set(x, 2.9, z); sp.renderOrder = 5; E.add(sp);
+    sp.scale.set(1.9, 0.75, 1); sp.position.set(x, 1.6, z); sp.renderOrder = 5; E.add(sp);
   }
   document.getElementById("ley").innerHTML = Object.keys(usados).map(function (t) { return '<span><i style="background:#' + ("000000" + (COL[t] || 0).toString(16)).slice(-6) + '"></i>' + NOM[t] + '</span>'; }).join("");
 
   function vista(top) {
-    if (top) C.position.set(cx, tam * 1.45, cz + 0.01); else C.position.set(cx + tam * 0.55, tam * 0.95, cz + tam * 0.75);
+    if (top) C.position.set(cx, tam * 1.15, cz + 0.01); else C.position.set(cx + tam * 0.4, tam * 0.7, cz + tam * 0.55);
     O.target.set(cx, 0, cz); O.update();
     document.getElementById("b3d").setAttribute("aria-pressed", String(!top)); document.getElementById("bTop").setAttribute("aria-pressed", String(top));
   }
