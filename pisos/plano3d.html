@@ -40,7 +40,7 @@ header a{color:#fff;font-weight:700;text-decoration:none;border:2px solid #fff;b
 </div>
 <script src="lib/three.min.js"></script>
 <script src="lib/OrbitControls.js"></script>
-<script src="planos3d.js?v=1"></script>
+<script src="planos3d.js?v=2"></script>
 <script>
 (function () {
   var REF = String(new URLSearchParams(location.search).get("ref") || "").toUpperCase();
@@ -83,7 +83,7 @@ header a{color:#fff;font-weight:700;text-decoration:none;border:2px solid #fff;b
   function restar(sg) {   // devuelve los trozos de sg que no caen en un hueco
     var hor = sg[1] === sg[3], a = hor ? Math.min(sg[0], sg[2]) : Math.min(sg[1], sg[3]), b = hor ? Math.max(sg[0], sg[2]) : Math.max(sg[1], sg[3]), fijo = hor ? sg[1] : sg[0];
     var tr = [[a, b]];
-    P.huecos.forEach(function (h) {
+    P.huecos.concat(P.ventanas || []).forEach(function (h) {
       var hh = h[1] === h[3]; if (hh !== hor) return;
       if (Math.abs((hor ? h[1] : h[0]) - fijo) > 3) return;
       var ha = hor ? Math.min(h[0], h[2]) : Math.min(h[1], h[3]), hb = hor ? Math.max(h[0], h[2]) : Math.max(h[1], h[3]), n = [];
@@ -101,8 +101,21 @@ header a{color:#fff;font-weight:700;text-decoration:none;border:2px solid #fff;b
       E.add(m); paredes.push(m);
     });
   });
+  // Ventanas: antepecho blanco, cristal azul y dintel (el dintel solo con paredes altas)
+  var ventanas = [], matV = new THREE.MeshLambertMaterial({ color: 0x5BC0EB, transparent: true, opacity: 0.6 }), matM = new THREE.MeshLambertMaterial({ color: 0x1E6FA8 });
+  (P.ventanas || []).forEach(function (g) {
+    var hor = g[1] === g[3], L = hor ? Math.abs(X(g[2]) - X(g[0])) : Math.abs(Z(g[3]) - Z(g[1]));
+    var px = hor ? (X(g[0]) + X(g[2])) / 2 : X(g[0]), pz = hor ? Z(g[1]) : (Z(g[1]) + Z(g[3])) / 2;
+    function caja(mat, grosor) { var m = new THREE.Mesh(new THREE.BoxGeometry(hor ? L : grosor, 1, hor ? grosor : L), mat); m.position.set(px, 0, pz); E.add(m); return m; }
+    ventanas.push({ ante: caja(matP, 0.1), cristal: caja(matV, 0.04), marco: caja(matM, 0.12), dintel: caja(matP, 0.1) });
+  });
+  function pieza(m, y0, y1) { m.visible = y1 > y0; m.scale.y = Math.max(y1 - y0, 0.001); m.position.y = (y0 + y1) / 2; }
   var alta = false;
-  function alturas() { paredes.forEach(function (m) { var h = alta ? ALTA : BAJA; m.scale.y = h; m.position.y = h / 2; }); }
+  function alturas() {
+    paredes.forEach(function (m) { var h = alta ? ALTA : BAJA; m.scale.y = h; m.position.y = h / 2; });
+    var alf = alta ? 0.9 : 0.5, tope = alta ? 2.1 : BAJA;
+    ventanas.forEach(function (v) { pieza(v.ante, 0, alf); pieza(v.marco, alf, alf + 0.05); pieza(v.cristal, alf + 0.05, tope); pieza(v.dintel, tope, alta ? ALTA : tope); });
+  }
   alturas();
 
   function etiqueta(txt, x, z) {
@@ -114,7 +127,7 @@ header a{color:#fff;font-weight:700;text-decoration:none;border:2px solid #fff;b
     var sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), depthTest: false }));
     sp.scale.set(1.9, 0.75, 1); sp.position.set(x, 1.6, z); sp.renderOrder = 5; E.add(sp);
   }
-  document.getElementById("ley").innerHTML = Object.keys(usados).map(function (t) { return '<span><i style="background:#' + ("000000" + (COL[t] || 0).toString(16)).slice(-6) + '"></i>' + NOM[t] + '</span>'; }).join("");
+  document.getElementById("ley").innerHTML = Object.keys(usados).map(function (t) { return '<span><i style="background:#' + ("000000" + (COL[t] || 0).toString(16)).slice(-6) + '"></i>' + NOM[t] + '</span>'; }).join("") + ((P.ventanas || []).length ? '<span><i style="background:#5BC0EB;border:2px solid #1E6FA8"></i>Ventana</span>' : "");
 
   function vista(top) {
     if (top) { var dz = Z(maxY) - Z(minY), dx = X(maxX) - X(minX), alto = Math.max(dz, dx / C.aspect) / (2 * Math.tan(Math.PI / 8)) * 1.12; C.position.set(cx, alto, cz + 0.01); } else C.position.set(cx + tam * 0.4, tam * 0.7, cz + tam * 0.55);

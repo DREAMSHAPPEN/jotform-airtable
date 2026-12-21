@@ -2,6 +2,7 @@
    Coordenadas en píxeles del plano calcado (origen arriba a la izquierda); "escala" = metros por píxel (sacada de una cota del plano).
    estancias: [nombre, x1, y1, x2, y2, tipo]   tipo: dormitorio | bano | cocina | salon | paso   (nombre "" = sin etiqueta)
    huecos: tramos de pared que NO se levantan (puertas y pasos abiertos): [x1, y1, x2, y2] (horizontal o vertical)
+   ventanas: tramos de pared exterior con ventana: [x1, y1, x2, y2]
    Las medidas son aproximadas. */
 window.DH_PLANOS3D = {
   AC66: {
@@ -33,6 +34,15 @@ window.DH_PLANOS3D = {
       [185, 1840, 345, 1840],  // vestidor abierto al dormitorio 2
       [475, 1840, 635, 1840],  // puerta dormitorio 2
       [710, 1840, 870, 1840]   // puerta dormitorio 3
+    ],
+    ventanas: [
+      [245, 470, 410, 470],    // dormitorio 1
+      [490, 535, 490, 700],    // baño 1
+      [470, 875, 470, 1005],   // cocina
+      [470, 1140, 470, 1310],  // cocina / salón
+      [285, 1350, 450, 1350],  // baño 2
+      [235, 2580, 480, 2580],  // dormitorio 2
+      [820, 2580, 1075, 2580]  // dormitorio 3
     ]
   }
 };
