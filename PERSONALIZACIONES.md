@@ -1208,3 +1208,4 @@ Diseño completo en el doc «Canales con interesados en alquiler: Idealista y We
 - **Plantillas:** serie única 01–13 (y EN 01–13), igual en Idealista y en la skill /IDEALISTA-BANDEJA (texto en `herramientas/skill_idealista_bandeja_NUEVA.md`; copia anterior en `herramientas/backup/`).
 
 - **21/12/2026 (noche):** evento único de cal.com «Visita a un piso» (slug `visita`) creado; ficha.js v38 lo usa para todos los pisos libres. Los eventos antiguos visita-m73a y visita-lp11 siguen en cal.com pero ya no se enlazan.
+- **21/12/2026 — «Ver plano» en la portada de las fichas (ficha.js v41, ficha.css v29):** botón blanco en el centro abajo de la foto principal, entre «Ver el vídeo» y «Ver las N fotos». Sale solo si alguna foto del anuncio tiene la etiqueta «Plano» (46 de 73 fichas hoy) y abre la galería en esa foto. Clase CSS `.planobtn` (ojo: `.pbtn` ya existía para otro botón).
