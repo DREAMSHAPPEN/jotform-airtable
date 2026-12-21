@@ -31,7 +31,7 @@ X={ # enlaces que no son formularios con ?referencia=
    "m":"Aquí tienes toda la información del piso *{REF}*: fotos, vídeos, precio, disponibilidad y ubicación."},
  "QUIERO_RESERVAR":{"e":"🗝️","t":"Quiero reservar","d":"Cómo reservar paso a paso","u":B+"reservar/",
    "m":"Así funciona la reserva: todo online, sin visitas y con total garantía."},
- "DISPONIBLES":{"e":"🏙️","t":"Pisos disponibles","d":"Todos nuestros pisos en Madrid","u":"https://www.dreamshappen.es/viviendas-de-alquiler/#Tipos-de-alojamientos",
+ "DISPONIBLES":{"e":"🏙️","t":"Pisos disponibles","d":"Todos nuestros pisos en Madrid","u":B+"pisos/",
    "m":"Estos son todos nuestros pisos de alquiler en Madrid, con su disponibilidad al día."},
  "FAQ":{"e":"❓","t":"Preguntas frecuentes","d":"Reserva, pagos, contrato, llegada y salida","u":B+"faq.html",
    "m":"Aquí tienes las respuestas a las preguntas más habituales: reserva, pagos, contrato, llegada, estancia y salida. También en inglés."},
