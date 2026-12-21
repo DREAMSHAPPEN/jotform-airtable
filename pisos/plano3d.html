@@ -131,12 +131,12 @@ header a{color:#fff;font-weight:700;text-decoration:none;border:2px solid #fff;b
     g.textAlign = "center"; g.fillStyle = "#13294B"; g.font = "700 64px Inter, sans-serif"; g.fillText(l[0], 256, 96);
     g.fillStyle = "#C84E16"; g.font = "700 52px Inter, sans-serif"; g.fillText(l[1] || "", 256, 162);
     var sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), depthTest: false }));
-    sp.scale.set(1.9, 0.75, 1); sp.position.set(x, 1.6, z); sp.renderOrder = 5; E.add(sp);
+    var ew = Math.min(1.9, tam * 0.14); sp.scale.set(ew, ew * 0.39, 1); sp.position.set(x, 1.6, z); sp.renderOrder = 5; E.add(sp);
   }
   document.getElementById("ley").innerHTML = Object.keys(usados).map(function (t) { return '<span><i style="background:#' + ("000000" + (COL[t] || 0).toString(16)).slice(-6) + '"></i>' + NOM[t] + '</span>'; }).join("") + ((P.ventanas || []).length ? '<span><i style="background:#5BC0EB;border:2px solid #1E6FA8"></i>Ventana</span>' : "");
 
   function vista(top) {
-    if (top) { var dz = Z(maxY) - Z(minY), dx = X(maxX) - X(minX), alto = Math.max(dz, dx / C.aspect) / (2 * Math.tan(Math.PI / 8)) * 1.12; C.position.set(cx, alto, cz + 0.01); } else C.position.set(cx + tam * 0.4, tam * 0.7, cz + tam * 0.55);
+    if (top) { var dz = Z(maxY) - Z(minY), dx = X(maxX) - X(minX), alto = Math.max(dz, dx / C.aspect) / (2 * Math.tan(Math.PI / 8)) * 1.3; C.position.set(cx, alto, cz + 0.01); } else C.position.set(cx + tam * 0.45, tam * 0.8, cz + tam * 0.65);
     O.target.set(cx, 0, cz); O.update();
     document.getElementById("b3d").setAttribute("aria-pressed", String(!top)); document.getElementById("bTop").setAttribute("aria-pressed", String(top));
   }
