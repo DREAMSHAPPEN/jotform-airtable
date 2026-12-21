@@ -1253,7 +1253,7 @@ window.DH_PROXY="https://dh-datos.curly-math-056c.workers.dev/f/ANUNCIO/";
 })();
 </script>
 <script>
-/* ORDEN FOTOS (DH, 21/12/2026): flechas ↑ ↓ en cada foto de FOTOS y número (1 = portada).
+/* ORDEN FOTOS (DH, 21/12/2026): miniaturas grandes, asa ⠿ para arrastrar, flechas ↑ ↓ y número (1 = portada).
    JotForm manda las fotos en el orden en que TERMINAN de subirse (campos ocultos temp_upload),
    no en el de la lista. Aquí la lista visible manda: cada vez que cambia, y al enviar,
    se reordenan esos campos ocultos para que coincidan con la lista. Make numera 01, 02… en ese orden. */
@@ -1284,6 +1284,37 @@ window.DH_PROXY="https://dh-datos.curly-math-056c.workers.dev/f/ANUNCIO/";
     if (paso < 0) li.parentNode.insertBefore(li, l[j]); else li.parentNode.insertBefore(l[j], li);
     actualizar();
   }
+  /* Arrastrar con el ratón o con el dedo (asa ⠿). Pointer Events: sirve en ordenador y en móvil. */
+  function empezarArrastre(e, li, asa) {
+    e.preventDefault(); e.stopPropagation();
+    try { asa.setPointerCapture(e.pointerId); } catch (x) {}
+    li.classList.add("dh-arrastrando"); asa.style.cursor = "grabbing";
+    var ultimaY = e.clientY, timer = setInterval(function () {
+      if (ultimaY < 70) window.scrollBy(0, -12); else if (ultimaY > window.innerHeight - 70) window.scrollBy(0, 12);
+    }, 30);
+    function mov(ev) {
+      ultimaY = ev.clientY;
+      var bajo = document.elementFromPoint(ev.clientX, ev.clientY), dest = bajo && bajo.closest ? bajo.closest("#" + CID + " li[actual-filename]") : null;
+      if (!dest || dest === li) return;
+      var r = dest.getBoundingClientRect();
+      if (ev.clientY < r.top + r.height / 2) dest.parentNode.insertBefore(li, dest); else dest.parentNode.insertBefore(li, dest.nextSibling);
+    }
+    function fin() {
+      clearInterval(timer); li.classList.remove("dh-arrastrando"); asa.style.cursor = "grab";
+      asa.removeEventListener("pointermove", mov); asa.removeEventListener("pointerup", fin); asa.removeEventListener("pointercancel", fin);
+      actualizar();
+    }
+    asa.addEventListener("pointermove", mov); asa.addEventListener("pointerup", fin); asa.addEventListener("pointercancel", fin);
+  }
+  (function estilos() {
+    var st = document.createElement("style");
+    st.textContent = "#" + CID + " li[actual-filename]{align-items:center;min-height:140px;transition:box-shadow .15s}" +
+      "#" + CID + " li[actual-filename] .qq-upload-img-container{width:130px!important;height:130px!important;min-width:130px;flex:0 0 130px}" +
+      "#" + CID + " li[actual-filename] img.qq-upload-file-thumbnail{width:130px!important;height:130px!important;max-width:none!important;max-height:none!important;object-fit:cover;border-radius:8px}" +
+      "#" + CID + " li[actual-filename] .qq-upload-file,#" + CID + " li[actual-filename] .qq-upload-size{display:none!important}" +
+      "#" + CID + " li.dh-arrastrando{opacity:.6;box-shadow:0 0 0 3px #C84E16;background:#fff3e8}";
+    document.head.appendChild(st);
+  })();
   function actualizar() {
     if (ocupado) return; ocupado = true;
     try {
@@ -1298,6 +1329,10 @@ window.DH_PROXY="https://dh-datos.curly-math-056c.workers.dev/f/ANUNCIO/";
           c.style.cssText = "display:flex;align-items:center;gap:4px;margin:0 6px 0 0;order:-1;flex:0 0 auto";
           var num = document.createElement("span"); num.className = "dh-num";
           num.style.cssText = "background:#14284B;color:#fff;font-weight:700;border-radius:12px;padding:3px 9px;font-size:13px;margin-right:4px;white-space:nowrap";
+          var asa = document.createElement("span"); asa.className = "dh-asa"; asa.textContent = "⠿"; asa.title = "Arrastra para mover";
+          asa.style.cssText = "cursor:grab;touch-action:none;user-select:none;-webkit-user-select:none;font-size:26px;line-height:1;color:#C84E16;padding:6px 6px;border:1px dashed #C84E16;border-radius:6px;background:#fff";
+          asa.addEventListener("pointerdown", function (e) { empezarArrastre(e, li, asa); });
+          c.appendChild(asa);
           c.appendChild(num);
           c.appendChild(boton("↑", "Subir", function () { mover(li, -1); }));
           c.appendChild(boton("↓", "Bajar", function () { mover(li, 1); }));
