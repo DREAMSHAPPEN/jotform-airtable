@@ -325,6 +325,11 @@ window.DH_INDICE = {
 "s": "Pacífico (Retiro), Madrid · Metro Pacífico, Menéndez Pelayo y Conde de Casal · 2 dormitorios · 1 baño · 75 m² útiles",
 "f": "https://img4.idealista.com/blur/WEB_DETAIL/0/id.pro.es.image.master/6c/0c/a7/1165024237.jpg"
 },
+"SG36": {
+"t": "Piso de 2 dormitorios en Calle de San Germán",
+"s": "Cuzco-Castillejos (Tetuán), Madrid · Metro Cuzco, Santiago Bernabéu y Tetuán · 2 dormitorios · 1 baño · 55 m² útiles",
+"f": "https://img4.idealista.com/blur/WEB_DETAIL/0/id.pro.es.image.master/66/fa/ff/1502294724.jpg"
+},
 "SJ3": {
 "t": "Piso de 3 dormitorios en Calle de Santa Juliana",
 "s": "Bellas Vistas, Madrid · Metro Alvarado · 3 dormitorios · 1 baño · 70 m² útiles",
