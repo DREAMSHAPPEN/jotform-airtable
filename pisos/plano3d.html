@@ -117,7 +117,7 @@ header a{color:#fff;font-weight:700;text-decoration:none;border:2px solid #fff;b
   document.getElementById("ley").innerHTML = Object.keys(usados).map(function (t) { return '<span><i style="background:#' + ("000000" + (COL[t] || 0).toString(16)).slice(-6) + '"></i>' + NOM[t] + '</span>'; }).join("");
 
   function vista(top) {
-    if (top) var dz = Z(maxY) - Z(minY), dx = X(maxX) - X(minX), hh = Math.max(dz, dx / C.aspect) / (2 * Math.tan(Math.PI / 8)) * 1.12; C.position.set(cx, hh, cz + 0.01); else C.position.set(cx + tam * 0.4, tam * 0.7, cz + tam * 0.55);
+    if (top) { var dz = Z(maxY) - Z(minY), dx = X(maxX) - X(minX), alto = Math.max(dz, dx / C.aspect) / (2 * Math.tan(Math.PI / 8)) * 1.12; C.position.set(cx, alto, cz + 0.01); } else C.position.set(cx + tam * 0.4, tam * 0.7, cz + tam * 0.55);
     O.target.set(cx, 0, cz); O.update();
     document.getElementById("b3d").setAttribute("aria-pressed", String(!top)); document.getElementById("bTop").setAttribute("aria-pressed", String(top));
   }
