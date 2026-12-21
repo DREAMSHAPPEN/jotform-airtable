@@ -1287,7 +1287,6 @@ window.DH_PROXY="https://dh-datos.curly-math-056c.workers.dev/f/ANUNCIO/";
   /* Arrastrar con el ratón o con el dedo (asa ⠿). Pointer Events: sirve en ordenador y en móvil. */
   function empezarArrastre(e, li, asa) {
     e.preventDefault(); e.stopPropagation();
-    try { asa.setPointerCapture(e.pointerId); } catch (x) {}
     li.classList.add("dh-arrastrando"); asa.style.cursor = "grabbing";
     var ultimaY = e.clientY, timer = setInterval(function () {
       if (ultimaY < 70) window.scrollBy(0, -12); else if (ultimaY > window.innerHeight - 70) window.scrollBy(0, 12);
@@ -1299,12 +1298,16 @@ window.DH_PROXY="https://dh-datos.curly-math-056c.workers.dev/f/ANUNCIO/";
       var r = dest.getBoundingClientRect();
       if (ev.clientY < r.top + r.height / 2) dest.parentNode.insertBefore(li, dest); else dest.parentNode.insertBefore(li, dest.nextSibling);
     }
+    var acabado = false;
     function fin() {
+      if (acabado) return; acabado = true;
       clearInterval(timer); li.classList.remove("dh-arrastrando"); asa.style.cursor = "grab";
-      asa.removeEventListener("pointermove", mov); asa.removeEventListener("pointerup", fin); asa.removeEventListener("pointercancel", fin);
+      window.removeEventListener("pointermove", mov, true); window.removeEventListener("pointerup", fin, true); window.removeEventListener("pointercancel", fin, true);
+      window.removeEventListener("mousemove", mov, true); window.removeEventListener("mouseup", fin, true);
       actualizar();
     }
-    asa.addEventListener("pointermove", mov); asa.addEventListener("pointerup", fin); asa.addEventListener("pointercancel", fin);
+    window.addEventListener("pointermove", mov, true); window.addEventListener("pointerup", fin, true); window.addEventListener("pointercancel", fin, true);
+    window.addEventListener("mousemove", mov, true); window.addEventListener("mouseup", fin, true);
   }
   (function estilos() {
     var st = document.createElement("style");
