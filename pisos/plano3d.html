@@ -23,6 +23,10 @@ header a{color:#fff;font-weight:700;text-decoration:none;border:2px solid #fff;b
 .nota{position:absolute;left:12px;bottom:12px;right:12px;max-width:560px;background:rgba(255,255,255,.95);border-left:4px solid #C84E16;border-radius:10px;padding:10px 14px;font-size:13.5px;font-weight:600;color:#13294B}
 .ley{position:absolute;right:12px;top:12px;background:rgba(255,255,255,.95);border-radius:12px;padding:10px 12px;font-size:13px;font-weight:700;display:flex;flex-direction:column;gap:6px}
 .ley span{display:flex;align-items:center;gap:8px}.ley i{width:16px;height:16px;border-radius:4px;display:inline-block}
+#lbp{position:fixed;inset:0;background:rgba(19,41,75,.92);display:none;align-items:center;justify-content:center;z-index:9;padding:56px 12px 12px}
+#lbp.on{display:flex}
+#lbp img{max-width:100%;max-height:100%;background:#fff;border-radius:8px}
+#lbp button{position:absolute;top:12px;right:12px;font:700 15px Inter,sans-serif;background:#fff;color:#13294B;border:0;border-radius:999px;padding:8px 16px;cursor:pointer}
 .msg{padding:40px;text-align:center;font-weight:700}
 </style>
 </head>
@@ -34,10 +38,12 @@ header a{color:#fff;font-weight:700;text-decoration:none;border:2px solid #fff;b
 <button type="button" id="b3d" aria-pressed="true">Vista 3D</button>
 <button type="button" id="bTop" aria-pressed="false">Desde arriba</button>
 <button type="button" id="bAlt" aria-pressed="false">Paredes altas</button>
+<button type="button" id="bPlano" hidden>Plano original</button>
 </div>
 <div class="ley" id="ley"></div>
 <div class="nota">Plano orientativo con medidas aproximadas, hecho a partir del plano del anuncio. Gira con el dedo o el ratón y acerca con dos dedos o la rueda.</div>
 </div>
+<div id="lbp"><button type="button" id="cerrarPlano">✕ Cerrar plano</button><img alt="Plano original del piso"></div>
 <script src="lib/three.min.js"></script>
 <script src="lib/OrbitControls.js"></script>
 <script src="planos3d.js?v=2"></script>
@@ -137,6 +143,14 @@ header a{color:#fff;font-weight:700;text-decoration:none;border:2px solid #fff;b
   document.getElementById("b3d").onclick = function () { vista(false); };
   document.getElementById("bTop").onclick = function () { vista(true); };
   document.getElementById("bAlt").onclick = function () { alta = !alta; alturas(); this.setAttribute("aria-pressed", String(alta)); this.textContent = alta ? "Paredes bajas" : "Paredes altas"; };
+  // «Plano original»: la foto con etiqueta «Plano» de la ficha del piso
+  fetch(REF + ".html").then(function (r) { return r.text(); }).then(function (t) {
+    var m = t.match(/"src":\s*"([^"]+)",\s*"tag":\s*"Plano/i); if (!m) return;
+    var b = document.getElementById("bPlano"), lb = document.getElementById("lbp"); b.hidden = false;
+    b.onclick = function () { lb.querySelector("img").src = m[1]; lb.classList.add("on"); };
+    document.getElementById("cerrarPlano").onclick = function () { lb.classList.remove("on"); };
+    lb.onclick = function (ev) { if (ev.target === lb) lb.classList.remove("on"); };
+  }).catch(function () {});
   function tamano() { var w = cv.clientWidth, h = cv.clientHeight; R.setSize(w, h, false); C.aspect = w / h; C.updateProjectionMatrix(); }
   window.addEventListener("resize", tamano); tamano(); vista(C.aspect < 0.8);
   (function loop() { requestAnimationFrame(loop); O.update(); R.render(E, C); })();

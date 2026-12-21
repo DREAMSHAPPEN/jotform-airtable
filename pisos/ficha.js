@@ -173,7 +173,12 @@ subHtml(D.sub) +
     document.getElementById("hero").onclick = function () { abrir(0); };
     // «Ver plano» (21/12/2026): solo si alguna foto del anuncio lleva la etiqueta «Plano»; abre la galería en el plano.
     var kp = -1; F.forEach(function (f, k) { if (kp < 0 && /^plano/i.test(String(f.tag || ""))) kp = k; });
-    if (kp >= 0) { var pb = document.getElementById("planobtn"); pb.hidden = false; pb.onclick = function () { abrir(kp); }; }
+    if (kp >= 0) { var pb = document.getElementById("planobtn"); pb.hidden = false; pb.onclick = function () { abrir(kp); };
+      // «Ver en 3D» (21/12/2026): si el piso tiene maqueta en planos3d.js, el botón pasa a «Ver en 3D» y abre plano3d.html
+      // (allí está también «Plano original»). Si no la tiene, se queda «Ver plano».
+      var s3 = document.createElement("script"); s3.src = "planos3d.js?v=" + Date.now().toString().slice(0, 7);
+      s3.onload = function () { if ((window.DH_PLANOS3D || {})[REF]) { pb.innerHTML = '<i aria-hidden="true">◈</i>Ver en 3D'; pb.onclick = function () { location.href = "plano3d.html?ref=" + encodeURIComponent(REF); }; } };
+      document.head.appendChild(s3); }
     var V = D.videos || [], vlb = document.getElementById("vlb"), vv = vlb.querySelector("video"), j = 0;
     function verVideo(k) { j = (k + V.length) % V.length; vv.pause(); vv.poster = V[j].poster; vv.src = V[j].src; vlb.querySelector(".cap").textContent = "Vídeo " + (j + 1) + " / " + V.length; vlb.querySelector(".p").hidden = vlb.querySelector(".n").hidden = V.length < 2; vlb.classList.add("on"); var pr = vv.play(); if (pr && pr.catch) pr.catch(function () {}); }
     function cerrarVideo() { vv.pause(); vlb.classList.remove("on"); }
