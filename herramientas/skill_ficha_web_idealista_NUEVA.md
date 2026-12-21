@@ -74,18 +74,19 @@ Datos: fila ALTA de PENDIENTE WEB + CARTERA INMUEBLES (lo del propietario de ALT
 4. **Mapa de su tamaño** (Módulo HTML bajo el título): añadir su línea en `var PISOS` (ref, coordenadas sacadas del anuncio de Idealista, url del anuncio, estado y texto cualquiera), su entrada en `var FICHAS` y su referencia en `var LIMPIA`.
 5. **Vídeo de la tarjeta** (ver «Vídeo al pasar el cursor»).
 6. **Listado de pisos:** ejecutar `python3 herramientas/generar_indice_pisos.py` y subir pisos/indice.js junto con la ficha (sin eso el piso no sale en alquiler.dreamshappen.es/pisos/ ni en «Pisos disponibles» del aviso de las fichas). **cal.com: no crear nada.** El evento de visita del piso (visita-<ref>) lo crea Juan cuando tiene fechas; mientras no exista, la ficha lleva a «Propón una fecha».
-7. Publicar IONOS, comprobar web publicada (tarjeta, etiqueta, cartel si está alquilado, mapa, vídeo) y ficha. Fila HECHO.
-8. Preguntar «¿Lo publico en idealista?».
+7. **Plano 3D (si el anuncio tiene plano):** si alguna foto lleva la etiqueta «Plano», abrir esa imagen y calcar el piso en pisos/planos3d.js siguiendo las notas de la cabecera de ese archivo y los pisos ya hechos: estancias como rectángulos (nombre, tipo), huecos de puertas y pasos abiertos, ventanas, y la escala sacada de una cota del plano (si no tiene cotas, de los m² útiles del anuncio). Subir planos3d.js y comprobar en alquiler.dreamshappen.es/pisos/plano3d.html?ref=REF&vista=arriba que coincide con el plano. Con eso la ficha cambia sola «Ver plano» por «Ver en 3D». **No hacerlo** (y decirlo en el resumen) si el plano ya es un dibujo en 3D, el piso es dúplex o tiene varias plantas, tiene muchas paredes en diagonal, es una foto de un papel torcido o no se lee bien: entonces se queda «Ver plano».
+8. Publicar IONOS, comprobar web publicada (tarjeta, etiqueta, cartel si está alquilado, mapa, vídeo) y ficha. Fila HECHO.
+9. Preguntar «¿Lo publico en idealista?».
 
 ## E. Modificación (`REF → modificación`)
 Con los datos nuevos de CARTERA INMUEBLES y, si en el formulario se eligió «Sustituir todas» o «Añadir», las fotos / vídeos nuevos de Dropbox:
 1. **Idealista:** actualizar características, precio y descripción (regenerada con la plantilla única); fotos y vídeos según la opción (Sustituir todas: borrar las anteriores y subir las nuevas en orden; Añadir: al final; No cambiar: nada).
-2. **Ficha de GitHub:** volver a sacar DATOS del anuncio y actualizar pisos/REF.html (y su vista previa de WhatsApp si cambió la primera foto, el título o la descripción). Si cambió el título o la primera foto, volver a ejecutar `python3 herramientas/generar_indice_pisos.py` y subir pisos/indice.js.
+2. **Ficha de GitHub:** volver a sacar DATOS del anuncio y actualizar pisos/REF.html (y su vista previa de WhatsApp si cambió la primera foto, el título o la descripción). Si cambió el título o la primera foto, volver a ejecutar `python3 herramientas/generar_indice_pisos.py` y subir pisos/indice.js. Si cambió o se añadió la foto del plano, rehacer o crear su plano 3D (paso 7 del alta).
 3. **Tarjeta de IONOS:** corregir solo los textos fijos que hayan cambiado (nombre, línea Ref · hab. · baños · extras, metro). La foto de la tarjeta NO se cambia salvo que Juan lo pida.
 4. Vídeo de la tarjeta si cambió el primer vídeo. Publicar, comprobar, fila HECHO.
 
 ## F. Actualizar desde Idealista (`REF → actualizar desde Idealista`)
-Juan ha cambiado directamente el anuncio (normalmente quitar, poner u ordenar fotos). Volver a sacar DATOS del anuncio → pisos/REF.html; corregir textos fijos de la tarjeta si cambiaron; vídeo de la tarjeta. No tocar Airtable (salvo que el anuncio contradiga el precio: entonces preguntar qué manda).
+Juan ha cambiado directamente el anuncio (normalmente quitar, poner u ordenar fotos). Volver a sacar DATOS del anuncio → pisos/REF.html; si cambió la foto del plano, rehacer su plano 3D (paso 7 del alta); corregir textos fijos de la tarjeta si cambiaron; vídeo de la tarjeta. No tocar Airtable (salvo que el anuncio contradiga el precio: entonces preguntar qué manda).
 
 ## G. Baja (`REF → baja`)
 El formulario marca BAJA en CARTERA INMUEBLES. Entonces:
@@ -135,4 +136,5 @@ Al final del Módulo HTML del mapa de «1 habitación», bloque «VIDEO AL PASAR
 
 ## Resumen final
 Una línea por piso: REF → qué se comprobó / cambió (Airtable, Idealista con frase antigua y nueva, ficha, listado, calendario, tarjeta, mapa, vídeo, borrado) → HECHO o REVISAR. Después, las preguntas pendientes (¿qué manda?, ¿lo publico en idealista?, ¿cambia el precio?). **En la tarea programada**, mandar el resumen a Juan solo si hay algo hecho o algo que decidir; si no había nada pendiente, terminar sin avisar. Si Chrome no estaba abierto o no había sesión en Idealista o IONOS, decirlo: se hará en la pasada siguiente.
+
 
