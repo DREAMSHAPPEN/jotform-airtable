@@ -311,7 +311,7 @@ window.DH_PLANOS3D = {
       ["", 380, 218, 510, 312, "dormitorio"],
       ["Dormitorio 1", 510, 118, 685, 312, "dormitorio"],
       ["", 440, 20, 685, 118, "dormitorio"],
-      ["Salón comedor y cocina", 45, 312, 685, 480, "salon"],
+      ["Salón cocina", 45, 312, 685, 480, "salon"],
       ["", 280, 480, 685, 530, "salon"],
       ["", 280, 530, 510, 640, "salon"],
       ["", 45, 480, 130, 570, "salon"],

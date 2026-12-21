@@ -1213,7 +1213,8 @@ Diseño completo en el doc «Canales con interesados en alquiler: Idealista y We
 ## Plano 3D (21/12/2026)
 - `pisos/plano3d.html?ref=REF` + datos en `pisos/planos3d.js` (calco manual del plano del anuncio: estancias, huecos/puertas, ventanas; escala sacada de una cota). three.js r128 servido desde `pisos/lib/` (sin CDN).
 - La ficha (ficha.js v42) cambia «Ver plano» por «Ver en 3D» solo si el REF está en planos3d.js; si no, sigue «Ver plano». Dentro del 3D: Vista 3D / Desde arriba / Paredes altas / Plano original (la foto con etiqueta «Plano» de la ficha).
-- Hechos: AC66, SR7, LP11. Sin 3D a propósito: M73A (su plano ya es un 3D), BAR15 (boceto en papel sin medidas), PL34 (paredes en diagonal; el modelo solo admite paredes rectas).
+- Hechos (23): AC66, SR7, LP11, ACU35, ALV27-3, AM39, AM58, AM6, CED91, DRC48, FC9, HO254, M71A, M72A, MA41D, MA41I, MA42D, MH21, ML11, NAR58, PB5, PD324, SJ58. Si el plano no tiene cotas, la escala sale de los m² útiles del anuncio.
+- Sin 3D a propósito (siguen con «Ver plano»): M73A y M71B (su plano ya es un 3D), MA43D, S44B4 y M7BJ (dúplex/varias plantas), BAR15, CAC1, GP22 (fotos de planos en papel, torcidos o corregidos a mano), PL34, HE4A, HE4B, LAC11C, LAC11D, QUIN1, TPA1, TV9BD, OLI20, PD320, RC17 (paredes en diagonal o plano poco legible), CONS1 (plano antiguo de local), MH36, TV9BI, SAM44B1 (plano borroso o con zonas comunes que no se distinguen).
 
 ## 21/12/2026 — Suministros del propietario solo a los 15 días del fin de contrato (11.DL, 15B.-) y texto de 04.DL
 
