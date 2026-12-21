@@ -1288,7 +1288,8 @@ window.DH_PROXY="https://dh-datos.curly-math-056c.workers.dev/f/ANUNCIO/";
     if (ocupado) return; ocupado = true;
     try {
       /* JotForm pone cada foto nueva ARRIBA: la pasamos al final, para que se añadan en orden */
-      items().forEach(function (li) { if (vistos.indexOf(li) < 0) { vistos.push(li); li.parentNode.appendChild(li); } });
+      /* (si llegan varias a la vez, JotForm las deja al revés: se invierten para respetar el orden en que se eligieron) */
+      items().filter(function (li) { return vistos.indexOf(li) < 0; }).reverse().forEach(function (li) { vistos.push(li); li.parentNode.appendChild(li); });
       vistos = vistos.filter(function (li) { return document.contains(li); });
       items().forEach(function (li, i) {
         var c = li.querySelector(".dh-orden");
