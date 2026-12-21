@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Plano 3D · DreamsHappen</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Inter:wght@500;600;700&display=swap">
+<!-- Plano 3D sencillo (prueba 21/12/2026). Uso: plano3d.html?ref=AC66. Los datos de cada piso están en planos3d.js (calcados a mano
+     sobre el plano del anuncio). three.js r128 servido desde pisos/lib/ (sin CDN). -->
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;font-family:Inter,system-ui,sans-serif;color:#13294B;background:#EEF3F9}
+header{background:#13294B;color:#fff;padding:12px 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header h1{font-family:'Playfair Display',Georgia,serif;font-size:22px;margin:0}
+header a{color:#fff;font-weight:700;text-decoration:none;border:2px solid #fff;border-radius:999px;padding:6px 14px;font-size:14px}
+#wrap{position:relative;height:calc(100% - 62px)}
+#c{width:100%;height:100%;display:block;touch-action:none}
+.ctl{position:absolute;left:12px;top:12px;display:flex;gap:8px;flex-wrap:wrap}
+.ctl button{font:700 14px Inter,sans-serif;border:2px solid #13294B;background:#fff;color:#13294B;border-radius:999px;padding:7px 14px;cursor:pointer}
+.ctl button[aria-pressed=true]{background:#13294B;color:#fff}
+.nota{position:absolute;left:12px;bottom:12px;right:12px;max-width:560px;background:rgba(255,255,255,.95);border-left:4px solid #C84E16;border-radius:10px;padding:10px 14px;font-size:13.5px;font-weight:600;color:#13294B}
+.ley{position:absolute;right:12px;top:12px;background:rgba(255,255,255,.95);border-radius:12px;padding:10px 12px;font-size:13px;font-weight:700;display:flex;flex-direction:column;gap:6px}
+.ley span{display:flex;align-items:center;gap:8px}.ley i{width:16px;height:16px;border-radius:4px;display:inline-block}
+.msg{padding:40px;text-align:center;font-weight:700}
+</style>
+</head>
+<body>
+<header><h1 id="tit">Plano 3D</h1><a id="volver" href="./">← Volver a la ficha</a></header>
+<div id="wrap">
+<canvas id="c"></canvas>
+<div class="ctl">
+<button type="button" id="b3d" aria-pressed="true">Vista 3D</button>
+<button type="button" id="bTop" aria-pressed="false">Desde arriba</button>
+<button type="button" id="bAlt" aria-pressed="false">Paredes altas</button>
+</div>
+<div class="ley" id="ley"></div>
+<div class="nota">Plano orientativo con medidas aproximadas, hecho a partir del plano del anuncio. Gira con el dedo o el ratón y acerca con dos dedos o la rueda.</div>
+</div>
+<script src="lib/three.min.js"></script>
+<script src="lib/OrbitControls.js"></script>
+<script src="planos3d.js?v=1"></script>
+<script>
+(function () {
+  var REF = String(new URLSearchParams(location.search).get("ref") || "").toUpperCase();
+  var P = (window.DH_PLANOS3D || {})[REF];
+  document.getElementById("volver").href = REF ? REF + ".html" : "./";
+  if (!P || !window.THREE) { document.getElementById("wrap").innerHTML = '<p class="msg">Este piso aún no tiene plano 3D.</p>'; return; }
+  document.getElementById("tit").textContent = "Plano 3D · Ref. " + REF;
+  var COL = { dormitorio: 0xE9C79A, bano: 0x9FD3E6, cocina: 0xF2D27A, salon: 0xC9DFA8, paso: 0xE6DCCB };
+  var NOM = { dormitorio: "Dormitorio", bano: "Baño", cocina: "Cocina", salon: "Salón", paso: "Paso" };
+  var s = P.escala, ox = P.origen[0], oy = P.origen[1];
+  function X(px) { return (px - ox) * s; } function Z(py) { return (py - oy) * s; }
+  var minX = 1e9, maxX = -1e9, minY = 1e9, maxY = -1e9;
+  P.estancias.forEach(function (e) { minX = Math.min(minX, e[1]); maxX = Math.max(maxX, e[3]); minY = Math.min(minY, e[2]); maxY = Math.max(maxY, e[4]); });
+  var cx = (X(minX) + X(maxX)) / 2, cz = (Z(minY) + Z(maxY)) / 2, tam = Math.max(X(maxX) - X(minX), Z(maxY) - Z(minY));
+
+  var cv = document.getElementById("c");
+  var R = new THREE.WebGLRenderer({ canvas: cv, antialias: true });
+  R.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+  var E = new THREE.Scene(); E.background = new THREE.Color(0xEEF3F9);
+  var C = new THREE.PerspectiveCamera(45, 1, 0.1, 200);
+  var O = new THREE.OrbitControls(C, cv); O.target.set(cx, 0, cz); O.enableDamping = true; O.maxPolarAngle = Math.PI / 2.1;
+  E.add(new THREE.HemisphereLight(0xffffff, 0xb8c4d6, 0.85));
+  var dl = new THREE.DirectionalLight(0xffffff, 0.55); dl.position.set(cx + 6, 14, cz + 4); E.add(dl);
+
+  // Suelo general y suelos de cada estancia
+  var base = new THREE.Mesh(new THREE.PlaneGeometry(tam * 3, tam * 3), new THREE.MeshLambertMaterial({ color: 0xDCE5F2 }));
+  base.rotation.x = -Math.PI / 2; base.position.set(cx, -0.02, cz); E.add(base);
+  var usados = {};
+  P.estancias.forEach(function (e) {
+    var w = X(e[3]) - X(e[1]), d = Z(e[4]) - Z(e[2]);
+    var m = new THREE.Mesh(new THREE.BoxGeometry(w, 0.04, d), new THREE.MeshLambertMaterial({ color: COL[e[5]] || 0xdddddd }));
+    m.position.set(X(e[1]) + w / 2, 0, Z(e[2]) + d / 2); E.add(m); usados[e[5]] = 1;
+    if (e[0]) etiqueta(e[0] + "\n≈ " + Math.round(w * d) + " m²", X(e[1]) + w / 2, Z(e[2]) + d / 2);
+  });
+
+  // Paredes: bordes de cada estancia, sin duplicados, quitando los huecos (puertas y pasos)
+  var segs = {};
+  function add(a, b, c, d) { var k = [a, b, c, d].join(","), k2 = [c, d, a, b].join(","); if (!segs[k] && !segs[k2]) segs[k] = [a, b, c, d]; }
+  P.estancias.forEach(function (e) { add(e[1], e[2], e[3], e[2]); add(e[3], e[2], e[3], e[4]); add(e[1], e[4], e[3], e[4]); add(e[1], e[2], e[1], e[4]); });
+  function restar(sg) {   // devuelve los trozos de sg que no caen en un hueco
+    var hor = sg[1] === sg[3], a = hor ? Math.min(sg[0], sg[2]) : Math.min(sg[1], sg[3]), b = hor ? Math.max(sg[0], sg[2]) : Math.max(sg[1], sg[3]), fijo = hor ? sg[1] : sg[0];
+    var tr = [[a, b]];
+    P.huecos.forEach(function (h) {
+      var hh = h[1] === h[3]; if (hh !== hor) return;
+      if (Math.abs((hor ? h[1] : h[0]) - fijo) > 3) return;
+      var ha = hor ? Math.min(h[0], h[2]) : Math.min(h[1], h[3]), hb = hor ? Math.max(h[0], h[2]) : Math.max(h[1], h[3]), n = [];
+      tr.forEach(function (t) { if (hb <= t[0] || ha >= t[1]) n.push(t); else { if (ha > t[0]) n.push([t[0], ha]); if (hb < t[1]) n.push([hb, t[1]]); } });
+      tr = n;
+    });
+    return tr.filter(function (t) { return t[1] - t[0] > 2; }).map(function (t) { return hor ? [t[0], fijo, t[1], fijo] : [fijo, t[0], fijo, t[1]]; });
+  }
+  var paredes = [], ALTA = 2.5, BAJA = 1.1, matP = new THREE.MeshLambertMaterial({ color: 0xFBF8F2 }), matB = new THREE.MeshLambertMaterial({ color: 0x13294B });
+  Object.keys(segs).forEach(function (k) {
+    restar(segs[k]).forEach(function (g) {
+      var hor = g[1] === g[3], L = hor ? Math.abs(X(g[2]) - X(g[0])) : Math.abs(Z(g[3]) - Z(g[1])), g2 = 0.1;
+      var m = new THREE.Mesh(new THREE.BoxGeometry(hor ? L + g2 : g2, 1, hor ? g2 : L + g2), [matP, matP, matB, matP, matP, matP]);
+      m.position.set(hor ? (X(g[0]) + X(g[2])) / 2 : X(g[0]), 0, hor ? Z(g[1]) : (Z(g[1]) + Z(g[3])) / 2);
+      E.add(m); paredes.push(m);
+    });
+  });
+  var alta = false;
+  function alturas() { paredes.forEach(function (m) { var h = alta ? ALTA : BAJA; m.scale.y = h; m.position.y = h / 2; }); }
+  alturas();
+
+  function etiqueta(txt, x, z) {
+    var l = txt.split("\n"), c = document.createElement("canvas"), g = c.getContext("2d"); c.width = 512; c.height = 200;
+    g.fillStyle = "rgba(255,255,255,0.92)"; g.strokeStyle = "#13294B"; g.lineWidth = 6;
+    if (g.roundRect) { g.beginPath(); g.roundRect(8, 8, 496, 184, 40); g.fill(); g.stroke(); } else { g.fillRect(8, 8, 496, 184); g.strokeRect(8, 8, 496, 184); }
+    g.textAlign = "center"; g.fillStyle = "#13294B"; g.font = "700 64px Inter, sans-serif"; g.fillText(l[0], 256, 96);
+    g.fillStyle = "#C84E16"; g.font = "700 52px Inter, sans-serif"; g.fillText(l[1] || "", 256, 162);
+    var sp = new THREE.Sprite(new THREE.SpriteMaterial({ map: new THREE.CanvasTexture(c), depthTest: false }));
+    sp.scale.set(1.9, 0.75, 1); sp.position.set(x, 2.9, z); sp.renderOrder = 5; E.add(sp);
+  }
+  document.getElementById("ley").innerHTML = Object.keys(usados).map(function (t) { return '<span><i style="background:#' + ("000000" + (COL[t] || 0).toString(16)).slice(-6) + '"></i>' + NOM[t] + '</span>'; }).join("");
+
+  function vista(top) {
+    if (top) C.position.set(cx, tam * 1.45, cz + 0.01); else C.position.set(cx + tam * 0.55, tam * 0.95, cz + tam * 0.75);
+    O.target.set(cx, 0, cz); O.update();
+    document.getElementById("b3d").setAttribute("aria-pressed", String(!top)); document.getElementById("bTop").setAttribute("aria-pressed", String(top));
+  }
+  document.getElementById("b3d").onclick = function () { vista(false); };
+  document.getElementById("bTop").onclick = function () { vista(true); };
+  document.getElementById("bAlt").onclick = function () { alta = !alta; alturas(); this.setAttribute("aria-pressed", String(alta)); this.textContent = alta ? "Paredes bajas" : "Paredes altas"; };
+  function tamano() { var w = cv.clientWidth, h = cv.clientHeight; R.setSize(w, h, false); C.aspect = w / h; C.updateProjectionMatrix(); }
+  window.addEventListener("resize", tamano); tamano(); vista(false);
+  (function loop() { requestAnimationFrame(loop); O.update(); R.render(E, C); })();
+})();
+</script>
+</body>
+</html>
