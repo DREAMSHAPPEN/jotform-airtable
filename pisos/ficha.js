@@ -62,7 +62,7 @@
 subHtml(D.sub) +
 '<div class="grid"><div class="media">' +
 '<div class="herow"><button class="hero" id="hero" aria-label="Ver todas las fotos"><img id="heroImg" alt=""><span class="count" id="count"></span></button>' +
-'<button type="button" class="pbtn" id="pbtn" hidden><i aria-hidden="true">▦</i>Ver plano</button>' +
+'<button type="button" class="planobtn" id="planobtn" hidden><i aria-hidden="true">▦</i>Ver plano</button>' +
 ((D.videos || []).length ? '<button type="button" class="vbtn" id="vbtn"><i aria-hidden="true">▶</i>' + ((D.videos || []).length === 1 ? 'Ver el vídeo' : 'Ver los ' + D.videos.length + ' vídeos') + '</button>' : '') + '</div>' +
 '<div class="thumbs" id="thumbs" hidden></div>' +
 '<p style="margin:0;font-size:14px;font-weight:500">Todas las fotos del anuncio, también baño, cocina, escalera, fachada y plano: sin sorpresas al llegar.</p>' +
@@ -173,7 +173,7 @@ subHtml(D.sub) +
     document.getElementById("hero").onclick = function () { abrir(0); };
     // «Ver plano» (21/12/2026): solo si alguna foto del anuncio lleva la etiqueta «Plano»; abre la galería en el plano.
     var kp = -1; F.forEach(function (f, k) { if (kp < 0 && /^plano/i.test(String(f.tag || ""))) kp = k; });
-    if (kp >= 0) { var pb = document.getElementById("pbtn"); pb.hidden = false; pb.onclick = function () { abrir(kp); }; }
+    if (kp >= 0) { var pb = document.getElementById("planobtn"); pb.hidden = false; pb.onclick = function () { abrir(kp); }; }
     var V = D.videos || [], vlb = document.getElementById("vlb"), vv = vlb.querySelector("video"), j = 0;
     function verVideo(k) { j = (k + V.length) % V.length; vv.pause(); vv.poster = V[j].poster; vv.src = V[j].src; vlb.querySelector(".cap").textContent = "Vídeo " + (j + 1) + " / " + V.length; vlb.querySelector(".p").hidden = vlb.querySelector(".n").hidden = V.length < 2; vlb.classList.add("on"); var pr = vv.play(); if (pr && pr.catch) pr.catch(function () {}); }
     function cerrarVideo() { vv.pause(); vlb.classList.remove("on"); }
