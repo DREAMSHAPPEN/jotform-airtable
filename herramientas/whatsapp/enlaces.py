@@ -29,7 +29,7 @@ SECS=[("inq","Inquilino","#C84E16",[
 X={ # enlaces que no son formularios con ?referencia=
  "FICHA":{"e":"🏠","t":"Ficha del piso","d":"Fotos, vídeos, precio y disponibilidad","u":B+"pisos/{REF}.html","need":1,
    "m":"Aquí tienes toda la información del piso *{REF}*: fotos, vídeos, precio, disponibilidad y ubicación."},
- "QUIERO_RESERVAR":{"e":"🗝️","t":"Quiero reservar","d":"Cómo reservar paso a paso","u":"https://www.dreamshappen.es/reservar",
+ "QUIERO_RESERVAR":{"e":"🗝️","t":"Quiero reservar","d":"Cómo reservar paso a paso","u":B+"reservar/",
    "m":"Así funciona la reserva: todo online, sin visitas y con total garantía."},
  "DISPONIBLES":{"e":"🏙️","t":"Pisos disponibles","d":"Todos nuestros pisos en Madrid","u":"https://www.dreamshappen.es/viviendas-de-alquiler/#Tipos-de-alojamientos",
    "m":"Estos son todos nuestros pisos de alquiler en Madrid, con su disponibilidad al día."},
