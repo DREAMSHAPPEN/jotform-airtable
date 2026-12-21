@@ -152,7 +152,7 @@ header a{color:#fff;font-weight:700;text-decoration:none;border:2px solid #fff;b
     lb.onclick = function (ev) { if (ev.target === lb) lb.classList.remove("on"); };
   }).catch(function () {});
   function tamano() { var w = cv.clientWidth, h = cv.clientHeight; R.setSize(w, h, false); C.aspect = w / h; C.updateProjectionMatrix(); }
-  window.addEventListener("resize", tamano); tamano(); vista(C.aspect < 0.8);
+  window.addEventListener("resize", tamano); tamano(); vista(C.aspect < 0.8 || new URLSearchParams(location.search).get("vista") === "arriba");
   (function loop() { requestAnimationFrame(loop); O.update(); R.render(E, C); })();
 })();
 </script>
