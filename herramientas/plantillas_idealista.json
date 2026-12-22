@@ -1,7 +1,7 @@
 [
  {
   "nombre": "01 FICHA Y FECHAS",
-  "texto": "Hola,\n\nGracias por escribirnos. Aquí tienes toda la información del piso, con fotos, vídeos, precio final y disponibilidad: https://alquiler.dreamshappen.es/pisos/[REF].html\n\nDesde esa página puedes pedir visita o videovisita en el calendario y reservarlo online.\n\nPara confirmarte que te encaja, cuéntanos tu fecha de entrada y de salida, cuántas personas seréis y si venís a estudiar o a trabajar."
+  "texto": "Hola,\n\nGracias por escribirnos. Aquí tienes toda la información del piso, con fotos, vídeos, precio final y disponibilidad: https://alquiler.dreamshappen.es/pisos/[REF].html\n\nPara visitarlo: si en esa página aparece el calendario, elige día y hora para la visita o videovisita. Si no aparece, proponnos una fecha en la que puedas y te la confirmamos.\n\nDesde esa misma página puedes reservar el piso online.\n\nPara confirmarte que te encaja, cuéntanos tu fecha de entrada y de salida, cuántas personas seréis y si venís a estudiar o a trabajar."
  },
  {
   "nombre": "02 FICHA PISO ALQUILADO",
@@ -65,7 +65,7 @@
  },
  {
   "nombre": "EN 01 FLAT AND DATES",
-  "texto": "Hi,\n\nThanks for your message. Here you have all the information about the flat, with photos, videos, final price and availability: https://alquiler.dreamshappen.es/pisos/[REF].html\n\nFrom that page you can book a viewing or a video viewing in the calendar and book the flat online.\n\nTo confirm it suits you, please tell us your move-in and move-out dates, how many people you are and whether you are coming to study or to work."
+  "texto": "Hi,\n\nThanks for your message. Here you have all the information about the flat, with photos, videos, final price and availability: https://alquiler.dreamshappen.es/pisos/[REF].html\n\nTo view it: if you see a calendar on that page, choose a day and time for the viewing or video viewing. If there is no calendar, suggest a date that suits you and we'll confirm it.\n\nYou can book the flat online from that same page.\n\nTo confirm it suits you, please tell us your move-in and move-out dates, how many people you are and whether you are coming to study or to work."
  },
  {
   "nombre": "EN 02 RENTED FLAT",

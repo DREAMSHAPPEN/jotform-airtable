@@ -26,7 +26,7 @@ D = {
  "Solicita aquí los datos o documentos de los suministros{piso}."),
 "CONTACTO_PROPIEDAD":("inq","📞","Contacto de la propiedad","Datos de contacto de tu alquiler",
  "Aquí tienes el formulario de contacto de la propiedad{piso}."),
-"CAMBIO_INQUILINO":("inq","🔄","Cambio de inquilino","Solicita un cambio de compañero de piso",
+"CAMBIO_INQUILINO":("inq","🔄","Cambio de inquilino","Solicita un cambio de compañero de piso o que se incorpore uno más",
  "Si sale o entra un inquilino{piso}, solicítalo aquí y te indicamos los pasos."),
 "CONFIRMAR_FECHA_SALIDA":("inq","🗓️","Confirmar fecha de salida","Indica cuándo dejas el piso",
  "Confírmanos la fecha de salida{piso}. Es el primer paso para la devolución de tu fianza."),

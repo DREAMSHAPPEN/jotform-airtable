@@ -1235,3 +1235,12 @@ Cambios solo en Make y Airtable: **GitHub no cambia** (ningún formulario ni pá
 - **Make 18.JF-AT (10376712):** arreglado, no guardaba fotos ni vídeos en Dropbox.
 - **FAQ (commit af6d6b8):** el contrato suele estar listo en 2–5 días desde que se recibe la documentación; WiFi incluido con Easy Living y 19 €/mes con instalación incluida con honorarios de agencia. ES y EN.
 - **OUR:** caja de claves `vault.json` recuperada (22/12 00:05); copia `vault_anterior.json` con `our.html?caja=anterior` (commit 96bbeb5, también en our_tpl.html).
+
+## 22/12/2026 — Incorporación de inquilino, notas CM y plantillas de Idealista
+
+- **CAMBIO_INQUILINO.html** (JotForm 263435693521056, commit 7bacd52): el desplegable «Inquilino que sale» tiene la opción «Nadie: se incorpora un inquilino más» (valor `NADIE (SE INCORPORA)`). Las dos confirmaciones (estado del piso y fianza) valen también para incorporaciones. Vista previa de WhatsApp: «Solicita un cambio de compañero de piso o que se incorpore uno más».
+- **Make 17.JF-AT** (10326119), ahora «17.JF-AT. CAMBIO O INCORPORACIÓN DE INQUILINO…»: con `NADIE` usa la plantilla `/MAIN/ADENDA INCORPORACION INQUILINO.docx` (mismas etiquetas que ADENDA CAMBIO INQUILINO, sin saliente; borrador pendiente de revisar por abogado) y el email a reservas@ dice «INCORPORACIÓN DE INQUILINO». /preparar-contratos REF adenda prepara también esta adenda (firman propietarios, todos los inquilinos actuales y el que entra).
+- **MI_ALQUILER.html**: el paso «Rellenar el formulario CAMBIO DE INQUILINO» explica que, si se incorpora uno más, en «quién sale» se elige «Nadie» (ES y EN).
+- **OUR / ENVIAR** (`herramientas/whatsapp/wa_data.py` → `build_our.py`): descripción de CAMBIO DE INQUILINO actualizada.
+- **Plantillas de Idealista** (`herramientas/plantillas_idealista.json`, copia maestra de las 32): 01 FICHA Y FECHAS y EN 01 FLAT AND DATES ya no dan por hecho el calendario («si en esa página aparece el calendario… si no, proponnos una fecha») y «Desde esa misma página puedes reservar el piso online» va en párrafo aparte. Orden en Idealista: español 01 → 16 y después inglés EN 16 → EN 01. Idealista no deja ordenarlas a mano: pone arriba la última modificada, así que para reordenar se guardan en orden inverso.
+- **Copias de prompts en `herramientas/`**: `skill_idealista_bandeja_NUEVA.md` y `skill_ficha_web_idealista_NUEVA.md` igualadas con PROMPTS CLAUDE (incluye la lectura de NOTAS CM como órdenes de arreglo).

@@ -95,13 +95,15 @@ Para cada documento web aprobado: si el texto (edited si existe, si no reply) co
 - ref, hilo (el del documento; si no tiene, WEB_<id>) y lang («EN» si lang es EN; si no, «ES»).
 Si devuelve messageId, update status «enviada», sentBy «Email», sentAt = ahora. Si falla, déjalo aprobado y avísalo con el error.
 
-## PLANTILLAS (21/12/2026; las mismas, con el mismo nombre, que las plantillas de Idealista)
+## PLANTILLAS (22/12/2026; las mismas, con el mismo nombre, que las plantillas de Idealista)
 Se usan en los dos canales. [REF] = referencia real del piso; [FECHA]/[DATE] = fecha en que queda libre (salida + 2 días). Las plantillas de venta no existen: regla 8. Las llamadas perdidas no se contestan por escrito: regla 9.
 
 ### 01 FICHA Y FECHAS
 Gracias por escribirnos. Aquí tienes toda la información del piso, con fotos, vídeos, precio final y disponibilidad: https://alquiler.dreamshappen.es/pisos/[REF].html
 
-Desde esa página puedes pedir visita o videovisita en el calendario y reservarlo online.
+Para visitarlo: si en esa página aparece el calendario, elige día y hora para la visita o videovisita. Si no aparece, proponnos una fecha en la que puedas y te la confirmamos.
+
+Desde esa misma página puedes reservar el piso online.
 
 Para confirmarte que te encaja, cuéntanos tu fecha de entrada y de salida, cuántas personas seréis y si venís a estudiar o a trabajar.
 
@@ -178,7 +180,9 @@ Si prefieres hablarlo, puedes llamarnos o escribirnos por WhatsApp al +34 604 20
 ### EN 01 FLAT AND DATES
 Thanks for your message. Here you have all the information about the flat, with photos, videos, final price and availability: https://alquiler.dreamshappen.es/pisos/[REF].html
 
-From that page you can book a viewing or a video viewing in the calendar and book the flat online.
+To view it: if you see a calendar on that page, choose a day and time for the viewing or video viewing. If there is no calendar, suggest a date that suits you and we'll confirm it.
+
+You can book the flat online from that same page.
 
 To confirm it suits you, please tell us your move-in and move-out dates, how many people you are and whether you are coming to study or to work.
 
