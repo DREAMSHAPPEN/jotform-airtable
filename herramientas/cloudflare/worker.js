@@ -346,7 +346,7 @@ async function disponibilidad(env, ip) {
       const co = String(f["Fecha CHECK OUT"] || "").slice(0, 10), conf = sel(f["CONFIRMACION FECHA SALIDA"]) === "SI", bloq = sel(f["RESERVA BLOQUEADA"]) === "SI";
       let v;
       if (/larga/i.test(sel(f["ESTANCIA MÍNIMA"]))) v = { e: "A", t: "ALQUILADO LARGA ESTANCIA", l: 1 };
-      else if (co && (bloq || !conf) && co >= hoy) v = { e: "A", t: "ALQUILADO HASTA " + fmtDisp(mas2Disp(co)) };
+      else if (co && (!bloq && !conf) && co >= hoy) v = { e: "A", t: "ALQUILADO HASTA " + fmtDisp(mas2Disp(co)) };
       else if (bloq) v = { e: "A", t: "RESERVADO" };
       else { const d = co ? mas2Disp(co) : ""; v = d && d > hoy ? { e: "D", t: "DISPONIBLE " + fmtDisp(d) } : { e: "D", t: "DISPONIBILIDAD INMEDIATA" }; }
       const alq = Number(f["ALQUILER"]); if (alq > 0) v.p = Math.round(alq);
