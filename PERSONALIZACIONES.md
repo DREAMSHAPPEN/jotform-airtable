@@ -1244,3 +1244,8 @@ Cambios solo en Make y Airtable: **GitHub no cambia** (ningún formulario ni pá
 - **OUR / ENVIAR** (`herramientas/whatsapp/wa_data.py` → `build_our.py`): descripción de CAMBIO DE INQUILINO actualizada.
 - **Plantillas de Idealista** (`herramientas/plantillas_idealista.json`, copia maestra de las 32): 01 FICHA Y FECHAS y EN 01 FLAT AND DATES ya no dan por hecho el calendario («si en esa página aparece el calendario… si no, proponnos una fecha») y «Desde esa misma página puedes reservar el piso online» va en párrafo aparte. Orden en Idealista: español 01 → 16 y después inglés EN 16 → EN 01. Idealista no deja ordenarlas a mano: pone arriba la última modificada, así que para reordenar se guardan en orden inverso.
 - **Copias de prompts en `herramientas/`**: `skill_idealista_bandeja_NUEVA.md` y `skill_ficha_web_idealista_NUEVA.md` igualadas con PROMPTS CLAUDE (incluye la lectura de NOTAS CM como órdenes de arreglo).
+
+## 22/12/2026 — ENVIAR ya solo es Our App › Formularios; anexo A de Airtable rehecho
+
+- La antigua app ENVIAR no existe como tal desde el 20/12/2026: `enviar.html` lo genera `build_our.py` y solo redirige a `our.html#form` (Our App › Formularios) con la misma referencia. Se mantiene la redirección para que no fallen los enlaces que ya se enviaron por WhatsApp. Borrada la plantilla antigua `herramientas/whatsapp/enviar_tpl_ANTIGUO.html` para que no confunda.
+- `/PROCESOS/MANUAL/ANEXO_A_AIRTABLE.md` (Dropbox) regenerado desde el esquema actual de Airtable: 10 tablas con todos sus campos (NOTAS CM incluida), tipos, opciones, fórmulas y descripciones, y la automatización de Easy Living; sin caracteres rotos.
