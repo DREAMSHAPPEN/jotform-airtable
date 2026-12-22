@@ -6,8 +6,8 @@
    - ALQUILER → precio y honorarios · FIANZA · IMPORTE RESERVA + MODALIDAD → bloque «Lo que pagas»
    - Nº HAB → habitaciones · DIRECCIÓN → calle y número (el intermediario quita piso y puerta) · URL ANUNCIO → enlace a Idealista
    - ESTANCIA MÍNIMA → «6 meses» (por defecto), «Consultar» o «Larga estancia» (esta última: ALQUILADO LARGA ESTANCIA, sin fecha)
-   - Disponibilidad: RESERVA BLOQUEADA = SI o CONFIRMACION FECHA SALIDA ≠ SI → ALQUILADO HASTA Fecha CHECK OUT (+2 días);
-     con RESERVA BLOQUEADA = SI y esa fecha ya pasada (aún sin DATOS CONTRATO del nuevo inquilino) → RESERVADO, nunca disponible;
+   - Disponibilidad: RESERVA BLOQUEADA = SI (reserva pagada, entrada del nuevo inquilino pendiente) → RESERVADO, sin QUIERO RESERVAR
+     y con otros pisos disponibles (desde el 23/12/2026); CONFIRMACION FECHA SALIDA ≠ SI → ALQUILADO HASTA Fecha CHECK OUT (+2 días);
      CONFIRMACION FECHA SALIDA = SI → libre desde Fecha CHECK OUT + 2 días (o inmediata si ya pasó).
    - Si está alquilado, «QUIERO RESERVAR» y «Solicitar visita o videovisita» enseñan primero el aviso; si está libre, la visita va a
      cal.com/dreamshappen/visita-<ref> si el piso está en CON_CAL; si no, al formulario PROPONER_O_PREGUNTAR («Propón una fecha»).
@@ -295,8 +295,8 @@ subHtml(D.sub) +
         var co = (f["Fecha CHECK OUT"] || "").slice(0, 10), conf = sv(f["CONFIRMACION FECHA SALIDA"]) === "SI", bloq = sv(f["RESERVA BLOQUEADA"]) === "SI";
         P.larga = /larga/i.test(P.estancia);
         if (P.larga) { P.estado = "alquilado"; P.hasta = ""; P.desde = ""; }   // ESTANCIA MÍNIMA = «Larga estancia» → ALQUILADO LARGA ESTANCIA, sin fecha
-        else if (co && (bloq || !conf) && co >= hoy()) { P.estado = "alquilado"; P.hasta = co; P.desde = ""; }
-        else if (bloq) { P.estado = "alquilado"; P.hasta = ""; P.desde = ""; P.reservado = true; }   // reserva pagada y la fecha de salida del inquilino anterior ya pasó (falta el DATOS CONTRATO del nuevo)
+        else if (bloq) { P.estado = "alquilado"; P.hasta = ""; P.desde = ""; P.reservado = true; }   // reserva pagada y entrada del nuevo inquilino pendiente (RESERVA BLOQUEADA): RESERVADO, sin QUIERO RESERVAR (23/12/2026)
+        else if (co && !conf && co >= hoy()) { P.estado = "alquilado"; P.hasta = co; P.desde = ""; }
         else { P.estado = "libre"; P.hasta = ""; P.desde = co ? mas2(co) : ""; }
       })
       .catch(function () {});

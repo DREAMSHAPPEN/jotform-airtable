@@ -1872,12 +1872,41 @@ window.DH_PROXY="https://dh-datos.curly-math-056c.workers.dev/f/DATOS_RESERVA/";
 <script>
 /* DH EXTRA (DATOS_RESERVA) — AVISO YA RESERVADO (18/12/2026): si en CARTERA INMUEBLES «RESERVA BLOQUEADA» = SI (reserva pagada con
    check-in pendiente y sin marcar «PERMITIR NUEVA RESERVA»), escribe «⚠️ YA RESERVADO - » en el campo oculto AVISO RESERVA (q305).
-   La notificación de JotForm a reservas@ empieza el asunto por {avisoReserva}. El formulario se puede rellenar y enviar igual:
-   el bloqueo está solo en PAGO RESERVA. El dato llega del intermediario DH-DATOS. */
+   La notificación de JotForm a reservas@ empieza el asunto por {avisoReserva}.
+   Desde el 23/12/2026 además BLOQUEA: enseña «Este piso ya está reservado», oculta el resto del formulario y desactiva el envío
+   (como PAGO RESERVA), para que nadie lo rellene ni lo firme. Se desbloquea solo cuando RESERVA BLOQUEADA vuelve a NO (entrada del
+   nuevo inquilino) o con «PERMITIR NUEVA RESERVA» / botón Desbloquear del PANEL POR REFERENCIA. El dato llega del intermediario DH-DATOS. */
 (function () {
   var hecho = {}, valor = {};
   function ref() { var i = document.getElementById("input_298"); return i ? i.value.replace(/\s+/g, "").toUpperCase() : ""; }
-  function poner() { var c = document.getElementById("input_305"); if (!c) return; var r = ref(); var v = (r && valor[r] === "SI") ? "⚠️ YA RESERVADO - " : ""; if (c.value !== v) c.value = v; }
+  var MSG = "❌ Este piso ya está reservado y no admite nuevas reservas. Mira otros pisos disponibles en alquiler.dreamshappen.es/pisos/ o escríbenos a reservas@dreamshappen.es.";
+  var MSG_EN = "❌ This flat is already booked and cannot take new bookings. See other available flats at alquiler.dreamshappen.es/pisos/ or write to reservas@dreamshappen.es.";
+  function bloq() { var r = ref(); return !!r && valor[r] === "SI"; }
+  function aviso(on) {
+    var a = document.getElementById("dh-ya-reservado");
+    if (on && !a) {
+      var c = document.getElementById("cid_298"); if (!c) return;
+      a = document.createElement("div"); a.id = "dh-ya-reservado";
+      a.style.cssText = "margin-top:8px;padding:12px 14px;border-radius:8px;background:#fde8e6;color:#b3261e;font-weight:bold;font-size:15px;line-height:1.4;";
+      c.appendChild(a);
+    } else if (!on && a) { a.parentNode.removeChild(a); }
+    if (on && a) { var en = /^en/i.test(document.documentElement.lang || ""); var m = en ? MSG_EN : MSG; if (a.textContent !== m) a.textContent = m; }
+  }
+  function aplicarBloqueo() {
+    var b = bloq(); aviso(b);
+    var lis = document.querySelectorAll("li.form-line");
+    for (var i = 0; i < lis.length; i++) {
+      var li = lis[i]; if (li.querySelector("#input_298")) continue;
+      if (b) { if (li.getAttribute("data-dh-yares") !== "1") { li.setAttribute("data-dh-yares", "1"); li.setAttribute("data-dh-disp", li.style.display || ""); li.style.display = "none"; } }
+      else if (li.getAttribute("data-dh-yares") === "1") { li.style.display = li.getAttribute("data-dh-disp") || ""; li.removeAttribute("data-dh-yares"); li.removeAttribute("data-dh-disp"); }
+    }
+    var bs = document.querySelectorAll("#input_81, .form-submit-button");
+    for (var j = 0; j < bs.length; j++) {
+      if (b) { bs[j].disabled = true; bs[j].setAttribute("data-dh-yares", "1"); bs[j].style.opacity = "0.4"; }
+      else if (bs[j].getAttribute("data-dh-yares") === "1") { bs[j].removeAttribute("data-dh-yares"); }
+    }
+  }
+  function poner() { var c = document.getElementById("input_305"); if (c) { var v = bloq() ? "⚠️ YA RESERVADO - " : ""; if (c.value !== v) c.value = v; } aplicarBloqueo(); }
   function revisar() {
     var r = ref(), st = document.getElementById("ref-status");
     var ok = !!(st && /✔|✓/.test(st.textContent));
@@ -1893,7 +1922,7 @@ window.DH_PROXY="https://dh-datos.curly-math-056c.workers.dev/f/DATOS_RESERVA/";
     poner();
   }
   setInterval(revisar, 700);
-  document.addEventListener("submit", poner, true);
+  document.addEventListener("submit", function (e) { poner(); if (bloq()) { e.preventDefault(); e.stopImmediatePropagation(); } }, true);
 })();
 </script>
 <script src="i18n.js?v=16"></script>
