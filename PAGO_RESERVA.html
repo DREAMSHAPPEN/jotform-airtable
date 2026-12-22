@@ -1748,28 +1748,31 @@ window.DH_PROXY="https://dh-datos.curly-math-056c.workers.dev/f/PAGO_RESERVA/";
    - Lista BLOQUEADAS (a mano): bloquea cualquier tipo de pago. Para quitar el bloqueo, borrar la referencia de la lista.
    - Automático (18/12/2026): si en CARTERA INMUEBLES «RESERVA BLOQUEADA» = SI (reserva pagada con Fecha CHECK IN de hoy en
      adelante y sin marcar «PERMITIR NUEVA RESERVA»), bloquea solo la opción «ES LA PRIMERA VEZ QUE ALQUILO ESTE INMUEBLE».
+     Desde el 23/12/2026 también si ADMITE RESERVA = NO (piso alquilado cuyo inquilino no ha confirmado la salida).
      Renovaciones, cambios de inquilino y otras situaciones siguen funcionando. El dato llega del intermediario DH-DATOS. */
 (function () {
   var BLOQUEADAS = [];
   var MSG = "❌ Esta referencia no admite reservas en este momento. Contacta con nosotros.";
   var MSG_RES = "❌ Este piso ya está reservado. Si crees que es un error, escríbenos a reservas@dreamshappen.es.";
+  var MSG_ADM = "❌ Este piso todavía no admite reservas: el inquilino actual no ha confirmado su salida. Si crees que es un error, escríbenos a reservas@dreamshappen.es.";
+  var adm = {};
   var PRIMERA = "ES LA PRIMERA VEZ QUE ALQUILO ESTE INMUEBLE";
   var auto = {}, pedido = {};
   function ref() { var i = document.getElementById("input_296"); return i ? i.value.replace(/\s+/g, "").toUpperCase() : ""; }
   function tipo() { var t = document.getElementById("input_286"); return t ? t.value : ""; }
   function enLista() { return BLOQUEADAS.indexOf(ref()) !== -1; }
-  function reservada() { var r = ref(); return !!r && auto[r] === "SI" && tipo() === PRIMERA; }
+  function reservada() { var r = ref(); return !!r && (auto[r] === "SI" || adm[r] === "NO") && tipo() === PRIMERA; }
   function bloqueada() { return enLista() || reservada(); }
-  function mensaje() { return enLista() ? MSG : MSG_RES; }
+  function mensaje() { var r = ref(); return enLista() ? MSG : (auto[r] === "SI" ? MSG_RES : MSG_ADM); }
   function consultar() {
     var r = ref(), st = document.getElementById("ref-status");
     if (!r || pedido[r] || !(st && /✔|✓/.test(st.textContent)) || !window.DH_PROXY) return;
     pedido[r] = 1;
     fetch(window.DH_PROXY + "v0/appmY7jVeBehY5Mz7/" + encodeURIComponent("CARTERA INMUEBLES")
       + "?filterByFormula=" + encodeURIComponent("REFERENCIA='" + r + "'")
-      + "&maxRecords=1&fields%5B%5D=RESERVA%20BLOQUEADA")
+      + "&maxRecords=1&fields%5B%5D=RESERVA%20BLOQUEADA&fields%5B%5D=ADMITE%20RESERVA")
       .then(function (x) { return x.json(); })
-      .then(function (d) { var f = (d.records && d.records[0] && d.records[0].fields) || {}; auto[r] = f["RESERVA BLOQUEADA"] || "NO"; aplicar(); })
+      .then(function (d) { var f = (d.records && d.records[0] && d.records[0].fields) || {}; auto[r] = f["RESERVA BLOQUEADA"] || "NO"; adm[r] = f["ADMITE RESERVA"] || "SI"; aplicar(); })
       .catch(function () { pedido[r] = 0; });
   }
   function aviso(on) {

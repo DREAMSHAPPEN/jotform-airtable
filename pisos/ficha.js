@@ -7,8 +7,8 @@
    - Nº HAB → habitaciones · DIRECCIÓN → calle y número (el intermediario quita piso y puerta) · URL ANUNCIO → enlace a Idealista
    - ESTANCIA MÍNIMA → «6 meses» (por defecto), «Consultar» o «Larga estancia» (esta última: ALQUILADO LARGA ESTANCIA, sin fecha)
    - Disponibilidad: RESERVA BLOQUEADA = SI (reserva pagada, entrada del nuevo inquilino pendiente) → RESERVADO, sin QUIERO RESERVAR
-     y con otros pisos disponibles (desde el 23/12/2026); CONFIRMACION FECHA SALIDA ≠ SI → ALQUILADO HASTA Fecha CHECK OUT (+2 días);
-     CONFIRMACION FECHA SALIDA = SI → libre desde Fecha CHECK OUT + 2 días (o inmediata si ya pasó).
+     y con otros pisos disponibles (desde el 23/12/2026); CONFIRMACION FECHA SALIDA ≠ SI → ALQUILADO HASTA Fecha CHECK OUT (+7 días), sin QUIERO RESERVAR («Todavía no admite reservas: el inquilino actual no ha confirmado su salida»; ADMITE RESERVA, 23/12/2026);
+     CONFIRMACION FECHA SALIDA = SI → libre desde Fecha CHECK OUT + 7 días (o inmediata si ya pasó).
    - Si está alquilado, «QUIERO RESERVAR» y «Solicitar visita o videovisita» enseñan primero el aviso; si está libre, la visita va a
      cal.com/dreamshappen/visita-<ref> si el piso está en CON_CAL; si no, al formulario PROPONER_O_PREGUNTAR («Propón una fecha»).
    - Aviso de piso no disponible (21/12/2026): título y texto según alquilado hasta / reservado / larga estancia; QUIERO RESERVAR solo
@@ -38,7 +38,7 @@
   function esc(t) { return String(t == null ? "" : t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function eur(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ".") + " €"; }
   function fecha(iso) { var p = iso.slice(0, 10).split("-"); return p[2] + "-" + p[1] + "-" + p[0]; }
-  function mas2(iso) { var d = new Date(iso.slice(0, 10) + "T12:00:00"); d.setDate(d.getDate() + 2); return d.toISOString().slice(0, 10); }
+  function mas2(iso) { var d = new Date(iso.slice(0, 10) + "T12:00:00"); d.setDate(d.getDate() + 7);   /* margen de limpieza: 7 días desde el 23/12/2026 (antes 2) */ return d.toISOString().slice(0, 10); }
   function hoy() { return new Date(new Date().toLocaleString("en-US", { timeZone: "Europe/Madrid" })).toISOString().slice(0, 10); }
   function bonita(t) { return t.toLowerCase().replace(/(^|\s)(\S)/g, function (m, a, c) { return a + c.toUpperCase(); }).replace(/ (De|Del|La|Las|Los|Y|El)(?= )/g, function (m) { return m.toLowerCase(); }); }
   function lis(a) { return (a || []).map(function (x) { return "<li>" + esc(x) + "</li>"; }).join(""); }
@@ -247,11 +247,11 @@ subHtml(D.sub) +
     b.removeEventListener("click", abrirAviso);
     if (P.estado === "alquilado") {
       chip.className = "chip no"; chip.textContent = P.larga ? "ALQUILADO LARGA ESTANCIA" : P.hasta ? "ALQUILADO HASTA " + fecha(mas2(P.hasta)) : (P.reservado ? "RESERVADO" : "ALQUILADO");
-      var conFecha = !!P.hasta && !P.larga;
+      var conFecha = !!P.hasta && !P.larga, admite = P.admite === "SI";   // ADMITE RESERVA (23/12/2026): un piso alquilado solo admite reservas si se abrió a mano (PERMITIR NUEVA RESERVA)
       t("avisoTit", P.larga ? "Este piso está alquilado en larga estancia" : conFecha ? "Este piso está alquilado hasta el " + fecha(mas2(P.hasta)) : "Este piso ya está reservado");
-      t("avisoTxt", conFecha ? "Ahora mismo hay inquilinos viviendo en él, así que no hacemos visitas: nunca molestamos a nuestros inquilinos." : "Ya no está disponible para nuevas reservas.");
-      t("avisoDest", conFecha ? "Puedes reservarlo online para esa fecha, con garantía." : "Mira estos otros pisos disponibles.");
-      ["avisoGar", "avisoRes"].forEach(function (id) { document.getElementById(id).hidden = !conFecha; });
+      t("avisoTxt", conFecha && !admite ? "Todavía no admite reservas: el inquilino actual no ha confirmado su salida." : conFecha ? "Ahora mismo hay inquilinos viviendo en él, así que no hacemos visitas: nunca molestamos a nuestros inquilinos." : "Ya no está disponible para nuevas reservas.");
+      t("avisoDest", conFecha && admite ? "Puedes reservarlo online para esa fecha, con garantía." : "Mira estos otros pisos disponibles.");
+      ["avisoGar", "avisoRes"].forEach(function (id) { document.getElementById(id).hidden = !(conFecha && admite); });
       document.getElementById("lnkOtra").hidden = true;
       t("dispTxt", P.hasta ? "Desde el " + fecha(mas2(P.hasta)) : "Consultar");
       t("paso4t", P.hasta ? "· desde el " + fecha(mas2(P.hasta)) : "· cuando quede libre");
@@ -292,7 +292,7 @@ subHtml(D.sub) +
         if (f["Nº HAB"]) P.hab = String(f["Nº HAB"]);
         if (f["DIRECCIÓN"]) P.calle = bonita(String(f["DIRECCIÓN"]).split(/\n|,/)[0].trim());
         if (/^https:\/\/(www\.)?idealista\.com\//.test(f["URL ANUNCIO"] || "")) P.idealista = f["URL ANUNCIO"];
-        var co = (f["Fecha CHECK OUT"] || "").slice(0, 10), conf = sv(f["CONFIRMACION FECHA SALIDA"]) === "SI", bloq = sv(f["RESERVA BLOQUEADA"]) === "SI";
+        P.admite = sv(f["ADMITE RESERVA"]) || "SI"; var co = (f["Fecha CHECK OUT"] || "").slice(0, 10), conf = sv(f["CONFIRMACION FECHA SALIDA"]) === "SI", bloq = sv(f["RESERVA BLOQUEADA"]) === "SI";
         P.larga = /larga/i.test(P.estancia);
         if (P.larga) { P.estado = "alquilado"; P.hasta = ""; P.desde = ""; }   // ESTANCIA MÍNIMA = «Larga estancia» → ALQUILADO LARGA ESTANCIA, sin fecha
         else if (bloq) { P.estado = "alquilado"; P.hasta = ""; P.desde = ""; P.reservado = true; }   // reserva pagada y entrada del nuevo inquilino pendiente (RESERVA BLOQUEADA): RESERVADO, sin QUIERO RESERVAR (23/12/2026)

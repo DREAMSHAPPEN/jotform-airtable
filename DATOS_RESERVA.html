@@ -1873,15 +1873,19 @@ window.DH_PROXY="https://dh-datos.curly-math-056c.workers.dev/f/DATOS_RESERVA/";
 /* DH EXTRA (DATOS_RESERVA) — AVISO YA RESERVADO (18/12/2026): si en CARTERA INMUEBLES «RESERVA BLOQUEADA» = SI (reserva pagada con
    check-in pendiente y sin marcar «PERMITIR NUEVA RESERVA»), escribe «⚠️ YA RESERVADO - » en el campo oculto AVISO RESERVA (q305).
    La notificación de JotForm a reservas@ empieza el asunto por {avisoReserva}.
-   Desde el 23/12/2026 además BLOQUEA: enseña «Este piso ya está reservado», oculta el resto del formulario y desactiva el envío
+   Desde el 23/12/2026 además BLOQUEA (también con ADMITE RESERVA = NO: piso alquilado cuyo inquilino no ha confirmado la salida, «todavía no admite reservas»): enseña «Este piso ya está reservado», oculta el resto del formulario y desactiva el envío
    (como PAGO RESERVA), para que nadie lo rellene ni lo firme. Se desbloquea solo cuando RESERVA BLOQUEADA vuelve a NO (entrada del
    nuevo inquilino) o con «PERMITIR NUEVA RESERVA» / botón Desbloquear del PANEL POR REFERENCIA. El dato llega del intermediario DH-DATOS. */
 (function () {
   var hecho = {}, valor = {};
   function ref() { var i = document.getElementById("input_298"); return i ? i.value.replace(/\s+/g, "").toUpperCase() : ""; }
+  var admite = {};
   var MSG = "❌ Este piso ya está reservado y no admite nuevas reservas. Mira otros pisos disponibles en alquiler.dreamshappen.es/pisos/ o escríbenos a reservas@dreamshappen.es.";
   var MSG_EN = "❌ This flat is already booked and cannot take new bookings. See other available flats at alquiler.dreamshappen.es/pisos/ or write to reservas@dreamshappen.es.";
-  function bloq() { var r = ref(); return !!r && valor[r] === "SI"; }
+  var MSG2 = "❌ Este piso todavía no admite reservas: el inquilino actual no ha confirmado su salida. Mira otros pisos disponibles en alquiler.dreamshappen.es/pisos/ o escríbenos a reservas@dreamshappen.es.";
+  var MSG2_EN = "❌ This flat cannot be booked yet: the current tenant has not confirmed their move-out date. See other available flats at alquiler.dreamshappen.es/pisos/ or write to reservas@dreamshappen.es.";
+  function yaRes() { var r = ref(); return !!r && valor[r] === "SI"; }
+  function bloq() { var r = ref(); return !!r && (valor[r] === "SI" || admite[r] === "NO"); }
   function aviso(on) {
     var a = document.getElementById("dh-ya-reservado");
     if (on && !a) {
@@ -1890,7 +1894,7 @@ window.DH_PROXY="https://dh-datos.curly-math-056c.workers.dev/f/DATOS_RESERVA/";
       a.style.cssText = "margin-top:8px;padding:12px 14px;border-radius:8px;background:#fde8e6;color:#b3261e;font-weight:bold;font-size:15px;line-height:1.4;";
       c.appendChild(a);
     } else if (!on && a) { a.parentNode.removeChild(a); }
-    if (on && a) { var en = /^en/i.test(document.documentElement.lang || ""); var m = en ? MSG_EN : MSG; if (a.textContent !== m) a.textContent = m; }
+    if (on && a) { var en = /^en/i.test(document.documentElement.lang || ""); var m = yaRes() ? (en ? MSG_EN : MSG) : (en ? MSG2_EN : MSG2); if (a.textContent !== m) a.textContent = m; }
   }
   function aplicarBloqueo() {
     var b = bloq(); aviso(b);
@@ -1906,7 +1910,7 @@ window.DH_PROXY="https://dh-datos.curly-math-056c.workers.dev/f/DATOS_RESERVA/";
       else if (bs[j].getAttribute("data-dh-yares") === "1") { bs[j].removeAttribute("data-dh-yares"); }
     }
   }
-  function poner() { var c = document.getElementById("input_305"); if (c) { var v = bloq() ? "⚠️ YA RESERVADO - " : ""; if (c.value !== v) c.value = v; } aplicarBloqueo(); }
+  function poner() { var c = document.getElementById("input_305"); if (c) { var v = yaRes() ? "⚠️ YA RESERVADO - " : ""; if (c.value !== v) c.value = v; } aplicarBloqueo(); }
   function revisar() {
     var r = ref(), st = document.getElementById("ref-status");
     var ok = !!(st && /✔|✓/.test(st.textContent));
@@ -1914,9 +1918,9 @@ window.DH_PROXY="https://dh-datos.curly-math-056c.workers.dev/f/DATOS_RESERVA/";
       hecho[r] = 1;
       fetch(window.DH_PROXY + "v0/appmY7jVeBehY5Mz7/" + encodeURIComponent("CARTERA INMUEBLES")
         + "?filterByFormula=" + encodeURIComponent("REFERENCIA='" + r + "'")
-        + "&maxRecords=1&fields%5B%5D=RESERVA%20BLOQUEADA")
+        + "&maxRecords=1&fields%5B%5D=RESERVA%20BLOQUEADA&fields%5B%5D=ADMITE%20RESERVA")
         .then(function (x) { return x.json(); })
-        .then(function (d) { var f = (d.records && d.records[0] && d.records[0].fields) || {}; valor[r] = f["RESERVA BLOQUEADA"] || "NO"; poner(); })
+        .then(function (d) { var f = (d.records && d.records[0] && d.records[0].fields) || {}; valor[r] = f["RESERVA BLOQUEADA"] || "NO"; admite[r] = f["ADMITE RESERVA"] || "SI"; poner(); })
         .catch(function () { hecho[r] = 0; });
     }
     poner();
