@@ -19,7 +19,7 @@ SECS=[("inq","Inquilino","#C84E16",[
   ("Alta y datos",["ALTA_PROPIEDAD","AUTORIZACION_COMERCIALIZACION","MODIFICAR_DATOS"]),
   ("Suministros",["DATOS_SUMINISTROS","ENVIO_SUMINISTROS"]),
   ("Incidencias",["RESOLVER_INCIDENCIA","APROBAR_PRESUPUESTO"]),
-  ("Información",["INFORME_SOLVENCIA","encargo-tratamiento","MYPROPERTY"])]),
+  ("Información",["INFORME_SOLVENCIA","encargo-tratamiento","MI_PROPIEDAD"])]),
  ("age","Agencia","#3B6EA5",[
   ("Anuncio y contrato",["ALTA_MODIFICACION_BAJA_ANUNCIO","VERIFICACION_PERFIL_SOLVENCIA"]),
   ("Comunicaciones",["AGENCIA_AL_INQUILINO","INFORMAR_INQUILINO","AGENCIA_AL_PROPIETARIO","INFORMAR_PROPIETARIO","RESOLVEMOS_TUS_DUDAS"]),
@@ -41,7 +41,7 @@ X={ # enlaces que no son formularios con ?referencia=
    "m":"App interna de la agencia OUR."},
  "MYHOME":{"e":"📲","t":"Portal del inquilino MYHOME","d":"Pagos, incidencias y consultas","u":B+"myhome/",
    "m":"Durante tu alquiler, todo se gestiona desde el Portal del inquilino MYHOME: justificantes de pago, incidencias, emergencias y consultas. Añádelo a la pantalla de inicio de tu móvil."},
- "MYPROPERTY":{"e":"📲","t":"Portal del propietario Mi propiedad","d":"Situación de tu piso, formularios y ayuda","u":B+"mipropiedad/",
+ "MI_PROPIEDAD":{"e":"📲","t":"Portal del propietario Mi propiedad","d":"Situación de tu piso, formularios y ayuda","u":B+"mipropiedad/",
    "m":"Desde el Portal del propietario Mi propiedad puedes ver la situación de tu piso y enviarnos los formularios que necesites. Entras con la referencia de tu piso y tu email. Añádelo a la pantalla de inicio de tu móvil."},
 }
 
@@ -53,7 +53,7 @@ for k,v in X.items(): items[k]=dict(v,ref=False)
 # Resuelve tus dudas va por My Home (vista «Resuelve tus dudas»: FAQ + formulario según la fase del inquilino)
 items["RESUELVE_TUS_DUDAS"].update(u=B+"myhome/?v=dudas")
 items["MYHOME"]["ref"]=True  # myhome/?referencia=XXX
-items["MYPROPERTY"]["ref"]=True  # mipropiedad/?referencia=XXX (23/12/2026: Mi propiedad sustituye al MYPROPERTY de JotForm)
+items["MI_PROPIEDAD"]["ref"]=True  # mipropiedad/?referencia=XXX (23/12/2026: Mi propiedad sustituye a la app MYPROPERTY de JotForm)
 for s in SECS:
     for _,ks in s[3]:
         for k in ks: assert k in items,k
@@ -91,7 +91,7 @@ ACCESOS=[("Teléfono","#1E7A46",[
   ("🔑","Clave de solvencia","CLAVE_SOLVENCIA (enlace ?clave=)","","key_solvencia")])]
 # ---------- PROCESOS (claves de items = también se pueden enviar) ----------
 PROCESOS=[("Manual","#1E7A46",[("📘","Manual de procesos","PDF actual · se abre sin cuenta","https://www.dropbox.com/scl/fi/9mn4c6qwm9f6xfmh69027/01-MANUAL-DE-PROCESOS.pdf?rlkey=cinrheysa4uwd08g4gqp21469&dl=0")]),
- ("Portales y estado del piso","#1E7A46",["MYHOME","MYPROPERTY","MI_ALQUILER"])]
+ ("Portales y estado del piso","#1E7A46",["MYHOME","MI_PROPIEDAD","MI_ALQUILER"])]
 
 def data():
     return {"secs":[{"id":a,"n":b,"c":c,"g":[{"n":gn,"k":ks} for gn,ks in g]} for a,b,c,g in SECS],"items":items,

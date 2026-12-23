@@ -10,7 +10,7 @@
           o CÓDIGO SALIDA de CARTERA INMUEBLES y devuelve solo los pasos y fechas: nunca nombres, DNI, emails, teléfonos ni importes.
           Devuelve también easyLiving (true si MODALIDAD = EASY LIVING) para mostrar el enlace a EASY_LIVING.html (16/12/2026).
     Ruta: /myhome?ref=<REFERENCIA>&email=<EMAIL> (20/12/2026): portal My Home (myhome/index.html). Solo con el email de un inquilino actual.
-    Ruta: /myproperty?ref=<REFERENCIA>&email=<EMAIL> (23/12/2026): portal My Property (myproperty/index.html). Solo con EMAIL P1/P2/P3 del piso.
+    Ruta: /mipropiedad?ref=<REFERENCIA>&email=<EMAIL> (23/12/2026): portal Mi propiedad (mipropiedad/index.html). /myproperty queda solo como alias mientras se publica el cambio. Solo con EMAIL P1/P2/P3 del piso.
           Lee también la tabla CONTRATOS (el token debe poder leerla: es de solo lectura de toda la base DH).
 */
 const ORIGENES = ["https://dreamshappen.github.io", "https://alquiler.dreamshappen.es", "https://www.dreamshappen.es", "https://dreamshappen.es"];
@@ -205,7 +205,7 @@ async function estado(url, env, ip) {
 // (DATOS INQUILINOS, fila que Make borra al pasar la FECHA SALIDA) o el EMAIL INQUILINO / EMAIL HASTA CHECK IN de CARTERA.
 // Devuelve fase (entrada | estancia | salida), pasos de «Mi alquiler» si hay entrada o salida en marcha,
 // suministros cambiados y Easy Living. Nunca nombres completos, DNI, teléfonos ni importes (solo el nombre de pila del que entra).
-// Clave maestra de la agencia (23/12/2026): /myhome y /myproperty aceptan &clave=<CLAVE_MAESTRA> en vez del email.
+// Clave maestra de la agencia (23/12/2026): /myhome y /mipropiedad aceptan &clave=<CLAVE_MAESTRA> en vez del email.
 // La clave es el secreto CLAVE_MAESTRA del intermediario (Cloudflare › dh-datos › Configuración › Variables y secretos), mínimo 10 caracteres.
 // Sin el secreto puesto, ninguna clave entra. Devuelve null si no se pasó clave, true si es buena y false si no.
 function esMaestra(url, env) {
@@ -262,15 +262,15 @@ async function myhome(url, env, ip) {
     hoy: hoyMadrid(), pasos });
 }
 
-// ───────── «My Property» (23/12/2026) ─────────
-// /myproperty?ref=<REFERENCIA>&email=<EMAIL>. Entra solo si el email es el EMAIL P1, P2 o P3 del piso (un piso cada vez).
+// ───────── «Mi propiedad» (23/12/2026) ─────────
+// /mipropiedad?ref=<REFERENCIA>&email=<EMAIL>. Entra solo si el email es el EMAIL P1, P2 o P3 del piso (un piso cada vez).
 // Devuelve el estado del piso, la entrada y la salida en marcha (mismos pasos que «Mi alquiler»), la renovación, la
 // comercialización, el historial de contratos (CONTRATOS) con el enlace a cada informe de solvencia y lo que falta del
 // propietario. Nunca nombres, DNI, emails ni teléfonos de inquilinos, ni importes (solo el nombre de pila del propietario).
 function dmas(d, n) { const x = new Date(String(d).slice(0, 10) + "T12:00:00Z"); x.setUTCDate(x.getUTCDate() + n); return x.toISOString().slice(0, 10); }
 // Enlace a la publicación del piso en una red (URL INSTAGRAM / URL TIKTOK de CARTERA): solo https de ese dominio
 function redSocial(u, dominio) { u = String(u || "").trim(); try { const x = new URL(u); return x.protocol === "https:" && (x.hostname === dominio || x.hostname.endsWith("." + dominio)) ? x.href : null; } catch (e) { return null; } }
-async function myproperty(url, env, ip) {
+async function mipropiedad(url, env, ip) {
   const ref = limpiaRef(url.searchParams.get("ref"));
   let email = (url.searchParams.get("email") || "").trim().toLowerCase();
   if (!ref) return resp(400, { error: "noref" });
@@ -392,8 +392,8 @@ async function atender(req, env) {
       try { return await myhome(url, env, req.headers.get("CF-Connecting-IP") || "?"); }
       catch (e) { return resp(502, { error: "No se pudo consultar. Inténtalo en unos minutos." }); }
     }
-    if (url.pathname === "/myproperty" || url.pathname === "/myproperty/") {
-      try { return await myproperty(url, env, req.headers.get("CF-Connecting-IP") || "?"); }
+    if (url.pathname === "/mipropiedad" || url.pathname === "/mipropiedad/" || url.pathname === "/myproperty" || url.pathname === "/myproperty/") {
+      try { return await mipropiedad(url, env, req.headers.get("CF-Connecting-IP") || "?"); }
       catch (e) { return resp(502, { error: "No se pudo consultar. Inténtalo en unos minutos." }); }
     }
     if (url.pathname === "/disponibilidad" || url.pathname === "/disponibilidad/") {
