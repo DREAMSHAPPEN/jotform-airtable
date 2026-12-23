@@ -432,8 +432,10 @@ input:focus{outline:none;border-color:var(--n)}
       '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">' +
       '<a class="boton bl" href="' + esc(D.instagram || "https://www.instagram.com/dreams_happen_homes/") + '" target="_blank" rel="noopener">' + (D.instagram ? "Verlo en Instagram" : "Instagram") + '</a>' +
       '<a class="boton bl" href="' + esc(D.tiktok || "https://www.tiktok.com/@dreamshappen1") + '" target="_blank" rel="noopener">' + (D.tiktok ? "Verlo en TikTok" : "TikTok") + '</a></div>' +
-      '<div style="border-top:1px solid var(--ln);padding-top:12px;display:flex;flex-direction:column;gap:8px"><p class="txt" style="font-size:14px;margin:0"><b>Autorización de comercialización:</b> si todavía no nos la has enviado, puedes hacerlo desde aquí. La necesitamos para anunciar y gestionar tu piso.</p>' +
-      '<a class="boton" style="background:#fff;color:var(--o2);border:2px solid var(--o)" href="' + esc(form("AUTORIZACION_COMERCIALIZACION")) + '" target="_blank" rel="noopener">' + ico("escudo", 18) + ' Enviar la autorización de comercialización</a></div></section>' +
+      '<div style="background:#FDEBDF;border:2px solid var(--o);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:10px;margin-top:4px">' +
+      '<div style="display:flex;gap:10px;align-items:center"><div class="ic o" style="background:var(--o);color:#fff;flex:none">' + ico("escudo") + '</div><b style="font-size:16px;color:var(--n);line-height:1.3">Autorización de comercialización</b></div>' +
+      '<p class="txt" style="font-size:15px;margin:0;color:var(--t)">Si todavía no nos la has enviado, puedes hacerlo desde aquí. <b>La necesitamos para anunciar y gestionar tu piso.</b></p>' +
+      '<a class="boton" href="' + esc(form("AUTORIZACION_COMERCIALIZACION")) + '" target="_blank" rel="noopener">Enviar la autorización ' + ico("flecha", 18) + '</a></div></section>' +
       '<div class="grid">' +
       mc("ocupacion", "grafica", true, "Ocupación e inquilinos", ps.length ? "Línea de tiempo y perfiles verificados" : "Historial de tu piso") +
       mc("formularios", "doc", false, "Formularios", "Datos, suministros e incidencias") +
