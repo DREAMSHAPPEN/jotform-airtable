@@ -417,7 +417,11 @@ input:focus{outline:none;border-color:var(--n)}
     var h = cabPiso() + '<main class="vista">' + bloqueVenta() + botonSituacion() + ((D.pendientes || []).length ? bloquePendientes() : "");
     var ps = periodos();
     h += '<section class="sec"><h3>Tu propiedad</h3>' +
-      '<a href="' + esc(GH + "pisos/" + encodeURIComponent(D.ref) + ".html?propietario=1") + '" target="_blank" rel="noopener" class="fila" id="filaFicha" style="margin-bottom:12px;display:none"><div class="ic o">' + ico("megafono") + '</div><span class="ft"><strong>El anuncio de tu piso</strong><span class="d">La ficha con fotos, vídeo y plano que ven los interesados</span></span><span class="flecha">' + ico("flecha", 18) + "</span></a>" +
+      '<section class="card" style="display:flex;flex-direction:column;gap:10px;margin-bottom:12px"><div style="display:flex;gap:12px;align-items:center"><div class="ic o">' + ico("megafono") + '</div><div><h2 style="font-size:18px">El anuncio de tu piso</h2><span style="font-size:14px;color:var(--t2)">Lo que ven los interesados</span></div></div>' +
+      '<a class="boton" id="filaFicha" style="display:none" href="' + esc(GH + "pisos/" + encodeURIComponent(D.ref) + ".html?propietario=1") + '" target="_blank" rel="noopener">' + ico("casa", 18) + ' Ver la ficha de tu piso</a>' +
+      '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">' +
+      '<a class="boton bl" href="https://www.instagram.com/dreams_happen_homes/" target="_blank" rel="noopener">Instagram</a>' +
+      '<a class="boton bl" href="https://www.tiktok.com/@dreamshappen1" target="_blank" rel="noopener">TikTok</a></div></section>' +
       '<div class="grid">' +
       mc("ocupacion", "grafica", true, "Ocupación e inquilinos", ps.length ? "Línea de tiempo y perfiles verificados" : "Historial de tu piso") +
       mc("formularios", "doc", false, "Formularios", "Datos, suministros e incidencias") +
