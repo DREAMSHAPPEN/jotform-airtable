@@ -10,6 +10,8 @@
           o CÓDIGO SALIDA de CARTERA INMUEBLES y devuelve solo los pasos y fechas: nunca nombres, DNI, emails, teléfonos ni importes.
           Devuelve también easyLiving (true si MODALIDAD = EASY LIVING) para mostrar el enlace a EASY_LIVING.html (16/12/2026).
     Ruta: /myhome?ref=<REFERENCIA>&email=<EMAIL> (20/12/2026): portal My Home (myhome/index.html). Solo con el email de un inquilino actual.
+    Ruta: /myproperty?ref=<REFERENCIA>&email=<EMAIL> (23/12/2026): portal My Property (myproperty/index.html). Solo con EMAIL P1/P2/P3 del piso.
+          Lee también la tabla CONTRATOS (el token debe poder leerla: es de solo lectura de toda la base DH).
 */
 const ORIGENES = ["https://dreamshappen.github.io", "https://alquiler.dreamshappen.es", "https://www.dreamshappen.es", "https://dreamshappen.es"];
 const ORIGEN = ORIGENES[0];
@@ -246,6 +248,106 @@ async function myhome(url, env, ip) {
     hoy: hoyMadrid(), pasos });
 }
 
+// ───────── «My Property» (23/12/2026) ─────────
+// /myproperty?ref=<REFERENCIA>&email=<EMAIL>. Entra solo si el email es el EMAIL P1, P2 o P3 del piso (un piso cada vez).
+// Devuelve el estado del piso, la entrada y la salida en marcha (mismos pasos que «Mi alquiler»), la renovación, la
+// comercialización, el historial de contratos (CONTRATOS) con el enlace a cada informe de solvencia y lo que falta del
+// propietario. Nunca nombres, DNI, emails ni teléfonos de inquilinos, ni importes (solo el nombre de pila del propietario).
+function dmas(d, n) { const x = new Date(String(d).slice(0, 10) + "T12:00:00Z"); x.setUTCDate(x.getUTCDate() + n); return x.toISOString().slice(0, 10); }
+async function myproperty(url, env, ip) {
+  const ref = limpiaRef(url.searchParams.get("ref"));
+  const email = (url.searchParams.get("email") || "").trim().toLowerCase();
+  if (!ref) return resp(400, { error: "noref" });
+  if (!/^[^\s@'"\\]{1,64}@[^\s@'"\\]{1,190}\.[a-z]{2,}$/.test(email)) return resp(400, { error: "noemail" });
+  if (demasiadas(ip, "MP:" + ref)) return resp(429, { error: "muchas" });
+  const piso = await at(env, "CARTERA INMUEBLES", "UPPER(TRIM({REFERENCIA}))='" + ref + "'",
+    ["REFERENCIA", "DIRECCIÓN", "EMAIL P1", "EMAIL P2", "EMAIL P3", "NAME P1", "NAME P2", "NAME P3", "MODALIDAD", "HON", "BAJA",
+     "CÓDIGO ENTRADA", "CÓDIGO SALIDA", "Fecha CHECK IN", "Fecha CHECK OUT", "Fecha CHECK OUT ANTERIOR", "CONFIRMACION FECHA SALIDA",
+     "NO RENOVAR", "CONTRATO", "ESTANCIA MÍNIMA", "ADMITE RESERVA", "FECHA REVISIÓN SALIDA", "AUTORIZACION FIRMADA", "Nº CUPS LUZ", "URL ANUNCIO"]);
+  if (piso.length !== 1) return resp(404, { error: "noref" });
+  const p = piso[0], hoy = hoyMadrid();
+  let n = 0;
+  [1, 2, 3].forEach(i => { if (!n && (p["EMAIL P" + i] || "").toLowerCase().split(/[\s,;]+/).includes(email)) n = i; });
+  if (!n) return resp(403, { error: "noacceso" });
+  const nombre = ((p["NAME P" + n] || "").trim().split(/\s+/)[0]) || "";
+
+  // Contratos (CONTRATOS): fechas, tipo, nº de inquilinos y enlace al informe de solvencia. Sin rentas ni nombres.
+  const cs = await at(env, "CONTRATOS", "UPPER(TRIM({REFERENCIA}))='" + ref + "'",
+    ["FECHA ENTRADA", "FECHA SALIDA", "CHECK-IN REAL", "CHECK-OUT REAL", "TIPO", "Nº INQUILINOS", "INFORME SOLVENCIA"]);
+  const contratos = cs.filter(x => x["FECHA ENTRADA"]).map(x => ({
+    entrada: String(x["CHECK-IN REAL"] || x["FECHA ENTRADA"]).slice(0, 10),
+    fin: String(x["FECHA SALIDA"] || "").slice(0, 10) || null,
+    salidaReal: x["CHECK-OUT REAL"] ? String(x["CHECK-OUT REAL"]).slice(0, 10) : null,
+    tipo: sel(x["TIPO"]) || "", inquilinos: parseInt(x["Nº INQUILINOS"], 10) || null,
+    informe: /^https:\/\/alquiler\.dreamshappen\.es\/INFORME_SOLVENCIA\.html\?id=[A-Za-z0-9\-]+$/.test(x["INFORME SOLVENCIA"] || "") ? x["INFORME SOLVENCIA"] : null
+  })).sort((a, b) => a.entrada < b.entrada ? -1 : 1);
+  const actual = contratos.filter(c => c.entrada <= hoy && (c.salidaReal || c.fin || "9999") >= hoy).pop() || null;
+  const proximo = contratos.find(c => c.entrada > hoy) || null;
+
+  const fCO = String(p["Fecha CHECK OUT"] || "").slice(0, 10), fCOA = String(p["Fecha CHECK OUT ANTERIOR"] || "").slice(0, 10);
+  const larga = /larga/i.test(sel(p["ESTANCIA MÍNIMA"]));
+  const contrato = (p["CONTRATO"] || "").toUpperCase();
+  // Salida prevista del inquilino actual: si ya hay otro reservado, Fecha CHECK OUT es la del nuevo
+  const salidaPrevista = actual ? (proximo && fCOA ? fCOA : (fCO || actual.fin)) : null;
+  const estadoPiso = p["BAJA"] ? "baja" : actual ? (larga ? "larga" : "alquilado") : "libre";
+
+  // Entrada y salida en marcha (mismos pasos que «Mi alquiler»)
+  const pasosDe = async c => {
+    const u = new URL("https://x/estado"); u.searchParams.set("c", c);
+    const r = await estado(u, env, ip);
+    return r.status === 200 ? await r.json() : null;
+  };
+  let salida = null, entrada = null;
+  const codS = (p["CÓDIGO SALIDA"] || "").trim(), codE = (p["CÓDIGO ENTRADA"] || "").trim();
+  if (codS && fCOA && fCOA >= dmas(hoy, -45) && fCOA <= dmas(hoy, 75)) {
+    const s = await pasosDe(codS);
+    if (s && s.fechas && s.fechas.salida && !s.renovacion) {
+      const fr = String(p["FECHA REVISIÓN SALIDA"] || "").slice(0, 10);
+      salida = { pasos: s.pasos, fechas: s.fechas, revision: fr && fr >= dmas(s.fechas.salida, -3) ? fr : null };
+    }
+  }
+  if (codE) {
+    const e = await pasosDe(codE);
+    if (e && e.pasos && !(e.pasos.checkin || e.pasos.cambio || (e.renovacion && e.pasos.firma))) {
+      const f = e.fechas || {};
+      const ini = f.entrada || f.inicio || f.cambio || null;
+      if (!ini || ini >= dmas(hoy, -7)) entrada = { caso: e.caso, orden: e.orden || null, pasos: e.pasos, fechas: f, renovacion: !!e.renovacion };
+    }
+  }
+
+  // Renovación
+  let renovacion = null;
+  if (contrato.indexOf("RENOVACION") === 0) renovacion = { estado: "enMarcha", conCambio: contrato !== "RENOVACION" };
+  else if (proximo && proximo.tipo.toUpperCase().indexOf("RENOV") === 0) renovacion = { estado: "renovado", desde: proximo.entrada };
+  else if (actual && !larga && p["NO RENOVAR"]) renovacion = { estado: "noRenovar", fecha: salidaPrevista };
+  else if (actual && !larga && sel(p["CONFIRMACION FECHA SALIDA"]) === "SI" && salidaPrevista) renovacion = { estado: "seVa", fecha: salidaPrevista };
+  else if (actual && !larga && salidaPrevista && salidaPrevista <= dmas(hoy, 90)) renovacion = { estado: "pendiente", fecha: salidaPrevista };
+
+  // Comercialización: anunciado si está libre o el inquilino se va y aún no hay otro reservado
+  let comercializacion = null;
+  if (estadoPiso !== "baja" && estadoPiso !== "larga") {
+    if (proximo && (!renovacion || renovacion.estado !== "renovado")) comercializacion = { estado: "reservado", entrada: proximo.entrada };
+    else if (estadoPiso === "libre" || (renovacion && (renovacion.estado === "seVa" || renovacion.estado === "noRenovar"))) {
+      const base = estadoPiso === "libre" ? "" : (salidaPrevista || "");
+      const disp = base ? dmas(base, 7) : "";
+      comercializacion = { estado: sel(p["ADMITE RESERVA"]) === "NO" ? "reservado" : "anunciado", disponible: disp && disp > hoy ? disp : null };
+    }
+  }
+
+  // Lo que necesitamos del propietario (solo lo que consta en Airtable)
+  const pendientes = [];
+  if (estadoPiso !== "baja") {
+    if (!(p["AUTORIZACION FIRMADA"] || []).length) pendientes.push("autorizacion");
+    if (!String(p["Nº CUPS LUZ"] || "").trim()) pendientes.push("suministros");
+  }
+
+  return resp(200, { ref: p["REFERENCIA"], direccion: (p["DIRECCIÓN"] || "").split("\n")[0].trim(), nombre, hoy,
+    estado: estadoPiso, salidaPrevista, contratoHasta: actual ? actual.fin : null,
+    fidelidad: ["V1", "V2"].includes(sel(p["HON"])), easyLiving: sel(p["MODALIDAD"]) === "EASY LIVING",
+    entrada, salida, renovacion, comercializacion, pendientes,
+    contratos: contratos.map(c => Object.assign(c, { actual: c === actual, proximo: c === proximo })) });
+}
+
 export default {
   async fetch(req, env) {
     const res = await atender(req, env);
@@ -268,6 +370,10 @@ async function atender(req, env) {
     }
     if (url.pathname === "/myhome" || url.pathname === "/myhome/") {
       try { return await myhome(url, env, req.headers.get("CF-Connecting-IP") || "?"); }
+      catch (e) { return resp(502, { error: "No se pudo consultar. Inténtalo en unos minutos." }); }
+    }
+    if (url.pathname === "/myproperty" || url.pathname === "/myproperty/") {
+      try { return await myproperty(url, env, req.headers.get("CF-Connecting-IP") || "?"); }
       catch (e) { return resp(502, { error: "No se pudo consultar. Inténtalo en unos minutos." }); }
     }
     if (url.pathname === "/disponibilidad" || url.pathname === "/disponibilidad/") {
