@@ -71,6 +71,8 @@ h3{margin:0 4px;font-size:18px;font-weight:800}
 .fila strong{font-size:16px}
 .fila span.d{font-size:13px;color:var(--t2);line-height:1.4}
 .flecha{color:var(--o);flex:none}
+.pulso{width:11px;height:11px;border-radius:50%;background:#FF8A50;flex:none;box-shadow:0 0 0 0 rgba(255,138,80,.7)}
+@media (prefers-reduced-motion:no-preference){.pulso{animation:pulso 1.6s infinite}@keyframes pulso{70%{box-shadow:0 0 0 10px rgba(255,138,80,0)}100%{box-shadow:0 0 0 0 rgba(255,138,80,0)}}}
 .sec{display:flex;flex-direction:column;gap:10px}
 .nota{background:var(--az);border-radius:14px;padding:14px 16px;font-size:14px;line-height:1.45;color:var(--t)}
 .pasos{display:flex;flex-direction:column;gap:4px}
@@ -413,18 +415,20 @@ input:focus{outline:none;border-color:var(--n)}
   }
   function botonSituacion() {
     var activo = !!(D.salida || D.entrada);
-    return '<a href="#" data-v="situacion" class="card" style="display:flex;gap:14px;align-items:center;text-decoration:none;color:inherit;border:2px solid var(--n)">' +
-      '<div class="ic' + (activo ? " o" : "") + '" style="width:52px;height:52px;flex:none">' + ico("casa", 26) + '</div>' +
-      '<span style="display:flex;flex-direction:column;gap:4px;flex:1"><span class="eti">' + (activo ? "HAY MOVIMIENTO EN TU PISO" : "SITUACIÓN DE TU PISO") + '</span><strong style="font-size:19px;color:var(--n)">Ver la situación de tu piso</strong>' +
-      '<span style="font-size:14px;color:var(--t);line-height:1.4">' + esc(resumenSituacion()) + '</span><span style="font-size:13px;color:var(--o2);font-weight:700">Estado, renovación, salidas y entradas</span></span>' +
-      '<span class="flecha">' + ico("flecha", 20) + "</span></a>";
+    return '<a href="#" data-v="situacion" class="card sit" style="display:flex;flex-direction:column;gap:12px;text-decoration:none;color:#fff;background:linear-gradient(135deg,#13294B,#22406E);border:3px solid ' + (activo ? '#E0713A' : '#13294B') + ';box-shadow:0 8px 22px rgba(19,41,75,.28)">' +
+      '<span style="display:flex;align-items:center;gap:10px;font-size:13px;font-weight:800;letter-spacing:1.3px;color:#FFB48A">' + (activo ? '<span class="pulso"></span>HAY MOVIMIENTO EN TU PISO' : 'SITUACIÓN DE TU PISO') + '</span>' +
+      '<span style="display:flex;gap:14px;align-items:center"><span style="width:56px;height:56px;flex:none;border-radius:14px;background:#fff;color:#13294B;display:flex;align-items:center;justify-content:center">' + ico("casa", 30) + '</span>' +
+      '<span style="display:flex;flex-direction:column;gap:4px;flex:1"><strong style="font-size:21px;line-height:1.25;color:#fff">¿Cómo está tu piso?</strong>' +
+      '<span style="font-size:15px;color:#E3EAF5;line-height:1.4">' + esc(resumenSituacion()) + '</span></span></span>' +
+      '<span class="boton" style="background:#C84E16">Ver la situación de tu piso ' + ico("flecha", 18, "#fff") + '</span>' +
+      '<span style="font-size:13px;color:#C9D6EA;font-weight:600;text-align:center">Estado, renovación, salidas y entradas</span></a>';
   }
   function vSituacion() {
     var h = cab(true, "Situación de tu piso", D.ref) + '<main class="vista">' + bloqueSalida() + bloqueEntrada() + bloqueEstado() + bloqueRenovacion();
     return h + act() + "</main>";
   }
   function vInicio() {
-    var h = cabPiso() + '<main class="vista">' + bloqueVenta() + botonSituacion() + bloquePendientes() + bloqueComercializacion();
+    var h = cabPiso() + '<main class="vista">' + botonSituacion() + bloqueVenta() + bloquePendientes() + bloqueComercializacion();
     var ps = periodos();
     h += '<section class="sec"><h3>Tu propiedad</h3>' +
       '<section class="card" style="display:flex;flex-direction:column;gap:10px;margin-bottom:12px"><div style="display:flex;gap:12px;align-items:center"><div class="ic o" id="fotoPiso" style="overflow:hidden">' + ico("megafono") + '</div><div><h2 style="font-size:18px">El anuncio de tu piso</h2><span style="font-size:14px;color:var(--t2)">Lo que ven los interesados</span></div></div>' +
