@@ -1,0 +1,566 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mi propiedad · Dreams Happen</title>
+<meta name="description" content="Tu propiedad en un solo sitio: estado del piso, entradas y salidas, inquilinos verificados y formularios.">
+<meta property="og:title" content="Mi propiedad · Dreams Happen">
+<meta property="og:description" content="Tu propiedad en un solo sitio: estado del piso, entradas y salidas, inquilinos verificados y formularios.">
+<meta property="og:image" content="https://alquiler.dreamshappen.es/img/salon.jpg">
+<meta property="og:type" content="website">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#13294B">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Mi propiedad">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="apple-touch-icon" href="https://alquiler.dreamshappen.es/img/logo-dh.png">
+<link rel="icon" href="https://alquiler.dreamshappen.es/img/logo-dh.png">
+<link rel="manifest" href="manifest.json">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<!-- Mi propiedad · Portal del Propietario de Dreams Happen (23/12/2026). Mismo diseño que My Home (myhome/index.html).
+     Datos: intermediario de Cloudflare dh-datos, ruta /myproperty?ref=&email= (solo EMAIL P1, P2 o P3 del piso).
+     Novedades y preguntas frecuentes: contenido.js (lo cambia Juan). EN REVISIÓN: todavía no se enlaza desde Make, emails, OUR ni el panel. -->
+<style>
+:root{--n:#13294B;--n2:#22406E;--o:#C84E16;--o2:#A63F10;--bg:#F6F3EE;--t:#22324B;--t2:#3A4A63;--ln:#E6DFD5;--ok:#1F7A4D;--az:#E3EAF5;--ro:#FBE7DC}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--n);font-family:'Plus Jakarta Sans',system-ui,-apple-system,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button{font:inherit;cursor:pointer}
+.app{max-width:520px;margin:0 auto;min-height:100vh;display:flex;flex-direction:column}
+header{background:var(--n);color:#fff;padding:calc(18px + env(safe-area-inset-top)) 22px 26px;display:flex;flex-direction:column;gap:14px}
+header.con-tarjeta{padding-bottom:64px}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.marca{display:flex;align-items:center;gap:10px}
+.logo{width:38px;height:38px;border-radius:10px;background:var(--o);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:15px;color:#fff;flex:none}
+.marca b{display:block;font-size:17px;font-weight:800}
+.marca small{display:block;font-size:12px;color:#F3C9B3;font-weight:600}
+.idi{display:flex;background:var(--n2);border-radius:999px;padding:3px}
+.idi button{border:0;border-radius:999px;background:transparent;color:#fff;font-weight:700;font-size:12px;padding:6px 12px;min-height:32px}
+.idi button.on{background:#fff;color:var(--n)}
+.volver{color:#F3C9B3;font-size:14px;font-weight:700;display:inline-flex;align-items:center;gap:6px;min-height:32px;background:none;border:0;padding:0}
+.piso small{display:block;font-size:14px;color:#F3C9B3;font-weight:600;margin-bottom:4px}
+.piso h1{margin:0;font-size:25px;font-weight:800;line-height:1.18}
+.piso p{margin:4px 0 0;font-size:14px;color:#E4EAF3}
+main{padding:18px 18px 28px;display:flex;flex-direction:column;gap:20px}
+header.con-tarjeta + main{margin-top:-44px}
+.card{background:#fff;border-radius:18px;padding:20px;border:1px solid var(--ln)}
+.sig{box-shadow:0 10px 28px rgba(19,41,75,.14);border:0;border-top:5px solid var(--o);display:flex;flex-direction:column;gap:12px}
+.eti{font-size:12px;font-weight:800;letter-spacing:1.2px;color:var(--o)}
+.eti2{font-size:13px;font-weight:800;letter-spacing:1.2px;color:var(--o2);margin:0 4px}
+h2{margin:0;font-size:21px;font-weight:800;line-height:1.25}
+h3{margin:0 4px;font-size:18px;font-weight:800}
+.txt{margin:0;font-size:15px;line-height:1.5;color:#2E3E57}
+.boton{display:flex;align-items:center;justify-content:center;gap:8px;background:var(--o);color:#fff;border-radius:12px;min-height:50px;font-weight:700;font-size:16px;border:0;width:100%;padding:0 14px;text-align:center}
+.boton.az{background:var(--n)}
+.boton.bl{background:#fff;color:var(--n);border:2px solid var(--n)}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.mc{background:#fff;border-radius:16px;padding:16px;display:flex;flex-direction:column;gap:9px;min-height:132px;border:1px solid var(--ln);position:relative;text-align:left;width:100%}
+.mc.pend{border:2px solid var(--o)}
+.mc.osc{background:var(--n);border:0}
+.mc.osc .mt{color:#fff}.mc.osc .md{color:#E4EAF3}
+.ic{width:42px;height:42px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex:none;background:var(--az);color:var(--n)}
+.ic.o{background:var(--ro);color:var(--o)}
+.mt{font-weight:800;font-size:15px;color:var(--n);line-height:1.3}
+.md{font-size:13px;color:var(--t2);line-height:1.35}
+.chip{position:absolute;top:12px;right:12px;background:var(--o);color:#fff;font-size:11px;font-weight:800;border-radius:999px;padding:3px 8px}
+.fila{background:#fff;border-radius:16px;padding:16px;display:flex;gap:14px;align-items:center;border:1px solid var(--ln);width:100%;text-align:left}
+.fila .ft{display:flex;flex-direction:column;gap:3px;flex:1}
+.fila strong{font-size:16px}
+.fila span.d{font-size:13px;color:var(--t2);line-height:1.4}
+.flecha{color:var(--o);flex:none}
+.sec{display:flex;flex-direction:column;gap:10px}
+.nota{background:var(--az);border-radius:14px;padding:14px 16px;font-size:14px;line-height:1.45;color:var(--t)}
+.pasos{display:flex;flex-direction:column;gap:4px}
+.paso{display:flex;gap:14px;align-items:flex-start;padding:8px 0}
+.paso.act{background:#FDF1EA;border-radius:12px;padding:10px 12px;margin:0 -12px}
+.bola{width:30px;height:30px;border-radius:999px;display:flex;align-items:center;justify-content:center;flex:none;font-weight:800;font-size:14px}
+.bola.ok{background:var(--ok);color:#fff}
+.bola.ya{background:var(--o);color:#fff}
+.bola.no{border:2px solid #8A97AB;color:#4A5872}
+.paso b{display:block;font-size:15px}
+.paso .e{font-size:13px;font-weight:600}
+.e.ok{color:var(--ok)}.e.ya{color:var(--o2);font-weight:700}.e.no{color:#4A5872}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{border:2px solid #C9D2DF;background:#fff;color:var(--n);border-radius:999px;padding:8px 14px;min-height:42px;font-weight:700;font-size:14px}
+.chips button.on{background:var(--n);border-color:var(--n);color:#fff}
+.urg{display:flex;gap:12px;align-items:flex-start;background:#9E1C1C;color:#fff;border-radius:14px;padding:14px 16px;border:0;width:100%;text-align:left}
+.urg span{display:flex;flex-direction:column;gap:4px}
+.urg small{font-size:13px;color:#FBE3E3;line-height:1.45}
+.sol{display:flex;flex-direction:column;gap:12px}
+.sol .n{display:flex;gap:12px;align-items:flex-start}
+.sol .n i{font-style:normal;width:28px;height:28px;border-radius:999px;background:var(--n);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;flex:none}
+.sol .n span{font-size:15px;line-height:1.45;color:var(--t);padding-top:3px}
+.nores{background:var(--n);color:#fff;border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:12px}
+.nores p{margin:0;font-size:14px;line-height:1.45;color:#E4EAF3}
+.el{background:var(--n);color:#fff;border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:12px}
+.sello{width:52px;height:52px;border-radius:999px;border:2px solid var(--o);display:flex;align-items:center;justify-content:center;color:#F3C9B3;font-size:10px;font-weight:800;text-align:center;line-height:1.05;flex:none}
+.el .g span{background:var(--n2);border-radius:12px;padding:12px;font-size:14px;font-weight:700;line-height:1.35}
+form{display:flex;flex-direction:column;gap:16px}
+label{font-size:14px;font-weight:700}
+input{height:52px;border:2px solid #C9D2DF;border-radius:12px;padding:0 14px;font:500 16px 'Plus Jakarta Sans',system-ui,sans-serif;color:var(--n);width:100%;background:#fff}
+input:focus{outline:none;border-color:var(--n)}
+.campo{display:flex;flex-direction:column;gap:6px}
+.ayudita{font-size:13px;color:var(--t2);line-height:1.4}
+.error{background:#FDECEC;color:#8A1C1C;border-radius:12px;padding:12px 14px;font-size:14px;line-height:1.45;font-weight:600}
+.cargando{text-align:center;padding:40px 10px;color:var(--t2);font-weight:600}
+.redes{display:flex;gap:12px;justify-content:center}
+.redes a{width:46px;height:46px;border-radius:999px;background:#fff;border:1px solid var(--ln);display:flex;align-items:center;justify-content:center;color:var(--n)}
+.pie{text-align:center;font-size:13px;color:var(--t2);line-height:1.5}
+.pie button{background:none;border:0;color:var(--o2);font-weight:700;text-decoration:underline;padding:4px}
+.inst svg,.urg svg,.fila svg{flex:none}
+.inst{display:flex;gap:10px;align-items:flex-start;background:#fff;border:1px dashed #C9BFB1;border-radius:14px;padding:12px 14px;font-size:13px;line-height:1.45;color:var(--t)}
+@media (prefers-reduced-motion:no-preference){.vista{animation:ent .18s ease-out}@keyframes ent{from{opacity:.4;transform:translateY(4px)}}}
+
+.badge{display:flex;gap:12px;align-items:center;background:linear-gradient(135deg,#13294B,#22406E);color:#fff;border-radius:16px;padding:14px 16px}
+.badge .st{width:46px;height:46px;border-radius:999px;border:2px solid var(--o);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:13px;color:#F3C9B3;flex:none}
+.badge b{display:block;font-size:15px}.badge span{font-size:13px;color:#E4EAF3;line-height:1.4}
+.estado{display:flex;flex-direction:column;gap:6px}
+.estado .big{font-size:24px;font-weight:800;line-height:1.2}
+.pill{display:inline-flex;align-items:center;gap:6px;border-radius:999px;padding:5px 12px;font-size:13px;font-weight:800;width:max-content}
+.pill.ok{background:#E2F3EA;color:var(--ok)}.pill.li{background:var(--ro);color:var(--o2)}.pill.az{background:var(--az);color:var(--n)}
+.dato{display:flex;justify-content:space-between;gap:12px;border-top:1px solid var(--ln);padding:10px 0 0;font-size:15px}
+.dato span{color:var(--t2)}.dato b{color:var(--n);text-align:right}
+.tl{display:flex;height:34px;border-radius:10px;overflow:hidden;background:#EFEAE2;margin:6px 0 4px}
+.tl i{display:block;height:100%}
+.tl i.oc{background:var(--n)}.tl i.oc.re{background:#3B6EA5}.tl i.fu{background:repeating-linear-gradient(45deg,#22406E,#22406E 6px,#3B6EA5 6px,#3B6EA5 12px)}
+.tl i.va{background:var(--o)}
+.tll{display:flex;justify-content:space-between;font-size:12px;color:var(--t2);font-weight:600}
+.ley{display:flex;flex-wrap:wrap;gap:12px;font-size:13px;color:var(--t);margin-top:8px}
+.ley span{display:inline-flex;align-items:center;gap:6px}.ley i{width:14px;height:14px;border-radius:4px;display:inline-block}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.kpi{background:var(--az);border-radius:14px;padding:12px 14px}.kpi b{display:block;font-size:22px;font-weight:800}.kpi span{font-size:13px;color:var(--t2)}
+.inq{display:flex;flex-direction:column;gap:6px;border-top:1px solid var(--ln);padding-top:12px}
+.inq:first-of-type{border-top:0;padding-top:0}
+.inq .t{display:flex;justify-content:space-between;gap:10px;align-items:center}
+.inq b{font-size:15px}.inq small{font-size:13px;color:var(--t2)}
+.hueco{background:#FDF1EA;color:var(--o2);border-radius:10px;padding:8px 12px;font-size:13px;font-weight:700}
+.lnk{font-weight:700;color:var(--o2);text-decoration:underline}
+.faq details{background:#fff;border:1px solid var(--ln);border-radius:14px;padding:14px 16px}
+.faq details+details{margin-top:10px}
+.faq summary{font-weight:800;font-size:15px;cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:10px}
+.faq summary::-webkit-details-marker{display:none}
+.faq p{margin:10px 0 0;font-size:15px;line-height:1.5;color:var(--t)}
+.nov{display:flex;flex-direction:column;gap:6px;border-left:4px solid var(--o);padding:2px 0 2px 12px}
+.nov small{font-size:12px;color:var(--o2);font-weight:800;letter-spacing:.6px}
+.act{font-size:13px;color:var(--t2);text-align:center;line-height:1.5}
+</style>
+</head>
+<body>
+<div class="app" id="app"><div class="cargando">Cargando…</div></div>
+<script src="contenido.js?v=1"></script>
+<script>
+(function () {
+  "use strict";
+  var API = "https://dh-datos.curly-math-056c.workers.dev/myproperty";
+  var GH = "https://alquiler.dreamshappen.es/";
+  var MAIL = "info@dreamshappen.es", TEL = "+34 604 20 50 83";
+  var CLAVE = "dh_myproperty";
+  var VALORACION = "https://form.jotform.com/DreamsHappen/valoracion-inmuebles";
+  var C = window.MP_CONTENIDO || { novedades: [], faq: [] };
+  var qs = new URLSearchParams(location.search);
+  var D = null, acceso = null, vista = "inicio", errLogin = "", cargando = false, consultado = null;
+
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function fecha(d) { if (!d) return ""; var p = String(d).slice(0, 10).split("-"); return p[2] + "/" + p[1] + "/" + p[0]; }
+  var MESES = ["ene", "feb", "mar", "abr", "may", "jun", "jul", "ago", "sep", "oct", "nov", "dic"];
+  function mes(d) { var p = String(d).slice(0, 10).split("-"); return MESES[+p[1] - 1] + " " + p[0]; }
+  function dias(a, b) { return Math.round((new Date(String(b).slice(0, 10) + "T12:00:00Z") - new Date(String(a).slice(0, 10) + "T12:00:00Z")) / 86400000); }
+  function form(nombre) { return GH + nombre + ".html?referencia=" + encodeURIComponent(D ? D.ref : ""); }
+  function mailto(asunto, cuerpo) { return "mailto:" + MAIL + "?subject=" + encodeURIComponent(asunto) + "&body=" + encodeURIComponent(cuerpo || ""); }
+
+  // ───────── Iconos (trazo) ─────────
+  var I = {
+    casa: '<path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z"/>', rayo: '<path d="M13 2L4 14h7l-1 8 9-12h-7z"/>',
+    salida: '<path d="M14 4h5v16h-5M10 8l-4 4 4 4M6 12h10"/>', entrada: '<path d="M10 4H5v16h5M14 8l4 4-4 4M18 12H8"/>',
+    ayuda: '<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/>',
+    flecha: '<path d="M9 6l6 6-6 6"/>', atras: '<path d="M19 12H5M11 6l-6 6 6 6"/>', ok: '<path d="M5 12l5 5L20 7"/>',
+    candado: '<rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
+    doc: '<path d="M6 2h9l5 5v15H6z"/><path d="M14 2v6h6M9 13h8M9 17h5"/>', msg: '<path d="M4 5h16v11H8l-4 4z"/>',
+    movil: '<rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/>', escudo: '<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z"/><path d="M9 12l2 2 4-4"/>',
+    grafica: '<path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/>', llave: '<path d="M14.7 6.3a4 4 0 0 0-5.4 5.4L3 18l3 3 6.3-6.3a4 4 0 0 0 5.4-5.4l-2.5 2.5-2.4-.6-.6-2.4z"/>',
+    megafono: '<path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1zM15 9a3 3 0 0 1 0 6M18 6a7 7 0 0 1 0 12"/>',
+    corazon: '<path d="M12 20s-7-4.4-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 10c0 5.6-7 10-7 10z"/>', euro: '<path d="M17 6a6 6 0 1 0 0 12M4 10h9M4 14h9"/>',
+    estrella: '<path d="M12 3l2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1L3.2 9.5l6.1-.9z"/>', aviso: '<path d="M12 3l9 16H3z"/><path d="M12 10v4M12 17h.01"/>'
+  };
+  function ico(n, s, c) { return '<svg width="' + (s || 22) + '" height="' + (s || 22) + '" viewBox="0 0 24 24" fill="none" stroke="' + (c || "currentColor") + '" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + I[n] + "</svg>"; }
+
+  // ───────── Acceso: se guarda en el móvil (y en el #k de la dirección, para iPhone al instalarlo). Un piso cada vez ─────────
+  function b64(s) { try { return btoa(unescape(encodeURIComponent(s))).replace(/=+$/, ""); } catch (e) { return ""; } }
+  function deb64(s) { try { return decodeURIComponent(escape(atob(s))); } catch (e) { return ""; } }
+  function leeAcceso() {
+    var a = null; try { a = JSON.parse(localStorage.getItem(CLAVE) || "null"); } catch (e) {}
+    var h = new URLSearchParams(location.hash.slice(1)), k = h.get("k");
+    if (k) { var m = deb64(k).split("|"); if (m.length === 2) a = { ref: m[0], email: m[1] }; }
+    var r = (qs.get("ref") || qs.get("referencia") || "").toUpperCase().replace(/\s+/g, "");
+    if (a && r && a.ref !== r) a = null;   // el enlace es de otro piso
+    return a;
+  }
+  function guardaAcceso(a) {
+    acceso = a;
+    try { localStorage.setItem(CLAVE, JSON.stringify(a)); } catch (e) {}
+    if (a.clave) try { localStorage.setItem("dh_maestra", a.clave); } catch (e) {}
+    try { history.replaceState(null, "", location.pathname + "?ref=" + encodeURIComponent(a.ref) + (a.clave ? "" : "#k=" + b64(a.ref + "|" + a.email))); } catch (e) {}
+  }
+  function borraAcceso() {
+    acceso = null; D = null;
+    try { localStorage.removeItem(CLAVE); } catch (e) {}
+    try { history.replaceState(null, "", location.pathname); } catch (e) {}
+  }
+  function consulta(a, alAcabar) {
+    cargando = true;
+    fetch(API + "?ref=" + encodeURIComponent(a.ref) + (a.clave ? "&clave=" + encodeURIComponent(a.clave) : "&email=" + encodeURIComponent(a.email)), { credentials: "omit" })
+      .then(function (r) { return r.json().then(function (j) { return { s: r.status, j: j }; }); })
+      .then(function (o) { cargando = false; consultado = new Date(); alAcabar(o.s, o.j); })
+      .catch(function () { cargando = false; alAcabar(0, null); });
+  }
+  function errorDe(s, j) {
+    if (j && j.error === "noclave") { try { localStorage.removeItem("dh_maestra"); } catch (e) {} return "Clave maestra incorrecta."; }
+    var e = j && j.error;
+    if (s === 403 || e === "noacceso") return "Ese email no figura como propietario de este piso. Usa el email en el que recibes nuestros avisos. Si tienes varios pisos, entra con la referencia de cada uno.";
+    if (s === 404 || e === "noref") return "No encontramos esa referencia. La tienes en el asunto de nuestros emails.";
+    if (e === "noemail") return "Escribe un email válido.";
+    if (s === 429) return "Demasiados intentos seguidos. Espera unos minutos y vuelve a probar.";
+    return "No hemos podido conectar. Revisa tu conexión y vuelve a intentarlo.";
+  }
+
+  // ───────── Piezas ─────────
+  function cab(volver, titulo, sub) {
+    var h = '<header' + (volver ? "" : ' class="con-tarjeta"') + '><div class="top">';
+    h += volver ? '<button class="volver" data-v="inicio">' + ico("atras", 16) + "Inicio</button>"
+      : '<div class="marca"><div class="logo">DH</div><div><b>Mi propiedad</b><small>by Dreams Happen</small></div></div>';
+    h += "</div>";
+    if (titulo) h += '<div class="piso"><h1>' + esc(titulo) + "</h1>" + (sub ? "<p>" + esc(sub) + "</p>" : "") + "</div>";
+    return h + "</header>";
+  }
+  function dir(d) {
+    var p = String(d || "").split(",").map(function (x) { return x.trim(); }).filter(function (x) { return x && !/^\d{5}\b/.test(x); }).slice(0, 2);
+    return p.map(function (x) { return x.toLowerCase().replace(/(^|\s)([a-záéíóúñü])/g, function (m, a, b) { return a + b.toUpperCase(); })
+      .replace(/\b(De|Del|La|Las|Los|El|Y)\b/g, function (m) { return m.toLowerCase(); }).replace(/\b(\d+[a-z])\b/gi, function (m) { return m.toUpperCase(); }); }).join(", ");
+  }
+  function cabPiso() {
+    var sub = D.nombre ? "Hola, " + D.nombre : "Tu propiedad";
+    return cab(false, "", "").replace("</header>", '<div class="piso"><small>' + esc(sub) + "</small><h1>" + esc(D.ref + (D.direccion ? " · " + dir(D.direccion) : "")) + "</h1></div></header>");
+  }
+  function ext(u, cls) { return '<a href="' + esc(u) + '" class="' + (cls || "boton") + '" target="_blank" rel="noopener">'; }
+  function fila(u, icono, o, titulo, desc, interna) {
+    return (interna ? '<a href="#" data-v="' + u + '" class="fila">' : '<a href="' + esc(u) + '" target="_blank" rel="noopener" class="fila">') +
+      '<div class="ic' + (o ? " o" : "") + '">' + ico(icono) + '</div><span class="ft"><strong>' + esc(titulo) + "</strong>" + (desc ? '<span class="d">' + esc(desc) + "</span>" : "") + '</span><span class="flecha">' + ico("flecha", 18) + "</span></a>";
+  }
+  function mc(v, icono, o, titulo, desc, pend) {
+    return '<a href="#" data-v="' + v + '" class="mc' + (pend ? " pend" : "") + '">' + (pend ? '<span class="chip">Pendiente</span>' : "") +
+      '<div class="ic' + (o ? " o" : "") + '">' + ico(icono) + '</div><span class="mt">' + esc(titulo) + '</span><span class="md">' + esc(desc) + "</span></a>";
+  }
+  function pasoHtml(estado, n, titulo, sub) {
+    var b = estado === "ok" ? '<div class="bola ok">' + ico("ok", 16) + "</div>" : estado === "ya" ? '<div class="bola ya">' + n + "</div>" : '<div class="bola no">' + ico("candado", 14) + "</div>";
+    return '<div class="paso' + (estado === "ya" ? " act" : "") + '">' + b + "<div><b>" + esc(titulo) + '</b><span class="e ' + estado + '">' + esc(sub) + "</span></div></div>";
+  }
+  function listaPasos(orden, ok, nombres, subs) {
+    var primero = -1; orden.forEach(function (k, i) { if (primero < 0 && !ok[k]) primero = i; });
+    return orden.map(function (k, i) {
+      var e = ok[k] ? "ok" : i === primero ? "ya" : "no";
+      return pasoHtml(e, i + 1, nombres[k], (subs && subs[k]) || (e === "ok" ? "Hecho" : e === "ya" ? "En curso" : ""));
+    }).join("");
+  }
+  function act() {
+    var t = consultado || new Date(), hh = ("0" + t.getHours()).slice(-2) + ":" + ("0" + t.getMinutes()).slice(-2);
+    return '<p class="act">Datos consultados hoy, ' + fecha(D.hoy) + ", a las " + hh + ".<br>Una gestión de hace muy poco puede tardar en aparecer.</p>";
+  }
+
+  // ───────── Cálculos de ocupación (CONTRATOS) ─────────
+  function finDe(c) { return c.salidaReal || (c.actual && D.salidaPrevista) || c.fin || D.hoy; }
+  function periodos() {
+    return (D.contratos || []).map(function (c) { return { c: c, ini: c.entrada, fin: finDe(c) }; }).filter(function (p) { return p.ini && p.fin && p.fin >= p.ini; });
+  }
+  function huecos(ps) {
+    var out = [];
+    for (var i = 1; i < ps.length; i++) {
+      var d = dias(ps[i - 1].fin, ps[i].ini) - 1;
+      if (d > 0) out.push({ tras: i - 1, dias: d, desde: ps[i - 1].fin, hasta: ps[i].ini });
+    }
+    return out;
+  }
+
+  // ───────── Vistas ─────────
+  function vAcceso() {
+    var r = (qs.get("ref") || qs.get("referencia") || "").toUpperCase().replace(/\s+/g, "");
+    return '<div class="vista" style="background:var(--n);min-height:100vh;display:flex;flex-direction:column">' + cab(false, "", "").replace(' class="con-tarjeta"', "") +
+      '<main style="padding-top:4px"><div style="text-align:center;color:#fff;display:flex;flex-direction:column;gap:10px;align-items:center"><h1 style="margin:0;font-size:28px;font-weight:800">Bienvenido a Mi propiedad</h1><p style="margin:0;font-size:15px;line-height:1.5;color:#E4EAF3;max-width:340px">Todo sobre tu piso en un solo sitio: su situación, sus entradas y salidas y tus inquilinos verificados. Solo te lo pedimos la primera vez.</p></div>' +
+      '<form class="card" id="f-acceso" novalidate>' + (errLogin ? '<div class="error" role="alert">' + esc(errLogin) + "</div>" : "") +
+      '<div class="campo"><label for="i-ref">Referencia del piso</label><input id="i-ref" autocomplete="off" autocapitalize="characters" value="' + esc(r || (acceso && acceso.ref) || "") + '" style="text-transform:uppercase;font-weight:700;letter-spacing:1px"><span class="ayudita">La tienes en el asunto de nuestros emails. Si tienes varios pisos, entra con uno y después cambia de piso.</span></div>' +
+      '<div class="campo"><label for="i-mail">Tu email</label><input id="i-mail" type="email" autocomplete="email" inputmode="email" placeholder="tu@email.com"><span class="ayudita">El email en el que recibes nuestros avisos sobre el piso.</span></div>' +
+      '<button class="boton" type="submit" id="b-entrar"' + (cargando ? " disabled" : "") + ">" + (cargando ? "Comprobando…" : "Entrar a mi propiedad") + "</button>" +
+      '<div class="inst">' + ico("movil", 20, "#C84E16") + "<span><b>Tenlo siempre a mano:</b> en el navegador, pulsa Compartir › «Añadir a pantalla de inicio». Tendrás Mi propiedad con su icono, ya con tu piso dentro.</span></div></form></main></div>";
+  }
+
+  function bloquePendientes() {
+    var P = D.pendientes || [];
+    if (!P.length) return '<section class="card sig"><span class="eti">LO QUE NECESITAMOS DE TI</span><h2>Todo en orden ✔</h2><p class="txt">Ahora mismo no necesitamos nada de ti. Si hace falta algo, te avisaremos por email y lo verás aquí.</p></section>';
+    var txt = { autorizacion: ["Firma la autorización de comercialización", "Nos autoriza a gestionar tu piso e incluye la cuenta en la que recibes la renta y el certificado de titularidad.", "AUTORIZACION_COMERCIALIZACION"],
+      suministros: ["Envíanos los datos de los suministros", "Luz, gas y agua del piso, para el cambio de titular de los inquilinos.", "DATOS_SUMINISTROS"] };
+    var h = '<section class="card sig"><span class="eti">LO QUE NECESITAMOS DE TI</span>';
+    P.forEach(function (k, i) {
+      var x = txt[k]; if (!x) return;
+      h += (i ? '<div style="border-top:1px solid var(--ln);padding-top:12px"></div>' : "") + "<h2>" + esc(x[0]) + '</h2><p class="txt">' + esc(x[1]) + "</p>" + ext(form(x[2])) + "Hacerlo ahora " + ico("flecha", 18) + "</a>";
+    });
+    return h + "</section>";
+  }
+
+  function bloqueEstado() {
+    var e = D.estado, h = '<section class="card estado">';
+    if (e === "alquilado") h += '<span class="pill ok">' + ico("ok", 14) + " Alquilado</span>";
+    else if (e === "larga") h += '<span class="pill ok">' + ico("ok", 14) + " Alquilado · larga estancia</span>";
+    else if (e === "baja") h += '<span class="pill az">Fuera de la cartera de alquiler</span>';
+    else h += '<span class="pill li">Libre</span>';
+    var t = e === "libre" ? (D.comercializacion && D.comercializacion.estado === "reservado" ? "Reservado para un nuevo inquilino" : "Buscando nuevo inquilino") : e === "baja" ? "Piso dado de baja" : "Tu piso está alquilado";
+    h += '<div class="big">' + esc(t) + "</div>";
+    if (D.contratoHasta && e !== "baja") h += '<div class="dato"><span>Contrato hasta</span><b>' + fecha(D.contratoHasta) + "</b></div>";
+    if (D.salidaPrevista && D.salidaPrevista !== D.contratoHasta && e === "alquilado") h += '<div class="dato"><span>Salida prevista</span><b>' + fecha(D.salidaPrevista) + "</b></div>";
+    var ult = (D.contratos || []).filter(function (c) { return c.salidaReal && !c.actual; }).pop();
+    if (e === "libre" && ult) h += '<div class="dato"><span>Libre desde</span><b>' + fecha(ult.salidaReal) + "</b></div>";
+    var px = (D.contratos || []).filter(function (c) { return c.proximo; })[0];
+    if (px) h += '<div class="dato"><span>' + (px.tipo.toUpperCase().indexOf("RENOV") === 0 ? "Renovación desde" : "Entra nuevo inquilino") + "</span><b>" + fecha(px.entrada) + "</b></div>";
+    return h + "</section>";
+  }
+
+  function bloqueRenovacion() {
+    var r = D.renovacion; if (!r) return "";
+    var t, x;
+    if (r.estado === "enMarcha") { t = "Renovación en marcha"; x = r.conCambio ? "El contrato se renueva con algún cambio de inquilino. Te avisaremos cuando esté firmado." : "El inquilino se queda: estamos preparando el nuevo contrato."; }
+    else if (r.estado === "renovado") { t = "Contrato renovado"; x = "El inquilino se queda con un nuevo contrato desde el " + fecha(r.desde) + "."; }
+    else if (r.estado === "seVa") { t = "El inquilino deja el piso"; x = "Ha confirmado su salida para el " + fecha(r.fecha) + "." + (D.comercializacion && D.comercializacion.estado === "reservado" ? "" : " Ya estamos buscando al siguiente inquilino."); }
+    else if (r.estado === "noRenovar") { t = "No se renueva"; x = "Como nos indicaste, este contrato no se renovará. Fin previsto: " + fecha(r.fecha) + "."; }
+    else { t = "¿Renueva el inquilino?"; x = "El contrato termina el " + fecha(r.fecha) + ". Aún no sabemos si renovará: en cuanto lo confirme, te avisamos."; }
+    return '<section class="card" style="display:flex;flex-direction:column;gap:8px"><span class="eti">RENOVACIÓN</span><h2 style="font-size:19px">' + esc(t) + '</h2><p class="txt">' + esc(x) + "</p></section>";
+  }
+
+  function bloqueComercializacion() {
+    var c = D.comercializacion; if (!c) return "";
+    var ficha = GH + "pisos/" + encodeURIComponent(D.ref) + ".html?propietario=1";
+    if (c.estado === "reservado") return '<section class="card" style="display:flex;flex-direction:column;gap:8px"><span class="eti">COMERCIALIZACIÓN</span><h2 style="font-size:19px">Piso reservado ✔</h2><p class="txt">' +
+      (c.entrada ? "Ya tenemos nuevo inquilino: entra el " + fecha(c.entrada) + ". Abajo puedes seguir su entrada paso a paso." : "Ya hay una reserva pagada para tu piso.") + "</p></section>";
+    return '<section class="card" style="display:flex;flex-direction:column;gap:10px"><span class="eti">COMERCIALIZACIÓN</span><h2 style="font-size:19px">Tu piso está anunciado</h2><p class="txt">' +
+      (c.disponible ? "Se anuncia como disponible desde el " + fecha(c.disponible) + ", con unos días de margen para la revisión y la limpieza." : "Se anuncia con disponibilidad inmediata.") +
+      " Los interesados pueden reservarlo online sin visitarlo, con nuestra garantía.</p>" + ext(ficha, "boton bl") + "Ver el anuncio de tu piso</a></section>";
+  }
+
+  var NOM_E = { reserva: "Reserva pagada", datos: "Datos del contrato", documentacion: "Documentación y verificación del perfil", firma: "Firma del contrato", llaves: "Día de entrega de llaves", checkin: "Entrega de llaves y CHECK-IN", cambio: "Cambio de inquilino" };
+  function bloqueEntrada() {
+    var e = D.entrada; if (!e) return "";
+    var orden = e.orden || ["reserva", "datos", "documentacion", "firma", "llaves", "checkin"], ok = e.pasos || {}, f = e.fechas || {};
+    var subs = {}; if (f.llaves) subs.llaves = "Hecho · " + fecha(f.llaves) + (f.hora ? " · " + f.hora : "");
+    var ini = f.entrada || f.inicio || f.cambio;
+    var tit = e.renovacion ? "Renovación del contrato" : e.caso === "cambio" || e.caso === "renovacionCambio" ? "Cambio de inquilino" : "Entrada del nuevo inquilino";
+    return '<section class="card"><div style="display:flex;gap:12px;align-items:center;margin-bottom:10px"><div class="ic o">' + ico("entrada") + '</div><div><h2 style="font-size:18px">' + esc(tit) + "</h2>" +
+      (ini ? '<span style="font-size:14px;color:var(--t2)">' + (e.renovacion ? "Nuevo contrato desde el " : "Fecha prevista: ") + "<b style=\"color:var(--n)\">" + fecha(ini) + "</b></span>" : "") + '</div></div><div class="pasos">' + listaPasos(orden, ok, NOM_E, subs) + "</div></section>";
+  }
+  function bloqueSalida() {
+    var s = D.salida; if (!s) return "";
+    var ok = s.pasos || {}, f = s.fechas || {};
+    var nom = { fecha: "Fecha de salida confirmada", franja: "Hora de la revisión de salida", checkout: "CHECK-OUT del inquilino", fianza: "Revisión del piso y liquidación de la fianza" };
+    var subs = { fecha: "Hecho · " + fecha(f.salida) };
+    if (f.franja) subs.franja = "Hecho · " + fecha(f.franja) + (f.hora ? " · " + f.hora.toLowerCase() : "");
+    if (s.revision) subs.fianza = "Revisión del piso hecha el " + fecha(s.revision);
+    else if (!ok.checkout) subs.fianza = "Tras el CHECK-OUT";
+    return '<section class="card"><div style="display:flex;gap:12px;align-items:center;margin-bottom:10px"><div class="ic o">' + ico("salida") + '</div><div><h2 style="font-size:18px">Salida del inquilino</h2><span style="font-size:14px;color:var(--t2)">Fecha de salida: <b style="color:var(--n)">' + fecha(f.salida) + '</b></span></div></div><div class="pasos">' +
+      listaPasos(["fecha", "franja", "checkout", "fianza"], ok, nom, subs) + "</div>" +
+      (f.limiteFianza ? '<p class="txt" style="font-size:14px;margin-top:10px">' + (s.revision ? "Ya hemos revisado el piso. " : "") + 'Tras la revisión te enviaremos la liquidación para que calcules la devolución de la fianza. Plazo: hasta el ' + fecha(f.limiteFianza) + ".</p>" : "") + "</section>";
+  }
+
+  function bloqueFidelidad() {
+    if (!D.fidelidad) return "";
+    return '<div class="badge"><div class="st">2027</div><div><b>Tienes el descuento de fidelidad 2027</b><span>En tus honorarios: el 30 % de la renta en contratos de 12 meses, y la parte proporcional en contratos más cortos.</span></div></div>';
+  }
+
+  function bloqueNovedades(max) {
+    var N = (C.novedades || []).filter(function (n) { return n && (n.titulo || n.texto); });
+    if (!N.length) return "";
+    var h = '<section class="card" style="display:flex;flex-direction:column;gap:14px"><span class="eti">NOVEDADES</span>';
+    N.slice(0, max || 3).forEach(function (n) {
+      h += '<div class="nov">' + (n.fecha ? "<small>" + esc(fecha(n.fecha)) + "</small>" : "") + (n.titulo ? '<b style="font-size:16px">' + esc(n.titulo) + "</b>" : "") + (n.texto ? '<span style="font-size:14px;line-height:1.5;color:var(--t)">' + esc(n.texto) + "</span>" : "") +
+        (n.enlace ? '<a class="lnk" href="' + esc(n.enlace) + '" target="_blank" rel="noopener">' + esc(n.boton || "Ver más") + " ›</a>" : "") + "</div>";
+    });
+    return h + "</section>";
+  }
+
+  function bloqueVenta() {
+    return '<section class="card" style="display:flex;flex-direction:column;gap:12px;background:linear-gradient(135deg,#C84E16,#E0713A);color:#fff;border:0">' +
+      '<span class="eti" style="color:#FFE6D8">¿PIENSAS EN VENDER?</span>' +
+      '<div style="display:flex;align-items:center;gap:14px"><div style="font-size:44px;font-weight:800;line-height:1;white-space:nowrap">0&nbsp;%</div><div style="font-size:17px;font-weight:800;line-height:1.3">de comisión si vendes tu piso con nosotros, para ti y para tu familia</div></div>' +
+      '<p style="margin:0;font-size:15px;line-height:1.5;color:#FFF3EC">Te preparamos sin compromiso un estudio de valoración con precios reales de la zona, para que sepas cuánto vale hoy.</p>' +
+      '<a class="boton" style="background:#fff;color:#C84E16" target="_blank" rel="noopener" href="' + esc(VALORACION) + '">' + ico("euro", 18, "#C84E16") + " Pedir estudio de valoración gratis</a></section>";
+  }
+  function vInicio() {
+    var h = cabPiso() + '<main class="vista">' + bloquePendientes() + bloqueEstado() + bloqueFidelidad() + bloqueRenovacion() + bloqueSalida() + bloqueComercializacion() + bloqueEntrada();
+    var ps = periodos();
+    h += '<section class="sec"><h3>Tu propiedad</h3><div class="grid">' +
+      mc("ocupacion", "grafica", true, "Ocupación e inquilinos", ps.length ? "Línea de tiempo y perfiles verificados" : "Historial de tu piso") +
+      mc("formularios", "doc", false, "Formularios", "Datos, suministros e incidencias") +
+      mc("ayuda", "ayuda", false, "Ayuda", "Preguntas frecuentes, contrato y contacto") +
+      mc("mas", "corazon", true, "Recomiéndanos", "Recomendar Dreams Happen") + "</div>" +
+      '<a href="' + esc(GH + "pisos/" + encodeURIComponent(D.ref) + ".html?propietario=1") + '" target="_blank" rel="noopener" class="fila" id="filaFicha" style="margin-top:12px;display:none"><div class="ic o">' + ico("megafono") + '</div><span class="ft"><strong>El anuncio de tu piso</strong><span class="d">La ficha con fotos, vídeo y plano que ven los interesados</span></span><span class="flecha">' + ico("flecha", 18) + "</span></a></section>" + bloqueVenta();
+    h += bloqueNovedades(2) + act() + pie();
+    return h + "</main>";
+  }
+  function pie() {
+    return '<div class="inst">' + ico("movil", 20, "#C84E16") + "<span><b>Tenlo siempre a mano:</b> en el navegador, pulsa Compartir › «Añadir a pantalla de inicio». Tendrás Mi propiedad con su icono, ya con tu piso dentro.</span></div>" +
+      '<p class="pie">alquiler.dreamshappen.es/mipropiedad<br><button data-salir="1">¿Tienes otro piso? Cambiar de piso</button></p>';
+  }
+
+  function vOcupacion() {
+    var ps = periodos(), hs = huecos(ps), h = cab(true, "Ocupación e inquilinos", D.ref) + '<main class="vista">';
+    if (!ps.length) return h + '<section class="card"><p class="txt">Todavía no tenemos contratos registrados de este piso en el nuevo sistema. En cuanto se firme el próximo, aparecerá aquí.</p></section>' + act() + "</main>";
+    var ini = ps[0].ini, finT = ps.reduce(function (m, p) { return p.fin > m ? p.fin : m; }, D.hoy), total = Math.max(1, dias(ini, finT) + 1);
+    // Línea de tiempo: alquileres (azul), huecos vacíos (naranja), lo que está por venir (rayado)
+    var segs = [], cur = ini;
+    ps.forEach(function (p, i) {
+      var a = p.ini > cur ? p.ini : cur;
+      if (a > cur) segs.push({ t: "va", d: dias(cur, a) });
+      var hasta = p.fin, futuro = hasta > D.hoy;
+      if (futuro && a < D.hoy) { segs.push({ t: "oc" + (p.c.tipo.toUpperCase().indexOf("RENOV") === 0 ? " re" : ""), d: dias(a, D.hoy) }); segs.push({ t: "fu", d: dias(D.hoy, hasta) + 1 }); }
+      else segs.push({ t: futuro ? "fu" : "oc" + (p.c.tipo.toUpperCase().indexOf("RENOV") === 0 ? " re" : ""), d: dias(a, hasta) + 1 });
+      if (hasta >= cur) cur = hasta;
+    });
+    if (cur < D.hoy) segs.push({ t: "va", d: dias(cur, D.hoy) });
+    var hastaHoy = Math.max(1, dias(ini, D.hoy) + 1), vacio = 0;
+    hs.forEach(function (x) { if (x.desde < D.hoy) vacio += Math.min(x.dias, Math.max(0, dias(x.desde, D.hoy) - 1)); });
+    var ultFin = ps[ps.length - 1].fin; if (ultFin < D.hoy) vacio += dias(ultFin, D.hoy);
+    var pct = Math.max(0, Math.round(100 * (hastaHoy - vacio) / hastaHoy));
+    h += '<section class="card" style="display:flex;flex-direction:column;gap:10px"><span class="eti">LÍNEA DE TIEMPO</span>' +
+      '<div class="kpis"><div class="kpi"><b>' + pct + ' %</b><span>Ocupado desde ' + mes(ini) + '</span></div><div class="kpi"><b>' + (hs.length ? Math.round(hs.reduce(function (s, x) { return s + x.dias; }, 0) / hs.length) + " días" : "0 días") + "</b><span>" + (hs.length ? "Vacío medio entre alquileres" : "Sin huecos entre alquileres") + "</span></div></div>" +
+      '<div class="tl">' + segs.filter(function (s) { return s.d > 0; }).map(function (s) { return '<i class="' + s.t + '" style="width:' + (100 * s.d / total).toFixed(2) + '%"></i>'; }).join("") + "</div>" +
+      '<div class="tll"><span>' + mes(ini) + "</span><span>" + mes(finT) + "</span></div>" +
+      '<div class="ley"><span><i style="background:var(--n)"></i>Alquilado</span><span><i style="background:#3B6EA5"></i>Renovación</span><span><i style="background:repeating-linear-gradient(45deg,#22406E,#22406E 3px,#3B6EA5 3px,#3B6EA5 6px)"></i>Previsto</span><span><i style="background:var(--o)"></i>Vacío</span></div></section>';
+    // Historial de inquilinos (sin datos personales), del más reciente al más antiguo
+    h += '<section class="card" style="display:flex;flex-direction:column;gap:12px"><span class="eti">HISTORIAL DE INQUILINOS</span>';
+    for (var i = ps.length - 1; i >= 0; i--) {
+      var p = ps[i], c = p.c, ren = c.tipo.toUpperCase().indexOf("RENOV") === 0;
+      var est = c.proximo ? '<span class="pill az">Próximo</span>' : c.actual ? '<span class="pill ok">Actual</span>' : "";
+      var hue = hs.filter(function (x) { return x.tras === i; })[0];
+      if (hue) h += '<div class="hueco">Vacío ' + hue.dias + (hue.dias === 1 ? " día" : " días") + " entre alquileres</div>";
+      h += '<div class="inq"><div class="t"><b>' + (ren ? "Renovación" : "Contrato") + " · " + fecha(p.ini) + " – " + fecha(p.fin) + "</b>" + est + "</div><small>" +
+        (c.inquilinos ? c.inquilinos + (c.inquilinos === 1 ? " inquilino" : " inquilinos") + " · " : "") + (dias(p.ini, p.fin) >= 330 ? "12 meses" : Math.max(1, Math.round(dias(p.ini, p.fin) / 30.4)) + " meses") +
+        (c.salidaReal ? " · salió el " + fecha(c.salidaReal) : "") + "</small>" +
+        (c.informe ? '<a class="lnk" href="' + esc(c.informe) + '" target="_blank" rel="noopener">' + ico("escudo", 16) + " Ver perfil verificado</a>" : "") + "</div>";
+    }
+    h += "</section>";
+    var sinInf = ps.some(function (p) { return !p.c.informe; });
+    if (sinInf) h += '<p class="act">El perfil verificado aparece aquí en los contratos firmados desde diciembre de 2026.</p>';
+    return h + act() + "</main>";
+  }
+
+  function vFormularios() {
+    return cab(true, "Formularios", "Ya van con la referencia de tu piso") + '<main class="vista">' +
+      '<section class="sec"><span class="eti2">DATOS DE TU PROPIEDAD</span>' +
+      fila(form("MODIFICAR_DATOS"), "doc", false, "Modificar datos", "Cuenta bancaria, contacto u otros datos de tu propiedad.") +
+      fila(form("AUTORIZACION_COMERCIALIZACION"), "escudo", false, "Autorización de comercialización", "Nos autoriza a gestionar tu piso.") + "</section>" +
+      '<section class="sec"><span class="eti2">SUMINISTROS</span>' +
+      fila(form("DATOS_SUMINISTROS"), "rayo", true, "Datos de suministros", "Luz, gas y agua del piso.") +
+      fila(form("ENVIO_SUMINISTROS"), "doc", true, "Envío de suministros", "Envía al inquilino las facturas que te haya pedido.") +
+      fila(form("CAMBIO_SUMINISTROS"), "rayo", true, "Cambio de suministros", "Comunica el cambio de titular de luz y gas.") + "</section>" +
+      '<section class="sec"><span class="eti2">TUS INQUILINOS</span>' +
+      fila(form("INFORMAR_INQUILINO"), "msg", false, "Informar o contestar al inquilino", "Avisos, respuestas o cualquier información para tus inquilinos.") +
+      fila(form("CALCULAR_DEVOLUCION_FIANZA"), "euro", false, "Calcular la devolución de la fianza", "Tras la salida, con los datos de nuestro email LIQUIDACIÓN FINAL.") +
+      '<div class="nota">En la fianza descuenta solo lo que marcan el contrato y el informe de revisión (no la limpieza general ni el desgaste normal) y adjunta el justificante de la transferencia. Usa mejor el enlace de nuestro email LIQUIDACIÓN FINAL, que ya lleva los datos.</div></section>' +
+      '<section class="sec"><span class="eti2">INCIDENCIAS</span>' +
+      fila(form("RESOLVER_INCIDENCIA"), "llave", false, "Resolver una incidencia", "Dinos si la resuelves con tu profesional o con el nuestro.") +
+      fila(form("APROBAR_PRESUPUESTO"), "ok", false, "Aprobar un presupuesto", "Revisa y aprueba el presupuesto que te hemos enviado.") +
+      '<div class="nota">Cuando hay una incidencia o un presupuesto, te enviamos el enlace por email con todos los datos. Usa estos solo si no lo encuentras.</div></section>' +
+      '<section class="sec"><span class="eti2">¿UNA NUEVA PROPIEDAD O INVERSIÓN?</span>' +
+      fila(GH + "ALTA_PROPIEDAD.html", "casa", true, "Alta de una nueva propiedad", "Si quieres que gestionemos otro inmueble tuyo. Pídenos la referencia nueva.") +
+      fila("https://form.jotform.com/DreamsHappen/alta-inversor", "grafica", true, "Alta de una nueva inversión", "Rellena tus datos y te enviaremos el contrato.") +
+      fila(VALORACION, "euro", true, "Valoración de un inmueble", "Gratis y, si vendes con nosotros, 0 % de comisión para ti y tu familia.") + "</section>" +
+      '<section class="sec"><span class="eti2">PROTECCIÓN DE DATOS</span>' + fila(GH + "encargo-tratamiento.html", "candado", false, "Encargo del tratamiento", "Anexo de protección de datos para propietarios.") + "</section></main>";
+  }
+
+  function vAyuda() {
+    var F = (C.faq || []).filter(function (x) { return x && x.p && x.r; });
+    var h = cab(true, "Ayuda", "") + '<main class="vista">';
+    if (F.length) h += '<section class="sec faq"><h3>Preguntas frecuentes</h3>' + F.map(function (x) { return "<details><summary>" + esc(x.p) + '<span class="flecha">' + ico("flecha", 18) + "</span></summary><p>" + esc(x.r) + "</p></details>"; }).join("") + "</section>";
+    h += '<section class="card" style="display:flex;flex-direction:column;gap:10px"><h2 style="font-size:18px">¿Buscas tu contrato?</h2><p class="txt">Te lo enviamos por email cuando se firmó. Si no lo encuentras, pídenoslo y te lo reenviamos.</p>' +
+      '<a class="boton bl" href="' + esc(mailto("Copia del contrato · " + D.ref, "Hola,\n\n¿Podéis reenviarme el contrato de alquiler vigente del piso " + D.ref + "?\n\nGracias.")) + '">' + ico("doc", 18) + " Pedir copia del contrato</a></section>";
+    h += bloqueNovedades(10);
+    h += '<section class="nores"><strong style="font-size:17px">¿Necesitas hablar con nosotros?</strong><p>Escríbenos indicando la referencia de tu piso y te contestamos lo antes posible.</p>' +
+      '<a class="boton" href="' + esc(mailto("Consulta del propietario · " + D.ref, "")) + '">' + ico("msg", 18) + " Escribir a " + MAIL + "</a>" +
+      '<a class="boton bl" style="background:transparent;color:#fff;border-color:#fff" href="tel:' + TEL.replace(/\s+/g, "") + '">Llamar al ' + TEL + "</a></section>" +
+      '<section class="sec">' + fila("https://www.dreamshappen.es/viviendas-de-alquiler/manuales/", "doc", false, "Manuales y soluciones rápidas", "Lo que consultan tus inquilinos antes de avisarnos de una incidencia.") + "</section>" +
+      '<section class="card" style="display:flex;flex-direction:column;gap:10px;align-items:center;text-align:center"><span class="eti">SÍGUENOS</span><div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center">' +
+      [["Instagram", "https://www.instagram.com/dreams_happen_homes/"], ["TikTok", "https://www.tiktok.com/@dreamshappen1"], ["YouTube", "https://www.youtube.com/@dreamshappen-homes"], ["LinkedIn", "https://www.linkedin.com/company/dreamshappen-homes/"], ["Facebook", "https://www.facebook.com/profile.php?id=61575547782332"], ["Web", "https://www.dreamshappen.es"]]
+        .map(function (r) { return '<a class="pill az" style="text-decoration:none" href="' + r[1] + '" target="_blank" rel="noopener">' + r[0] + "</a>"; }).join("") + "</div></section></main>";
+    return h;
+  }
+
+  function vMas() {
+    var txt = "Te recomiendo Dreams Happen para gestionar tu piso de alquiler en Madrid: se ocupan de todo (inquilinos verificados, contratos, incidencias y salidas) y lo sigues todo desde el móvil. https://www.dreamshappen.es";
+    var wa = "https://wa.me/?text=" + encodeURIComponent(txt);
+    return cab(true, "Recomiéndanos", "") + '<main class="vista">' +
+      '<section class="card sig"><span class="eti">RECOMIENDA DREAMS HAPPEN</span><h2>¿Conoces a otro propietario?</h2><p class="txt">Si te gusta cómo cuidamos tu piso, compártelo con quien pueda necesitarlo. Es la mejor forma de ayudarnos a crecer.</p>' +
+      '<a class="boton" href="' + esc(wa) + '" target="_blank" rel="noopener" data-compartir="1">' + ico("corazon", 18) + " Recomendar por WhatsApp</a>" +
+      '<a class="boton bl" href="mailto:?subject=' + encodeURIComponent("Te recomiendo Dreams Happen") + "&body=" + encodeURIComponent(txt) + '">Recomendar por email</a></section>' +
+      bloqueVenta() + '</main>';
+  }
+
+  // ───────── Pintar ─────────
+  function pinta() {
+    var app = document.getElementById("app");
+    if (!D) { app.innerHTML = acceso && cargando ? '<div class="cargando">Comprobando…</div>' : vAcceso(); enlaza(); return; }
+    app.innerHTML = ({ inicio: vInicio, ocupacion: vOcupacion, formularios: vFormularios, ayuda: vAyuda, mas: vMas }[vista] || vInicio)();
+    if (D && D.maestra) app.insertAdjacentHTML("afterbegin", '<div style="background:#C84E16;color:#fff;text-align:center;font-size:13px;font-weight:800;padding:7px 12px;letter-spacing:.3px">Acceso de la agencia con clave maestra</div>');
+    enlaza();
+  }
+  function ir(v) { vista = v; try { history.pushState({ v: v }, ""); } catch (e) {} pinta(); window.scrollTo(0, 0); }
+  window.addEventListener("popstate", function (e) { vista = (e.state && e.state.v) || "inicio"; pinta(); });
+  function enlaza() {
+    [].forEach.call(document.querySelectorAll("[data-v]"), function (a) { a.onclick = function (e) { e.preventDefault(); ir(a.getAttribute("data-v")); }; });
+    var ff = document.getElementById("filaFicha");
+    if (ff) fetch(GH + "pisos/" + encodeURIComponent(D.ref) + ".html", { method: "HEAD" }).then(function (r) { if (r.ok) ff.style.display = ""; }).catch(function () {});
+    var s = document.querySelector("[data-salir]"); if (s) s.onclick = function () { borraAcceso(); errLogin = ""; vista = "inicio"; pinta(); };
+    var c = document.querySelector("[data-compartir]");
+    if (c && navigator.share) c.onclick = function (e) { e.preventDefault(); navigator.share({ title: "Dreams Happen", text: "Te recomiendo Dreams Happen para gestionar tu piso de alquiler en Madrid.", url: "https://www.dreamshappen.es" }).catch(function () {}); };
+    var im = document.getElementById("i-mail"), mk = "";
+    try { mk = localStorage.getItem("dh_maestra") || ""; } catch (e) {}
+    if (im && mk && !im.value) { im.type = "password"; im.value = mk; }
+    var f = document.getElementById("f-acceso");
+    if (f) f.onsubmit = function (e) {
+      e.preventDefault();
+      var a = { ref: document.getElementById("i-ref").value.toUpperCase().replace(/\s+/g, ""), email: document.getElementById("i-mail").value.trim().toLowerCase() };
+      var vm = document.getElementById("i-mail").value.trim();
+      if (vm.length >= 10 && vm.indexOf("@") < 0) a = { ref: a.ref, clave: vm };   // clave maestra de la agencia
+      if (!a.ref) { errLogin = "Escribe la referencia de tu piso."; pinta(); return; }
+      if (!a.clave && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(a.email)) { errLogin = "Escribe un email válido."; pinta(); return; }
+      errLogin = ""; cargando = true; pinta();
+      consulta(a, function (s, j) {
+        if (s === 200 && j && j.ref) { D = j; guardaAcceso(a.clave ? { ref: j.ref, clave: a.clave } : { ref: j.ref, email: a.email }); vista = "inicio"; }
+        else errLogin = errorDe(s, j);
+        pinta();
+        if (!D) { var i = document.getElementById("i-mail"); if (i) i.value = a.clave || a.email; }
+      });
+    };
+  }
+
+  // ───────── Arranque ─────────
+  acceso = qs.has("demo") ? null : leeAcceso();
+  if (acceso) {
+    cargando = true; pinta();
+    consulta(acceso, function (s, j) {
+      if (s === 200 && j && j.ref) { D = j; guardaAcceso(acceso.clave ? { ref: j.ref, clave: acceso.clave } : { ref: j.ref, email: acceso.email }); }
+      else if (s === 403 || s === 404) { borraAcceso(); errLogin = errorDe(s, j); }
+      else errLogin = errorDe(s, j);
+      pinta();
+    });
+  } else pinta();
+  // Solo para revisar el diseño sin datos reales: ?demo (datos de ejemplo, no consulta nada)
+  if (qs.has("demo")) {
+    D = { ref: "EJEMPLO", direccion: "CALLE DE EJEMPLO 12, 3B", nombre: "Ana", hoy: new Date().toISOString().slice(0, 10), estado: "alquilado", contratoHasta: "2027-06-30", salidaPrevista: "2027-01-31",
+      fidelidad: true, pendientes: ["autorizacion"], renovacion: { estado: "seVa", fecha: "2027-01-31" }, comercializacion: { estado: "anunciado", disponible: "2027-02-07" },
+      salida: { pasos: { fecha: true, franja: true, checkout: false, fianza: false }, fechas: { salida: "2027-01-31", franja: "2027-01-31", hora: "ENTRE LAS 10-12H", limiteFianza: "2027-03-02" }, revision: null }, entrada: null,
+      contratos: [{ entrada: "2025-09-01", fin: "2026-06-30", salidaReal: "2026-06-28", tipo: "NUEVO", inquilinos: 3, informe: null },
+        { entrada: "2026-07-10", fin: "2027-06-30", salidaReal: null, tipo: "NUEVO", inquilinos: 2, informe: GH + "INFORME_SOLVENCIA.html?ejemplo", actual: true }] };
+    consultado = new Date(); pinta();
+  }
+})();
+</script>
+</body>
+</html>

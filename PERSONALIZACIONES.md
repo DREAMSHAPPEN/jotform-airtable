@@ -1275,9 +1275,9 @@ Mientras CARTERA INMUEBLES tiene RESERVA BLOQUEADA = SI (reserva pagada y entrad
 - **Margen de limpieza +7 días** (antes +2): ficha, web (IONOS y listado), Idealista (prompt /FICHA-WEB-IDEALISTA, «REGLA DE FECHAS») y Bandeja (/IDEALISTA-BANDEJA: plantilla 02 solo si ADMITE RESERVA = SI; si no, 06 con «todavía no admite reservas»).
 
 ## My Property · portal del propietario (23/12/2026, EN REVISIÓN)
-- **Página:** `myproperty/index.html` (+ `manifest.json`) → alquiler.dreamshappen.es/myproperty. Mismo diseño que My Home. Acceso con referencia + EMAIL P1/P2/P3 (un piso cada vez, se recuerda en el móvil). `?demo` enseña datos de ejemplo.
+- **Página:** `mipropiedad/index.html` (+ `manifest.json`) → alquiler.dreamshappen.es/mipropiedad (antes /myproperty, que ahora solo redirige). Mismo diseño que My Home. Acceso con referencia + EMAIL P1/P2/P3 (un piso cada vez, se recuerda en el móvil). `?demo` enseña datos de ejemplo.
   **Todavía no se enlaza** desde Make, emails, OUR, panel ni enlaces.py (decisión de Juan): el MYPROPERTY de JotForm sigue siendo el enlace oficial hasta que lo dé por bueno.
-- **Textos que cambia Juan:** `myproperty/contenido.js` (novedades y preguntas frecuentes del propietario). Lo vacío no se enseña.
+- **Textos que cambia Juan:** `mipropiedad/contenido.js` (novedades y preguntas frecuentes del propietario). Lo vacío no se enseña.
 - **Datos:** dh-datos, ruta nueva `/myproperty?ref=&email=` (copia en `herramientas/cloudflare/worker.js`, función `myproperty`). Lee CARTERA INMUEBLES y la tabla **CONTRATOS**; reutiliza `/estado` para los pasos de entrada y salida. Nunca datos personales de inquilinos ni importes.
 - **Campos nuevos de Airtable:** CONTRATOS › `INFORME SOLVENCIA` (url; lo escribe Make «Informe de solvencia a PROPIETARIOS…», ruta nueva del router: busca la fila más reciente de CONTRATOS de la referencia y guarda `INFORME_SOLVENCIA.html?id=…`) y CARTERA › `FECHA REVISIÓN SALIDA` (fecha).
 - **FECHA REVISIÓN SALIDA:** `REVISION_LIMPIEZA_ALBARAN.html` lleva el bloque «DH EXTRA - FECHA DE LA REVISIÓN»: al enviarse avisa al webhook de Make del escenario «REVISIÓN, LIMPIEZA Y ALBARÁN · fecha en Airtable (FECHA REVISIÓN SALIDA, para My Property)» (?ref=REF), que escribe la fecha de hoy. Rellenadas a mano las revisiones ya enviadas (RICCI7, M73A, LP11, CR26, SL52, MED45).
