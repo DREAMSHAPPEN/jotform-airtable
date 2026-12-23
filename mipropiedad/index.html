@@ -452,6 +452,10 @@ input:focus{outline:none;border-color:var(--n)}
   function vOcupacion() {
     var ps = periodos(), hs = huecos(ps), h = cab(true, "Ocupación e inquilinos", D.ref) + '<main class="vista">';
     if (!ps.length) return h + '<section class="card"><p class="txt">Todavía no tenemos contratos registrados de este piso en el nuevo sistema. En cuanto se firme el próximo, aparecerá aquí.</p></section>' + act() + "</main>";
+    var dest = (D.contratos || []).filter(function (c) { return c.informe && (c.proximo || c.actual); }).pop() || (D.contratos || []).filter(function (c) { return c.informe; }).pop();
+    if (dest) h += '<section class="card sig" style="display:flex;flex-direction:column;gap:10px"><span class="eti">PERFIL DE SOLVENCIA</span><h2>' + (dest.proximo ? "Tu próximo inquilino, verificado" : dest.actual ? "Tu inquilino, verificado" : "Último inquilino verificado") + '</h2>' +
+      '<p class="txt">Documentación y solvencia del inquilino y de su avalista, revisadas por nosotros antes de firmar. Contrato desde el ' + fecha(dest.entrada) + '.</p>' +
+      '<a class="boton" href="' + esc(dest.informe) + '" target="_blank" rel="noopener">' + ico("escudo", 18) + " Ver el perfil de solvencia</a></section>";
     var ini = ps[0].ini, finT = ps.reduce(function (m, p) { return p.fin > m ? p.fin : m; }, D.hoy), total = Math.max(1, dias(ini, finT) + 1);
     // Línea de tiempo: alquileres (azul), huecos vacíos (naranja), lo que está por venir (rayado)
     var segs = [], cur = ini;
@@ -483,7 +487,7 @@ input:focus{outline:none;border-color:var(--n)}
       h += '<div class="inq"><div class="t"><b>' + (ren ? "Renovación" : "Contrato") + " · " + fecha(p.ini) + " – " + fecha(p.fin) + "</b>" + est + "</div><small>" +
         (c.inquilinos ? c.inquilinos + (c.inquilinos === 1 ? " inquilino" : " inquilinos") + " · " : "") + (dias(p.ini, p.fin) >= 330 ? "12 meses" : Math.max(1, Math.round(dias(p.ini, p.fin) / 30.4)) + " meses") +
         (c.salidaReal ? " · salió el " + fecha(c.salidaReal) : "") + "</small>" +
-        (c.informe ? '<a class="lnk" href="' + esc(c.informe) + '" target="_blank" rel="noopener">' + ico("escudo", 16) + " Ver perfil verificado</a>" : "") + "</div>";
+        (c.informe ? '<a class="boton bl" style="margin-top:6px" href="' + esc(c.informe) + '" target="_blank" rel="noopener">' + ico("escudo", 18) + " Ver el perfil de solvencia</a>" : "") + "</div>";
     }
     h += "</section>";
     var sinInf = ps.some(function (p) { return !p.c.informe; });
