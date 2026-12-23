@@ -13,8 +13,8 @@ Lo que sí haces tú:
 - `/ficha-web-idealista REF → actualizar desde Idealista` → Juan ha cambiado algo directamente en Idealista (normalmente quitar, poner u ordenar fotos): copiarlo a la ficha y a la tarjeta (ver «F»).
 - `/ficha-web-idealista REF → CAMBIO` (texto libre, p. ej. «alquilado hasta 30-09-2027») → crea la fila MANUAL en PENDIENTE WEB, escribe el cambio en CARTERA INMUEBLES y después Idealista.
 
-## REGLA DE FECHAS: siempre FECHA SALIDA + 2 DÍAS
-En Idealista (y en lo que calcula la web) la fecha que se enseña es **Fecha CHECK OUT + 2 días** (limpieza). Ej.: salida 15-11-2027 → «DISPONIBLE EL 17/11/2027». Si esa fecha ya es hoy o pasada → «DISPONIBILIDAD INMEDIATA». En filas MANUAL, la fecha que diga Juan tal cual.
+## REGLA DE FECHAS: siempre FECHA SALIDA + 7 DÍAS (desde el 23/12/2026; antes +2)
+En Idealista (y en lo que calcula la web) la fecha que se enseña es **Fecha CHECK OUT + 7 días** (limpieza). Ej.: salida 15-11-2027 → «DISPONIBLE EL 22/11/2027». Si esa fecha ya es hoy o pasada → «DISPONIBILIDAD INMEDIATA». En filas MANUAL, la fecha que diga Juan tal cual.
 
 ## Datos (Airtable, base DH appmY7jVeBehY5Mz7)
 - **CARTERA INMUEBLES** tbl9wuiEnrJ6lUFDz (manda): REFERENCIA, DIRECCIÓN, Nº HAB, ALQUILER (precio), FIANZA, MODALIDAD, ESTANCIA MÍNIMA (fld5OKrT5VymqLc3W; «Larga estancia» o «Larga duración» = larga estancia), URL ANUNCIO, Fecha CHECK IN (fld5ra1vDpUnOAq74), Fecha CHECK OUT (fldDprgUnME2sUdab), Fecha CHECK OUT ANTERIOR (fldumaAzVTa6afDbs), CONFIRMACION FECHA SALIDA (fldpRhIQzJzb88Y10), RESERVA BLOQUEADA (fórmula fldT7t3dV3aXrTMt9; la mueven PERMITIR NUEVA RESERVA y BLOQUEAR RESERVA), **CAMBIO WEB-IDEALISTA** (fldV6obB6sdq42Rz7: fecha del último cambio de esos campos), BAJA y los campos del anuncio (ver «Campos del anuncio»).
@@ -125,7 +125,7 @@ Al final del Módulo HTML del mapa de «1 habitación», bloque «VIDEO AL PASAR
 ## Fichas de GitHub (alquiler.dreamshappen.es/pisos/REF.html)
 - Repositorio DREAMSHAPPEN/jotform-airtable, carpeta pisos/. Cada REF.html solo lleva `var DATOS = {…}` (título, sub, fotos, vídeos, intro, puntos, características, ubicación, mapa) copiado del anuncio de Idealista (script `var config`: fullScreenGalleryPics y videos; descripción sin precio). Diseño común en pisos/ficha.js y pisos/ficha.css (al cambiarlos, subir ?v= en todas).
 - **Vista previa de WhatsApp (desde 20/12/2026):** cada REF.html lleva en la cabecera, tras `<title>`, las etiquetas `og:title` (= `<title>`), `og:description` (= `<meta name="description">`), `og:url` (= https://alquiler.dreamshappen.es/pisos/REF.html) y `og:image` (= la PRIMERA foto de `fotos` en DATOS). Al crear una ficha desde la plantilla M73A, cambiarlas TODAS por las del piso nuevo (si no, saldría en WhatsApp la foto de M73A); al cambiar fotos o textos, actualizarlas. No cambian nada de lo que se ve en la página.
-- Precio, fianza, reserva, estado (con +2 días y larga estancia), modalidad y estancia mínima los lee la ficha de Airtable (dh-datos, regla FICHA): no se escriben en la ficha.
+- Precio, fianza, reserva, estado (con +7 días y larga estancia), modalidad y estancia mínima los lee la ficha de Airtable (dh-datos, regla FICHA): no se escriben en la ficha.
 - En la tarjeta de IONOS: foto y «Ver ficha completa» → ficha; «Ver en Idealista» → anuncio. En el mapa, `var FICHAS`.
 
 ## Cómo hacerlo
@@ -147,5 +147,7 @@ Si no puedes leer NOTAS CM, sigue sin ellas y dilo en una línea al final del re
 
 BOTÓN DE NOTAS EN LOS EMAILS (obligatorio). Todo email que envíes con el escenario de Make empieza, antes del título, con este bloque (HTML tal cual):
 <div style="margin:0 0 14px;font-family:Arial,Helvetica,sans-serif"><a href="https://airtable.com/appmY7jVeBehY5Mz7/pagtx0DlfliEglqyV/form" style="display:inline-block;background:#C84E16;color:#ffffff;text-decoration:none;font-weight:700;font-size:14px;padding:9px 16px;border-radius:8px">✎ Añadir nota o corrección</a><span style="font-size:12px;color:#14284B;margin-left:10px">o escribe a Claude: «Nota CM: REF – lo que quieras que sepa»</span></div>
+
+
 
 
