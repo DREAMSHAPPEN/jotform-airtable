@@ -2,7 +2,7 @@
    Este archivo es lo único que hay que tocar para cambiar las novedades y las preguntas frecuentes del
    propietario. Lo que esté vacío no se enseña en la página.
 
-   NOVEDADES: { fecha: "AAAA-MM-DD", titulo: "...", texto: "...", enlace: "https://..." (opcional), boton: "Texto del botón" (opcional) }
+   NOVEDADES: { fecha: "AAAA-MM-DD", titulo: "...", texto: "...", enlace: "https://..." (opcional), boton: "Texto del botón" (opcional), enlace2 y boton2 (segundo botón, opcional) }
    La más reciente, arriba. Para quitar una, bórrala de la lista. Con la lista vacía ( novedades: [] ) no sale el bloque.
 
    FAQ: { p: "Pregunta", r: "Respuesta" }. Están solo las que ya sabemos seguro; añade las que quieras. */
@@ -12,7 +12,9 @@ window.MP_CONTENIDO = {
       titulo: "Nueva normativa de vivienda: cómo protegemos tu piso",
       texto: "Los últimos cambios en la normativa de vivienda dejan al propietario más desprotegido frente al inquilino y en un escenario de más incertidumbre. Por eso hemos reforzado nuestro servicio. Hacemos contratos temporales solo con causa acreditada y guardamos la documentación que exige la ley. Verificamos aún más a fondo la solvencia de cada inquilino y de su avalista. Hacemos reservas anticipadas para que tu piso pase el menor tiempo posible sin ingresos. Y tenemos un modelo que compensa los nuevos honorarios al propietario. Nuestra prioridad, tu vivienda.",
       enlace: "https://www.dreamshappen.es/seguridad",
-      boton: "Conoce cómo te protegemos" }
+      boton: "Conoce cómo te protegemos",
+      enlace2: "https://www.dreamshappen.es/rentabilidad",
+      boton2: "Conoce cómo cuidamos tu rentabilidad" }
   ],
 
   faq: [
