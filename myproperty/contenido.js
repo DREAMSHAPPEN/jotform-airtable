@@ -1,4 +1,4 @@
-/* My Property · TEXTOS QUE CAMBIAS TÚ (23/12/2026)
+/* Mi propiedad · TEXTOS QUE CAMBIAS TÚ (23/12/2026)
    Este archivo es lo único que hay que tocar para cambiar las novedades y las preguntas frecuentes del
    propietario. Lo que esté vacío no se enseña en la página.
 

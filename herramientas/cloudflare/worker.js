@@ -205,21 +205,35 @@ async function estado(url, env, ip) {
 // (DATOS INQUILINOS, fila que Make borra al pasar la FECHA SALIDA) o el EMAIL INQUILINO / EMAIL HASTA CHECK IN de CARTERA.
 // Devuelve fase (entrada | estancia | salida), pasos de «Mi alquiler» si hay entrada o salida en marcha,
 // suministros cambiados y Easy Living. Nunca nombres completos, DNI, teléfonos ni importes (solo el nombre de pila del que entra).
+// Clave maestra de la agencia (23/12/2026): /myhome y /myproperty aceptan &clave=<CLAVE_MAESTRA> en vez del email.
+// La clave es el secreto CLAVE_MAESTRA del intermediario (Cloudflare › dh-datos › Configuración › Variables y secretos), mínimo 10 caracteres.
+// Sin el secreto puesto, ninguna clave entra. Devuelve null si no se pasó clave, true si es buena y false si no.
+function esMaestra(url, env) {
+  const c = (url.searchParams.get("clave") || "").trim();
+  if (!c) return null;
+  const k = String(env.CLAVE_MAESTRA || "");
+  if (k.length < 10 || c.length !== k.length) return false;
+  let d = 0; for (let i = 0; i < k.length; i++) d |= k.charCodeAt(i) ^ c.charCodeAt(i);
+  return d === 0;
+}
 async function myhome(url, env, ip) {
   const ref = limpiaRef(url.searchParams.get("ref"));
-  const email = (url.searchParams.get("email") || "").trim().toLowerCase();
+  let email = (url.searchParams.get("email") || "").trim().toLowerCase();
   if (!ref) return resp(400, { error: "noref" });
-  if (!/^[^\s@'"\\]{1,64}@[^\s@'"\\]{1,190}\.[a-z]{2,}$/.test(email)) return resp(400, { error: "noemail" });
   if (demasiadas(ip, "MH:" + ref)) return resp(429, { error: "muchas" });
+  const maestra = esMaestra(url, env);
+  if (maestra === false) return resp(403, { error: "noclave" });
+  if (!maestra && !/^[^\s@'"\\]{1,64}@[^\s@'"\\]{1,190}\.[a-z]{2,}$/.test(email)) return resp(400, { error: "noemail" });
   const piso = await at(env, "CARTERA INMUEBLES", "UPPER(TRIM({REFERENCIA}))='" + ref + "'",
     ["REFERENCIA", "DIRECCIÓN", "EMAIL INQUILINO", "EMAIL HASTA CHECK IN", "MODALIDAD", "CÓDIGO ENTRADA", "CÓDIGO SALIDA",
      "CONFIRMACION CAMBIO SUMINISTROS", "Fecha CHECK OUT", "Fecha CHECK IN"]);
   if (piso.length !== 1) return resp(404, { error: "noref" });
   const p = piso[0];
+  if (maestra) email = ((p["EMAIL INQUILINO"] || p["EMAIL HASTA CHECK IN"] || "").toLowerCase().split(/[\s,;]+/)[0]) || "";
   const inq = await at(env, "DATOS INQUILINOS", "AND(UPPER(TRIM({REFERENCIA}))='" + ref + "', LOWER(TRIM({EMAIL INQUILINO}))='" + email + "')",
     ["INQUILINO", "CHECK IN HECHO", "FECHA SALIDA"]);
   const enCartera = [p["EMAIL INQUILINO"], p["EMAIL HASTA CHECK IN"]].some(x => (x || "").toLowerCase().split(/[\s,;]+/).includes(email));
-  if (!inq.length && !enCartera) return resp(403, { error: "noacceso" });
+  if (!inq.length && !enCartera && !maestra) return resp(403, { error: "noacceso" });
   const nombre = inq.length ? ((inq[0]["INQUILINO"] || "").trim().split(/\s+/)[0] || "") : "";
   const checkin = inq.some(x => x["CHECK IN HECHO"]);
   const cs = (p["CÓDIGO SALIDA"] || "").trim(), ce = (p["CÓDIGO ENTRADA"] || "").trim();
@@ -242,7 +256,7 @@ async function myhome(url, env, ip) {
     const fci = String(p["Fecha CHECK IN"] || "").slice(0, 10);
     if (!fci || new Date(fci) >= new Date(Date.now() - 3 * DIA)) fase = "reserva";
   }
-  return resp(200, { ref: p["REFERENCIA"], direccion: (p["DIRECCIÓN"] || "").split("\n")[0].trim(), nombre, fase,
+  return resp(200, { ref: p["REFERENCIA"], direccion: (p["DIRECCIÓN"] || "").split("\n")[0].trim(), nombre, fase, maestra: !!maestra,
     easyLiving: sel(p["MODALIDAD"]) === "EASY LIVING", suministros: sel(p["CONFIRMACION CAMBIO SUMINISTROS"]) === "SI",
     salidaContrato: inq.length ? (inq[0]["FECHA SALIDA"] || p["Fecha CHECK OUT"] || null) : (p["Fecha CHECK OUT"] || null),
     hoy: hoyMadrid(), pasos });
@@ -256,10 +270,12 @@ async function myhome(url, env, ip) {
 function dmas(d, n) { const x = new Date(String(d).slice(0, 10) + "T12:00:00Z"); x.setUTCDate(x.getUTCDate() + n); return x.toISOString().slice(0, 10); }
 async function myproperty(url, env, ip) {
   const ref = limpiaRef(url.searchParams.get("ref"));
-  const email = (url.searchParams.get("email") || "").trim().toLowerCase();
+  let email = (url.searchParams.get("email") || "").trim().toLowerCase();
   if (!ref) return resp(400, { error: "noref" });
-  if (!/^[^\s@'"\\]{1,64}@[^\s@'"\\]{1,190}\.[a-z]{2,}$/.test(email)) return resp(400, { error: "noemail" });
   if (demasiadas(ip, "MP:" + ref)) return resp(429, { error: "muchas" });
+  const maestra = esMaestra(url, env);
+  if (maestra === false) return resp(403, { error: "noclave" });
+  if (!maestra && !/^[^\s@'"\\]{1,64}@[^\s@'"\\]{1,190}\.[a-z]{2,}$/.test(email)) return resp(400, { error: "noemail" });
   const piso = await at(env, "CARTERA INMUEBLES", "UPPER(TRIM({REFERENCIA}))='" + ref + "'",
     ["REFERENCIA", "DIRECCIÓN", "EMAIL P1", "EMAIL P2", "EMAIL P3", "NAME P1", "NAME P2", "NAME P3", "MODALIDAD", "HON", "BAJA",
      "CÓDIGO ENTRADA", "CÓDIGO SALIDA", "Fecha CHECK IN", "Fecha CHECK OUT", "Fecha CHECK OUT ANTERIOR", "CONFIRMACION FECHA SALIDA",
@@ -268,6 +284,7 @@ async function myproperty(url, env, ip) {
   const p = piso[0], hoy = hoyMadrid();
   let n = 0;
   [1, 2, 3].forEach(i => { if (!n && (p["EMAIL P" + i] || "").toLowerCase().split(/[\s,;]+/).includes(email)) n = i; });
+  if (!n && maestra) n = [1, 2, 3].find(i => p["EMAIL P" + i]) || 1;
   if (!n) return resp(403, { error: "noacceso" });
   const nombre = ((p["NAME P" + n] || "").trim().split(/\s+/)[0]) || "";
 
@@ -341,7 +358,7 @@ async function myproperty(url, env, ip) {
     if (!String(p["Nº CUPS LUZ"] || "").trim()) pendientes.push("suministros");
   }
 
-  return resp(200, { ref: p["REFERENCIA"], direccion: (p["DIRECCIÓN"] || "").split("\n")[0].trim(), nombre, hoy,
+  return resp(200, { ref: p["REFERENCIA"], direccion: (p["DIRECCIÓN"] || "").split("\n")[0].trim(), nombre, hoy, maestra: !!maestra,
     estado: estadoPiso, salidaPrevista, contratoHasta: actual ? actual.fin : null,
     fidelidad: ["V1", "V2"].includes(sel(p["HON"])), easyLiving: sel(p["MODALIDAD"]) === "EASY LIVING",
     entrada, salida, renovacion, comercializacion, pendientes,

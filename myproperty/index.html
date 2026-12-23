@@ -3,9 +3,9 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>My Property · Dreams Happen</title>
+<title>Mi propiedad · Dreams Happen</title>
 <meta name="description" content="Tu propiedad en un solo sitio: estado del piso, entradas y salidas, inquilinos verificados y formularios.">
-<meta property="og:title" content="My Property · Dreams Happen">
+<meta property="og:title" content="Mi propiedad · Dreams Happen">
 <meta property="og:description" content="Tu propiedad en un solo sitio: estado del piso, entradas y salidas, inquilinos verificados y formularios.">
 <meta property="og:image" content="https://alquiler.dreamshappen.es/img/salon.jpg">
 <meta property="og:type" content="website">
@@ -13,14 +13,14 @@
 <meta name="theme-color" content="#13294B">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="My Property">
+<meta name="apple-mobile-web-app-title" content="Mi propiedad">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
 <link rel="apple-touch-icon" href="https://alquiler.dreamshappen.es/img/logo-dh.png">
 <link rel="icon" href="https://alquiler.dreamshappen.es/img/logo-dh.png">
 <link rel="manifest" href="manifest.json">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<!-- My Property · Portal del Propietario de Dreams Happen (23/12/2026). Mismo diseño que My Home (myhome/index.html).
+<!-- Mi propiedad · Portal del Propietario de Dreams Happen (23/12/2026). Mismo diseño que My Home (myhome/index.html).
      Datos: intermediario de Cloudflare dh-datos, ruta /myproperty?ref=&email= (solo EMAIL P1, P2 o P3 del piso).
      Novedades y preguntas frecuentes: contenido.js (lo cambia Juan). EN REVISIÓN: todavía no se enlaza desde Make, emails, OUR ni el panel. -->
 <style>
@@ -158,6 +158,7 @@ input:focus{outline:none;border-color:var(--n)}
   var GH = "https://alquiler.dreamshappen.es/";
   var MAIL = "info@dreamshappen.es", TEL = "+34 604 20 50 83";
   var CLAVE = "dh_myproperty";
+  var VALORACION = "https://form.jotform.com/DreamsHappen/valoracion-inmuebles";
   var C = window.MP_CONTENIDO || { novedades: [], faq: [] };
   var qs = new URLSearchParams(location.search);
   var D = null, acceso = null, vista = "inicio", errLogin = "", cargando = false, consultado = null;
@@ -200,7 +201,8 @@ input:focus{outline:none;border-color:var(--n)}
   function guardaAcceso(a) {
     acceso = a;
     try { localStorage.setItem(CLAVE, JSON.stringify(a)); } catch (e) {}
-    try { history.replaceState(null, "", location.pathname + "?ref=" + encodeURIComponent(a.ref) + "#k=" + b64(a.ref + "|" + a.email)); } catch (e) {}
+    if (a.clave) try { localStorage.setItem("dh_maestra", a.clave); } catch (e) {}
+    try { history.replaceState(null, "", location.pathname + "?ref=" + encodeURIComponent(a.ref) + (a.clave ? "" : "#k=" + b64(a.ref + "|" + a.email))); } catch (e) {}
   }
   function borraAcceso() {
     acceso = null; D = null;
@@ -209,12 +211,13 @@ input:focus{outline:none;border-color:var(--n)}
   }
   function consulta(a, alAcabar) {
     cargando = true;
-    fetch(API + "?ref=" + encodeURIComponent(a.ref) + "&email=" + encodeURIComponent(a.email), { credentials: "omit" })
+    fetch(API + "?ref=" + encodeURIComponent(a.ref) + (a.clave ? "&clave=" + encodeURIComponent(a.clave) : "&email=" + encodeURIComponent(a.email)), { credentials: "omit" })
       .then(function (r) { return r.json().then(function (j) { return { s: r.status, j: j }; }); })
       .then(function (o) { cargando = false; consultado = new Date(); alAcabar(o.s, o.j); })
       .catch(function () { cargando = false; alAcabar(0, null); });
   }
   function errorDe(s, j) {
+    if (j && j.error === "noclave") { try { localStorage.removeItem("dh_maestra"); } catch (e) {} return "Clave maestra incorrecta."; }
     var e = j && j.error;
     if (s === 403 || e === "noacceso") return "Ese email no figura como propietario de este piso. Usa el email en el que recibes nuestros avisos. Si tienes varios pisos, entra con la referencia de cada uno.";
     if (s === 404 || e === "noref") return "No encontramos esa referencia. La tienes en el asunto de nuestros emails.";
@@ -227,7 +230,7 @@ input:focus{outline:none;border-color:var(--n)}
   function cab(volver, titulo, sub) {
     var h = '<header' + (volver ? "" : ' class="con-tarjeta"') + '><div class="top">';
     h += volver ? '<button class="volver" data-v="inicio">' + ico("atras", 16) + "Inicio</button>"
-      : '<div class="marca"><div class="logo">DH</div><div><b>My Property</b><small>by Dreams Happen</small></div></div>';
+      : '<div class="marca"><div class="logo">DH</div><div><b>Mi propiedad</b><small>by Dreams Happen</small></div></div>';
     h += "</div>";
     if (titulo) h += '<div class="piso"><h1>' + esc(titulo) + "</h1>" + (sub ? "<p>" + esc(sub) + "</p>" : "") + "</div>";
     return h + "</header>";
@@ -284,12 +287,12 @@ input:focus{outline:none;border-color:var(--n)}
   function vAcceso() {
     var r = (qs.get("ref") || qs.get("referencia") || "").toUpperCase().replace(/\s+/g, "");
     return '<div class="vista" style="background:var(--n);min-height:100vh;display:flex;flex-direction:column">' + cab(false, "", "").replace(' class="con-tarjeta"', "") +
-      '<main style="padding-top:4px"><div style="text-align:center;color:#fff;display:flex;flex-direction:column;gap:10px;align-items:center"><h1 style="margin:0;font-size:28px;font-weight:800">Bienvenido a My Property</h1><p style="margin:0;font-size:15px;line-height:1.5;color:#E4EAF3;max-width:340px">Todo sobre tu piso en un solo sitio: su situación, sus entradas y salidas y tus inquilinos verificados. Solo te lo pedimos la primera vez.</p></div>' +
+      '<main style="padding-top:4px"><div style="text-align:center;color:#fff;display:flex;flex-direction:column;gap:10px;align-items:center"><h1 style="margin:0;font-size:28px;font-weight:800">Bienvenido a Mi propiedad</h1><p style="margin:0;font-size:15px;line-height:1.5;color:#E4EAF3;max-width:340px">Todo sobre tu piso en un solo sitio: su situación, sus entradas y salidas y tus inquilinos verificados. Solo te lo pedimos la primera vez.</p></div>' +
       '<form class="card" id="f-acceso" novalidate>' + (errLogin ? '<div class="error" role="alert">' + esc(errLogin) + "</div>" : "") +
       '<div class="campo"><label for="i-ref">Referencia del piso</label><input id="i-ref" autocomplete="off" autocapitalize="characters" value="' + esc(r || (acceso && acceso.ref) || "") + '" style="text-transform:uppercase;font-weight:700;letter-spacing:1px"><span class="ayudita">La tienes en el asunto de nuestros emails. Si tienes varios pisos, entra con uno y después cambia de piso.</span></div>' +
       '<div class="campo"><label for="i-mail">Tu email</label><input id="i-mail" type="email" autocomplete="email" inputmode="email" placeholder="tu@email.com"><span class="ayudita">El email en el que recibes nuestros avisos sobre el piso.</span></div>' +
       '<button class="boton" type="submit" id="b-entrar"' + (cargando ? " disabled" : "") + ">" + (cargando ? "Comprobando…" : "Entrar a mi propiedad") + "</button>" +
-      '<div class="inst">' + ico("movil", 20, "#C84E16") + "<span><b>Tenlo siempre a mano:</b> en el navegador, pulsa Compartir › «Añadir a pantalla de inicio». Tendrás My Property con su icono, ya con tu piso dentro.</span></div></form></main></div>";
+      '<div class="inst">' + ico("movil", 20, "#C84E16") + "<span><b>Tenlo siempre a mano:</b> en el navegador, pulsa Compartir › «Añadir a pantalla de inicio». Tendrás Mi propiedad con su icono, ya con tu piso dentro.</span></div></form></main></div>";
   }
 
   function bloquePendientes() {
@@ -335,7 +338,7 @@ input:focus{outline:none;border-color:var(--n)}
 
   function bloqueComercializacion() {
     var c = D.comercializacion; if (!c) return "";
-    var ficha = GH + "pisos/" + encodeURIComponent(D.ref) + ".html";
+    var ficha = GH + "pisos/" + encodeURIComponent(D.ref) + ".html?propietario=1";
     if (c.estado === "reservado") return '<section class="card" style="display:flex;flex-direction:column;gap:8px"><span class="eti">COMERCIALIZACIÓN</span><h2 style="font-size:19px">Piso reservado ✔</h2><p class="txt">' +
       (c.entrada ? "Ya tenemos nuevo inquilino: entra el " + fecha(c.entrada) + ". Abajo puedes seguir su entrada paso a paso." : "Ya hay una reserva pagada para tu piso.") + "</p></section>";
     return '<section class="card" style="display:flex;flex-direction:column;gap:10px"><span class="eti">COMERCIALIZACIÓN</span><h2 style="font-size:19px">Tu piso está anunciado</h2><p class="txt">' +
@@ -382,6 +385,13 @@ input:focus{outline:none;border-color:var(--n)}
     return h + "</section>";
   }
 
+  function bloqueVenta() {
+    return '<section class="card" style="display:flex;flex-direction:column;gap:12px;background:linear-gradient(135deg,#C84E16,#E0713A);color:#fff;border:0">' +
+      '<span class="eti" style="color:#FFE6D8">¿PIENSAS EN VENDER?</span>' +
+      '<div style="display:flex;align-items:center;gap:14px"><div style="font-size:44px;font-weight:800;line-height:1;white-space:nowrap">0&nbsp;%</div><div style="font-size:17px;font-weight:800;line-height:1.3">de comisión si vendes tu piso con nosotros, para ti y para tu familia</div></div>' +
+      '<p style="margin:0;font-size:15px;line-height:1.5;color:#FFF3EC">Te preparamos sin compromiso un estudio de valoración con precios reales de la zona, para que sepas cuánto vale hoy.</p>' +
+      '<a class="boton" style="background:#fff;color:#C84E16" target="_blank" rel="noopener" href="' + esc(VALORACION) + '">' + ico("euro", 18, "#C84E16") + " Pedir estudio de valoración gratis</a></section>";
+  }
   function vInicio() {
     var h = cabPiso() + '<main class="vista">' + bloquePendientes() + bloqueEstado() + bloqueFidelidad() + bloqueRenovacion() + bloqueSalida() + bloqueComercializacion() + bloqueEntrada();
     var ps = periodos();
@@ -389,12 +399,13 @@ input:focus{outline:none;border-color:var(--n)}
       mc("ocupacion", "grafica", true, "Ocupación e inquilinos", ps.length ? "Línea de tiempo y perfiles verificados" : "Historial de tu piso") +
       mc("formularios", "doc", false, "Formularios", "Datos, suministros e incidencias") +
       mc("ayuda", "ayuda", false, "Ayuda", "Preguntas frecuentes, contrato y contacto") +
-      mc("mas", "corazon", true, "Recomiéndanos", "Recomendar y valorar tu piso") + "</div></section>";
+      mc("mas", "corazon", true, "Recomiéndanos", "Recomendar Dreams Happen") + "</div>" +
+      '<a href="' + esc(GH + "pisos/" + encodeURIComponent(D.ref) + ".html?propietario=1") + '" target="_blank" rel="noopener" class="fila" id="filaFicha" style="margin-top:12px;display:none"><div class="ic o">' + ico("megafono") + '</div><span class="ft"><strong>El anuncio de tu piso</strong><span class="d">La ficha con fotos, vídeo y plano que ven los interesados</span></span><span class="flecha">' + ico("flecha", 18) + "</span></a></section>" + bloqueVenta();
     h += bloqueNovedades(2) + act() + pie();
     return h + "</main>";
   }
   function pie() {
-    return '<div class="inst">' + ico("movil", 20, "#C84E16") + "<span><b>Tenlo siempre a mano:</b> en el navegador, pulsa Compartir › «Añadir a pantalla de inicio». Tendrás My Property con su icono, ya con tu piso dentro.</span></div>" +
+    return '<div class="inst">' + ico("movil", 20, "#C84E16") + "<span><b>Tenlo siempre a mano:</b> en el navegador, pulsa Compartir › «Añadir a pantalla de inicio». Tendrás Mi propiedad con su icono, ya con tu piso dentro.</span></div>" +
       '<p class="pie">alquiler.dreamshappen.es/myproperty<br><button data-salir="1">¿Tienes otro piso? Cambiar de piso</button></p>';
   }
 
@@ -447,11 +458,20 @@ input:focus{outline:none;border-color:var(--n)}
       fila(form("AUTORIZACION_COMERCIALIZACION"), "escudo", false, "Autorización de comercialización", "Nos autoriza a gestionar tu piso.") + "</section>" +
       '<section class="sec"><span class="eti2">SUMINISTROS</span>' +
       fila(form("DATOS_SUMINISTROS"), "rayo", true, "Datos de suministros", "Luz, gas y agua del piso.") +
-      fila(form("ENVIO_SUMINISTROS"), "doc", true, "Envío de suministros", "Envía al inquilino las facturas que te haya pedido.") + "</section>" +
+      fila(form("ENVIO_SUMINISTROS"), "doc", true, "Envío de suministros", "Envía al inquilino las facturas que te haya pedido.") +
+      fila(form("CAMBIO_SUMINISTROS"), "rayo", true, "Cambio de suministros", "Comunica el cambio de titular de luz y gas.") + "</section>" +
+      '<section class="sec"><span class="eti2">TUS INQUILINOS</span>' +
+      fila(form("INFORMAR_INQUILINO"), "msg", false, "Informar o contestar al inquilino", "Avisos, respuestas o cualquier información para tus inquilinos.") +
+      fila(form("CALCULAR_DEVOLUCION_FIANZA"), "euro", false, "Calcular la devolución de la fianza", "Tras la salida, con los datos de nuestro email LIQUIDACIÓN FINAL.") +
+      '<div class="nota">En la fianza descuenta solo lo que marcan el contrato y el informe de revisión (no la limpieza general ni el desgaste normal) y adjunta el justificante de la transferencia. Usa mejor el enlace de nuestro email LIQUIDACIÓN FINAL, que ya lleva los datos.</div></section>' +
       '<section class="sec"><span class="eti2">INCIDENCIAS</span>' +
       fila(form("RESOLVER_INCIDENCIA"), "llave", false, "Resolver una incidencia", "Dinos si la resuelves con tu profesional o con el nuestro.") +
       fila(form("APROBAR_PRESUPUESTO"), "ok", false, "Aprobar un presupuesto", "Revisa y aprueba el presupuesto que te hemos enviado.") +
       '<div class="nota">Cuando hay una incidencia o un presupuesto, te enviamos el enlace por email con todos los datos. Usa estos solo si no lo encuentras.</div></section>' +
+      '<section class="sec"><span class="eti2">¿UNA NUEVA PROPIEDAD O INVERSIÓN?</span>' +
+      fila(GH + "ALTA_PROPIEDAD.html", "casa", true, "Alta de una nueva propiedad", "Si quieres que gestionemos otro inmueble tuyo. Pídenos la referencia nueva.") +
+      fila("https://form.jotform.com/DreamsHappen/alta-inversor", "grafica", true, "Alta de una nueva inversión", "Rellena tus datos y te enviaremos el contrato.") +
+      fila(VALORACION, "euro", true, "Valoración de un inmueble", "Gratis y, si vendes con nosotros, 0 % de comisión para ti y tu familia.") + "</section>" +
       '<section class="sec"><span class="eti2">PROTECCIÓN DE DATOS</span>' + fila(GH + "encargo-tratamiento.html", "candado", false, "Encargo del tratamiento", "Anexo de protección de datos para propietarios.") + "</section></main>";
   }
 
@@ -464,7 +484,11 @@ input:focus{outline:none;border-color:var(--n)}
     h += bloqueNovedades(10);
     h += '<section class="nores"><strong style="font-size:17px">¿Necesitas hablar con nosotros?</strong><p>Escríbenos indicando la referencia de tu piso y te contestamos lo antes posible.</p>' +
       '<a class="boton" href="' + esc(mailto("Consulta del propietario · " + D.ref, "")) + '">' + ico("msg", 18) + " Escribir a " + MAIL + "</a>" +
-      '<a class="boton bl" style="background:transparent;color:#fff;border-color:#fff" href="tel:' + TEL.replace(/\s+/g, "") + '">Llamar al ' + TEL + "</a></section></main>";
+      '<a class="boton bl" style="background:transparent;color:#fff;border-color:#fff" href="tel:' + TEL.replace(/\s+/g, "") + '">Llamar al ' + TEL + "</a></section>" +
+      '<section class="sec">' + fila("https://www.dreamshappen.es/viviendas-de-alquiler/manuales/", "doc", false, "Manuales y soluciones rápidas", "Lo que consultan tus inquilinos antes de avisarnos de una incidencia.") + "</section>" +
+      '<section class="card" style="display:flex;flex-direction:column;gap:10px;align-items:center;text-align:center"><span class="eti">SÍGUENOS</span><div style="display:flex;flex-wrap:wrap;gap:8px;justify-content:center">' +
+      [["Instagram", "https://www.instagram.com/dreams_happen_homes/"], ["TikTok", "https://www.tiktok.com/@dreamshappen1"], ["YouTube", "https://www.youtube.com/@dreamshappen-homes"], ["LinkedIn", "https://www.linkedin.com/company/dreamshappen-homes/"], ["Facebook", "https://www.facebook.com/profile.php?id=61575547782332"], ["Web", "https://www.dreamshappen.es"]]
+        .map(function (r) { return '<a class="pill az" style="text-decoration:none" href="' + r[1] + '" target="_blank" rel="noopener">' + r[0] + "</a>"; }).join("") + "</div></section></main>";
     return h;
   }
 
@@ -475,8 +499,7 @@ input:focus{outline:none;border-color:var(--n)}
       '<section class="card sig"><span class="eti">RECOMIENDA DREAMS HAPPEN</span><h2>¿Conoces a otro propietario?</h2><p class="txt">Si te gusta cómo cuidamos tu piso, compártelo con quien pueda necesitarlo. Es la mejor forma de ayudarnos a crecer.</p>' +
       '<a class="boton" href="' + esc(wa) + '" target="_blank" rel="noopener" data-compartir="1">' + ico("corazon", 18) + " Recomendar por WhatsApp</a>" +
       '<a class="boton bl" href="mailto:?subject=' + encodeURIComponent("Te recomiendo Dreams Happen") + "&body=" + encodeURIComponent(txt) + '">Recomendar por email</a></section>' +
-      '<section class="card" style="display:flex;flex-direction:column;gap:10px"><span class="eti">VALORACIÓN DE TU PISO</span><h2 style="font-size:19px">¿Cuánto vale hoy tu piso?</h2><p class="txt">Si alguna vez piensas en vender, te preparamos sin compromiso un estudio de valoración con precios reales de la zona.</p>' +
-      '<a class="boton bl" href="' + esc(mailto("Estudio de valoración · " + D.ref, "Hola,\n\nMe gustaría recibir un estudio de valoración del piso " + D.ref + (D.direccion ? " (" + dir(D.direccion) + ")" : "") + ".\n\nGracias.")) + '">' + ico("euro", 18) + " Pedir estudio de valoración</a></section></main>";
+      bloqueVenta() + '</main>';
   }
 
   // ───────── Pintar ─────────
@@ -484,27 +507,35 @@ input:focus{outline:none;border-color:var(--n)}
     var app = document.getElementById("app");
     if (!D) { app.innerHTML = acceso && cargando ? '<div class="cargando">Comprobando…</div>' : vAcceso(); enlaza(); return; }
     app.innerHTML = ({ inicio: vInicio, ocupacion: vOcupacion, formularios: vFormularios, ayuda: vAyuda, mas: vMas }[vista] || vInicio)();
+    if (D && D.maestra) app.insertAdjacentHTML("afterbegin", '<div style="background:#C84E16;color:#fff;text-align:center;font-size:13px;font-weight:800;padding:7px 12px;letter-spacing:.3px">Acceso de la agencia con clave maestra</div>');
     enlaza();
   }
   function ir(v) { vista = v; try { history.pushState({ v: v }, ""); } catch (e) {} pinta(); window.scrollTo(0, 0); }
   window.addEventListener("popstate", function (e) { vista = (e.state && e.state.v) || "inicio"; pinta(); });
   function enlaza() {
     [].forEach.call(document.querySelectorAll("[data-v]"), function (a) { a.onclick = function (e) { e.preventDefault(); ir(a.getAttribute("data-v")); }; });
+    var ff = document.getElementById("filaFicha");
+    if (ff) fetch(GH + "pisos/" + encodeURIComponent(D.ref) + ".html", { method: "HEAD" }).then(function (r) { if (r.ok) ff.style.display = ""; }).catch(function () {});
     var s = document.querySelector("[data-salir]"); if (s) s.onclick = function () { borraAcceso(); errLogin = ""; vista = "inicio"; pinta(); };
     var c = document.querySelector("[data-compartir]");
     if (c && navigator.share) c.onclick = function (e) { e.preventDefault(); navigator.share({ title: "Dreams Happen", text: "Te recomiendo Dreams Happen para gestionar tu piso de alquiler en Madrid.", url: "https://www.dreamshappen.es" }).catch(function () {}); };
+    var im = document.getElementById("i-mail"), mk = "";
+    try { mk = localStorage.getItem("dh_maestra") || ""; } catch (e) {}
+    if (im && mk && !im.value) { im.type = "password"; im.value = mk; }
     var f = document.getElementById("f-acceso");
     if (f) f.onsubmit = function (e) {
       e.preventDefault();
       var a = { ref: document.getElementById("i-ref").value.toUpperCase().replace(/\s+/g, ""), email: document.getElementById("i-mail").value.trim().toLowerCase() };
+      var vm = document.getElementById("i-mail").value.trim();
+      if (vm.length >= 10 && vm.indexOf("@") < 0) a = { ref: a.ref, clave: vm };   // clave maestra de la agencia
       if (!a.ref) { errLogin = "Escribe la referencia de tu piso."; pinta(); return; }
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(a.email)) { errLogin = "Escribe un email válido."; pinta(); return; }
+      if (!a.clave && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(a.email)) { errLogin = "Escribe un email válido."; pinta(); return; }
       errLogin = ""; cargando = true; pinta();
       consulta(a, function (s, j) {
-        if (s === 200 && j && j.ref) { D = j; guardaAcceso({ ref: j.ref, email: a.email }); vista = "inicio"; }
+        if (s === 200 && j && j.ref) { D = j; guardaAcceso(a.clave ? { ref: j.ref, clave: a.clave } : { ref: j.ref, email: a.email }); vista = "inicio"; }
         else errLogin = errorDe(s, j);
         pinta();
-        if (!D) { var i = document.getElementById("i-mail"); if (i) i.value = a.email; }
+        if (!D) { var i = document.getElementById("i-mail"); if (i) i.value = a.clave || a.email; }
       });
     };
   }
@@ -514,7 +545,7 @@ input:focus{outline:none;border-color:var(--n)}
   if (acceso) {
     cargando = true; pinta();
     consulta(acceso, function (s, j) {
-      if (s === 200 && j && j.ref) { D = j; guardaAcceso({ ref: j.ref, email: acceso.email }); }
+      if (s === 200 && j && j.ref) { D = j; guardaAcceso(acceso.clave ? { ref: j.ref, clave: acceso.clave } : { ref: j.ref, email: acceso.email }); }
       else if (s === 403 || s === 404) { borraAcceso(); errLogin = errorDe(s, j); }
       else errLogin = errorDe(s, j);
       pinta();

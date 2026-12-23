@@ -296,7 +296,8 @@ input:focus{outline:none;border-color:var(--n)}
   function guardaAcceso(a) {
     acceso = a;
     try { localStorage.setItem(CLAVE, JSON.stringify(a)); } catch (e) {}
-    try { history.replaceState(null, "", location.pathname + "?ref=" + encodeURIComponent(a.ref) + "#k=" + b64(a.ref + "|" + a.email)); } catch (e) {}
+    if (a.clave) try { localStorage.setItem("dh_maestra", a.clave); } catch (e) {}
+    try { history.replaceState(null, "", location.pathname + "?ref=" + encodeURIComponent(a.ref) + (a.clave ? "" : "#k=" + b64(a.ref + "|" + a.email))); } catch (e) {}
   }
   function borraAcceso() {
     acceso = null; D = null;
@@ -305,12 +306,13 @@ input:focus{outline:none;border-color:var(--n)}
   }
   function consulta(a, alAcabar) {
     cargando = true;
-    fetch(API + "?ref=" + encodeURIComponent(a.ref) + "&email=" + encodeURIComponent(a.email), { credentials: "omit" })
+    fetch(API + "?ref=" + encodeURIComponent(a.ref) + (a.clave ? "&clave=" + encodeURIComponent(a.clave) : "&email=" + encodeURIComponent(a.email)), { credentials: "omit" })
       .then(function (r) { return r.json().then(function (j) { return { s: r.status, j: j }; }); })
       .then(function (o) { cargando = false; alAcabar(o.s, o.j); })
       .catch(function () { cargando = false; alAcabar(0, null); });
   }
   function errorDe(s, j) {
+    if (j && j.error === "noclave") { try { localStorage.removeItem("dh_maestra"); } catch (e) {} return "Clave maestra incorrecta."; }
     var e = j && j.error;
     if (s === 403 || e === "noacceso") return t("eNoAcceso");
     if (s === 404 || e === "noref") return t("eNoRef");
@@ -524,6 +526,7 @@ input:focus{outline:none;border-color:var(--n)}
     if (D.fase === "entrada" && ["inicio", "emergencias", "dudas"].indexOf(vista) < 0) vista = "inicio";
     if (D.fase === "reserva" && ["inicio", "dudas"].indexOf(vista) < 0) vista = "inicio";
     app.innerHTML = { inicio: vInicio, emergencias: vEmergencias, estancia: vEstancia, suministros: vSuministros, salida: vSalida, ayuda: vAyuda, easy: vEasy, dudas: vDudas }[vista]();
+    if (D && D.maestra) app.insertAdjacentHTML("afterbegin", '<div style="background:#C84E16;color:#fff;text-align:center;font-size:13px;font-weight:800;padding:7px 12px;letter-spacing:.3px">Acceso de la agencia con clave maestra</div>');
     enlaza();
   }
   function ir(v) { vista = v; try { history.pushState({ v: v }, ""); } catch (e) {} pinta(); window.scrollTo(0, 0); }
@@ -533,18 +536,23 @@ input:focus{outline:none;border-color:var(--n)}
     [].forEach.call(document.querySelectorAll("[data-l]"), function (b) { b.onclick = function () { lang = b.getAttribute("data-l"); try { localStorage.setItem("dh_lang", lang); } catch (e) {} pinta(); }; });
     [].forEach.call(document.querySelectorAll("[data-p]"), function (b) { b.onclick = function () { problema = b.getAttribute("data-p"); pinta(); }; });
     var s = document.querySelector("[data-salir]"); if (s) s.onclick = function () { borraAcceso(); errLogin = ""; vista = "inicio"; pinta(); };
+    var im = document.getElementById("i-mail"), mk = "";
+    try { mk = localStorage.getItem("dh_maestra") || ""; } catch (e) {}
+    if (im && mk && !im.value) { im.type = "password"; im.value = mk; }
     var f = document.getElementById("f-acceso");
     if (f) f.onsubmit = function (e) {
       e.preventDefault();
       var a = { ref: document.getElementById("i-ref").value.toUpperCase().replace(/\s+/g, ""), email: document.getElementById("i-mail").value.trim().toLowerCase() };
+      var vm = document.getElementById("i-mail").value.trim();
+      if (vm.length >= 10 && vm.indexOf("@") < 0) a = { ref: a.ref, clave: vm };   // clave maestra de la agencia
       if (!a.ref) { errLogin = t("eNoRef"); pinta(); return; }
-      if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(a.email)) { errLogin = t("eNoEmail"); pinta(); return; }
+      if (!a.clave && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(a.email)) { errLogin = t("eNoEmail"); pinta(); return; }
       errLogin = ""; cargando = true; pinta();
       consulta(a, function (s, j) {
-        if (s === 200 && j && j.ref) { D = j; guardaAcceso({ ref: j.ref, email: a.email }); vista = "inicio"; }
+        if (s === 200 && j && j.ref) { D = j; guardaAcceso(a.clave ? { ref: j.ref, clave: a.clave } : { ref: j.ref, email: a.email }); vista = "inicio"; }
         else { errLogin = errorDe(s, j); var m = document.getElementById("i-mail"); }
         pinta();
-        if (!D) { var i = document.getElementById("i-mail"); if (i) i.value = a.email; }
+        if (!D) { var i = document.getElementById("i-mail"); if (i) i.value = a.clave || a.email; }
       });
     };
   }
@@ -554,7 +562,7 @@ input:focus{outline:none;border-color:var(--n)}
   if (acceso) {
     cargando = true; pinta();
     consulta(acceso, function (s, j) {
-      if (s === 200 && j && j.ref) { D = j; guardaAcceso({ ref: j.ref, email: acceso.email }); }
+      if (s === 200 && j && j.ref) { D = j; guardaAcceso(acceso.clave ? { ref: j.ref, clave: acceso.clave } : { ref: j.ref, email: acceso.email }); }
       else if (s === 403 || s === 404) { borraAcceso(); errLogin = errorDe(s, j); }
       else { errLogin = errorDe(s, j); }
       pinta();
