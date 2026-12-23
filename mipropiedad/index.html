@@ -416,12 +416,13 @@ input:focus{outline:none;border-color:var(--n)}
   function vInicio() {
     var h = cabPiso() + '<main class="vista">' + bloqueVenta() + botonSituacion() + ((D.pendientes || []).length ? bloquePendientes() : "");
     var ps = periodos();
-    h += '<section class="sec"><h3>Tu propiedad</h3><div class="grid">' +
+    h += '<section class="sec"><h3>Tu propiedad</h3>' +
+      '<a href="' + esc(GH + "pisos/" + encodeURIComponent(D.ref) + ".html?propietario=1") + '" target="_blank" rel="noopener" class="fila" id="filaFicha" style="margin-bottom:12px;display:none"><div class="ic o">' + ico("megafono") + '</div><span class="ft"><strong>El anuncio de tu piso</strong><span class="d">La ficha con fotos, vídeo y plano que ven los interesados</span></span><span class="flecha">' + ico("flecha", 18) + "</span></a>" +
+      '<div class="grid">' +
       mc("ocupacion", "grafica", true, "Ocupación e inquilinos", ps.length ? "Línea de tiempo y perfiles verificados" : "Historial de tu piso") +
       mc("formularios", "doc", false, "Formularios", "Datos, suministros e incidencias") +
       mc("ayuda", "ayuda", false, "Ayuda", "Preguntas frecuentes, contrato y contacto") +
-      mc("mas", "corazon", true, "Recomiéndanos", "Recomendar Dreams Happen") + "</div>" +
-      '<a href="' + esc(GH + "pisos/" + encodeURIComponent(D.ref) + ".html?propietario=1") + '" target="_blank" rel="noopener" class="fila" id="filaFicha" style="margin-top:12px;display:none"><div class="ic o">' + ico("megafono") + '</div><span class="ft"><strong>El anuncio de tu piso</strong><span class="d">La ficha con fotos, vídeo y plano que ven los interesados</span></span><span class="flecha">' + ico("flecha", 18) + "</span></a></section>";
+      mc("mas", "corazon", true, "Recomiéndanos", "Recomendar Dreams Happen") + "</div>" + "</section>";
     h += bloqueNovedades(2) + act() + pie();
     return h + "</main>";
   }
