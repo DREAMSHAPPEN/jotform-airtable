@@ -41,8 +41,8 @@ X={ # enlaces que no son formularios con ?referencia=
    "m":"App interna de la agencia OUR."},
  "MYHOME":{"e":"📲","t":"Portal del inquilino MYHOME","d":"Pagos, incidencias y consultas","u":B+"myhome/",
    "m":"Durante tu alquiler, todo se gestiona desde el Portal del inquilino MYHOME: justificantes de pago, incidencias, emergencias y consultas. Añádelo a la pantalla de inicio de tu móvil."},
- "MYPROPERTY":{"e":"📲","t":"Portal del propietario MYPROPERTY","d":"Toda la información de tu propiedad","u":"https://eu.jotform.com/app/260064682561356",
-   "m":"Desde el Portal del propietario MYPROPERTY puedes consultar y gestionar todo lo de tu propiedad. Añádelo a la pantalla de inicio de tu móvil."},
+ "MYPROPERTY":{"e":"📲","t":"Portal del propietario Mi propiedad","d":"Situación de tu piso, formularios y ayuda","u":B+"mipropiedad/",
+   "m":"Desde el Portal del propietario Mi propiedad puedes ver la situación de tu piso y enviarnos los formularios que necesites. Entras con la referencia de tu piso y tu email. Añádelo a la pantalla de inicio de tu móvil."},
 }
 
 items={}
@@ -53,6 +53,7 @@ for k,v in X.items(): items[k]=dict(v,ref=False)
 # Resuelve tus dudas va por My Home (vista «Resuelve tus dudas»: FAQ + formulario según la fase del inquilino)
 items["RESUELVE_TUS_DUDAS"].update(u=B+"myhome/?v=dudas")
 items["MYHOME"]["ref"]=True  # myhome/?referencia=XXX
+items["MYPROPERTY"]["ref"]=True  # mipropiedad/?referencia=XXX (23/12/2026: Mi propiedad sustituye al MYPROPERTY de JotForm)
 for s in SECS:
     for _,ks in s[3]:
         for k in ks: assert k in items,k
