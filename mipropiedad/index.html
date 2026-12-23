@@ -415,16 +415,15 @@ input:focus{outline:none;border-color:var(--n)}
     return '<a href="#" data-v="situacion" class="card" style="display:flex;gap:14px;align-items:center;text-decoration:none;color:inherit;border:2px solid var(--n)">' +
       '<div class="ic' + (activo ? " o" : "") + '" style="width:52px;height:52px;flex:none">' + ico("casa", 26) + '</div>' +
       '<span style="display:flex;flex-direction:column;gap:4px;flex:1"><span class="eti">' + (activo ? "HAY MOVIMIENTO EN TU PISO" : "SITUACIÓN DE TU PISO") + '</span><strong style="font-size:19px;color:var(--n)">Ver la situación de tu piso</strong>' +
-      '<span style="font-size:14px;color:var(--t);line-height:1.4">' + esc(resumenSituacion()) + '</span><span style="font-size:13px;color:var(--o2);font-weight:700">Estado, renovación, salidas, entradas y anuncio</span></span>' +
+      '<span style="font-size:14px;color:var(--t);line-height:1.4">' + esc(resumenSituacion()) + '</span><span style="font-size:13px;color:var(--o2);font-weight:700">Estado, renovación, salidas y entradas</span></span>' +
       '<span class="flecha">' + ico("flecha", 20) + "</span></a>";
   }
   function vSituacion() {
-    var h = cab(true, "Situación de tu piso", D.ref) + '<main class="vista">' + bloqueSalida() + bloqueEntrada() + bloqueEstado() + bloqueRenovacion() + bloqueComercializacion();
-    if (!(D.pendientes || []).length) h += bloquePendientes();
+    var h = cab(true, "Situación de tu piso", D.ref) + '<main class="vista">' + bloqueSalida() + bloqueEntrada() + bloqueEstado() + bloqueRenovacion();
     return h + act() + "</main>";
   }
   function vInicio() {
-    var h = cabPiso() + '<main class="vista">' + bloqueVenta() + botonSituacion() + ((D.pendientes || []).length ? bloquePendientes() : "");
+    var h = cabPiso() + '<main class="vista">' + bloqueVenta() + botonSituacion() + bloquePendientes() + bloqueComercializacion();
     var ps = periodos();
     h += '<section class="sec"><h3>Tu propiedad</h3>' +
       '<section class="card" style="display:flex;flex-direction:column;gap:10px;margin-bottom:12px"><div style="display:flex;gap:12px;align-items:center"><div class="ic o" id="fotoPiso" style="overflow:hidden">' + ico("megafono") + '</div><div><h2 style="font-size:18px">El anuncio de tu piso</h2><span style="font-size:14px;color:var(--t2)">Lo que ven los interesados</span></div></div>' +
