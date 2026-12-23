@@ -783,9 +783,9 @@ JotForm.paymentExtrasOnTheFly([{"name":"clickTo","qid":"1","text":"Envianos just
         <div id="cid_273" class="form-input-wide" data-layout="full">
           <div id="text_273" class="form-html" data-component="text" tabindex="-1">
             <div style="text-align: center; border: 1.5px solid #f3d3c6; border-radius: 10px; padding: 16px 12px; font-family: tahoma, arial, helvetica, sans-serif;">
-              <p style="margin: 0 0 4px; color: #16284a; font-size: 14pt;"><strong>¿Dudas sobre el pago?</strong></p>
-              <p style="margin: 0 0 12px; color: #56607a; font-size: 11pt;">Cuánto se paga, a quién y qué pagas al recoger las llaves</p>
-              <p style="margin: 0;"><a href="https://alquiler.dreamshappen.es/faq.html#pagos" target="_blank" rel="nofollow" style="display: inline-block; background-color: #bd4b31; color: #ffffff; font-weight: bold; text-decoration: none; padding: 10px 20px; border-radius: 999px; font-size: 11pt;">VER PREGUNTAS FRECUENTES</a></p>
+              <p style="margin: 0 0 4px; color: #16284a; font-size: 14pt;"><strong>¿Tienes alguna duda antes de pagar?</strong></p>
+              <p style="margin: 0 0 12px; color: #16284a; font-size: 11pt;">Las dudas sobre una reserva en curso las contestamos <strong>con prioridad</strong>, normalmente <strong>en pocas horas</strong>. También puedes ver las preguntas frecuentes sobre la reserva.</p>
+              <p style="margin: 0;"><a id="dhConsultaReserva" href="https://alquiler.dreamshappen.es/PROPONER_O_PREGUNTAR.html?m=reserva" target="_blank" rel="nofollow" style="display: inline-block; background-color: #16284a; color: #ffffff; font-weight: bold; text-decoration: none; padding: 10px 20px; border-radius: 999px; font-size: 11pt; margin: 4px;">HACER UNA CONSULTA · RESPUESTA RÁPIDA</a> <a href="https://alquiler.dreamshappen.es/faq/reserva/" target="_blank" rel="nofollow" style="display: inline-block; background-color: #bd4b31; color: #ffffff; font-weight: bold; text-decoration: none; padding: 10px 20px; border-radius: 999px; font-size: 11pt; margin: 4px;">VER PREGUNTAS FRECUENTES</a></p>
             </div>
           </div>
         </div>
@@ -1895,6 +1895,16 @@ window.DH_PROXY="https://dh-datos.curly-math-056c.workers.dev/f/PAGO_RESERVA/";
     hecho = true; r.dispatchEvent(new Event("input", { bubbles: true }));
   }
   window.addEventListener("load", function () { [600, 1500, 3000].forEach(function (t) { setTimeout(lanza, t); }); });
+})();
+</script>
+<script>
+/* DH (24/12/2026): el botón «Hacer una consulta» lleva la referencia escrita y abre DUDA RESERVA EN CURSO */
+(function(){
+  function refActual(){ var i=document.getElementById('input_296'); return i ? String(i.value||'').replace(/\s+/g,'').toUpperCase().replace(/[^A-Z0-9\-]/g,'') : ''; }
+  document.addEventListener('click', function(ev){
+    var a = ev.target && ev.target.closest ? ev.target.closest('#dhConsultaReserva') : null; if(!a) return;
+    var r = refActual(); a.href = 'https://alquiler.dreamshappen.es/PROPONER_O_PREGUNTAR.html?m=reserva' + (r ? '&ref=' + encodeURIComponent(r) : '');
+  }, true);
 })();
 </script>
 </body>
