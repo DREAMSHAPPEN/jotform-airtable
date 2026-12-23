@@ -353,7 +353,7 @@ input:focus{outline:none;border-color:var(--n)}
     var subs = {}; if (f.llaves) subs.llaves = "Hecho · " + fecha(f.llaves) + (f.hora ? " · " + f.hora : "");
     var ini = f.entrada || f.inicio || f.cambio;
     var tit = e.renovacion ? "Renovación del contrato" : e.caso === "cambio" || e.caso === "renovacionCambio" ? "Cambio de inquilino" : "Entrada del nuevo inquilino";
-    return '<section class="card"><div style="display:flex;gap:12px;align-items:center;margin-bottom:10px"><div class="ic o">' + ico("entrada") + '</div><div><h2 style="font-size:18px">' + esc(tit) + "</h2>" +
+    return '<section class="card" style="border:2px solid var(--o);box-shadow:0 6px 20px rgba(200,78,22,.18)"><span class="pill li" style="background:var(--o);color:#fff;margin-bottom:10px">● EN CURSO</span><div style="display:flex;gap:12px;align-items:center;margin-bottom:10px"><div class="ic o">' + ico("entrada") + '</div><div><h2 style="font-size:18px">' + esc(tit) + "</h2>" +
       (ini ? '<span style="font-size:14px;color:var(--t2)">' + (e.renovacion ? "Nuevo contrato desde el " : "Fecha prevista: ") + "<b style=\"color:var(--n)\">" + fecha(ini) + "</b></span>" : "") + '</div></div><div class="pasos">' + listaPasos(orden, ok, NOM_E, subs) + "</div></section>";
   }
   function bloqueSalida() {
@@ -364,7 +364,7 @@ input:focus{outline:none;border-color:var(--n)}
     if (f.franja) subs.franja = "Hecho · " + fecha(f.franja) + (f.hora ? " · " + f.hora.toLowerCase() : "");
     if (s.revision) subs.fianza = "Revisión del piso hecha el " + fecha(s.revision);
     else if (!ok.checkout) subs.fianza = "Tras el CHECK-OUT";
-    return '<section class="card"><div style="display:flex;gap:12px;align-items:center;margin-bottom:10px"><div class="ic o">' + ico("salida") + '</div><div><h2 style="font-size:18px">Salida del inquilino</h2><span style="font-size:14px;color:var(--t2)">Fecha de salida: <b style="color:var(--n)">' + fecha(f.salida) + '</b></span></div></div><div class="pasos">' +
+    return '<section class="card" style="border:2px solid var(--o);box-shadow:0 6px 20px rgba(200,78,22,.18)"><span class="pill li" style="background:var(--o);color:#fff;margin-bottom:10px">● EN CURSO</span><div style="display:flex;gap:12px;align-items:center;margin-bottom:10px"><div class="ic o">' + ico("salida") + '</div><div><h2 style="font-size:18px">Salida del inquilino</h2><span style="font-size:14px;color:var(--t2)">Fecha de salida: <b style="color:var(--n)">' + fecha(f.salida) + '</b></span></div></div><div class="pasos">' +
       listaPasos(["fecha", "franja", "checkout", "fianza"], ok, nom, subs) + "</div>" +
       (f.limiteFianza ? '<p class="txt" style="font-size:14px;margin-top:10px">' + (s.revision ? "Ya hemos revisado el piso. " : "") + 'Tras la revisión te enviaremos la liquidación para que calcules la devolución de la fianza. Plazo: hasta el ' + fecha(f.limiteFianza) + ".</p>" : "") + "</section>";
   }
@@ -409,7 +409,7 @@ input:focus{outline:none;border-color:var(--n)}
       '<span class="flecha">' + ico("flecha", 20) + "</span></a>";
   }
   function vSituacion() {
-    var h = cab(true, "Situación de tu piso", D.ref) + '<main class="vista">' + bloqueEstado() + bloqueRenovacion() + bloqueSalida() + bloqueEntrada() + bloqueComercializacion();
+    var h = cab(true, "Situación de tu piso", D.ref) + '<main class="vista">' + bloqueSalida() + bloqueEntrada() + bloqueEstado() + bloqueRenovacion() + bloqueComercializacion();
     if (!(D.pendientes || []).length) h += bloquePendientes();
     return h + act() + "</main>";
   }
