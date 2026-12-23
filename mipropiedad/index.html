@@ -242,7 +242,7 @@ input:focus{outline:none;border-color:var(--n)}
   }
   function cabPiso() {
     var sub = D.nombre ? "Hola, " + D.nombre : "Tu propiedad";
-    return cab(false, "", "").replace("</header>", '<div class="piso"><small>' + esc(sub) + "</small><h1>" + esc(D.ref + (D.direccion ? " · " + dir(D.direccion) : "")) + "</h1></div></header>");
+    return cab(false, "", "").replace("</header>", '<div class="piso"><small>' + esc(sub) + "</small><h1>" + esc(D.ref + (D.direccion ? " · " + dir(D.direccion) : "")) + "</h1></div>" + bloqueFidelidad() + "</header>");
   }
   function ext(u, cls) { return '<a href="' + esc(u) + '" class="' + (cls || "boton") + '" target="_blank" rel="noopener">'; }
   function fila(u, icono, o, titulo, desc, interna) {
@@ -371,7 +371,7 @@ input:focus{outline:none;border-color:var(--n)}
 
   function bloqueFidelidad() {
     if (!D.fidelidad) return "";
-    return '<div class="badge"><div class="st">2027</div><div><b>Tienes el descuento de fidelidad 2027</b><span>En tus honorarios: el 30 % de la renta en contratos de 12 meses, y la parte proporcional en contratos más cortos.</span></div></div>';
+    return '<div class="badge" style="margin-top:14px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.22)"><div class="st">2027</div><div><b>Tienes el descuento de fidelidad 2027</b><span>En tus honorarios: el 30 % de la renta en contratos de 12 meses, y la parte proporcional en contratos más cortos.</span></div></div>';
   }
 
   function bloqueNovedades(max) {
@@ -392,15 +392,36 @@ input:focus{outline:none;border-color:var(--n)}
       '<p style="margin:0;font-size:15px;line-height:1.5;color:#FFF3EC">Te preparamos sin compromiso un estudio de valoración con precios reales de la zona, para que sepas cuánto vale hoy.</p>' +
       '<a class="boton" style="background:#fff;color:#C84E16" target="_blank" rel="noopener" href="' + esc(VALORACION) + '">' + ico("euro", 18, "#C84E16") + " Pedir estudio de valoración gratis</a></section>";
   }
+  function resumenSituacion() {
+    var e = D.estado, partes = [];
+    partes.push(e === "alquilado" ? "Alquilado" + (D.salidaPrevista ? " hasta el " + fecha(D.salidaPrevista) : "") : e === "larga" ? "Alquilado · larga estancia" : e === "baja" ? "Fuera de la cartera" : "Libre");
+    if (D.salida) partes.push("salida del inquilino en marcha");
+    if (D.entrada) partes.push(D.entrada.renovacion ? "renovación en marcha" : "entrada de nuevo inquilino en marcha");
+    else if (D.comercializacion && D.comercializacion.estado === "anunciado") partes.push("anunciado");
+    return partes.join(" · ");
+  }
+  function botonSituacion() {
+    var activo = !!(D.salida || D.entrada);
+    return '<a href="#" data-v="situacion" class="card" style="display:flex;gap:14px;align-items:center;text-decoration:none;color:inherit;border:2px solid var(--n)">' +
+      '<div class="ic' + (activo ? " o" : "") + '" style="width:52px;height:52px;flex:none">' + ico("casa", 26) + '</div>' +
+      '<span style="display:flex;flex-direction:column;gap:4px;flex:1"><span class="eti">' + (activo ? "HAY MOVIMIENTO EN TU PISO" : "SITUACIÓN DE TU PISO") + '</span><strong style="font-size:19px;color:var(--n)">Ver la situación de tu piso</strong>' +
+      '<span style="font-size:14px;color:var(--t);line-height:1.4">' + esc(resumenSituacion()) + '</span><span style="font-size:13px;color:var(--o2);font-weight:700">Estado, renovación, salidas, entradas y anuncio</span></span>' +
+      '<span class="flecha">' + ico("flecha", 20) + "</span></a>";
+  }
+  function vSituacion() {
+    var h = cab(true, "Situación de tu piso", D.ref) + '<main class="vista">' + bloqueEstado() + bloqueRenovacion() + bloqueSalida() + bloqueEntrada() + bloqueComercializacion();
+    if (!(D.pendientes || []).length) h += bloquePendientes();
+    return h + act() + "</main>";
+  }
   function vInicio() {
-    var h = cabPiso() + '<main class="vista">' + bloquePendientes() + bloqueEstado() + bloqueFidelidad() + bloqueRenovacion() + bloqueSalida() + bloqueComercializacion() + bloqueEntrada();
+    var h = cabPiso() + '<main class="vista">' + bloqueVenta() + botonSituacion() + ((D.pendientes || []).length ? bloquePendientes() : "");
     var ps = periodos();
     h += '<section class="sec"><h3>Tu propiedad</h3><div class="grid">' +
       mc("ocupacion", "grafica", true, "Ocupación e inquilinos", ps.length ? "Línea de tiempo y perfiles verificados" : "Historial de tu piso") +
       mc("formularios", "doc", false, "Formularios", "Datos, suministros e incidencias") +
       mc("ayuda", "ayuda", false, "Ayuda", "Preguntas frecuentes, contrato y contacto") +
       mc("mas", "corazon", true, "Recomiéndanos", "Recomendar Dreams Happen") + "</div>" +
-      '<a href="' + esc(GH + "pisos/" + encodeURIComponent(D.ref) + ".html?propietario=1") + '" target="_blank" rel="noopener" class="fila" id="filaFicha" style="margin-top:12px;display:none"><div class="ic o">' + ico("megafono") + '</div><span class="ft"><strong>El anuncio de tu piso</strong><span class="d">La ficha con fotos, vídeo y plano que ven los interesados</span></span><span class="flecha">' + ico("flecha", 18) + "</span></a></section>" + bloqueVenta();
+      '<a href="' + esc(GH + "pisos/" + encodeURIComponent(D.ref) + ".html?propietario=1") + '" target="_blank" rel="noopener" class="fila" id="filaFicha" style="margin-top:12px;display:none"><div class="ic o">' + ico("megafono") + '</div><span class="ft"><strong>El anuncio de tu piso</strong><span class="d">La ficha con fotos, vídeo y plano que ven los interesados</span></span><span class="flecha">' + ico("flecha", 18) + "</span></a></section>";
     h += bloqueNovedades(2) + act() + pie();
     return h + "</main>";
   }
@@ -506,7 +527,7 @@ input:focus{outline:none;border-color:var(--n)}
   function pinta() {
     var app = document.getElementById("app");
     if (!D) { app.innerHTML = acceso && cargando ? '<div class="cargando">Comprobando…</div>' : vAcceso(); enlaza(); return; }
-    app.innerHTML = ({ inicio: vInicio, ocupacion: vOcupacion, formularios: vFormularios, ayuda: vAyuda, mas: vMas }[vista] || vInicio)();
+    app.innerHTML = ({ inicio: vInicio, situacion: vSituacion, ocupacion: vOcupacion, formularios: vFormularios, ayuda: vAyuda, mas: vMas }[vista] || vInicio)();
     if (D && D.maestra) app.insertAdjacentHTML("afterbegin", '<div style="background:#C84E16;color:#fff;text-align:center;font-size:13px;font-weight:800;padding:7px 12px;letter-spacing:.3px">Acceso de la agencia con clave maestra</div>');
     enlaza();
   }

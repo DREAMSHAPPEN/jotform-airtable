@@ -15,7 +15,7 @@
      si está alquilado con fecha; debajo, hasta 4 pisos disponibles (dh-datos /disponibilidad + pisos/indice.js) y «Ver todos los pisos».
    - «Lo que pagas»: HONORARIOS = fianza (es la reserva) + honorarios de agencia + Wi-Fi 19 €/mes; EASY LIVING = fianza en dos partes
      (30 % al reservar + resto en llaves) + Easy Living 36 €/mes. Con EASY LIVING salen además la etiqueta y el bloque de servicios.
-   Vista del propietario (Mi propiedad): ?propietario=1, sin honorarios de agencia ni precio de Easy Living.
+   Vista del propietario (Mi propiedad): ?propietario=1, sin honorarios de agencia ni precios de Easy Living y Wi-Fi.
   Prueba sin tocar Airtable: ?prueba=alquilado, ?prueba=libre, ?prueba=easyliving, ?prueba=honorarios (se combinan con comas). */
 (function () {
   var D = window.DATOS || {};
@@ -87,7 +87,7 @@ subHtml(D.sub) +
 '<div class="pagos" id="pagos"><p class="ptit2">Lo que pagas</p>' +
 '<div class="pl"><div class="pf"><span>Fianza <small>· una mensualidad</small></span><strong id="fianzaTxt"></strong></div><div class="desg" id="fianzaDesg"><div class="pf"><span><em class="mo">Al reservar</em><i id="resLbl"></i></span><strong id="resImp"></strong></div><div class="pf" id="fRestoF"><span><em class="mo">En la entrega de llaves</em>Resto de la fianza</span><strong id="restoImp"></strong></div></div><p class="ps pchico" id="fianzaSub"></p></div>' +
 '<div class="pl" id="plHon"><div class="pf"><span>Honorarios de agencia <small>· una mensualidad</small></span><strong id="honImp"></strong></div><div class="desg"><div class="pf"><span><em class="mo">En la entrega de llaves</em>Honorarios completos</span></div></div></div>' +
-'<div class="pl" id="plWifi"><div class="pf"><span>Wi-Fi</span><strong>19 € / mes</strong></div><div class="desg"><div class="pf"><span><em class="mo">En la entrega de llaves</em>Todos los meses de la estancia.</span></div></div></div>' +
+'<div class="pl" id="plWifi"><div class="pf"><span>Wi-Fi</span><strong id="wifiPrecio">19 € / mes</strong></div><div class="desg"><div class="pf"><span><em class="mo">En la entrega de llaves</em>Todos los meses de la estancia.</span></div></div></div>' +
 '<div class="pl" id="plEL" hidden><div class="pf"><span>Easy Living</span><strong id="elPrecio">36 € / mes</strong></div><p class="ps elinc2">Incluye Wi-Fi, seguro de hogar y menaje; <a class="elver" href="../EASY_LIVING.html">ver servicios →</a></p><div class="desg"><div class="pf"><span><em class="mo">En la entrega de llaves</em>Por residente y todos los meses del contrato.</span></div></div></div>' +
 '</div>' +
 '<div class="pasos"><p class="ptit">Así se reserva este piso</p>' +
@@ -244,6 +244,7 @@ subHtml(D.sub) +
     if (/[?&]propietario=1/.test(location.search)) {
       document.getElementById("plHon").hidden = true;
       var ep = document.getElementById("elPrecio"); if (ep) ep.hidden = true;
+      var wp = document.getElementById("wifiPrecio"); if (wp) wp.hidden = true;   // tampoco el precio del Wi-Fi (19 €) en honorarios
       t("elTxt", "Con este piso tus inquilinos cuentan con los servicios Easy Living by Dreams Happen.");
       var inc = document.querySelector("#plEL .elinc2"); if (inc) inc.textContent = "Incluye Wi-Fi, seguro de hogar y menaje.";
       [].forEach.call(document.querySelectorAll('a[href="../EASY_LIVING.html"]'), function (a) { if (a.id === "chipEL") a.removeAttribute("href"); else a.hidden = true; });
