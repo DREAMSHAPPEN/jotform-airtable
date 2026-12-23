@@ -268,6 +268,8 @@ async function myhome(url, env, ip) {
 // comercialización, el historial de contratos (CONTRATOS) con el enlace a cada informe de solvencia y lo que falta del
 // propietario. Nunca nombres, DNI, emails ni teléfonos de inquilinos, ni importes (solo el nombre de pila del propietario).
 function dmas(d, n) { const x = new Date(String(d).slice(0, 10) + "T12:00:00Z"); x.setUTCDate(x.getUTCDate() + n); return x.toISOString().slice(0, 10); }
+// Enlace a la publicación del piso en una red (URL INSTAGRAM / URL TIKTOK de CARTERA): solo https de ese dominio
+function redSocial(u, dominio) { u = String(u || "").trim(); try { const x = new URL(u); return x.protocol === "https:" && (x.hostname === dominio || x.hostname.endsWith("." + dominio)) ? x.href : null; } catch (e) { return null; } }
 async function myproperty(url, env, ip) {
   const ref = limpiaRef(url.searchParams.get("ref"));
   let email = (url.searchParams.get("email") || "").trim().toLowerCase();
@@ -279,7 +281,7 @@ async function myproperty(url, env, ip) {
   const piso = await at(env, "CARTERA INMUEBLES", "UPPER(TRIM({REFERENCIA}))='" + ref + "'",
     ["REFERENCIA", "DIRECCIÓN", "EMAIL P1", "EMAIL P2", "EMAIL P3", "NAME P1", "NAME P2", "NAME P3", "MODALIDAD", "HON", "BAJA",
      "CÓDIGO ENTRADA", "CÓDIGO SALIDA", "Fecha CHECK IN", "Fecha CHECK OUT", "Fecha CHECK OUT ANTERIOR", "CONFIRMACION FECHA SALIDA",
-     "NO RENOVAR", "CONTRATO", "ESTANCIA MÍNIMA", "ADMITE RESERVA", "FECHA REVISIÓN SALIDA", "AUTORIZACION FIRMADA", "Nº CUPS LUZ", "URL ANUNCIO"]);
+     "NO RENOVAR", "CONTRATO", "ESTANCIA MÍNIMA", "ADMITE RESERVA", "FECHA REVISIÓN SALIDA", "AUTORIZACION FIRMADA", "Nº CUPS LUZ", "URL ANUNCIO", "URL INSTAGRAM", "URL TIKTOK"]);
   if (piso.length !== 1) return resp(404, { error: "noref" });
   const p = piso[0], hoy = hoyMadrid();
   let n = 0;
@@ -362,6 +364,7 @@ async function myproperty(url, env, ip) {
     estado: estadoPiso, salidaPrevista, contratoHasta: actual ? actual.fin : null,
     fidelidad: ["V1", "V2"].includes(sel(p["HON"])), easyLiving: sel(p["MODALIDAD"]) === "EASY LIVING",
     entrada, salida, renovacion, comercializacion, pendientes,
+    instagram: redSocial(p["URL INSTAGRAM"], "instagram.com"), tiktok: redSocial(p["URL TIKTOK"], "tiktok.com"),
     contratos: contratos.map(c => Object.assign(c, { actual: c === actual, proximo: c === proximo })) });
 }
 
