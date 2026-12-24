@@ -1749,6 +1749,7 @@ window.DH_PROXY="https://dh-datos.curly-math-056c.workers.dev/f/AUTORIZACION_COM
       ev.preventDefault();
       ev.stopImmediatePropagation();
       mensaje(error);
+      setTimeout(function(){ try { if (window.JotForm && JotForm.enableButtons) JotForm.enableButtons(); } catch(e){} var bs=document.querySelectorAll(".form-submit-button"); for (var i=0;i<bs.length;i++){ bs[i].disabled=false; bs[i].removeAttribute("disabled"); } }, 400);
       return false;
     }
     mensaje("");

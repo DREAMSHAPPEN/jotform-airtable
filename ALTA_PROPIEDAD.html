@@ -1074,7 +1074,7 @@ window.DH_PROXY="https://dh-datos.curly-math-056c.workers.dev/f/ALTA_PROPIEDAD/"
     } else if (!val(o.firma)) {
       error = "Falta la firma en el bloque del Propietario " + o.n + " (" + val(o.nombre) + (val(o.dni) ? ", DNI " + val(o.dni) : "") + "), que es el titular de la cuenta. Puede firmar cualquier persona en su nombre.";
     }
-    if (error) { ev.preventDefault(); ev.stopImmediatePropagation(); mensaje(error); return false; }
+    if (error) { ev.preventDefault(); ev.stopImmediatePropagation(); mensaje(error); setTimeout(function(){ try { if (window.JotForm && JotForm.enableButtons) JotForm.enableButtons(); } catch(e){} var bs=document.querySelectorAll(".form-submit-button"); for (var i=0;i<bs.length;i++){ bs[i].disabled=false; bs[i].removeAttribute("disabled"); } }, 400); return false; }
     mensaje("");
   }, true);
 })();
