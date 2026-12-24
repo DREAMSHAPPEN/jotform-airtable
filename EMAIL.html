@@ -51,6 +51,7 @@ textarea,input{width:100%;font:16px/1.4 inherit;padding:8px 10px;border:1px soli
   </div>
   <p class="err" id="err" hidden>Enlace incompleto: falta qué email es (id).</p>
 </div>
+<script src="herramientas/dhmail.js?v=1"></script>
 <script>
 (function(){
 const PIE="ESTE CORREO NO RECIBE RESPUESTAS. ";
@@ -141,39 +142,8 @@ const miLinea=miSal?"Desde aquí puedes consultar en cualquier momento cómo va 
 const miHtml=miOk?'<table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:560px;margin:28px auto 8px;border-collapse:separate"><tr><td align="center" bgcolor="#FDF0E9" style="background:#FDF0E9;border:2px solid #C84E16;border-radius:12px;padding:20px 16px;text-align:center;font-family:Arial,Helvetica,sans-serif"><p style="margin:0 0 14px;font-size:17px;font-weight:bold;color:#102F46">'+miTit+'</p><table role="presentation" cellspacing="0" cellpadding="0" border="0" align="center" style="margin:0 auto"><tr><td align="center" bgcolor="#102F46" style="background:#102F46;border-radius:999px"><a href="'+esc(mi)+'" target="_blank" style="display:inline-block;padding:15px 30px;font-family:Arial,Helvetica,sans-serif;font-size:16px;font-weight:bold;color:#ffffff;text-decoration:none">'+miTxt+'</a></td></tr></table><p style="margin:14px 0 0;font-size:15px;color:#8a3510">'+miLinea+'</p></td></tr></table>':'';
 const cutI=text.lastIndexOf("\n\nUn saludo"), body=cutI>=0?text.slice(0,cutI):text, firma=cutI>=0?text.slice(cutI+2):"";
 const paras=t=>t?t.split(/\n\n+/).map(p=>'<p style="margin:0 0 12px">'+esc(p).replace(/\n/g,'<br>')+'</p>').join(''):'';
-/* ===== DISEÑO DH (24/12/2026): mismo aspecto que los emails de DATOS RESERVA / PAGO RESERVA. Hecho con tablas y estilos en línea para que aguante copiar y pegar en Outlook, Mail y Gmail ===== */
-const DHM=(()=>{
- const E=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
- const F="font-family:Arial,Helvetica,sans-serif;",N="#13294B",O="#C84E16",G="#1F7A4D";
- const caja=(bg,bd,html)=>'<tr><td style="padding:22px 32px 0 32px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="'+bg+'" style="background:'+bg+';border-radius:10px;border-left:6px solid '+bd+';"><tr><td style="padding:16px 20px;'+F+'font-size:15px;line-height:24px;color:'+N+';">'+html+'</td></tr></table></td></tr>';
- const boton=(t,u)=>'<tr><td align="center" style="padding:24px 32px 4px 32px;"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td align="center" bgcolor="'+O+'" style="background:'+O+';border-radius:10px;"><a href="'+E(u)+'" target="_blank" style="display:inline-block;padding:16px 34px;'+F+'font-size:17px;font-weight:bold;color:#FFFFFF;text-decoration:none;">'+E(t)+'</a></td></tr></table></td></tr>';
- return function(o){
-  const r=E(o.ref||"REF");
-  return '<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="#EFEAE0" style="background:#EFEAE0;"><tr><td align="center" style="padding:20px 12px 28px;">'+
-  '<table role="presentation" width="600" cellpadding="0" cellspacing="0" border="0" bgcolor="#FFFFFF" style="width:600px;max-width:100%;background:#FFFFFF;border-radius:14px;">'+
-  '<tr><td bgcolor="'+N+'" style="background:'+N+';padding:26px 32px;"><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0"><tr><td style="font-family:Georgia,\'Book Antiqua\',serif;font-size:22px;font-weight:bold;color:#FFFFFF;letter-spacing:1px;">DREAMSHAPPEN</td><td align="right" style="'+F+'font-size:13px;font-weight:bold;color:#F2B48F;">Gestión Inmobiliaria</td></tr></table></td></tr>'+
-  '<tr><td bgcolor="'+(o.color||G)+'" style="background:'+(o.color||G)+';height:5px;line-height:5px;font-size:0;">&nbsp;</td></tr>'+
-  '<tr><td style="padding:32px 32px 8px 32px;"><div style="'+F+'font-size:13px;font-weight:bold;color:'+(o.color||G)+';letter-spacing:1px;">'+E(o.kicker)+' · REF. '+r+'</div><div style="font-family:Georgia,\'Book Antiqua\',serif;font-size:28px;line-height:34px;font-weight:bold;color:'+N+';padding-top:8px;">'+E(o.title)+'</div></td></tr>'+
-  '<tr><td style="padding:16px 32px 0 32px;'+F+'font-size:16px;line-height:25px;color:'+N+';">'+o.intro+'</td></tr>'+
-  (o.lista?caja("#E8F4EC",G,'<b style="color:'+G+';">✓ '+E(o.lista[0])+'</b><br>'+o.lista.slice(1).map(x=>'•&nbsp; '+x).join('<br>')):'')+
-  (o.aviso?caja("#FFF1E6",O,o.aviso):'')+
-  (o.botones||[]).map(b=>boton(b[0],b[1])).join('')+
-  (o.nota?caja("#F4F1EA",N,o.nota):'')+
-  '<tr><td style="padding:30px 32px 30px 32px;'+F+'font-size:15px;line-height:23px;color:'+N+';">Un saludo,<br><b>'+E(o.firma||"Equipo DreamsHappen")+'</b><br><a href="https://www.dreamshappen.es" style="color:'+O+';text-decoration:none;font-weight:bold;">www.dreamshappen.es</a></td></tr>'+
-  '<tr><td bgcolor="'+N+'" style="background:'+N+';padding:16px 32px;'+F+'font-size:12px;line-height:18px;color:#CFE0F7;">DreamsHappen · Gestión Inmobiliaria · Madrid<br>'+E(o.pie||"")+'</td></tr>'+
-  '</table></td></tr></table>';
- };
-})();
-const DISENO={
- bienvenida:(ref,mh)=>DHM({ref,kicker:"BIENVENIDA",title:"¡Bienvenido a tu casa!",
-  intro:"Hola:<br><br>Ya tienes las llaves de tu piso <b>"+ref+"</b>. Desde hoy, todo lo de tu alquiler lo gestionas en un solo sitio: el <b>Portal del Inquilino My Home</b>.",
-  lista:["Qué puedes hacer en My Home","Enviar cada mes el <b>justificante de la renta y del agua</b>, u otros documentos.","Resolver <b>emergencias</b> y comunicar incidencias y avisos.","Hacernos <b>cualquier consulta</b>.","Consultar los <b>manuales de mantenimiento</b> e instrucciones del piso: revísalos, te ayudarán a resolver muchas incidencias."],
-  aviso:"<b>Importante:</b> desde tu check-in, el formulario «Resuelve tus dudas» ya no está disponible. Para cualquier duda, gestión o incidencia escríbenos siempre por <b>My Home</b>.",
-  botones:[["Entrar en My Home",mh]],
-  nota:'<b style="color:#C84E16;">Tenlo siempre a mano</b><br>Abre el enlace en tu móvil y <b>añádelo a la pantalla de inicio</b>: así lo tendrás como una app. La referencia de tu piso es <b>'+ref+'</b>.',
-  pie:"Has recibido este email porque has entrado en el piso "+ref+"."})
-};
-const html=DISENO[id]?DISENO[id](ref||"REF",conRef(MH[1])):'<div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5;color:#222222">'+paras(body)+e.l.map(([n,u])=>btn(n,conRef(u))).join('')+miHtml+(firma?'<div style="margin-top:16px">'+paras(firma)+'</div>':'')+'</div>';
+const D=window.DH_DISENO,vv={};q.forEach((x,k)=>{if(k.indexOf("v_")===0)vv[k.slice(2)]=x});
+const html=(D&&D[id])?D[id]({ref:ref||"REF",u:conRef,firm:firm,fecha:(q.get("fecha")||"").trim(),hora:(q.get("hora")||"").trim(),v:vv,mi:miOk?mi:""}):'<div style="font-family:Arial,Helvetica,sans-serif;font-size:15px;line-height:1.5;color:#222222">'+paras(body)+e.l.map(([n,u])=>btn(n,conRef(u))).join('')+miHtml+(firma?'<div style="margin-top:16px">'+paras(firma)+'</div>':'')+'</div>';
 const plain=body+"\n\n"+e.l.map(([n,u])=>n+": "+conRef(u)).join("\n")+(miOk?"\n"+miTxt+": "+mi:"")+(firma?"\n\n"+firma:"");
 document.title=(ref?ref+" · ":"")+e.t;
 $("t").textContent=e.t; $("ref").textContent=ref?("Referencia "+ref):"";
