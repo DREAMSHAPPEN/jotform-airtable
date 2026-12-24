@@ -130,10 +130,11 @@
   // Un buscador pequeño encima de cada mapa (dh-mapa-1 … dh-mapa-5)
   function minis(){
     [].forEach.call(document.querySelectorAll('[id^="dh-mapa-"]'),function(mapa){
-      if(mapa.previousElementSibling&&mapa.previousElementSibling.classList.contains("dh-busca-mini"))return;
+      var pr=mapa.previousElementSibling, fil=(pr&&pr.classList.contains("dh-filtro"))?pr:null; if(fil)pr=fil.previousElementSibling;
+      if(pr&&pr.classList.contains("dh-busca-mini"))return;
       var w=document.createElement("div"); w.className="dh-busca-mini";
       w.innerHTML='<div class="dh-busca-caja"><svg class="dh-busca-ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input class="dh-busca-in" type="search" autocomplete="off" spellcheck="false" placeholder="Busca un piso por referencia, calle o metro" aria-label="Buscar piso por referencia, calle o metro"></div><ul class="dh-busca-lista" role="listbox" hidden></ul>';
-      mapa.parentNode.insertBefore(w,mapa);
+      mapa.parentNode.insertBefore(w,fil||mapa);
       montar(w.querySelector("input"),w.querySelector("ul"));
     });
   }
