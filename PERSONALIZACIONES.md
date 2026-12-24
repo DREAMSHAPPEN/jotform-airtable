@@ -1300,3 +1300,11 @@ Mientras CARTERA INMUEBLES tiene RESERVA BLOQUEADA = SI (reserva pagada y entrad
 - **Make 01.JF-AT (9198112):** módulos 8 (tras 5, con gas) y 9 (tras 6, solo luz), «Update a record» en CARTERA INMUEBLES si hay alguna firma: FIRMANTE (`fldFwzWTe947bTcNc`) = TITULAR, AUTORIZACION FIRMADA (`fldx1YiGwhExPJyZ8`) = ese PDF, CERTIFICADO TITULARIDAD (`fld3ODAceonAv1FRm`). Lo mismo que hace 13.JF-AT con la autorización suelta.
 - **AUTORIZACIÓN COMERCIALIZACIÓN suelta** se mantiene para pisos ya en cartera o para volver a firmar (cambio de titular o de cuenta), con 13.JF-AT sin cambios.
 - Probado el 24/12/2026 con TESTALTA (titular ≠ propietario y sin firma: bloquea; firmado: crea la fila con PDF, firmante y certificado).
+
+## 24/12/2026 — Reserva con plazo de 2 horas: RESERVA_ENVIADA, dudas de reserva en curso y PAGO_RESERVA con ?ref=
+
+- **RESERVA_ENVIADA.html** (nueva, commits b0a02db y 6dc5567): página de confirmación de DATOS RESERVA («Tu reserva está a un paso»). JotForm DATOS RESERVA (252701841871356) redirige aquí con los mismos parámetros que antes enviaba a PAGO_RESERVA + `n={nombreY}`; el botón de pago pasa todos esos parámetros a PAGO_RESERVA.html. Recuerda el plazo de 2 horas, garantías y dudas.
+- **PAGO_RESERVA.html**: acepta `?ref=` (referencia ya escrita). Recuadro «¿Tienes alguna duda antes de pagar?» con HACER UNA CONSULTA · RESPUESTA RÁPIDA (`PROPONER_O_PREGUNTAR.html?ref=REF&m=reserva`) y VER PREGUNTAS FRECUENTES (`faq/reserva/`); textos «en menos de 2 horas» (ES y EN).
+- **PROPONER_O_PREGUNTAR.html** (commit 73ec1ec): con `m=reserva` envía al formulario DUDA RESERVA EN CURSO (263566891340060) en vez de PROPONER OTRA FECHA O PREGUNTAR, marca «Duda sobre mi reserva en curso», oculta la visita y cambia título e introducción («con prioridad, en menos de 2 horas»).
+- **mipropiedad/index.html** (commit e1c4fd8, 23/12): el recuadro «Situación de tu piso» es el primero del inicio y el más destacado (fondo azul marino, botón naranja «Ver la situación de tu piso», punto que late con «HAY MOVIMIENTO EN TU PISO»).
+- Make relacionados (sin cambios en GitHub): 01.- (7402510), 01B.- (10401463) y 01C.- (10402438) con el mismo botón de dudas `m=reserva` (ver Manual 2 y ANEXO B).
