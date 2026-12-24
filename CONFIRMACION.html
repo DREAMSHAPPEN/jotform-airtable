@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Recibido · DreamsHappen</title>
+<!-- DH (24/12/2026): página tras enviar PAGO RESERVA, DATOS CONTRATO, DOCUMENTACIÓN CONTRATO, CONFIRMAR FECHA ENTRADA y CHECK-IN.
+     JotForm redirige aquí con ?p=pago|datos|doc|entrada|checkin y &ref={referencia}. Mismo diseño que RESERVA_ENVIADA.html y los emails nuevos. -->
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#EFEAE0;color:#13294B;font:16px/1.55 Arial,Helvetica,sans-serif}
+.w{max-width:600px;margin:28px auto;padding:0 12px}
+.c{background:#fff;border-radius:14px;overflow:hidden}
+.hd{background:#13294B;padding:24px 30px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.hd b{font:bold 22px Georgia,'Book Antiqua',serif;color:#fff;letter-spacing:1px}
+.hd span{font-weight:bold;font-size:13px;color:#F2B48F}
+.bar{height:5px;background:#1F7A4D}
+.in{padding:28px 30px 30px}
+.k{font-weight:bold;font-size:13px;color:#1F7A4D;letter-spacing:1px}
+h1{font:bold 28px/34px Georgia,'Book Antiqua',serif;margin:8px 0 16px}
+p{margin:0 0 16px}
+h2{font:bold 19px Georgia,'Book Antiqua',serif;margin:24px 0 12px}
+ol.st{list-style:none;margin:0;padding:0;font-size:15px;line-height:23px}
+ol.st li{display:flex;gap:12px;padding-bottom:14px}
+ol.st li i{flex:none;width:28px;height:28px;border-radius:14px;background:#C84E16;color:#fff;font-style:normal;font-weight:bold;text-align:center;line-height:28px}
+ol.st li:nth-child(2) i{background:#13294B}ol.st li:nth-child(3) i{background:#C84E16}
+.pl{background:#FFF1E6;border-left:6px solid #C84E16;border-radius:10px;padding:14px 18px;font-size:15px;line-height:23px;margin:6px 0 20px}
+.btn{display:block;text-align:center;background:#C84E16;color:#fff;font-weight:bold;font-size:17px;text-decoration:none;padding:16px 20px;border-radius:10px;margin-top:10px}
+.btn.n{background:#13294B}
+.btn:hover{filter:brightness(1.08)}.btn:focus-visible{outline:3px solid #F2B48F;outline-offset:2px}
+.ay{background:#F4F1EA;border-left:6px solid #13294B;border-radius:10px;padding:16px 20px;font-size:15px;line-height:26px;margin-top:22px}
+.ay b{color:#C84E16}.ay a{color:#C84E16;font-weight:bold}
+.ft{background:#13294B;text-align:center;padding:22px 30px;color:#CFE0F7;font-size:12px;line-height:18px}
+.ft .web{font:bold 18px Georgia,'Book Antiqua',serif;color:#fff;text-decoration:none;letter-spacing:1px}
+.ft .rs{padding-top:12px;font-size:14px;line-height:22px}
+.ft .rs a{color:#F2B48F;font-weight:bold;text-decoration:none}.ft .rs span{color:#5E79A6;padding:0 6px}
+.ft .dh{padding-top:14px}
+.lg{text-align:right;margin:0 0 8px}.lg a{color:#13294B;font-weight:bold;font-size:14px}
+</style>
+</head>
+<body>
+<div class="w">
+<p class="lg"><a href="#" id="lang">English</a></p>
+<div class="c">
+  <div class="hd"><b>DREAMSHAPPEN</b><span id="gi">Gestión Inmobiliaria</span></div>
+  <div class="bar"></div>
+  <div class="in" id="in"></div>
+  <div class="ft">
+    <a class="web" href="https://www.dreamshappen.es">www.dreamshappen.es</a>
+    <div class="rs"><a href="https://www.instagram.com/dreams_happen_homes/">Instagram</a><span>·</span><a href="https://www.tiktok.com/@dreamshappen1">TikTok</a><span>·</span><a href="https://www.youtube.com/@dreamshappen-homes">YouTube</a><span>·</span><a href="https://www.linkedin.com/company/dreamshappen-homes/">LinkedIn</a><span>·</span><a href="https://www.facebook.com/profile.php?id=61575547782332">Facebook</a></div>
+    <div class="dh">DreamsHappen · Gestión Inmobiliaria · Madrid</div>
+  </div>
+</div></div>
+<script>
+(function(){
+  var q=new URLSearchParams(location.search);
+  var g=function(k){var v=(q.get(k)||'').trim();return /^\{.*\}$/.test(v)?'':v;};
+  var ref=(g('ref')||g('referencia')).replace(/\s+/g,'').toUpperCase().replace(/[^A-Z0-9\-]/g,'');
+  var p=(g('p')||'').toLowerCase();
+  var H='https://alquiler.dreamshappen.es/';
+  var R=ref?encodeURIComponent(ref):'';
+  var mi=R?H+'MI_ALQUILER.html?ref='+R:H+'MI_ALQUILER.html';
+  var dudas=H+'myhome/?v=dudas'+(R?'&ref='+R:'');
+  var T={es:{
+    gi:'Gestión Inmobiliaria',other:'English',ayT:'¿Tienes dudas?',
+    faq:'Preguntas frecuentes',du:'Resuelve tus dudas',miB:'Ver en qué punto está mi alquiler',
+    pago:{k:'RESERVA PAGADA',t:'¡Reserva pagada! El piso es tuyo',i:'Hemos recibido el justificante del pago de tu reserva. ¡Gracias por confiar en DreamsHappen!',
+      s:['El piso queda <b>reservado para ti</b>: nadie más puede reservarlo.','En unos minutos te llega un <b>email de confirmación</b> con el botón para <b>formalizar el contrato</b>. Rellénalo cuanto antes.','Después, cada inquilino subirá su <b>documentación</b> y la de su avalista.'],
+      a:'Si no ves el email en unos minutos, mira en la carpeta de <b>correo no deseado o promociones</b>.'},
+    datos:{k:'DATOS DEL CONTRATO RECIBIDOS',t:'Datos del contrato recibidos',i:'Gracias. Ya tenemos los datos para preparar tu contrato.',
+      s:['Cada inquilino recibe ahora en su email el enlace a <b>Documentación del contrato</b>.','Cada uno sube su <b>documento de identidad</b>, la <b>matrícula o carta de admisión</b> si es estudiante, y la <b>documentación de su avalista</b>.','Cuando esté la de todos, la revisamos y <b>preparamos el contrato</b>.'],
+      a:'El contrato no se puede preparar hasta que <b>todos los inquilinos</b> hayan enviado su documentación.'},
+    doc:{k:'DOCUMENTACIÓN RECIBIDA',t:'Documentación recibida, gracias',i:'Hemos recibido tu documentación.',
+      s:['Revisamos tu documentación y la de tu avalista. <b>Si falta algo, te escribimos.</b>','Cuando esté la de todos tus compañeros, <b>preparamos el contrato</b>.','Tú y tu avalista recibiréis el contrato para <b>firmarlo online</b>: llega un email de Jotform Sign (mira también en correo no deseado).'],
+      a:'Si tus compañeros todavía no la han enviado, <b>recuérdaselo</b>: sin la de todos no podemos preparar el contrato.'},
+    entrada:{k:'FECHA DE ENTRADA CONFIRMADA',t:'Fecha de entrada confirmada',i:'Gracias. Ya tenemos la fecha de tu llegada para coordinar la entrega de llaves.',
+      s:['Unos días antes te enviamos el email de <b>check-in</b> con todo lo que necesitas ese día.','Te lo volvemos a <b>recordar 2 días antes</b>.','El día de la entrega de llaves: el <b>pago en efectivo</b> que corresponda (resto de la fianza y Easy Living, u honorarios) y la revisión del piso.'],
+      a:'Si cambia tu hora de llegada, <b>avísanos cuanto antes</b> para coordinarlo con el agente.'},
+    checkin:{k:'CHECK-IN REALIZADO',t:'¡Bienvenido a tu casa!',i:'El check-in se ha completado correctamente.',
+      s:['Haz el <b>cambio de titular de los suministros</b>: te llega un email con los datos de la compañía y el CUPS.','Desde <b>My Home</b> puedes comunicar incidencias, escribirnos y ver la información de tu piso.','Guarda los <b>teléfonos de emergencia</b> que tienes en el email de bienvenida.'],
+      a:'Añade My Home a la <b>pantalla de inicio</b> de tu móvil: así lo tendrás siempre a mano.',b:'Entrar en My Home'},
+    def:{k:'RECIBIDO',t:'¡Recibido, gracias!',i:'Hemos recibido tu formulario correctamente.',s:[],a:''}
+  },en:{
+    gi:'Property Management',other:'Español',ayT:'Any questions?',
+    faq:'Frequently asked questions',du:'Ask us a question',miB:'See where my rental stands',
+    pago:{k:'BOOKING PAID',t:'Booking paid! The flat is yours',i:'We have received the proof of payment of your booking. Thank you for choosing DreamsHappen!',
+      s:['The flat is now <b>reserved for you</b>: nobody else can book it.','In a few minutes you will receive a <b>confirmation email</b> with the button to <b>formalise the contract</b>. Please fill it in as soon as possible.','Then each tenant will upload their <b>documents</b> and their guarantor’s.'],
+      a:'If you don’t see the email in a few minutes, check your <b>spam or promotions</b> folder.'},
+    datos:{k:'CONTRACT DETAILS RECEIVED',t:'Contract details received',i:'Thank you. We now have the details to prepare your contract.',
+      s:['Each tenant now receives by email the link to <b>Contract documents</b>.','Each one uploads their <b>ID</b>, their <b>enrolment or admission letter</b> if they are a student, and their <b>guarantor’s documents</b>.','Once we have everyone’s, we review them and <b>prepare the contract</b>.'],
+      a:'The contract cannot be prepared until <b>all tenants</b> have sent their documents.'},
+    doc:{k:'DOCUMENTS RECEIVED',t:'Documents received, thank you',i:'We have received your documents.',
+      s:['We review your documents and your guarantor’s. <b>If anything is missing, we will write to you.</b>','Once we have all your flatmates’ documents, <b>we prepare the contract</b>.','You and your guarantor will receive the contract to <b>sign online</b>: an email from Jotform Sign (check your spam folder too).'],
+      a:'If your flatmates haven’t sent theirs yet, <b>remind them</b>: we can’t prepare the contract without everyone’s.'},
+    entrada:{k:'MOVE-IN DATE CONFIRMED',t:'Move-in date confirmed',i:'Thank you. We now have your arrival date to arrange the key handover.',
+      s:['A few days before, we send you the <b>check-in</b> email with everything you need that day.','We <b>remind you again 2 days before</b>.','On the key handover day: the <b>cash payment</b> that applies (rest of the deposit and Easy Living, or agency fees) and the flat inspection.'],
+      a:'If your arrival time changes, <b>let us know as soon as possible</b> so we can arrange it with the agent.'},
+    checkin:{k:'CHECK-IN COMPLETED',t:'Welcome to your new home!',i:'Your check-in has been completed.',
+      s:['Change the <b>utilities into your name</b>: you will receive an email with the supplier details and the CUPS.','From <b>My Home</b> you can report incidents, write to us and see your flat’s information.','Keep the <b>emergency phone numbers</b> from your welcome email.'],
+      a:'Add My Home to your phone’s <b>home screen</b> so you always have it at hand.',b:'Go to My Home'},
+    def:{k:'RECEIVED',t:'Received, thank you!',i:'We have received your form.',s:[],a:''}
+  }};
+  var L=(g('lang')||((navigator.language||'es').slice(0,2)==='en'?'en':'es'))==='en'?'en':'es';
+  var esc=function(s){return s.replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});};
+  function draw(){
+    var t=T[L],d=t[p]||t.def,h='';
+    document.documentElement.lang=L;document.title=d.t+' · DreamsHappen';
+    document.getElementById('gi').textContent=t.gi;document.getElementById('lang').textContent=t.other;
+    h+='<div class="k">'+esc(d.k)+(ref?' · REF. '+esc(ref):'')+'</div><h1>'+esc(d.t)+'</h1><p>'+d.i+'</p>';
+    if(d.s.length){h+='<h2>'+(L==='en'?'What happens now':'¿Qué pasa ahora?')+'</h2><ol class="st">'+d.s.map(function(x,i){return '<li><i>'+(i+1)+'</i><span>'+x+'</span></li>';}).join('')+'</ol>';}
+    if(d.a)h+='<div class="pl">'+d.a+'</div>';
+    if(p==='checkin')h+='<a class="btn" href="'+H+'myhome/'+(R?'?ref='+R:'')+'">'+esc(d.b)+'</a>';
+    else h+='<a class="btn n" href="'+mi+'">'+esc(t.miB)+'</a>';
+    if(p!=='checkin')h+='<div class="ay"><b>'+esc(t.ayT)+'</b><br><a href="'+H+'faq.html">'+esc(t.faq)+' ›</a><br><a href="'+dudas+'">'+esc(t.du)+' ›</a></div>';
+    document.getElementById('in').innerHTML=h;
+  }
+  document.getElementById('lang').addEventListener('click',function(e){e.preventDefault();L=L==='en'?'es':'en';draw();});
+  draw();
+})();
+</script>
+</body>
+</html>
