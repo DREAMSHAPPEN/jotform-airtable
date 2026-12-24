@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>Tu reserva está a un paso · DreamsHappen</title>
-<!-- DH (24/12/2026): página de confirmación de DATOS RESERVA (JotForm 252701841871356 redirige aquí con ?ref=&n=&dir=&e=&s=) -->
+<!-- DH (24/12/2026): página de confirmación de DATOS RESERVA (JotForm 252701841871356 redirige aquí con los mismos datos que antes enviaba a PAGO_RESERVA, más n={nombreY}) -->
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#EFEAE0;color:#13294B;font:16px/1.55 Arial,Helvetica,sans-serif}
@@ -65,12 +65,16 @@ ul.g li{display:flex;gap:10px;padding-bottom:8px}ul.g li:before{content:"✓";co
   var q = new URLSearchParams(location.search);
   var g = function(k){ var v = (q.get(k) || '').trim(); return /^\{.*\}$/.test(v) ? '' : v; };
   var esc = function(s){ return s.replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };
-  var ref = g('ref').replace(/\s+/g,'').toUpperCase().replace(/[^A-Z0-9\-]/g,'');
+  var ref = (g('referencia') || g('ref')).replace(/\s+/g,'').toUpperCase().replace(/[^A-Z0-9\-]/g,'');
   var nom = g('n').split(/\s+/)[0] || '';
-  var dir = g('dir'), e = g('e'), s = g('s');
+  var dir = g('direccion') || g('dir');
+  var f = function(p){ var d = g(p+'[day]'), m = g(p+'[month]'), y = g(p+'[year]'); return d && m && y ? (('0'+d).slice(-2) + '/' + ('0'+m).slice(-2) + '/' + y) : ''; };
+  var e = f('fechaDe') || g('e'), s = f('fechaDe299') || g('s');
+  /* El botón de pago lleva todos los datos que JotForm pasa al redirigir (fechas, IBAN, importe, emails…) */
+  var pq = new URLSearchParams(location.search); pq.delete('n'); if (ref && !pq.get('referencia')) pq.set('referencia', ref);
+  document.getElementById('pagar').href = 'https://alquiler.dreamshappen.es/PAGO_RESERVA.html' + (pq.toString() ? '?' + pq.toString() : '');
   if (ref) {
     document.getElementById('kref').textContent = ' · REF. ' + ref;
-    document.getElementById('pagar').href = 'https://alquiler.dreamshappen.es/PAGO_RESERVA.html?ref=' + encodeURIComponent(ref);
     document.getElementById('consulta').href = 'https://alquiler.dreamshappen.es/PROPONER_O_PREGUNTAR.html?ref=' + encodeURIComponent(ref) + '&m=reserva';
   }
   document.getElementById('intro').innerHTML = 'Gracias' + (nom ? ', ' + esc(nom.charAt(0).toUpperCase() + nom.slice(1).toLowerCase()) : '') + '. Hemos recibido tus datos. En unos minutos te llegará por email el <b>documento de reserva</b>' + (ref ? ' del piso <b>' + esc(ref) + '</b>' : '') + ', con las condiciones de tu reserva.';
