@@ -300,6 +300,11 @@ window.DH_INDICE = {
 "s": "Valdeacederas, Madrid · Metro Ventilla · 3 dormitorios · 2 baños · 58 m² útiles",
 "f": "https://img4.idealista.com/blur/WEB_DETAIL/0/id.pro.es.image.master/93/a8/5d/1426143075.jpg"
 },
+"RIB18": {
+"t": "Piso de 3 dormitorios en Calle de Ribadavia",
+"s": "Barrio del Pilar, Ventilla y Peñagrande, Madrid · Cerca de las 5 Torres y Plaza de Castilla · 3 dormitorios · 2 baños · 75 m² útiles",
+"f": "https://img4.idealista.com/blur/WEB_DETAIL/0/id.pro.es.image.master/ca/42/92/1502974320.jpg"
+},
 "RP2": {
 "t": "Piso de 2 dormitorios y 2 baños con garaje y piscina",
 "s": "Peñagrande (Fuencarral), Madrid · Metro La Coma en la puerta · 2 dormitorios · 2 baños · 95 m² útiles",
