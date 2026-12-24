@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Tu reserva está a un paso · DreamsHappen</title>
+<!-- DH (24/12/2026): página de confirmación de DATOS RESERVA (JotForm 252701841871356 redirige aquí con ?ref=&n=&dir=&e=&s=) -->
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#EFEAE0;color:#13294B;font:16px/1.55 Arial,Helvetica,sans-serif}
+.w{max-width:600px;margin:28px auto;padding:0 12px}
+.c{background:#fff;border-radius:14px;overflow:hidden}
+.hd{background:#13294B;padding:24px 30px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.hd b{font:bold 22px Georgia,'Book Antiqua',serif;color:#fff;letter-spacing:1px}
+.hd span{font-weight:bold;font-size:13px;color:#F2B48F}
+.bar{height:5px;background:#C84E16}
+.in{padding:28px 30px 30px}
+.k{font-weight:bold;font-size:13px;color:#C84E16;letter-spacing:1px}
+h1{font:bold 28px/34px Georgia,'Book Antiqua',serif;margin:8px 0 16px}
+p{margin:0 0 16px}
+.res{background:#F4F1EA;border-left:6px solid #13294B;border-radius:10px;padding:16px 20px;font-size:15px;line-height:24px;margin:4px 0 22px}
+.res b.t{color:#C84E16}
+.pl{background:#FFF1E6;border-left:6px solid #C84E16;border-radius:10px;padding:14px 18px;font-size:15px;line-height:23px;margin:0 0 20px}
+.pl b.t{display:block;font-size:17px;color:#C84E16;padding-bottom:4px}
+.btn{display:block;text-align:center;background:#C84E16;color:#fff;font-weight:bold;font-size:17px;text-decoration:none;padding:16px 20px;border-radius:10px}
+.btn:hover{filter:brightness(1.08)}.btn:focus-visible{outline:3px solid #F2B48F;outline-offset:2px}
+.sub{text-align:center;font-size:14px;margin-top:8px}
+h2{font:bold 19px Georgia,'Book Antiqua',serif;margin:28px 0 10px}
+ul.g{list-style:none;margin:0;padding:0;font-size:15px;line-height:23px}
+ul.g li{display:flex;gap:10px;padding-bottom:8px}ul.g li:before{content:"✓";color:#1F7A4D;font-weight:bold;font-size:18px}
+.du{background:#E7EEF9;border-radius:10px;padding:18px 20px;font-size:15px;line-height:23px;margin-top:26px}
+.du .bs{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
+.du a{border:2px solid #13294B;border-radius:10px;padding:10px 20px;font-weight:bold;color:#13294B;text-decoration:none}
+.ft{font-size:14px;line-height:21px;margin-top:24px}.ft a{color:#C84E16;font-weight:bold;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="w"><div class="c">
+  <div class="hd"><b>DREAMSHAPPEN</b><span>Gestión Inmobiliaria</span></div>
+  <div class="bar"></div>
+  <div class="in">
+    <div class="k">SOLICITUD DE RESERVA RECIBIDA<span id="kref"></span></div>
+    <h1>Tu reserva está a un paso</h1>
+    <p id="intro">Gracias. Hemos recibido tus datos. En unos minutos te llegará por email el <b>documento de reserva</b>, con las condiciones de tu reserva.</p>
+    <div class="res" id="res" hidden><b class="t">Resumen de tu reserva</b><div id="resl"></div></div>
+    <p><b>Último paso:</b> realiza el pago de la reserva y adjunta el justificante. Tu reserva queda confirmada en cuanto lo recibimos.</p>
+    <div class="pl"><b class="t">Tienes 2 horas para realizar el pago</b>Para que tu solicitud siga adelante, realiza el pago y adjunta el justificante en las próximas 2 horas. No podemos mantener abierta una solicitud sin pago, porque impediría reservar el piso a otras personas interesadas: si pasado ese plazo no lo hemos recibido, tendremos que cancelarla.</div>
+    <a class="btn" id="pagar" href="https://alquiler.dreamshappen.es/PAGO_RESERVA.html">Realizar el pago y adjuntar el justificante</a>
+    <div class="sub">Puedes hacerlo ahora mismo o desde el enlace que te llegará por email.</div>
+    <h2>Tu reserva, con garantías</h2>
+    <ul class="g">
+      <li><span>Pagas directamente <b>al propietario</b>, en una cuenta de la que tenemos su certificado de titularidad.</span></li>
+      <li><span>El documento de reserva garantiza por escrito que el piso se entrega <b>igual que en las fotos y los vídeos</b>; si no, te devolvemos la reserva.</span></li>
+      <li><span>El contrato se firma online y <b>todo queda por escrito</b>.</span></li>
+    </ul>
+    <div class="du"><b style="font-size:16px">¿Tienes alguna duda antes de pagar?</b><br>Las dudas sobre una reserva en curso las contestamos <b>con prioridad, en menos de 2 horas</b>. También puedes ver las preguntas frecuentes sobre la reserva.
+      <div class="bs"><a id="consulta" href="https://alquiler.dreamshappen.es/PROPONER_O_PREGUNTAR.html?m=reserva">Hacer una consulta · respuesta rápida</a><a href="https://alquiler.dreamshappen.es/faq/reserva/">Ver preguntas frecuentes</a></div>
+    </div>
+    <div class="ft">¿No te llega el email en unos minutos? Mira en la carpeta de correo no deseado o escríbenos a <a href="mailto:reservas@dreamshappen.es">reservas@dreamshappen.es</a>.</div>
+  </div>
+</div></div>
+<script>
+(function(){
+  var q = new URLSearchParams(location.search);
+  var g = function(k){ var v = (q.get(k) || '').trim(); return /^\{.*\}$/.test(v) ? '' : v; };
+  var esc = function(s){ return s.replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); };
+  var ref = g('ref').replace(/\s+/g,'').toUpperCase().replace(/[^A-Z0-9\-]/g,'');
+  var nom = g('n').split(/\s+/)[0] || '';
+  var dir = g('dir'), e = g('e'), s = g('s');
+  if (ref) {
+    document.getElementById('kref').textContent = ' · REF. ' + ref;
+    document.getElementById('pagar').href = 'https://alquiler.dreamshappen.es/PAGO_RESERVA.html?ref=' + encodeURIComponent(ref);
+    document.getElementById('consulta').href = 'https://alquiler.dreamshappen.es/PROPONER_O_PREGUNTAR.html?ref=' + encodeURIComponent(ref) + '&m=reserva';
+  }
+  document.getElementById('intro').innerHTML = 'Gracias' + (nom ? ', ' + esc(nom.charAt(0).toUpperCase() + nom.slice(1).toLowerCase()) : '') + '. Hemos recibido tus datos. En unos minutos te llegará por email el <b>documento de reserva</b>' + (ref ? ' del piso <b>' + esc(ref) + '</b>' : '') + ', con las condiciones de tu reserva.';
+  var l = [];
+  if (ref) l.push('Piso: <b>' + esc(ref) + '</b>' + (dir ? ' · ' + esc(dir) : ''));
+  if (e || s) l.push('Entrada: <b>' + esc(e || '—') + '</b> &nbsp;·&nbsp; Salida: <b>' + esc(s || '—') + '</b>');
+  if (l.length) { document.getElementById('resl').innerHTML = l.join('<br>'); document.getElementById('res').hidden = false; }
+})();
+</script>
+</body>
+</html>

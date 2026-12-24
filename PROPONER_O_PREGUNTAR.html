@@ -159,8 +159,8 @@ button.enviar:hover{background:#A83F10}
     document.getElementById("mVis").closest("label").hidden = true;
     ES.mdud = "Duda sobre mi reserva en curso"; EN.mdud = "Question about my booking in progress";
     ES.tit = "Duda sobre tu reserva"; EN.tit = "Question about your booking";
-    ES.intro = "Cuéntanos tu duda: las dudas sobre una reserva en curso las contestamos <b>con prioridad</b>, normalmente <b>en pocas horas</b>, por email.";
-    EN.intro = "Tell us your question: questions about a booking in progress are answered <b>first</b>, usually <b>within a few hours</b>, by email.";
+    ES.intro = "Cuéntanos tu duda: las dudas sobre una reserva en curso las contestamos <b>con prioridad, en menos de 2 horas</b>, por email.";
+    EN.intro = "Tell us your question: questions about a booking in progress are answered <b>first, within 2 hours</b>, by email.";
     motivo();
   }
   document.getElementById("hilo").value = String(q.get("h") || "").replace(/[^A-Za-z0-9_\-]/g, "").slice(0, 40) || ("W" + Date.now().toString(36).toUpperCase());

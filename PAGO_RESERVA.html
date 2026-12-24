@@ -784,7 +784,7 @@ JotForm.paymentExtrasOnTheFly([{"name":"clickTo","qid":"1","text":"Envianos just
           <div id="text_273" class="form-html" data-component="text" tabindex="-1">
             <div style="text-align: center; border: 1.5px solid #f3d3c6; border-radius: 10px; padding: 16px 12px; font-family: tahoma, arial, helvetica, sans-serif;">
               <p style="margin: 0 0 4px; color: #16284a; font-size: 14pt;"><strong>¿Tienes alguna duda antes de pagar?</strong></p>
-              <p style="margin: 0 0 12px; color: #16284a; font-size: 11pt;">Las dudas sobre una reserva en curso las contestamos <strong>con prioridad</strong>, normalmente <strong>en pocas horas</strong>. También puedes ver las preguntas frecuentes sobre la reserva.</p>
+              <p style="margin: 0 0 12px; color: #16284a; font-size: 11pt;">Las dudas sobre una reserva en curso las contestamos <strong>con prioridad, en menos de 2 horas</strong>. También puedes ver las preguntas frecuentes sobre la reserva.</p>
               <p style="margin: 0;"><a id="dhConsultaReserva" href="https://alquiler.dreamshappen.es/PROPONER_O_PREGUNTAR.html?m=reserva" target="_blank" rel="nofollow" style="display: inline-block; background-color: #16284a; color: #ffffff; font-weight: bold; text-decoration: none; padding: 10px 20px; border-radius: 999px; font-size: 11pt; margin: 4px;">HACER UNA CONSULTA · RESPUESTA RÁPIDA</a> <a href="https://alquiler.dreamshappen.es/faq/reserva/" target="_blank" rel="nofollow" style="display: inline-block; background-color: #bd4b31; color: #ffffff; font-weight: bold; text-decoration: none; padding: 10px 20px; border-radius: 999px; font-size: 11pt; margin: 4px;">VER PREGUNTAS FRECUENTES</a></p>
             </div>
           </div>
@@ -1905,6 +1905,15 @@ window.DH_PROXY="https://dh-datos.curly-math-056c.workers.dev/f/PAGO_RESERVA/";
     var a = ev.target && ev.target.closest ? ev.target.closest('#dhConsultaReserva') : null; if(!a) return;
     var r = refActual(); a.href = 'https://alquiler.dreamshappen.es/PROPONER_O_PREGUNTAR.html?m=reserva' + (r ? '&ref=' + encodeURIComponent(r) : '');
   }, true);
+})();
+</script>
+<script>
+/* DH (24/12/2026): ?ref=XXX en el enlace (emails de DATOS RESERVA, recordatorio, cancelación y página de confirmación) deja la referencia ya escrita */
+(function(){
+  var r=(new URLSearchParams(location.search).get('ref')||'').replace(/\s+/g,'').toUpperCase().replace(/[^A-Z0-9\-]/g,'');
+  if(!r) return;
+  function poner(){ var i=document.getElementById('input_296'); if(!i) return false; if(!i.value){ i.value=r; i.dispatchEvent(new Event('input',{bubbles:true})); i.dispatchEvent(new Event('change',{bubbles:true})); } return true; }
+  var n=0; (function t(){ if(!poner() && n++<40) setTimeout(t,250); })();
 })();
 </script>
 </body>
