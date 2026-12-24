@@ -1308,3 +1308,13 @@ Mientras CARTERA INMUEBLES tiene RESERVA BLOQUEADA = SI (reserva pagada y entrad
 - **PROPONER_O_PREGUNTAR.html** (commit 73ec1ec): con `m=reserva` envía al formulario DUDA RESERVA EN CURSO (263566891340060) en vez de PROPONER OTRA FECHA O PREGUNTAR, marca «Duda sobre mi reserva en curso», oculta la visita y cambia título e introducción («con prioridad, en menos de 2 horas»).
 - **mipropiedad/index.html** (commit e1c4fd8, 23/12): el recuadro «Situación de tu piso» es el primero del inicio y el más destacado (fondo azul marino, botón naranja «Ver la situación de tu piso», punto que late con «HAY MOVIMIENTO EN TU PISO»).
 - Make relacionados (sin cambios en GitHub): 01.- (7402510), 01B.- (10401463) y 01C.- (10402438) con el mismo botón de dudas `m=reserva` (ver Manual 2 y ANEXO B).
+
+## 24/12/2026 — Web IONOS: botones «Todos / Solo disponibles» en los 5 mapas de Alquiler
+
+- **Dónde:** página Alquiler de www.dreamshappen.es (IONOS), los 5 Módulos HTML de mapa (1, 2, 3, 4 y 5 o más habitaciones). Copia del bloque en `herramientas/web/mapas-filtro-disponibles.js` (commit 618179a). No es configurable en JotForm ni en Airtable: va en el código del módulo.
+- **Qué hace:** encima de cada mapa, dos botones «Todos (N)» y «Solo disponibles (N)». Al abrir la página sale «Todos». «Solo disponibles» quita las burbujas de alquilados y acerca el mapa a los libres; si no hay ninguno, deja todos los pisos y enseña el aviso «Ahora no hay pisos de N habitaciones disponibles. Puedes reservar uno de los alquilados para la fecha en que quede libre.» (texto en naranja oscuro, sin gris).
+- **Código:** bloque delimitado `/* ===== DH FILTRO DISPONIBLES (24/12/2026) … ===== */` con la función `dhFiltro(el,map,encuadra)`, puesto justo antes de `function go(el){`, y la llamada `dhFiltro(el,map,encuadra);` al final de `go`, después de `encuadra();setTimeout(encuadra,600);`. Distingue alquilados por la clase `alq` del pin (la pone «ETIQUETAS EN DIRECTO»), y cuenta con `var PISOS` (estado D / A).
+- **Buscador pequeño encima del filtro:** `minis()` del módulo del selector (y `herramientas/web/buscador-pisos.html`) inserta `.dh-busca-mini` antes de `.dh-filtro` si existe, para que el orden sea buscador → botones → mapa.
+- **Altas y bajas de pisos:** no hay que tocar el filtro; se cuenta y filtra solo con lo que hay en el mapa.
+- **Quitarlo:** borrar el bloque «DH FILTRO DISPONIBLES» y la línea `dhFiltro(el,map,encuadra);` en cada módulo de mapa, y publicar.
+- Probado en la web publicada el 24/12/2026 (1 hab. 13/3, 2 hab. 13/1, 3 hab. 45/5, 4 hab. 3/0 con aviso, 5+ 1/1).
