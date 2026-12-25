@@ -42,9 +42,9 @@ Dónde poner el enlace del formulario ALTA / MODIFICACIÓN / BAJA ANUNCIO: «Our
 - Formulario JotForm «ALTA / MODIFICACIÓN / BAJA ANUNCIO» 263526692147060 (falta revisar lógica condicional, versión GitHub con autorrelleno y regla nueva en dh-datos).
 - Skill /FICHA-WEB-IDEALISTA nueva guardada en PROMPTS CLAUDE (recqk5yi1FO2eVo27) el 20/12/2026 00:30, aprobada por Juan; copia de la anterior en herramientas/backup/.
 - dh-datos versión 2bb23d5a (con permiso de Juan): regla ANUNCIO (campos del anuncio, sin datos personales) y /disponibilidad excluye pisos con BAJA.
-- Tarea programada «Fichas web · Idealista (diaria · Chrome)» trig_01D4hwecEUvaWxNHQv1uTwjD, todos los días 7:37 Madrid, en el ordenador de Juan, aprobación automática; resumen por email (Make 10369757) solo si hay algo.
+- Tarea programada «Fichas web · Idealista (diaria · Chrome)» trig_01D4hwecEUvaWxNHQv1uTwjD, todos los días 7:07 Madrid, en el ordenador de Juan, aprobación automática; resumen por email (Make 10369757) solo si hay algo.
 - Pendiente: versión GitHub del formulario con autorrelleno (regla ANUNCIO), escenario de Make, enlaces en OUR (our.html, generada desde herramientas/whatsapp/enlaces.py) y PANEL POR REFERENCIA, rellenar campos nuevos de los pisos actuales, bloquear reservas de pisos con BAJA en DATOS RESERVA / PAGO RESERVA, manuales y PERSONALIZACIONES.
-- Tarea CM · SISTEMAS-AIRTABLE (7:54): recordatorio cambiado a «🏠 Fichas pisos: las hace la tarea diaria de las 7:37…» (20/12/2026).
+- Tarea CM · SISTEMAS-AIRTABLE (7:54): recordatorio cambiado a «🏠 Fichas pisos: las hace la tarea diaria de las 7:07…» (20/12/2026).
 
 ## Construido (20/12/2026)
 - Escenario Make **18.JF-AT. ALTA / MODIFICACIÓN / BAJA ANUNCIO → CARTERA INMUEBLES, fotos a Dropbox, PENDIENTE WEB y email a Juan** (id 10376712), webhook JotForm 4600787, «Immediately as data arrives». Rutas: datos del anuncio (si no es BAJA) · BAJA ✓ · ALTA con fecha → Fecha CHECK OUT = fecha − 2 y CONFIRMACION FECHA SALIDA = SI · fotos y vídeos a Dropbox /ALQUILERES/CARTERA/<CARPETA>/FOTOS · fila PENDIENTE WEB (ORIGEN = acción) + email a info@ «REF ACCIÓN ANUNCIO» con la orden · aviso si la referencia no existe. Probado con TEST1 (fila de prueba borrada).
