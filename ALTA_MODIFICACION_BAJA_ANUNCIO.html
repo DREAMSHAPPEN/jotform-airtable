@@ -1162,7 +1162,7 @@ window.DH_PROXY="https://dh-datos.curly-math-056c.workers.dev/f/ANUNCIO/";
       clearTimeout(timeout);
       var ref = refInput.value.trim().toUpperCase();
       if (ref.length < 2) return;
-      timeout = setTimeout(function() { if (ref !== lastRef) { lastRef = ref; buscar(ref); } }, 800);
+      timeout = setTimeout(function() { if (true /* DH 25/12/2026: antes «ref !== lastRef». Se busca siempre: si se repite la misma referencia (teclear y borrar, autocorrector del móvil), los campos ya se han vaciado y sin buscar otra vez quedaban vacíos con el botón activo */) { lastRef = ref; buscar(ref); } }, 800);
     });
   });
   function buscar(ref) {

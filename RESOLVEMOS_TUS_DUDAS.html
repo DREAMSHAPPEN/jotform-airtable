@@ -626,7 +626,7 @@ window.DH_PROXY="https://dh-datos.curly-math-056c.workers.dev/f/RESOLVEMOS_TUS_D
       if (ref.length < 2) return;
 
       timeout = setTimeout(function() {
-        if (ref !== lastRef) {
+        if (true /* DH 25/12/2026: antes «ref !== lastRef». Se busca siempre: si se repite la misma referencia (teclear y borrar, autocorrector del móvil), los campos ya se han vaciado y sin buscar otra vez quedaban vacíos con el botón activo */) {
           lastRef = ref;
           setEstado(false, "⏳ Buscando…");
           buscarReferencia(ref);
