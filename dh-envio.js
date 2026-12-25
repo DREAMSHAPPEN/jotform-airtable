@@ -1,11 +1,13 @@
-/* DH ENVÍO (25/12/2026) — bloque común de todos los formularios. No cambia campos, valores ni el envío.
-   Solo actúa DESPUÉS de pulsar el botón de enviar, y nunca cancela un envío:
+/* DH ENVÍO (25/12/2026, v=2) — bloque común de todos los formularios. No cambia campos, valores ni el envío.
+   Nunca cancela un envío. Los puntos 1 a 3 solo actúan DESPUÉS de pulsar el botón de enviar:
    1) Si JotForm no deja enviar porque falta algo, el botón vuelve a su texto (no se queda en «Please wait...»)
       y encima del botón sale un aviso claro con lo que falta (ES/EN según el idioma de la página).
    2) Si lo que falta son campos que rellena el sistema (solo lectura) y están vacíos, el aviso dice que no han
       cargado los datos del piso y ofrece «Volver a cargar los datos» y un botón de WhatsApp a la agencia con la
       referencia ya escrita.
    3) Si el envío lleva mucho rato en espera sin avanzar, sale un aviso con «Volver a intentar» y WhatsApp.
+   4) Si el formulario se abre con la REFERENCIA ya escrita (visita anterior recuperada) y los datos del piso
+      bloqueados o vacíos, lanza una vez la búsqueda de la referencia (v=2).
    Respeta el bloqueo de GUARDA REFERENCIA (un botón bloqueado por la referencia sigue bloqueado) y la
    comprobación de firmas (no toca sus avisos). Idioma: document.documentElement.lang (lo pone i18n.js). */
 (function () {
@@ -188,6 +190,33 @@
   }, true);
   window.addEventListener("pagehide", function () { enviando = true; });
   window.addEventListener("beforeunload", function () { enviando = true; });
+  /* 4) ARRANQUE CON LA REFERENCIA YA PUESTA (v=2). Si al abrir el formulario la REFERENCIA ya viene escrita sin
+     que nadie la haya tecleado (JotForm recupera lo escrito en una visita anterior, el navegador restaura la
+     página, autocompletar…), GUARDA REFERENCIA la da por buena y activa el botón, pero el autorrelleno no se
+     lanza: los datos del piso se quedan bloqueados (o vacíos) y JotForm no deja enviar. Aquí se lanza UNA vez
+     la misma búsqueda que al escribir la referencia, solo si nadie la ha lanzado ya y los datos del piso
+     siguen bloqueados o vacíos. */
+  var refTecleada = false;
+  document.addEventListener("input", function (e) { var r = refCampo(); if (r && e.target === r) refTecleada = true; }, true);
+  function datosSinCargar() {
+    var f = form(); if (!f) return false;
+    var ins = f.querySelectorAll('li.form-line input[type="text"], li.form-line input[type="email"], li.form-line textarea'), r = refCampo();
+    for (var i = 0; i < ins.length; i++) {
+      var x = ins[i]; if (x === r) continue;
+      if (x.disabled && x.style.opacity === "0.4") return true; /* bloqueado por el autorrelleno */
+      if (/_direccion/i.test(x.name || "") && (x.readOnly || /\bform-readonly\b/.test(x.className)) && !String(x.value || "").trim()) return true; /* DIRECCIÓN de solo lectura vacía */
+    }
+    return false;
+  }
+  function arranque() {
+    if (refTecleada) return;
+    var r = refCampo(); if (!r || r.disabled || String(r.value || "").replace(/\s+/g, "").length < 2) return;
+    if (!datosSinCargar()) return;
+    r.dispatchEvent(new Event("input", { bubbles: true })); /* pone refTecleada = true: no se repite */
+  }
+  window.addEventListener("load", function () { [2000, 4500, 8000].forEach(function (ms) { setTimeout(arranque, ms); }); });
+  window.addEventListener("pageshow", function (e) { if (e.persisted) { refTecleada = false; setTimeout(arranque, 800); } }); /* vuelta atrás del navegador */
+
   /* Al corregir un campo, el aviso se pone al día (o se quita si ya no falta nada) */
   var relojCambio = null;
   function alCambiar() {
