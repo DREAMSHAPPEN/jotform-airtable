@@ -852,68 +852,6 @@ JotForm.paymentExtrasOnTheFly([{"name":"clickTo","qid":"1","text":"ALTA PROPIEDA
 window.DH_PROXY="https://dh-datos.curly-math-056c.workers.dev/f/ALTA_PROPIEDAD/";
 </script>
 <script>
-(function() {
-  var AIRTABLE_TOKEN = "";
-  var AIRTABLE_BASE  = "appmY7jVeBehY5Mz7";
-  var AIRTABLE_TABLE = "CARTERA INMUEBLES";
-
-  var FIELD_MAP = {
-    "DIRECCIÓN":                "input_135",
-    "Fecha prevista de salida": "input_377"
-  };
-
-  var lastRef = "";
-  var timeout = null;
-
-  window.addEventListener("load", function() {
-    var refInput = document.getElementById("input_378");
-    if (!refInput) return;
-    refInput.addEventListener("input", function() {
-      clearTimeout(timeout);
-      var ref = refInput.value.trim().toUpperCase();
-      if (ref.length < 2) return;
-      timeout = setTimeout(function() {
-        if (ref !== lastRef) {
-          lastRef = ref;
-          buscarReferencia(ref);
-        }
-      }, 800);
-    });
-  });
-
-  function buscarReferencia(referencia) {
-    var url = window.DH_PROXY+"v0/"
-            + AIRTABLE_BASE + "/"
-            + encodeURIComponent(AIRTABLE_TABLE)
-            + "?filterByFormula=" + encodeURIComponent("REFERENCIA='" + referencia + "'")
-            + "&maxRecords=1";
-    fetch(url, {
-      headers: { "Authorization": "Bearer " + AIRTABLE_TOKEN }
-    })
-    .then(function(res) { return res.json(); })
-    .then(function(data) {
-      if (data.records && data.records.length > 0) {
-        rellenarCampos(data.records[0].fields);
-      }
-    })
-    .catch(function(err) { console.error(err); });
-  }
-
-  function rellenarCampos(fields) {
-    for (var columna in FIELD_MAP) {
-      var inputId = FIELD_MAP[columna];
-      var valor = fields[columna] || "";
-      var el = document.getElementById(inputId);
-      if (el) {
-        el.value = valor;
-        el.dispatchEvent(new Event("input",  { bubbles: true }));
-        el.dispatchEvent(new Event("change", { bubbles: true }));
-      }
-    }
-  }
-})();
-</script>
-<script>
 /* GUARDA REFERENCIA (DH): limpia espacios, exige coincidencia EXACTA en Airtable y bloquea el envío si no */
 (function() {
   var CFG = {"refId": "input_135", "formId": "253353585653363", "validar": false, "base": "appmY7jVeBehY5Mz7", "token": "", "limpiarCampos": []};
