@@ -1353,3 +1353,9 @@ Mientras CARTERA INMUEBLES tiene RESERVA BLOQUEADA = SI (reserva pagada y entrad
 - Con una referencia que no existe, a veces el botón de enviar se ve activo aunque el envío esté bloqueado (JotForm lo reactiva al evaluar sus condiciones). No se puede enviar: GUARDA REFERENCIA lo para al pulsar. Ya pasaba antes; no se ha tocado.
 
 **Pruebas (25/12/2026).** Banco local con Chrome sin cabeza y el intermediario simulado sobre los 39 formularios con autorrelleno (antes: 28 fallaban al repetir la referencia y 21 al abrir con la referencia ya puesta; después: 0). En Chrome, con la rama cargada sobre `alquiler.dreamshappen.es` y TEST1: los 12 formularios nuevos en inglés y en español, y RESCISIÓN completa (aviso con campos vacíos en ES y EN, botón restaurado, envío real en español).
+
+## 25/12/2026 (tarde) — RESCISIÓN: todos los inquilinos firman en el mismo dispositivo
+- Probado el borrador «Guardar y enviar a otro inquilino»: entre inquilinos se conserva todo (datos, firmas), pero desde alquiler.dreamshappen.es JotForm no deja guardar («Your submission couldn't be saved», y además pide crear cuenta), y en la versión alojada de JotForm no cargan los datos de la propietaria. Se descarta el reenvío.
+- JotForm RESCISIÓN: «Guardar y continuar después» desactivado (botón de envío → Avanzado) y Jotform Sign desactivado (Ajustes). Subtítulo nuevo: «Rellena y firma este documento de rescisión, imprescindible para la devolución de tu fianza. Si sois varios inquilinos, firmad todos en este mismo dispositivo y pulsad FINALIZAR al terminar».
+- GitHub: el mismo subtítulo en RESCISION.html y su traducción en i18n.js (v=18 en todos los formularios que lo cargan).
+- JotForm CHECK-OUT: la página de agradecimiento redirige a RESCISION.html?referencia={referencia}.
