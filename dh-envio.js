@@ -43,7 +43,13 @@
   function form() { return document.querySelector("form.jotform-form"); }
   function visible(el) { return !!el && el.offsetParent !== null; }
   function botones() { var f = form(); return f ? f.querySelectorAll(".form-submit-button:not(.js-new-sacl-button)") : []; }
-  function refCampo() { var f = form(); return f ? f.querySelector('input[type="text"][name^="q"][name*="eferencia"]') : null; }
+  function refCampo() {
+    var f = form(); if (!f) return null;
+    var r = f.querySelector('input[type="text"][name^="q"][name*="eferencia"]'); if (r) return r;
+    var ls = f.querySelectorAll("label.form-label"); /* formularios cuyo campo no se llama «referencia» (p. ej. CAMBIO_INQUILINO) */
+    for (var i = 0; i < ls.length; i++) if (/^\s*(referencia|reference)\b/i.test(ls[i].textContent || "") && ls[i].htmlFor) { r = document.getElementById(ls[i].htmlFor); if (r && r.tagName === "INPUT") return r; }
+    return null;
+  }
   function refValor() { var r = refCampo(); return r ? String(r.value || "").replace(/\s+/g, "").toUpperCase() : ""; }
   function etiqueta(li) {
     var l = li.querySelector("label.form-label, .form-label"); if (!l) return L().campo;

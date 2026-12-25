@@ -1252,6 +1252,7 @@ window.DH_PROXY="https://dh-datos.curly-math-056c.workers.dev/f/CONFIRMAR_FECHA_
   var REF = "input_378", DIR = "input_135";
   var HON = "* Los honorarios de renovacion son de media mensualidad";
   var EL = "* La renovación no tiene honorarios: se abona el servicio Easy Living (36 € por residente y mes) por los meses renovados";
+  var HON_EN = "* The renewal fee is half a month's rent", EL_EN = "* There is no renewal fee: the Easy Living service (€36 per resident per month) is paid for the renewed months"; /* los mismos textos que en i18n.js */
   var refHecha = "", pid = 0;
   function $(id) { return document.getElementById(id); }
   function texto(el) {
@@ -1259,7 +1260,8 @@ window.DH_PROXY="https://dh-datos.curly-math-056c.workers.dev/f/CONFIRMAR_FECHA_
     var w = document.createTreeWalker(t, NodeFilter.SHOW_TEXT), n;
     while ((n = w.nextNode())) {
       var v = n.nodeValue.trim();
-      if (v === HON || v === EL) { n.nodeValue = el ? EL : HON; return; }
+      /* 25/12/2026: con el botón ES | EN el texto puede estar ya en inglés (i18n.js); se reconoce igual y se escribe en español: i18n.js lo vuelve a traducir */
+      if (v === HON || v === EL || v === HON_EN || v === EL_EN) { n.nodeValue = el ? EL : HON; return; }
     }
   }
   function buscar(ref) {
