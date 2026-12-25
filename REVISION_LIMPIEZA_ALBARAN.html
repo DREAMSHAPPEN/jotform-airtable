@@ -1276,23 +1276,28 @@ window.DH_PROXY="https://dh-datos.curly-math-056c.workers.dev/f/REVISION_LIMPIEZ
 <script>
 /* DH EXTRA - FECHA DE LA REVISIÓN (23/12/2026, MI PROPIEDAD): al enviarse el formulario avisa a Make
    («REVISIÓN, LIMPIEZA Y ALBARÁN · fecha en Airtable»), que escribe la fecha de hoy en FECHA REVISIÓN SALIDA
-   (CARTERA INMUEBLES). Mi propiedad la enseña como «Revisión del piso hecha el X». Solo manda la referencia. */
+   (CARTERA INMUEBLES). Mi propiedad la enseña como «Revisión del piso hecha el X». Solo manda la referencia.
+   25/12/2026: el aviso sale SOLO cuando el envío sale de verdad (la página se va tras pulsar ENVIAR y sin
+   campos en rojo). Antes salía también si JotForm paraba el envío por faltar un obligatorio: JotForm sustituye
+   el addEventListener del formulario y a ese manejador le llegaba el intento antes de la validación.
+   Por eso se escucha en window (captura) y se avisa en «pagehide». */
 (function () {
-  var HOOK = "https://hook.eu2.make.com/c3wtgukcnjxag321df28ld33t4rs2nxz", avisado = false;
-  window.addEventListener("load", function () {
-    var f = document.getElementById("261296771911362");
-    if (!f) return;
-    f.addEventListener("submit", function (e) {
-      setTimeout(function () {
-        if (avisado || e.defaultPrevented) return;
-        var r = document.querySelector('input[name="q486_referencia"]');
-        var ref = r ? r.value.trim().toUpperCase().replace(/\s+/g, "") : "";
-        if (ref.length < 2) return;
-        avisado = true;
-        var u = HOOK + "?ref=" + encodeURIComponent(ref);
-        try { if (!(navigator.sendBeacon && navigator.sendBeacon(u))) fetch(u, { method: "POST", mode: "no-cors", keepalive: true }); } catch (x) {}
-      }, 0);
-    });
+  var HOOK = "https://hook.eu2.make.com/c3wtgukcnjxag321df28ld33t4rs2nxz", ID = "261296771911362", avisado = false, intento = false;
+  function hayErrores() { var f = document.getElementById(ID); return !f || f.querySelectorAll("li.form-line-error").length > 0; }
+  window.addEventListener("submit", function (e) {
+    var f = document.getElementById(ID);
+    if (!f || e.target !== f) return;
+    intento = true;
+    [0, 400, 1500].forEach(function (ms) { setTimeout(function () { if (hayErrores()) intento = false; }, ms); });
+  }, true);
+  window.addEventListener("pagehide", function () {
+    if (avisado || !intento || hayErrores()) return;
+    var r = document.querySelector('input[name="q486_referencia"]');
+    var ref = r ? r.value.trim().toUpperCase().replace(/\s+/g, "") : "";
+    if (ref.length < 2) return;
+    avisado = true;
+    var u = HOOK + "?ref=" + encodeURIComponent(ref);
+    try { if (!(navigator.sendBeacon && navigator.sendBeacon(u))) fetch(u, { method: "POST", mode: "no-cors", keepalive: true }); } catch (x) {}
   });
 })();
 </script>
