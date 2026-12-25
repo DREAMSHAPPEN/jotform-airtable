@@ -8,7 +8,7 @@ const DHM=(()=>{
  const caja=(bg,bd,html)=>fila('<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="'+bg+'" style="background:'+bg+';border-radius:10px;border-left:6px solid '+bd+';"><tr><td style="padding:16px 20px;'+F+'font-size:15px;line-height:24px;color:'+N+';">'+html+'</td></tr></table>');
  const boton=(t,u,bg)=>'<tr><td align="center" style="padding:24px 32px 4px 32px;"><table role="presentation" cellpadding="0" cellspacing="0" border="0"><tr><td align="center" bgcolor="'+(bg||O)+'" style="background:'+(bg||O)+';border-radius:10px;"><a href="'+E(u)+'" target="_blank" style="display:inline-block;padding:16px 34px;'+F+'font-size:17px;font-weight:bold;color:#FFFFFF;text-decoration:none;">'+E(t)+'</a></td></tr></table></td></tr>';
  const pasos=l=>fila('<div style="'+S+'font-size:19px;font-weight:bold;color:'+N+';padding:6px 0 12px;">'+E(l[0])+'</div><table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="'+F+'font-size:15px;line-height:23px;color:'+N+';">'+l.slice(1).map((p,i)=>'<tr><td valign="top" width="40"><div style="width:28px;height:28px;border-radius:14px;background:'+(p[0]==="✓"?G:i%2?N:O)+';color:#fff;font-weight:bold;text-align:center;line-height:28px;">'+E(p[0])+'</div></td><td style="padding-bottom:12px;">'+p[1]+'</td></tr>').join('')+'</table>');
- const mi=u=>u?fila('<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="'+N+'" style="background:'+N+';border-radius:12px;"><tr><td align="center" style="padding:22px 20px;'+F+'color:#FFFFFF;"><div style="'+S+'font-size:20px;font-weight:bold;color:#FFFFFF;">Todo tu alquiler, en un solo sitio</div><div style="font-size:15px;line-height:23px;color:#CFE0F7;padding:6px 0 14px;">Consulta en qué punto está tu alquiler, lo siguiente que tienes que hacer y las fechas de tu entrada.</div><table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center"><tr><td align="center" bgcolor="'+O+'" style="background:'+O+';border-radius:999px;"><a href="'+E(u)+'" target="_blank" style="display:inline-block;padding:14px 28px;font-size:16px;font-weight:bold;color:#FFFFFF;text-decoration:none;">VER EN QUÉ PUNTO ESTÁ MI ALQUILER</a></td></tr></table></td></tr></table>'):'';
+ const mi=(u,sal)=>u?fila('<table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" bgcolor="'+N+'" style="background:'+N+';border-radius:12px;"><tr><td align="center" style="padding:22px 20px;'+F+'color:#FFFFFF;"><div style="'+S+'font-size:20px;font-weight:bold;color:#FFFFFF;">'+(sal?'Tu salida, paso a paso':'Todo tu alquiler, en un solo sitio')+'</div><div style="font-size:15px;line-height:23px;color:#CFE0F7;padding:6px 0 14px;">'+(sal?'Consulta en qué punto está tu salida, lo que te falta por hacer y la devolución de tu fianza.':'Consulta en qué punto está tu alquiler, lo siguiente que tienes que hacer y las fechas de tu entrada.')+'</div><table role="presentation" cellpadding="0" cellspacing="0" border="0" align="center"><tr><td align="center" bgcolor="'+O+'" style="background:'+O+';border-radius:999px;"><a href="'+E(u)+'" target="_blank" style="display:inline-block;padding:14px 28px;font-size:16px;font-weight:bold;color:#FFFFFF;text-decoration:none;">'+(sal?'VER EN QUÉ PUNTO ESTÁ MI SALIDA':'VER EN QUÉ PUNTO ESTÁ MI ALQUILER')+'</a></td></tr></table></td></tr></table>'):'';
  const pie=t=>'<tr><td style="padding:30px 0 0 0;font-size:0;line-height:0;">&nbsp;</td></tr><tr><td align="center" bgcolor="'+N+'" style="background:'+N+';padding:22px 32px;'+F+'text-align:center;"><a href="https://www.dreamshappen.es" target="_blank" style="'+S+'font-size:18px;font-weight:bold;color:#FFFFFF;text-decoration:none;letter-spacing:1px;">www.dreamshappen.es</a><div style="padding-top:12px;font-size:14px;line-height:22px;">'+RED.map(([n,u])=>'<a href="'+u+'" target="_blank" style="color:#F2B48F;font-weight:bold;text-decoration:none;">'+n+'</a>').join('<span style="color:#5E79A6;">&nbsp; · &nbsp;</span>')+'</div><div style="padding-top:14px;font-size:12px;line-height:18px;color:#CFE0F7;">DreamsHappen · Gestión Inmobiliaria · Madrid'+(t?'<br>'+E(t):'')+'<br>Este correo no recibe respuestas: para cualquier duda usa los botones de este email.</div></td></tr>';
  const fn=function(o){
   const r=E(o.ref||"REF"),c=o.color||G;
@@ -25,7 +25,7 @@ const DHM=(()=>{
   (o.botones||[]).map((b,i)=>boton(b[0],b[1],i?N:O)).join('')+
   (o.enlaces&&o.enlaces.length?caja("#F4F1EA",N,'<b style="color:'+O+';">'+E(o.enlacesT||"Te puede ayudar")+'</b><br>'+o.enlaces.map(([t,u])=>'<a href="'+E(u)+'" target="_blank" style="color:'+O+';font-weight:bold;text-decoration:underline;">'+E(t)+' ›</a>').join('<br>')):'')+
   (o.nota?caja("#F4F1EA",N,o.nota):'')+
-  mi(o.mi)+
+  mi(o.mi,o.miSal)+
   pie(o.pie)+
   '</table></td></tr></table>';
  };
@@ -86,7 +86,42 @@ const DISENO=(()=>{
   lista:["Ten en cuenta","Necesitas una <b>cuenta con IBAN español</b> (empieza por ES) para domiciliar los recibos.","Para <b>cambiar de compañía</b> necesitas la autorización expresa del propietario.","El <b>agua</b> se paga con una cuota fija mensual, junto con la renta, por el importe del contrato.","Tu <b>contrato</b> te llegó por email desde Jotform Sign el día que firmaste."],
   botones:[["Comunicar el cambio de suministros",H+"CAMBIO_SUMINISTROS.html"]],
   enlaces:[["Guía para cambiar el titular","https://www.dreamshappen.es/blog/como-cambiar-el-titular-de-los-suministros"],["Cómo abrir una cuenta con IBAN español",H+"faq.html#cuenta"]],
-  pie:"Has recibido este email porque has entrado en el piso "+c.ref+"."})
+  pie:"Has recibido este email porque has entrado en el piso "+c.ref+"."}) ,
+ dudas:c=>DHM({ref:c.ref,kicker:"TUS DUDAS",title:"Tus dudas, por «Resuelve tus dudas»",
+  intro:"Hola:<br><br>Gracias por escribirnos. Hasta el día de tu entrada en el piso <b>"+E(c.ref)+"</b>, todas las consultas se atienden <b>solo desde el formulario «Resuelve tus dudas»</b>. No resolvemos consultas por email ni por WhatsApp: así quedan registradas y podemos responderte antes y mejor.",
+  aviso:"<b>Antes de escribirnos</b>, echa un vistazo a las <b>preguntas frecuentes</b>: es muy probable que tu duda ya esté resuelta allí.",
+  botones:[["Resolver mi duda",c.u(H+"myhome/?v=dudas&ref={REF}")],["Preguntas frecuentes",H+"faq.html"]],
+  mi:c.mi,pie:"Has recibido este email porque nos has escrito sobre el piso "+c.ref+"."}),
+ myhome:c=>DHM({ref:c.ref,kicker:"TUS CONSULTAS",title:"Tus consultas, por My Home",
+  intro:"Hola:<br><br>Gracias por escribirnos. Durante tu alquiler del piso <b>"+E(c.ref)+"</b>, todo (consultas, incidencias, suministros, salida…) se gestiona <b>solo desde el Portal del Inquilino My Home</b>. No resolvemos consultas por email ni por WhatsApp: así quedan registradas y podemos darles seguimiento.",
+  aviso:"Entra en My Home y envíanos tu consulta desde allí. <b>Somos tus únicos interlocutores:</b> no contactes con el propietario.",
+  botones:[["Entrar en My Home",c.u(H+"myhome/?ref={REF}")]],
+  pie:"Has recibido este email porque eres inquilino del piso "+c.ref+"."}),
+ sumin:c=>DHM({ref:c.ref,color:"#C84E16",kicker:"ÚLTIMO AVISO",title:"Debes cambiar el titular de los suministros",
+  intro:"Hola:<br><br>Según tu contrato del piso <b>"+E(c.ref)+"</b>, debes cambiar <b>cuanto antes</b> la titularidad de la luz y el gas, y comunicárnoslo.",
+  aviso:"<b>Todavía no nos consta el cambio.</b> Hazlo ya y envíanos el justificante o el contrato nuevo desde el botón de abajo. Tienes los datos necesarios en tu contrato y en el email que recibiste al hacer el check-in.",
+  botones:[["Comunicar el cambio de suministros",H+"CAMBIO_SUMINISTROS.html"],["Entrar en My Home",c.u(H+"myhome/?ref={REF}")]],
+  enlaces:[["Guía para cambiar el titular","https://www.dreamshappen.es/blog/como-cambiar-el-titular-de-los-suministros"]],
+  pie:"Has recibido este email porque eres inquilino del piso "+c.ref+"."}),
+ salida:c=>DHM({ref:c.ref,color:"#C84E16",kicker:"FIN DE CONTRATO",title:"Confírmanos tu fecha de salida",
+  intro:"Hola:<br><br>Necesitamos que nos confirmes <b>cuándo dejarás el piso "+E(c.ref)+"</b>. Se hace en un minuto, desde el móvil, y si quieres renovar también puedes indicarlo ahí.",
+  botones:[["Confirmar mi fecha de salida",conR(c,"CONFIRMAR_FECHA_SALIDA")]],
+  enlaces:[["Escríbenos desde My Home",c.u(H+"myhome/?ref={REF}")],["Preguntas frecuentes de la salida",H+"faq.html"]],
+  pie:"Has recibido este email porque eres inquilino del piso "+c.ref+"."}),
+ fianza:c=>DHM({ref:c.ref,color:"#C84E16",kicker:"TU SALIDA",title:"Elige tu franja de salida y los datos para tu fianza",
+  intro:"Hola:<br><br>Se acerca tu salida del piso <b>"+E(c.ref)+"</b> y todavía no has rellenado el formulario de <b>devolución de fianza</b>: eliges a qué hora sales y nos das la cuenta donde devolverte la fianza.",
+  pasos:["Así va tu salida",["✓","Fecha de salida confirmada"],["2","Franja horaria y datos para la fianza · <b>ahora</b>"],["3","CHECK-OUT y acuerdo de rescisión (24–48 h antes)"],["4","Revisión del piso y devolución de la fianza (hasta 30 días)"]],
+  aviso:"<b>Es imprescindible para tramitar la devolución de tu fianza.</b>",
+  botones:[["Elegir franja y datos de la fianza",conR(c,"DEVOLUCION_DE_FIANZA")]],
+  enlaces:[["Escríbenos desde My Home",c.u(H+"myhome/?ref={REF}")],["Preguntas frecuentes de la salida",H+"faq.html"]],
+  mi:c.mi,miSal:1,pie:"Has recibido este email porque eres inquilino del piso "+c.ref+"."}),
+ checkout:c=>DHM({ref:c.ref,kicker:"TU SALIDA",title:"Antes de salir: CHECK-OUT y acuerdo de rescisión",
+  intro:"Hola:<br><br>Tu salida del piso <b>"+E(c.ref)+"</b> ya tiene fecha y franja horaria. Estos son los últimos pasos:",
+  datos:["Tu salida",E(((c.v&&c.v.FECHA_SALIDA)||"(fecha de salida)")+", "+((c.v&&c.v.HORA_SALIDA)||"(franja horaria)"))],
+  pasos:["Lo que tienes que hacer",["1","Rellena el <b>CHECK-OUT</b> y, a continuación, firma el <b>acuerdo de rescisión</b> que te aparecerá. Hazlo <b>24–48 h antes de salir</b>: es imprescindible para devolverte la fianza."],["2","<b>Sal del piso dentro de tu franja</b>: la empresa de limpieza entra puntualmente al final de esa franja."],["3","Deja <b>todos los juegos de llaves</b> encima de la mesa, dentro de la casa."],["4","El propietario tiene <b>30 días por ley</b> para devolverte la fianza."]],
+  botones:[["Rellenar check-out y firmar rescisión",H+"CHECK-OUT.html"]],
+  enlaces:[["Escríbenos desde My Home",c.u(H+"myhome/?ref={REF}")],["Preguntas frecuentes de la salida",H+"faq.html"]],
+  mi:c.mi,miSal:1,pie:"Has recibido este email porque eres inquilino del piso "+c.ref+"."})
  };
 })();
 window.DH_DISENO=DISENO;window.DHM=DHM;
