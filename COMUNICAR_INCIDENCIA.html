@@ -1039,17 +1039,19 @@ window.DH_PROXY="https://dh-datos.curly-math-056c.workers.dev/f/COMUNICAR_INCIDE
 </script>
 <script src="subidas.js?v=1"></script>
 <!-- DH EXTRA ANTES DE LA INCIDENCIA (16/12/2026): pantalla previa con soluciones rápidas y manuales (el contacto de la propiedad va en la página de gracias del formulario de JotForm) -->
+<!-- 26/12/2026: con EN, i18n.js traduce los textos en español y se ocultan los subtítulos en inglés (.dh-sub-en) para no repetirlos -->
+<style>html[lang=en] #dh-antes .dh-sub-en{display:none !important}</style>
 <div id="dh-antes" role="dialog" aria-modal="true" aria-labelledby="dh-antes-t" style="position:fixed;inset:0;z-index:99999;background:#E8701A;overflow-y:auto;font-family:Inter,Arial,sans-serif">
 <div style="max-width:430px;margin:0 auto;padding:20px 14px 30px;box-sizing:border-box">
 <div style="background:#121212;border-radius:22px;padding:22px 16px;display:flex;flex-direction:column;gap:14px">
 <h1 id="dh-antes-t" style="margin:0;font-size:26px;line-height:1.2;color:#FFFFFF;font-weight:700">Antes de comunicar la incidencia</h1>
-<p style="margin:0;font-size:15px;line-height:1.45;color:#EDE6DF">Muchas cosas se arreglan en 2 minutos. Mira primero aquí: es lo más rápido para ti.<br><span style="font-size:13px;color:#FFB27A">Most issues are fixed in 2 minutes. Check here first.</span></p>
-<a href="https://www.dreamshappen.es/viviendas-de-alquiler/manual-de-soluciones-rapidas/" target="_blank" rel="noopener" style="display:block;padding:14px;border-radius:14px;background:#3A1410;border:1.5px solid #C2412A;text-decoration:none"><span style="display:block;font-size:17px;font-weight:700;color:#FFFFFF">Soluciones rápidas de emergencia ›</span><span style="display:block;font-size:13px;color:#FFB27A">Emergency quick fixes</span><span style="display:block;font-size:14px;color:#EDE6DF;margin-top:2px">Fugas, sin luz, gas, atascos.</span></a>
-<a href="https://www.dreamshappen.es/viviendas-de-alquiler/manuales/" target="_blank" rel="noopener" style="display:block;padding:14px;border-radius:14px;background:#1F1B18;border:1px solid #4A3324;text-decoration:none"><span style="display:block;font-size:17px;font-weight:700;color:#FFFFFF">Manuales del piso ›</span><span style="display:block;font-size:13px;color:#FFB27A">Flat manuals</span><span style="display:block;font-size:14px;color:#EDE6DF;margin-top:2px">Electrodomésticos, mantenimiento, humedad.</span></a>
+<p style="margin:0;font-size:15px;line-height:1.45;color:#EDE6DF">Muchas cosas se arreglan en 2 minutos. Mira primero aquí: es lo más rápido para ti.<br class="dh-sub-en"><span class="dh-sub-en" style="font-size:13px;color:#FFB27A">Most issues are fixed in 2 minutes. Check here first.</span></p>
+<a href="https://www.dreamshappen.es/viviendas-de-alquiler/manual-de-soluciones-rapidas/" target="_blank" rel="noopener" style="display:block;padding:14px;border-radius:14px;background:#3A1410;border:1.5px solid #C2412A;text-decoration:none"><span style="display:block;font-size:17px;font-weight:700;color:#FFFFFF">Soluciones rápidas de emergencia ›</span><span class="dh-sub-en" style="display:block;font-size:13px;color:#FFB27A">Emergency quick fixes</span><span style="display:block;font-size:14px;color:#EDE6DF;margin-top:2px">Fugas, sin luz, gas, atascos.</span></a>
+<a href="https://www.dreamshappen.es/viviendas-de-alquiler/manuales/" target="_blank" rel="noopener" style="display:block;padding:14px;border-radius:14px;background:#1F1B18;border:1px solid #4A3324;text-decoration:none"><span style="display:block;font-size:17px;font-weight:700;color:#FFFFFF">Manuales del piso ›</span><span class="dh-sub-en" style="display:block;font-size:13px;color:#FFB27A">Flat manuals</span><span style="display:block;font-size:14px;color:#EDE6DF;margin-top:2px">Electrodomésticos, mantenimiento, humedad.</span></a>
 <div style="height:1px;background:#3A2A1E;margin:4px 0"></div>
 <p style="margin:0;font-size:15px;font-weight:600;color:#FFFFFF">¿Lo has revisado y sigue sin resolverse?</p>
 <button type="button" id="dh-antes-ok" style="min-height:52px;border:0;border-radius:14px;background:#E8701A;color:#FFFFFF;font-size:17px;font-weight:700;cursor:pointer">✓ Sí, comunicar la incidencia</button>
-<p style="margin:0;text-align:center;font-size:13px;color:#FFB27A">I've checked and it's still not solved</p>
+<p class="dh-sub-en" style="margin:0;text-align:center;font-size:13px;color:#FFB27A">I've checked and it's still not solved</p>
 </div></div></div>
 <script>
 (function(){var d=document.getElementById("dh-antes");document.documentElement.style.overflow="hidden";
@@ -1073,7 +1075,7 @@ document.getElementById("dh-antes-ok").addEventListener("click",function(){d.par
   window.addEventListener("load", function () { [600, 1500, 3000].forEach(function (t) { setTimeout(lanza, t); }); });
 })();
 </script>
-<script src="i18n.js?v=19"></script>
+<script src="i18n.js?v=20"></script>
 <script src="dh-envio.js?v=3"></script>
 </body>
 </html><script type="text/javascript">JotForm.ownerView=true;</script><script type="text/javascript">JotForm.forwardToEu=true;</script><script type="text/javascript">JotForm.isNewSACL=true;</script>
