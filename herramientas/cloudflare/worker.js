@@ -85,6 +85,12 @@ function demasiadas(ip, ref) {
 const DIA = 86400000;
 function hoyMadrid() { return new Date(new Date().toLocaleString("en-US", { timeZone: "Europe/Madrid" })).toISOString().slice(0, 10); }
 function sel(v) { return v && typeof v === "object" ? v.name : (v || ""); }
+// 25/12/2026 · LARGA ESTANCIA: CONTRATO = «LARGA ESTANCIA» = piso alquilado sin fecha de salida (su Fecha CHECK OUT 01/01/2028 no es real: nunca se enseña).
+// PISO NUEVO: sin inquilino todavía (EMAIL INQUILINO y Fecha CHECK OUT ANTERIOR vacíos y Fecha CHECK IN vacía o futura): su Fecha CHECK OUT es la
+// disponibilidad que indicó Juan en el alta y se enseña tal cual, sin el margen de + 7 días (que es solo para pisos de los que sale un inquilino).
+function esLargaMarca(f) { return /^\s*LARGA ESTANCIA/i.test(String(f["CONTRATO"] || "")); }
+function esPisoNuevo(f, hoy) { const ci = String(f["Fecha CHECK IN"] || "").slice(0, 10); return !esLargaMarca(f) && !String(f["EMAIL INQUILINO"] || "").trim() && !f["Fecha CHECK OUT ANTERIOR"] && (!ci || ci > hoy); }
+const EXTRA_FICHA = ["CONTRATO", "EMAIL INQUILINO", "Fecha CHECK OUT ANTERIOR", "Fecha CHECK IN"];   // se leen para calcular las dos marcas; NUNCA se devuelven
 async function at(env, tabla, formula, campos, extra) {
   const q = new URLSearchParams(); q.set("filterByFormula", formula); q.set("maxRecords", "50");
   campos.forEach(x => q.append("fields[]", x)); if (extra) for (const k in extra) q.set(k, extra[k]);
@@ -281,7 +287,7 @@ async function mipropiedad(url, env, ip) {
   const piso = await at(env, "CARTERA INMUEBLES", "UPPER(TRIM({REFERENCIA}))='" + ref + "'",
     ["REFERENCIA", "DIRECCIÓN", "EMAIL P1", "EMAIL P2", "EMAIL P3", "NAME P1", "NAME P2", "NAME P3", "MODALIDAD", "HON", "BAJA",
      "CÓDIGO ENTRADA", "CÓDIGO SALIDA", "Fecha CHECK IN", "Fecha CHECK OUT", "Fecha CHECK OUT ANTERIOR", "CONFIRMACION FECHA SALIDA",
-     "NO RENOVAR", "CONTRATO", "ESTANCIA MÍNIMA", "ADMITE RESERVA", "FECHA REVISIÓN SALIDA", "AUTORIZACION FIRMADA", "Nº CUPS LUZ", "URL ANUNCIO", "URL INSTAGRAM", "URL TIKTOK"]);
+     "NO RENOVAR", "CONTRATO", "EMAIL INQUILINO", "ESTANCIA MÍNIMA", "ADMITE RESERVA", "FECHA REVISIÓN SALIDA", "AUTORIZACION FIRMADA", "Nº CUPS LUZ", "URL ANUNCIO", "URL INSTAGRAM", "URL TIKTOK"]);
   if (piso.length !== 1) return resp(404, { error: "noref" });
   const p = piso[0], hoy = hoyMadrid();
   let n = 0;
@@ -304,11 +310,12 @@ async function mipropiedad(url, env, ip) {
   const proximo = contratos.find(c => c.entrada > hoy) || null;
 
   const fCO = String(p["Fecha CHECK OUT"] || "").slice(0, 10), fCOA = String(p["Fecha CHECK OUT ANTERIOR"] || "").slice(0, 10);
-  const larga = /larga/i.test(sel(p["ESTANCIA MÍNIMA"]));
+  const marcaLarga = esLargaMarca(p);   // CONTRATO = «LARGA ESTANCIA» (25/12/2026)
+  const larga = /larga/i.test(sel(p["ESTANCIA MÍNIMA"])) || marcaLarga;
   const contrato = (p["CONTRATO"] || "").toUpperCase();
   // Salida prevista del inquilino actual: si ya hay otro reservado, Fecha CHECK OUT es la del nuevo
   const salidaPrevista = actual ? (proximo && fCOA ? fCOA : (fCO || actual.fin)) : null;
-  const estadoPiso = p["BAJA"] ? "baja" : actual ? (larga ? "larga" : "alquilado") : "libre";
+  const estadoPiso = p["BAJA"] ? "baja" : actual ? (larga ? "larga" : "alquilado") : (marcaLarga ? "larga" : "libre");   // con la marca, alquilado aunque no haya fila en CONTRATOS
 
   // Entrada y salida en marcha (mismos pasos que «Mi alquiler»)
   const pasosDe = async c => {
@@ -348,8 +355,9 @@ async function mipropiedad(url, env, ip) {
     if (proximo && (!renovacion || renovacion.estado !== "renovado")) comercializacion = { estado: "reservado", entrada: proximo.entrada };
     else if (estadoPiso === "libre" || (renovacion && (renovacion.estado === "seVa" || renovacion.estado === "noRenovar"))) {
       const base = estadoPiso === "libre" ? "" : (salidaPrevista || "");
-      const disp = base ? dmas(base, 7) : "";
-      comercializacion = { estado: sel(p["ADMITE RESERVA"]) === "NO" ? "reservado" : "anunciado", disponible: disp && disp > hoy ? disp : null };
+      const nuevo = estadoPiso === "libre" && esPisoNuevo(p, hoy);   // piso nuevo: disponible desde su Fecha CHECK OUT, tal cual
+      const disp = nuevo ? fCO : (base ? dmas(base, 7) : "");
+      comercializacion = { estado: sel(p["ADMITE RESERVA"]) === "NO" ? "reservado" : "anunciado", disponible: disp && disp > hoy ? disp : null, sinMargen: nuevo || undefined };
     }
   }
 
@@ -361,7 +369,7 @@ async function mipropiedad(url, env, ip) {
   }
 
   return resp(200, { ref: p["REFERENCIA"], direccion: (p["DIRECCIÓN"] || "").split("\n")[0].trim(), nombre, hoy, maestra: !!maestra,
-    estado: estadoPiso, salidaPrevista, contratoHasta: actual ? actual.fin : null,
+    estado: estadoPiso, salidaPrevista: estadoPiso === "larga" ? null : salidaPrevista, contratoHasta: actual ? actual.fin : null,
     fidelidad: ["V1", "V2"].includes(sel(p["HON"])), easyLiving: sel(p["MODALIDAD"]) === "EASY LIVING",
     entrada, salida, renovacion, comercializacion, pendientes,
     instagram: redSocial(p["URL INSTAGRAM"], "instagram.com"), tiktok: redSocial(p["URL TIKTOK"], "tiktok.com"),
@@ -434,6 +442,7 @@ async function atender(req, env) {
     const q = new URLSearchParams();
     q.set("filterByFormula", formula); q.set("maxRecords", String(max));
     pedidos.forEach(x => q.append("fields[]", x));
+    if (form === "FICHA") EXTRA_FICHA.forEach(x => q.append("fields[]", x));
     if (tabla === "DOCUMENTACION INQUILINOS") { q.set("sort[0][field]", "FECHA ENVÍO"); q.set("sort[0][direction]", "asc"); }
     const r = await fetch("https://api.airtable.com/v0/" + BASE + "/" + encodeURIComponent(tabla) + "?" + q.toString().replace(/\+/g, "%20"),
       { headers: { "Authorization": "Bearer " + env.AIRTABLE_TOKEN } });
@@ -442,6 +451,7 @@ async function atender(req, env) {
     const records = (d.records || []).map(x => {
       const fl = {}; for (const k of pedidos) if (x.fields && k in x.fields) fl[k] = x.fields[k];
       if (form === "FICHA" && fl["DIRECCIÓN"]) fl["DIRECCIÓN"] = String(fl["DIRECCIÓN"]).split(String.fromCharCode(10))[0].split(",")[0].trim();  // solo calle y número, nunca piso ni puerta
+      if (form === "FICHA") { const hoyF = hoyMadrid(); if (esLargaMarca(x.fields || {})) fl["LARGA ESTANCIA"] = true; else if (esPisoNuevo(x.fields || {}, hoyF)) fl["PISO NUEVO"] = true; }
       return { id: x.id, createdTime: x.createdTime, fields: fl };
     });
     return resp(200, { records });
@@ -461,7 +471,7 @@ async function disponibilidad(env, ip) {
   let offset = "";
   for (let i = 0; i < 10; i++) {
     const q = new URLSearchParams(); q.set("filterByFormula", "{REFERENCIA}!=''"); q.set("pageSize", "100");
-    ["REFERENCIA", "Fecha CHECK OUT", "CONFIRMACION FECHA SALIDA", "RESERVA BLOQUEADA","ADMITE RESERVA", "ALQUILER", "ESTANCIA MÍNIMA", "BAJA"].forEach(x => q.append("fields[]", x));
+    ["REFERENCIA", "Fecha CHECK OUT", "CONFIRMACION FECHA SALIDA", "RESERVA BLOQUEADA","ADMITE RESERVA", "ALQUILER", "ESTANCIA MÍNIMA", "BAJA"].concat(EXTRA_FICHA).forEach(x => q.append("fields[]", x));
     if (offset) q.set("offset", offset);
     const r = await fetch("https://api.airtable.com/v0/" + BASE + "/" + encodeURIComponent("CARTERA INMUEBLES") + "?" + q.toString().replace(/\+/g, "%20"),
       { headers: { "Authorization": "Bearer " + env.AIRTABLE_TOKEN } });
@@ -470,11 +480,12 @@ async function disponibilidad(env, ip) {
     (j.records || []).forEach(x => {
       const f = x.fields || {}, ref = String(f["REFERENCIA"] || "").trim().toUpperCase(); if (!ref || f["BAJA"]) return;
       const co = String(f["Fecha CHECK OUT"] || "").slice(0, 10), conf = sel(f["CONFIRMACION FECHA SALIDA"]) === "SI", bloq = sel(f["RESERVA BLOQUEADA"]) === "SI";
+      const conMargen = esPisoNuevo(f, hoy) ? (d => d) : mas2Disp;   // piso nuevo: la fecha tal cual
       let v;
-      if (/larga/i.test(sel(f["ESTANCIA MÍNIMA"]))) v = { e: "A", t: "ALQUILADO LARGA ESTANCIA", l: 1 };
-      else if (co && (!bloq && !conf) && co >= hoy) v = { e: "A", t: "ALQUILADO HASTA " + fmtDisp(mas2Disp(co)) };
+      if (/larga/i.test(sel(f["ESTANCIA MÍNIMA"])) || esLargaMarca(f)) v = { e: "A", t: "ALQUILADO LARGA ESTANCIA", l: 1 };
+      else if (co && (!bloq && !conf) && co >= hoy) v = { e: "A", t: "ALQUILADO HASTA " + fmtDisp(conMargen(co)) };
       else if (bloq) v = { e: "A", t: "RESERVADO" };
-      else { const d = co ? mas2Disp(co) : ""; v = d && d > hoy ? { e: "D", t: "DISPONIBLE " + fmtDisp(d) } : { e: "D", t: "DISPONIBILIDAD INMEDIATA" }; }
+      else { const d = co ? conMargen(co) : ""; v = d && d > hoy ? { e: "D", t: "DISPONIBLE " + fmtDisp(d) } : { e: "D", t: "DISPONIBILIDAD INMEDIATA" }; }
       const alq = Number(f["ALQUILER"]); if (alq > 0) v.p = Math.round(alq);
       pisos[ref] = v;
     });

@@ -344,7 +344,7 @@ input:focus{outline:none;border-color:var(--n)}
     if (c.estado === "reservado") return '<section class="card" style="display:flex;flex-direction:column;gap:8px"><span class="eti">COMERCIALIZACIÓN</span><h2 style="font-size:19px">Piso reservado ✔</h2><p class="txt">' +
       (c.entrada ? "Ya tenemos nuevo inquilino: entra el " + fecha(c.entrada) + ". Abajo puedes seguir su entrada paso a paso." : "Ya hay una reserva pagada para tu piso.") + "</p></section>";
     return '<section class="card" style="display:flex;flex-direction:column;gap:10px"><span class="eti">COMERCIALIZACIÓN</span><h2 style="font-size:19px">Tu piso está anunciado</h2><p class="txt">' +
-      (c.disponible ? "Se anuncia como disponible desde el " + fecha(c.disponible) + ", con unos días de margen para la revisión y la limpieza." : "Se anuncia con disponibilidad inmediata.") +
+      (c.disponible ? "Se anuncia como disponible desde el " + fecha(c.disponible) + (c.sinMargen ? "." : ", con unos días de margen para la revisión y la limpieza.") : "Se anuncia con disponibilidad inmediata.") +
       " Los interesados pueden reservarlo online sin visitarlo, con nuestra garantía.</p>" + ext(ficha, "boton bl") + "Ver el anuncio de tu piso</a></section>";
   }
 

@@ -6,6 +6,8 @@
    - ALQUILER → precio y honorarios · FIANZA · IMPORTE RESERVA + MODALIDAD → bloque «Lo que pagas»
    - Nº HAB → habitaciones · DIRECCIÓN → calle y número (el intermediario quita piso y puerta) · URL ANUNCIO → enlace a Idealista
    - ESTANCIA MÍNIMA → «6 meses» (por defecto), «Consultar» o «Larga estancia» (esta última: ALQUILADO LARGA ESTANCIA, sin fecha)
+   - 25/12/2026: también es larga estancia el piso con CONTRATO = «LARGA ESTANCIA» (su Fecha CHECK OUT 01/01/2028 no es real y no se enseña);
+     y en un PISO NUEVO (sin inquilino todavía) la fecha se enseña tal cual, sin el margen de + 7 días. Las dos marcas las calcula dh-datos.
    - Disponibilidad: RESERVA BLOQUEADA = SI (reserva pagada, entrada del nuevo inquilino pendiente) → RESERVADO, sin QUIERO RESERVAR
      y con otros pisos disponibles (desde el 23/12/2026); CONFIRMACION FECHA SALIDA ≠ SI → ALQUILADO HASTA Fecha CHECK OUT (+7 días), sin QUIERO RESERVAR («Todavía no admite reservas: el inquilino actual no ha confirmado su salida»; ADMITE RESERVA, 23/12/2026);
      CONFIRMACION FECHA SALIDA = SI → libre desde Fecha CHECK OUT + 7 días (o inmediata si ya pasó).
@@ -40,6 +42,7 @@
   function eur(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ".") + " €"; }
   function fecha(iso) { var p = iso.slice(0, 10).split("-"); return p[2] + "-" + p[1] + "-" + p[0]; }
   function mas2(iso) { var d = new Date(iso.slice(0, 10) + "T12:00:00"); d.setDate(d.getDate() + 7);   /* margen de limpieza: 7 días desde el 23/12/2026 (antes 2) */ return d.toISOString().slice(0, 10); }
+  function margen(iso) { return P.sinMargen ? iso.slice(0, 10) : mas2(iso); }   /* PISO NUEVO (25/12/2026): sin inquilino todavía → la Fecha CHECK OUT es la disponibilidad que indicó Juan en el alta y se enseña tal cual; el + 7 es solo para pisos de los que sale un inquilino */
   function hoy() { return new Date(new Date().toLocaleString("en-US", { timeZone: "Europe/Madrid" })).toISOString().slice(0, 10); }
   function bonita(t) { return t.toLowerCase().replace(/(^|\s)(\S)/g, function (m, a, c) { return a + c.toUpperCase(); }).replace(/ (De|Del|La|Las|Los|Y|El)(?= )/g, function (m) { return m.toLowerCase(); }); }
   function lis(a) { return (a || []).map(function (x) { return "<li>" + esc(x) + "</li>"; }).join(""); }
@@ -258,15 +261,15 @@ subHtml(D.sub) +
     [].forEach.call(document.querySelectorAll(".dh-res"), function (x) { x.removeEventListener("click", abrirAviso); });
     b.removeEventListener("click", abrirAviso);
     if (P.estado === "alquilado") {
-      chip.className = "chip no"; chip.textContent = P.larga ? "ALQUILADO LARGA ESTANCIA" : P.hasta ? "ALQUILADO HASTA " + fecha(mas2(P.hasta)) : (P.reservado ? "RESERVADO" : "ALQUILADO");
+      chip.className = "chip no"; chip.textContent = P.larga ? "ALQUILADO LARGA ESTANCIA" : P.hasta ? "ALQUILADO HASTA " + fecha(margen(P.hasta)) : (P.reservado ? "RESERVADO" : "ALQUILADO");
       var conFecha = !!P.hasta && !P.larga, admite = P.admite === "SI";   // ADMITE RESERVA (23/12/2026): un piso alquilado solo admite reservas si se abrió a mano (PERMITIR NUEVA RESERVA)
-      t("avisoTit", P.larga ? "Este piso está alquilado en larga estancia" : conFecha ? "Este piso está alquilado hasta el " + fecha(mas2(P.hasta)) : "Este piso ya está reservado");
+      t("avisoTit", P.larga ? "Este piso está alquilado en larga estancia" : conFecha ? "Este piso está alquilado hasta el " + fecha(margen(P.hasta)) : "Este piso ya está reservado");
       t("avisoTxt", conFecha && !admite ? "Todavía no admite reservas: el inquilino actual no ha confirmado su salida." : conFecha ? "Ahora mismo hay inquilinos viviendo en él, así que no hacemos visitas: nunca molestamos a nuestros inquilinos." : "Ya no está disponible para nuevas reservas.");
       t("avisoDest", conFecha && admite ? "Puedes reservarlo online para esa fecha, con garantía." : "Mira estos otros pisos disponibles.");
       ["avisoGar", "avisoRes"].forEach(function (id) { document.getElementById(id).hidden = !(conFecha && admite); });
       document.getElementById("lnkOtra").hidden = true;
-      t("dispTxt", P.hasta ? "Desde el " + fecha(mas2(P.hasta)) : "Consultar");
-      t("paso4t", P.hasta ? "· desde el " + fecha(mas2(P.hasta)) : "· cuando quede libre");
+      t("dispTxt", P.hasta ? "Desde el " + fecha(margen(P.hasta)) : "Consultar");
+      t("paso4t", P.hasta ? "· desde el " + fecha(margen(P.hasta)) : "· cuando quede libre");
       [].forEach.call(document.querySelectorAll(".dh-res"), function (x) { x.addEventListener("click", abrirAviso); });
       b.setAttribute("href", "#"); b.removeAttribute("target"); b.setAttribute("role", "button");
       b.addEventListener("click", abrirAviso);
@@ -305,11 +308,13 @@ subHtml(D.sub) +
         if (f["DIRECCIÓN"]) P.calle = bonita(String(f["DIRECCIÓN"]).split(/\n|,/)[0].trim());
         if (/^https:\/\/(www\.)?idealista\.com\//.test(f["URL ANUNCIO"] || "")) P.idealista = f["URL ANUNCIO"];
         P.admite = sv(f["ADMITE RESERVA"]) || "SI"; var co = (f["Fecha CHECK OUT"] || "").slice(0, 10), conf = sv(f["CONFIRMACION FECHA SALIDA"]) === "SI", bloq = sv(f["RESERVA BLOQUEADA"]) === "SI";
-        P.larga = /larga/i.test(P.estancia);
+        P.sinMargen = f["PISO NUEVO"] === true;   // lo calcula dh-datos (EMAIL INQUILINO y Fecha CHECK OUT ANTERIOR vacíos y Fecha CHECK IN vacía o futura), sin enviar datos personales
+        P.larga = /larga/i.test(P.estancia) || f["LARGA ESTANCIA"] === true;   // también CONTRATO = «LARGA ESTANCIA» (dh-datos lo da como LARGA ESTANCIA: true; 25/12/2026)
+        if (P.larga && !/larga/i.test(P.estancia)) P.estancia = "Larga estancia";
         if (P.larga) { P.estado = "alquilado"; P.hasta = ""; P.desde = ""; }   // ESTANCIA MÍNIMA = «Larga estancia» → ALQUILADO LARGA ESTANCIA, sin fecha
         else if (bloq) { P.estado = "alquilado"; P.hasta = ""; P.desde = ""; P.reservado = true; }   // reserva pagada y entrada del nuevo inquilino pendiente (RESERVA BLOQUEADA): RESERVADO, sin QUIERO RESERVAR (23/12/2026)
         else if (co && !conf && co >= hoy()) { P.estado = "alquilado"; P.hasta = co; P.desde = ""; }
-        else { P.estado = "libre"; P.hasta = ""; P.desde = co ? mas2(co) : ""; }
+        else { P.estado = "libre"; P.hasta = ""; P.desde = co ? margen(co) : ""; }
       })
       .catch(function () {});
   }
