@@ -11,12 +11,13 @@ Ejemplo:
 Qué hace:
   1. Lee el HTML actual del repo (NOMBRE_FORMULARIO.html) y saca SOLO los bloques
      añadidos a mano (autorrelleno de Airtable, GUARDA REFERENCIA y DH EXTRA) y los
-     <script src="…"> propios del repo (p. ej. i18n.js).
+     <script src="…"> propios del repo (p. ej. i18n.js, subidas.js, dh-envio.js).
   2. Los pega al final del HTML nuevo de JotForm (justo antes de </body>).
   3. Comprueba que el ID del formulario coincide y que todos los campos (input_XXX)
      que usan esos bloques siguen existiendo en el HTML nuevo. Si alguno falta,
      lo avisa y NO escribe nada.
-  4. Si todo cuadra, sobrescribe NOMBRE_FORMULARIO.html con la versión nueva.
+  4. Si todo cuadra, sobrescribe NOMBRE_FORMULARIO.html con la versión nueva, con
+     translate="no" en <html> y la meta «notranslate» (el navegador no debe traducirlo).
 """
 import os
 import re
@@ -105,6 +106,11 @@ def main():
     if i < 0:
         sys.exit("ERROR: el HTML nuevo no tiene </body>.")
     resultado = nuevo[:i] + pegado + nuevo[i:]
+    # Que el navegador no traduzca el formulario (25/12/2026): translate="no" en <html> y meta de Google
+    if 'translate="no"' not in resultado[:600]:
+        resultado = re.sub(r'<html\b', '<html translate="no"', resultado, count=1)
+    if 'content="notranslate"' not in resultado:
+        resultado = resultado.replace("<head>", "<head>" + nl + '<meta name="google" content="notranslate">', 1)
     open(actual_path, "w", encoding="utf-8", newline="").write(resultado)
     print(f"OK: {actual_path.name} reconstruido con {len(bloques)} bloque(s) personalizado(s). Campos comprobados: {len(usados)}.")
 
