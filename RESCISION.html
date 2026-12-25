@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html lang="es"  class="supernova isDefault"><head>
+<html lang="es" translate="no"  class="supernova isDefault"><head>
+<meta name="google" content="notranslate"><!-- DH 25/12/2026: que el navegador no traduzca el formulario (el idioma lo pone el botón ES | EN) -->
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
 <link rel="alternate" type="application/json+oembed" href="https://www.jotform.com/oembed/?format=json&amp;url=https%3A%2F%2Fform.jotform.com%2F253421851530349" title="oEmbed Form">
 <link rel="alternate" type="text/xml+oembed" href="https://www.jotform.com/oembed/?format=xml&amp;url=https%3A%2F%2Fform.jotform.com%2F253421851530349" title="oEmbed Form">
@@ -798,7 +799,7 @@ window.DH_PROXY="https://dh-datos.curly-math-056c.workers.dev/f/RESCISION/";
       if (ref.length < 2) return;
 
       timeout = setTimeout(function() {
-        if (ref !== lastRef) {
+        if (true /* DH 25/12/2026: antes «ref !== lastRef». Se busca siempre: si se repite la misma referencia (teclear y borrar, autocorrector del móvil), los campos ya se han vaciado y sin buscar otra vez quedaban vacíos con el botón activo */) {
           lastRef = ref;
           setEstado(false, "⏳ Buscando…");
           buscarReferencia(ref);
@@ -1011,5 +1012,7 @@ window.DH_PROXY="https://dh-datos.curly-math-056c.workers.dev/f/RESCISION/";
   window.addEventListener("load", function () { [600, 1500, 3000].forEach(function (t) { setTimeout(lanza, t); }); });
 })();
 </script>
+<script src="i18n.js?v=17"></script>
+<script src="dh-envio.js?v=1"></script>
 </body>
 </html><script type="text/javascript">JotForm.ownerView=true;</script><script type="text/javascript">JotForm.forwardToEu=true;</script><script type="text/javascript">JotForm.isNewSACL=true;</script>

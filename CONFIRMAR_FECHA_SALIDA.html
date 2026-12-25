@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html lang="es"  class="supernova "><head>
+<html lang="es" translate="no"  class="supernova "><head>
+<meta name="google" content="notranslate"><!-- DH 25/12/2026: que el navegador no traduzca el formulario (el idioma lo pone el botón ES | EN) -->
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
 <link rel="alternate" type="application/json+oembed" href="https://www.jotform.com/oembed/?format=json&amp;url=https%3A%2F%2Fform.jotform.com%2F260404957152355" title="oEmbed Form">
 <link rel="alternate" type="text/xml+oembed" href="https://www.jotform.com/oembed/?format=xml&amp;url=https%3A%2F%2Fform.jotform.com%2F260404957152355" title="oEmbed Form">
@@ -842,7 +843,7 @@ window.DH_PROXY="https://dh-datos.curly-math-056c.workers.dev/f/CONFIRMAR_FECHA_
       var ref = refInput.value.trim().toUpperCase();
       if (ref.length < 2) return;
       timeout = setTimeout(function() {
-        if (ref !== lastRef) {
+        if (true /* DH 25/12/2026: antes «ref !== lastRef». Se busca siempre: si se repite la misma referencia (teclear y borrar, autocorrector del móvil), los campos ya se han vaciado y sin buscar otra vez quedaban vacíos con el botón activo */) {
           lastRef = ref;
           buscarReferencia(ref);
         }
@@ -918,7 +919,7 @@ window.DH_PROXY="https://dh-datos.curly-math-056c.workers.dev/f/CONFIRMAR_FECHA_
       if (ref.length < 2) return;
 
       timeout = setTimeout(function() {
-        if (ref !== lastRef) {
+        if (true /* DH 25/12/2026: antes «ref !== lastRef». Se busca siempre: si se repite la misma referencia (teclear y borrar, autocorrector del móvil), los campos ya se han vaciado y sin buscar otra vez quedaban vacíos con el botón activo */) {
           lastRef = ref;
           buscarReferencia(ref, submitBtn);
         }
@@ -1251,6 +1252,7 @@ window.DH_PROXY="https://dh-datos.curly-math-056c.workers.dev/f/CONFIRMAR_FECHA_
   var REF = "input_378", DIR = "input_135";
   var HON = "* Los honorarios de renovacion son de media mensualidad";
   var EL = "* La renovación no tiene honorarios: se abona el servicio Easy Living (36 € por residente y mes) por los meses renovados";
+  var HON_EN = "* The renewal fee is half a month's rent", EL_EN = "* There is no renewal fee: the Easy Living service (€36 per resident per month) is paid for the renewed months"; /* los mismos textos que en i18n.js */
   var refHecha = "", pid = 0;
   function $(id) { return document.getElementById(id); }
   function texto(el) {
@@ -1258,7 +1260,8 @@ window.DH_PROXY="https://dh-datos.curly-math-056c.workers.dev/f/CONFIRMAR_FECHA_
     var w = document.createTreeWalker(t, NodeFilter.SHOW_TEXT), n;
     while ((n = w.nextNode())) {
       var v = n.nodeValue.trim();
-      if (v === HON || v === EL) { n.nodeValue = el ? EL : HON; return; }
+      /* 25/12/2026: con el botón ES | EN el texto puede estar ya en inglés (i18n.js); se reconoce igual y se escribe en español: i18n.js lo vuelve a traducir */
+      if (v === HON || v === EL || v === HON_EN || v === EL_EN) { n.nodeValue = el ? EL : HON; return; }
     }
   }
   function buscar(ref) {
@@ -1297,5 +1300,7 @@ window.DH_PROXY="https://dh-datos.curly-math-056c.workers.dev/f/CONFIRMAR_FECHA_
   window.addEventListener("load", function () { [600, 1500, 3000].forEach(function (t) { setTimeout(lanza, t); }); });
 })();
 </script>
+<script src="i18n.js?v=17"></script>
+<script src="dh-envio.js?v=1"></script>
 </body>
 </html><script type="text/javascript">JotForm.forwardToEu=true;</script><script type="text/javascript">JotForm.isNewSACL=true;</script>
