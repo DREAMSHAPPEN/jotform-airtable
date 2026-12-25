@@ -6,6 +6,7 @@
 <meta name="robots" content="noindex">
 <title>Recibido · DreamsHappen</title>
 <!-- DH (24/12/2026): página tras enviar PAGO RESERVA, DATOS CONTRATO, DOCUMENTACIÓN CONTRATO, CONFIRMAR FECHA ENTRADA y CHECK-IN.
+     (25/12/2026) Fase 2 inquilinos: p=salida|fianza|rescision|suministros|incidencia|mensaje|duda|infprop. Propietarios (solo español, recuadro Mi propiedad): p=autorizacion|modificar|datossum|infinq|presupuesto|resolver|envsum|liquidacion|valoracion.
      JotForm redirige aquí con ?p=pago|datos|doc|entrada|checkin y &ref={referencia}. Mismo diseño que RESERVA_ENVIADA.html y los emails nuevos. -->
 <style>
 *{box-sizing:border-box}
@@ -36,6 +37,7 @@ ol.st li:nth-child(2) i{background:#13294B}ol.st li:nth-child(3) i{background:#C
 .ft .rs{padding-top:12px;font-size:14px;line-height:22px}
 .ft .rs a{color:#F2B48F;font-weight:bold;text-decoration:none}.ft .rs span{color:#5E79A6;padding:0 6px}
 .ft .dh{padding-top:14px}
+.mp{background:#F3F6FB;border-left:6px solid #13294B;border-radius:12px;padding:18px 20px;margin-top:22px}.mp .mt{font:bold 19px Georgia,'Book Antiqua',serif;color:#13294B}.mp .mx{font-size:15px;line-height:23px;padding:6px 0 4px}
 .lg{text-align:right;margin:0 0 8px}.lg a{color:#13294B;font-weight:bold;font-size:14px}
 </style>
 </head>
@@ -80,6 +82,48 @@ ol.st li:nth-child(2) i{background:#13294B}ol.st li:nth-child(3) i{background:#C
     checkin:{k:'CHECK-IN REALIZADO',t:'¡Bienvenido a tu casa!',i:'El check-in se ha completado correctamente.',
       s:['Haz el <b>cambio de titular de los suministros</b>: te llega un email con los datos de la compañía y el CUPS.','Desde <b>My Home</b> puedes comunicar incidencias, escribirnos y ver la información de tu piso.','Guarda los <b>teléfonos de emergencia</b> que tienes en el email de bienvenida.'],
       a:'Añade My Home a la <b>pantalla de inicio</b> de tu móvil: así lo tendrás siempre a mano.',b:'Entrar en My Home'},
+    salida:{sal:1,k:'FECHA DE SALIDA RECIBIDA',t:'Fecha de salida recibida',i:'Gracias. Ya sabemos cuándo dejarás el piso.',
+      s:['Unos días antes te enviamos el formulario de <b>devolución de fianza</b>: eliges tu franja horaria de salida y la cuenta donde devolverte la fianza.','<b>24–48 h antes de salir</b> rellenas el <b>CHECK-OUT</b> y firmas el acuerdo de rescisión.','Después revisamos el piso y el propietario te devuelve la fianza (<b>hasta 30 días</b> por ley).'],
+      a:'Si nos has indicado que quieres <b>renovar</b>, te escribimos para confirmarlo.'},
+    fianza:{sal:1,k:'FRANJA Y DATOS RECIBIDOS',t:'Franja de salida y datos de tu fianza recibidos',i:'Gracias. Ya tenemos tu franja horaria de salida y la cuenta para devolverte la fianza.',
+      s:['Te llega un email con la <b>fecha y franja</b> de tu salida.','<b>24–48 h antes de salir</b> rellena el <b>CHECK-OUT</b> y firma el acuerdo de rescisión: es imprescindible para devolverte la fianza.','Sal del piso <b>dentro de tu franja</b> y deja todos los juegos de llaves encima de la mesa.'],
+      a:'La empresa de limpieza entra <b>puntualmente al final de tu franja</b>.'},
+    rescision:{sal:1,k:'CHECK-OUT COMPLETADO',t:'Check-out y rescisión completados',i:'Gracias. Ya tenemos todo lo necesario para tramitar la devolución de tu fianza.',
+      s:['Sal del piso <b>dentro de tu franja</b> y deja <b>todos los juegos de llaves</b> encima de la mesa, dentro de la casa.','Revisamos el piso y la limpieza, y preparamos la <b>liquidación</b> con las últimas facturas de suministros.','El propietario te transfiere la fianza en un plazo de <b>hasta 30 días</b> por ley. Te avisamos por email.'],
+      a:''},
+    suministros:{k:'SUMINISTROS',t:'Cambio de suministros recibido',i:'Gracias. Hemos recibido el justificante del cambio de titular de los suministros.',
+      s:['Lo revisamos y, si falta algo, <b>te escribimos</b>.','Informamos al <b>propietario</b> del cambio.','Desde ahora las facturas de luz y gas te llegan <b>a tu nombre</b>.'],
+      a:'',my:1},
+    incidencia:{k:'INCIDENCIA RECIBIDA',t:'Hemos recibido tu comunicación',i:'Gracias por avisarnos.',
+      s:['La revisamos y <b>te contestamos por email</b>.','Si hace falta un técnico, <b>te avisamos para coordinar la visita</b>.','Para cualquier novedad, escríbenos desde <b>My Home</b>.'],
+      a:'Si es una <b>emergencia</b> (agua, gas o electricidad), sigue los pasos de <b>Emergencias</b> en My Home.',my:1},
+    mensaje:{k:'MENSAJE RECIBIDO',t:'Hemos recibido tu mensaje',i:'Gracias por escribirnos.',
+      s:['Lo revisamos y <b>te contestamos por email</b> lo antes posible.','Si necesitamos algo más, te escribimos.'],
+      a:'Revisa también tu carpeta de <b>correo no deseado</b>.',my:1},
+    duda:{k:'DUDA RECIBIDA',t:'Hemos recibido tu duda',i:'Gracias por escribirnos.',
+      s:['La revisamos y <b>te contestamos por email</b> lo antes posible.','Mientras tanto, echa un vistazo a las <b>preguntas frecuentes</b>: quizá ya esté resuelta.'],
+      a:'Revisa también tu carpeta de <b>correo no deseado</b>.'},
+    infprop:{k:'MENSAJE ENVIADO',t:'Mensaje enviado al propietario',i:'Gracias. Hemos hecho llegar tu mensaje al propietario.',
+      s:['El propietario lo recibe <b>por email</b>.','Su respuesta te llegará también <b>por email</b>.'],
+      a:'',my:1},
+    autorizacion:{own:1,k:'ALTA COMPLETADA',t:'Tu piso ya está dado de alta',i:'Gracias por confiar en DreamsHappen. Hemos recibido los datos de tu piso y tu autorización de comercialización.',
+      s:['Revisamos los datos y la documentación. <b>Si falta algo, te escribimos.</b>','Preparamos el <b>anuncio</b> de tu piso y empezamos a buscar inquilinos.','Te mantenemos informado de cada paso.']},
+    modificar:{own:1,k:'DATOS RECIBIDOS',t:'Datos de tu piso actualizados',i:'Gracias. Hemos recibido los cambios en los datos de tu piso.',
+      s:['Los revisamos y los <b>actualizamos</b> en nuestro sistema.','Si necesitamos aclarar algo, te escribimos.']},
+    datossum:{own:1,k:'SUMINISTROS',t:'Datos de suministros recibidos',i:'Gracias. Ya tenemos los datos de los suministros de tu piso.',
+      s:['Los usamos para que tus inquilinos hagan el <b>cambio de titular</b> de la luz y el gas.','Si falta algo, te escribimos.']},
+    infinq:{own:1,k:'MENSAJE ENVIADO',t:'Mensaje enviado a tu inquilino',i:'Gracias. Hemos hecho llegar tu mensaje a tu inquilino.',
+      s:['Tu inquilino lo recibe <b>por email</b>.','Si te contesta, su respuesta te llegará también <b>por email</b>.']},
+    presupuesto:{own:1,k:'PRESUPUESTO',t:'Hemos recibido tu respuesta al presupuesto',i:'Gracias por responder tan rápido.',
+      s:['Si lo has aprobado, <b>coordinamos la reparación</b> con el profesional y con tu inquilino.','Te avisamos cuando esté resuelta.']},
+    resolver:{own:1,k:'INCIDENCIA',t:'Hemos recibido tu respuesta',i:'Gracias. Ya sabemos cómo quieres resolver la incidencia.',
+      s:['Seguimos con la gestión según lo que nos has indicado.','Te avisamos cuando esté <b>resuelta</b>.']},
+    envsum:{own:1,k:'SUMINISTROS',t:'Facturas enviadas a tu inquilino',i:'Gracias. Hemos enviado las facturas de suministros a tu inquilino.',
+      s:['Tu inquilino las recibe <b>por email</b> para que pueda abonarlas.']},
+    liquidacion:{own:1,k:'LIQUIDACIÓN DE LA FIANZA',t:'Liquidación de la fianza recibida',i:'Gracias. Hemos recibido la liquidación de la fianza y el justificante de tu transferencia.',
+      s:['Enviamos a tu inquilino la <b>liquidación</b> con el justificante.','Con esto queda <b>cerrada la salida</b> del inquilino.']},
+    valoracion:{own:1,nomip:1,k:'VALORACIÓN',t:'Hemos recibido tu solicitud de valoración',i:'Gracias por confiar en DreamsHappen.',
+      s:['Estudiamos tu inmueble con los datos que nos has enviado.','<b>En breve te contactamos</b> para comentarte la valoración.']},
     def:{k:'RECIBIDO',t:'¡Recibido, gracias!',i:'Hemos recibido tu formulario correctamente.',s:[],a:''}
   },en:{
     gi:'Property Management',other:'Español',ayT:'Any questions?',
@@ -99,10 +143,33 @@ ol.st li:nth-child(2) i{background:#13294B}ol.st li:nth-child(3) i{background:#C
     checkin:{k:'CHECK-IN COMPLETED',t:'Welcome to your new home!',i:'Your check-in has been completed.',
       s:['Change the <b>utilities into your name</b>: you will receive an email with the supplier details and the CUPS.','From <b>My Home</b> you can report incidents, write to us and see your flat’s information.','Keep the <b>emergency phone numbers</b> from your welcome email.'],
       a:'Add My Home to your phone’s <b>home screen</b> so you always have it at hand.',b:'Go to My Home'},
+    salida:{sal:1,k:'MOVE-OUT DATE RECEIVED',t:'Move-out date received',i:'Thank you. We now know when you will leave the flat.',
+      s:['A few days before, we send you the <b>deposit refund</b> form: you choose your move-out time slot and the account for your deposit.','<b>24–48 h before leaving</b> you fill in the <b>CHECK-OUT</b> and sign the termination agreement.','We then inspect the flat and the landlord refunds your deposit (<b>up to 30 days</b> by law).'],
+      a:'If you told us you want to <b>renew</b>, we will write to you to confirm it.'},
+    fianza:{sal:1,k:'TIME SLOT AND DETAILS RECEIVED',t:'Move-out time slot and deposit details received',i:'Thank you. We now have your move-out time slot and the account to refund your deposit.',
+      s:['You will receive an email with your move-out <b>date and time slot</b>.','<b>24–48 h before leaving</b>, fill in the <b>CHECK-OUT</b> and sign the termination agreement: it is essential to refund your deposit.','Leave the flat <b>within your time slot</b> and leave all sets of keys on the table.'],
+      a:'The cleaning company comes in <b>right at the end of your time slot</b>.'},
+    rescision:{sal:1,k:'CHECK-OUT COMPLETED',t:'Check-out and termination completed',i:'Thank you. We now have everything we need to process your deposit refund.',
+      s:['Leave the flat <b>within your time slot</b> and leave <b>all sets of keys</b> on the table, inside the flat.','We inspect the flat and the cleaning, and prepare the <b>settlement</b> with the last utility bills.','The landlord transfers your deposit within <b>up to 30 days</b> by law. We will let you know by email.'],
+      a:''},
+    suministros:{k:'UTILITIES',t:'Utilities change received',i:'Thank you. We have received the proof of the utilities change into your name.',
+      s:['We review it and, if anything is missing, <b>we will write to you</b>.','We inform the <b>landlord</b> of the change.','From now on electricity and gas bills are <b>in your name</b>.'],a:'',my:1},
+    incidencia:{k:'REPORT RECEIVED',t:'We have received your report',i:'Thank you for letting us know.',
+      s:['We review it and <b>reply by email</b>.','If a technician is needed, <b>we will contact you to arrange the visit</b>.','For any update, write to us from <b>My Home</b>.'],
+      a:'If it is an <b>emergency</b> (water, gas or electricity), follow the <b>Emergencies</b> steps in My Home.',my:1},
+    mensaje:{k:'MESSAGE RECEIVED',t:'We have received your message',i:'Thank you for writing to us.',
+      s:['We review it and <b>reply by email</b> as soon as possible.','If we need anything else, we will write to you.'],a:'Check your <b>spam</b> folder too.',my:1},
+    duda:{k:'QUESTION RECEIVED',t:'We have received your question',i:'Thank you for writing to us.',
+      s:['We review it and <b>reply by email</b> as soon as possible.','Meanwhile, have a look at the <b>FAQ</b>: it may already be answered there.'],a:'Check your <b>spam</b> folder too.'},
+    infprop:{k:'MESSAGE SENT',t:'Message sent to the landlord',i:'Thank you. We have passed your message on to the landlord.',
+      s:['The landlord receives it <b>by email</b>.','Their reply will also reach you <b>by email</b>.'],a:'',my:1},
     def:{k:'RECEIVED',t:'Received, thank you!',i:'We have received your form.',s:[],a:''}
   }};
   var L=(g('lang')||((navigator.language||'es').slice(0,2)==='en'?'en':'es'))==='en'?'en':'es';
   var esc=function(s){return s.replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];});};
+  var MIP=H+'mipropiedad/'+(R?'?referencia='+R:'');
+  var OWN=!!(T.es[p]&&T.es[p].own);
+  if(OWN){L='es';document.getElementById('lang').style.display='none';}
   function draw(){
     var t=T[L],d=t[p]||t.def,h='';
     document.documentElement.lang=L;document.title=d.t+' · DreamsHappen';
@@ -110,9 +177,18 @@ ol.st li:nth-child(2) i{background:#13294B}ol.st li:nth-child(3) i{background:#C
     h+='<div class="k">'+esc(d.k)+(ref?' · REF. '+esc(ref):'')+'</div><h1>'+esc(d.t)+'</h1><p>'+d.i+'</p>';
     if(d.s.length){h+='<h2>'+(L==='en'?'What happens now':'¿Qué pasa ahora?')+'</h2><ol class="st">'+d.s.map(function(x,i){return '<li><i>'+(i+1)+'</i><span>'+x+'</span></li>';}).join('')+'</ol>';}
     if(d.a)h+='<div class="pl">'+d.a+'</div>';
-    if(p==='checkin')h+='<a class="btn" href="'+H+'myhome/'+(R?'?ref='+R:'')+'">'+esc(d.b)+'</a>';
-    else h+='<a class="btn n" href="'+mi+'">'+esc(t.miB)+'</a>';
-    if(p!=='checkin')h+='<div class="ay"><b>'+esc(t.ayT)+'</b><br><a href="'+H+'faq.html">'+esc(t.faq)+' ›</a><br><a href="'+dudas+'">'+esc(t.du)+' ›</a></div>';
+    if(d.own){
+      if(d.nomip)h+='<a class="btn n" href="https://www.dreamshappen.es">Conoce DreamsHappen</a>';
+      else h+='<div class="mp"><div class="mt">Tu piso, siempre a mano: Mi propiedad</div><div class="mx">En un único enlace ves en qué punto está la gestión de tu piso: inquilinos, fechas de entrada y salida, renovación y lo que necesitamos de ti.</div><a class="btn" href="'+MIP+'">Abrir Mi propiedad</a></div>';
+    }else if(p==='checkin'||d.my){
+      var mh=H+'myhome/'+(R?'?ref='+R:'');
+      h+='<a class="btn" href="'+mh+'">'+esc(d.b||(L==='en'?'Go to My Home':'Entrar en My Home'))+'</a>';
+      if(d.my)h+='<div class="ay"><b>'+esc(t.ayT)+'</b><br><a href="'+mh+'">'+(L==='en'?'Write to us from My Home':'Escríbenos desde My Home')+' ›</a></div>';
+    }else{
+      h+='<a class="btn n" href="'+mi+'">'+esc(t.miB)+'</a>';
+      if(d.sal)h+='<div class="ay"><b>'+esc(t.ayT)+'</b><br><a href="'+H+'faq.html">'+esc(t.faq)+' ›</a><br><a href="'+H+'myhome/'+(R?'?ref='+R:'')+'">'+(L==='en'?'Write to us from My Home':'Escríbenos desde My Home')+' ›</a></div>';
+      else h+='<div class="ay"><b>'+esc(t.ayT)+'</b><br><a href="'+H+'faq.html">'+esc(t.faq)+' ›</a><br><a href="'+dudas+'">'+esc(t.du)+' ›</a></div>';
+    }
     document.getElementById('in').innerHTML=h;
   }
   document.getElementById('lang').addEventListener('click',function(e){e.preventDefault();L=L==='en'?'es':'en';draw();});
