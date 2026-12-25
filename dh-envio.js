@@ -1,4 +1,4 @@
-/* DH ENVÍO (25/12/2026, v=2) — bloque común de todos los formularios. No cambia campos, valores ni el envío.
+/* DH ENVÍO (25/12/2026, v=3) — bloque común de todos los formularios. No cambia campos, valores ni el envío.
    Nunca cancela un envío. Los puntos 1 a 3 solo actúan DESPUÉS de pulsar el botón de enviar:
    1) Si JotForm no deja enviar porque falta algo, el botón vuelve a su texto (no se queda en «Please wait...»)
       y encima del botón sale un aviso claro con lo que falta (ES/EN según el idioma de la página).
@@ -214,7 +214,9 @@
     if (!datosSinCargar()) return;
     r.dispatchEvent(new Event("input", { bubbles: true })); /* pone refTecleada = true: no se repite */
   }
-  window.addEventListener("load", function () { [2000, 4500, 8000].forEach(function (ms) { setTimeout(arranque, ms); }); });
+  /* Lo tecleado (o lo que JotForm recupera) ANTES de terminar de cargar la página no cuenta: el autorrelleno
+     empieza a escuchar al terminar la carga, así que esa referencia tampoco se ha buscado (v=3). */
+  window.addEventListener("load", function () { refTecleada = false; [2000, 4500, 8000].forEach(function (ms) { setTimeout(arranque, ms); }); });
   window.addEventListener("pageshow", function (e) { if (e.persisted) { refTecleada = false; setTimeout(arranque, 800); } }); /* vuelta atrás del navegador */
 
   /* Al corregir un campo, el aviso se pone al día (o se quita si ya no falta nada) */
