@@ -76,6 +76,8 @@ D = {
  "Formulario interno de revisión y limpieza{piso}."),
 "REVISION_LIMPIEZA_ALBARAN":("age","🧾","Revisión, limpieza y albarán","Revisión del piso con albarán",
  "Formulario interno de revisión, limpieza y albarán{piso}."),
+"LIQUIDACION_CHECK-IN_PROPIETARIO":("age","🧾","Liquidación check-in propietario","Honorarios, gastos y fianza tras el check-in",
+ "Formulario interno de liquidación al propietario tras el check-in{piso}."),
 "LIQUIDACION":("age","📊","Liquidación","Liquidación de la estancia",
  "Formulario interno de liquidación{piso}."),
 "CALCULAR_DEVOLUCION_FIANZA":("age","🧮","Calcular devolución de fianza","Cálculo de la fianza a devolver",
