@@ -1404,3 +1404,25 @@ Decisiones de Juan del 25/12/2026.
 - Bloque nuevo «DH EXTRA - REF CORTA EN EL ENLACE», justo antes de «DH EXTRA - REFERENCIA DESDE EL ENLACE»: si la página se abre con `?ref=XXX` y sin `?referencia=`, se recarga con `?referencia=XXX` (que es lo que JotForm y el autorrelleno entienden). Motivo: los dos emails de 19.DL (recordatorio de documentación) enlazan con `DOCUMENTACION_CONTRATO.html?ref=REF` y el formulario se abría sin la referencia puesta.
 - Al reexportar el formulario, conservar este bloque junto al de REFERENCIA DESDE EL ENLACE.
 
+## 26/12/2026 — LIQUIDACIÓN CHECK-IN PROPIETARIO (formulario nuevo, solo lo rellena la agencia)
+
+- **JotForm 263592941600054** → `LIQUIDACION_CHECK-IN_PROPIETARIO.html`. Liquidación al propietario tras el check-in: honorarios, descuento Fidelidad 2027, limpieza y 6 gastos a mano, resto de fianza (Easy Living) y total. REFERENCIA = `input_2`; botón de envío = `input_45` (no `input_81`). Los campos se llaman `qN_qN_textboxM` (creado con el conector de JotForm).
+- **Bloques añadidos a mano:** DH EXTRA PROXY (`/f/LIQUIDACION_CHECK-IN_PROPIETARIO/`), **DH EXTRA … CÁLCULO** (`window.DH_LIQ`), autorrelleno (`FIELD_MAP`, llama a `DH_LIQ.cargar`), GUARDA REFERENCIA, REFERENCIA DESDE EL ENLACE (por `input_2` / `input_3`) y `dh-envio.js`.
+- **Cálculo (todo en el formulario; Make no calcula):** MESES = regla de MESES EASY LIVING entre Fecha CHECK IN y Fecha CHECK OUT (resto ≤ 15 días = 0,5; más = 1), tope 12, editable. HONORARIOS = RENTA × MESES / 12, sin IVA. DESCUENTO = 30 % si SÍ (sale en SÍ con HON = V1 o V2). FIANZA: con EASY LIVING, RESERVA = IMPORTE RESERVA y RESTO = FIANZA PENDIENTE; con HONORARIOS, reserva = fianza y resto 0. TOTAL = honorarios a pagar + gastos − resto; QUIÉN PAGA lo marca solo. Importes en formato 1.234,56. Los campos calculados (fondo crema) son de solo lectura.
+- **dh-datos:** regla `LIQUIDACION_CHECK-IN_PROPIETARIO` en `REGLAS` (ALQUILER, FIANZA, FIANZA PENDIENTE, IMPORTE RESERVA, Fecha CHECK IN, Fecha CHECK OUT, HON, MODALIDAD + los de propietario). Desplegado el 26/12/2026.
+- **Make 16B.- (10409781):** webhook genérico (no el módulo de JotForm) → Parse JSON de `rawRequest` → Airtable (IBAN AGENCIA, BANCO AGENCIA, SWIFT/BIC AGENCIA) → email a EMAIL P1/P2/P3 con el diseño de propietario y firma de Olga. Si se añade o cambia un campo del formulario, hay que tocar también las variables de los módulos 4 y 5.
+
+| Columna de Airtable | Campo JotForm | Etiqueta en JotForm |
+|---|---|---|
+| DIRECCIÓN | `input_3` | DIRECCIÓN |
+| NOMBRE AGENTE | `input_4` | NOMBRE AGENTE |
+| NAME P1 / EMAIL P1 | `input_5` / `input_6` | NAME P1 / EMAIL P1 |
+| NAME P2 / EMAIL P2 | `input_7` / `input_8` | NAME P2 / EMAIL P2 |
+| NAME P3 / EMAIL P3 | `input_9` / `input_10` | NAME P3 / EMAIL P3 |
+| MODALIDAD | `input_12` | MODALIDAD |
+| ALQUILER | `input_13` | RENTA MENSUAL |
+| Fecha CHECK IN / Fecha CHECK OUT | `input_14` / `input_15` | FECHA ENTRADA / FECHA SALIDA |
+| HON (V1, V2 → SÍ) | `input_18` | DESCUENTO FIDELIDAD 2027 |
+| FIANZA | `input_38` | FIANZA TOTAL |
+| IMPORTE RESERVA | `input_39` | RESERVA A CUENTA DE FIANZA |
+| FIANZA PENDIENTE | `input_40` | RESTO FIANZA COBRADO EN CHECK-IN |
