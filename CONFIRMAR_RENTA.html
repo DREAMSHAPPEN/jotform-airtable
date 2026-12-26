@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Confirmar la renta propuesta · DreamsHappen</title>
+<!-- DH (26/12/2026): página del botón «CONFIRMO LA RENTA PROPUESTA» del email «Propuesta para el próximo contrato» (Make 16C.-).
+     Llega con ?ref=REF&renta=IMPORTE&c=FIRMA. Abrir la página no cambia nada: solo al pulsar «Confirmar» se llama a Make (16D.-),
+     que comprueba la firma del enlace, cambia ALQUILER en Airtable, anota FECHA RENTA CONFIRMADA y avisa a reservas@.
+     Página de propietario: sin firma, con el recuadro de Mi propiedad. -->
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#EFEAE0;color:#13294B;font:16px/1.55 Arial,Helvetica,sans-serif}
+.w{max-width:600px;margin:28px auto;padding:0 12px}
+.c{background:#fff;border-radius:14px;overflow:hidden}
+.hd{background:#13294B;padding:24px 30px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.hd b{font:bold 22px Georgia,'Book Antiqua',serif;color:#fff;letter-spacing:1px}
+.hd span{font-weight:bold;font-size:13px;color:#F2B48F}
+.bar{height:5px;background:#C84E16}
+.in{padding:28px 30px 30px}
+.k{font-weight:bold;font-size:13px;color:#C84E16;letter-spacing:1px}
+h1{font:bold 28px/34px Georgia,'Book Antiqua',serif;margin:8px 0 16px}
+p{margin:0 0 16px}
+.imp{background:#EAF4EC;border-left:6px solid #1F6B3A;border-radius:10px;padding:16px 20px;margin:6px 0 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;color:#14502B;font-weight:bold}
+.imp b{font:bold 30px Georgia,'Book Antiqua',serif;color:#1F6B3A;white-space:nowrap}
+.btn{display:block;width:100%;border:0;cursor:pointer;text-align:center;background:#C84E16;color:#fff;font:bold 18px Arial,Helvetica,sans-serif;text-decoration:none;padding:18px 20px;border-radius:10px;margin-top:10px}
+.btn.n{background:#13294B}
+.btn:hover{filter:brightness(1.08)}.btn:focus-visible{outline:3px solid #F2B48F;outline-offset:2px}.btn[disabled]{opacity:.55;cursor:wait}
+.nota{font-size:14px;line-height:21px;color:#13294B;margin-top:14px}
+.err{background:#FDECEA;border-left:6px solid #B3261E;border-radius:10px;padding:14px 18px;color:#8C1D18;font-weight:bold;margin-top:16px}
+.mp{background:#F3F6FB;border-left:6px solid #13294B;border-radius:12px;padding:18px 20px;margin-top:22px}.mp .mt{font:bold 19px Georgia,'Book Antiqua',serif;color:#13294B}.mp .mx{font-size:15px;line-height:23px;padding:6px 0 4px}
+.ft{background:#13294B;text-align:center;padding:22px 30px;color:#CFE0F7;font-size:12px;line-height:18px}
+.ft .web{font:bold 18px Georgia,'Book Antiqua',serif;color:#fff;text-decoration:none;letter-spacing:1px}
+.ft .dh{padding-top:12px}
+</style>
+</head>
+<body>
+<div class="w"><div class="c">
+  <div class="hd"><b>DREAMSHAPPEN</b><span>Gestión Inmobiliaria</span></div>
+  <div class="bar" id="bar"></div>
+  <div class="in" id="in"></div>
+  <div class="ft"><a class="web" href="https://www.dreamshappen.es">www.dreamshappen.es</a><div class="dh">DreamsHappen · Gestión Inmobiliaria · Madrid</div></div>
+</div></div>
+<script>
+(function () {
+  var HOOK = "https://hook.eu2.make.com/n2dcrqincqut8gilodwy9w543wdf3jer";   // Make 16D.- (10411306)
+  var q = new URLSearchParams(location.search);
+  var ref = (q.get("ref") || "").replace(/\s+/g, "").toUpperCase().replace(/[^A-Z0-9_\-]/g, "");
+  var renta = (q.get("renta") || "").replace(/[^0-9]/g, ""), c = (q.get("c") || "").replace(/[^a-f0-9]/gi, "");
+  var el = document.getElementById("in"), bar = document.getElementById("bar");
+  function esc(s) { return String(s).replace(/[&<>"']/g, function (x) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[x]; }); }
+  function eur(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ".") + " €"; }
+  function mp() { return '<div class="mp"><div class="mt">Tu piso, siempre a mano: Mi propiedad</div><div class="mx">En un único enlace ves en qué punto está la gestión de tu piso y los próximos pasos.</div><a class="btn n" href="https://alquiler.dreamshappen.es/mipropiedad/?referencia=' + encodeURIComponent(ref) + '">ABRIR MI PROPIEDAD</a></div>'; }
+  function mal(t) { el.innerHTML = '<div class="k">RENTA DEL PRÓXIMO CONTRATO</div><h1>No hemos podido abrir la confirmación</h1><p>' + t + '</p><p>Si quieres confirmar la renta, contesta al email de la propuesta o escribe a <a href="mailto:juancampos@dreamshappen.es" style="color:#C84E16;font-weight:bold">juancampos@dreamshappen.es</a>.</p>' + (ref ? mp() : ""); }
+  function hecho(ya) {
+    bar.style.background = "#1F7A4D";
+    el.innerHTML = '<div class="k" style="color:#1F7A4D">RENTA CONFIRMADA · REF. ' + esc(ref) + '</div><h1>' + (ya ? "Esta renta ya estaba confirmada" : "¡Gracias! Renta confirmada") + '</h1><div class="imp"><span>Renta del próximo contrato</span><b>' + eur(renta) + '/mes</b></div><p>Queda anotada como renta del próximo contrato de tu piso. No tienes que hacer nada más: te iremos avisando de cada paso.</p>' + mp();
+  }
+  if (!ref || !renta || c.length < 32) { mal("El enlace no está completo. Ábrelo de nuevo desde el botón del email."); return; }
+  el.innerHTML = '<div class="k">RENTA DEL PRÓXIMO CONTRATO · REF. ' + esc(ref) + '</div><h1>Confirma la renta propuesta</h1><p>Esta es la renta que te proponemos para el próximo contrato de tu piso:</p><div class="imp"><span>Renta mensual propuesta</span><b>' + eur(renta) + '/mes</b></div><button class="btn" id="ok" type="button">CONFIRMAR ESTA RENTA</button><div class="nota">Al confirmar, queda anotada como renta del próximo contrato. Si prefieres comentarla antes, no pulses el botón y contesta al email de la propuesta.</div><div id="av"></div>';
+  var b = document.getElementById("ok"), av = document.getElementById("av");
+  b.addEventListener("click", function () {
+    b.disabled = true; b.textContent = "Confirmando…"; av.innerHTML = "";
+    fetch(HOOK + "?ref=" + encodeURIComponent(ref) + "&renta=" + encodeURIComponent(renta) + "&c=" + encodeURIComponent(c))
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        if (j && j.ok) hecho(j.estado === "ya");
+        else mal("Este enlace ya no es válido (puede ser de una propuesta anterior).");
+      })
+      .catch(function () { b.disabled = false; b.textContent = "CONFIRMAR ESTA RENTA"; av.innerHTML = '<div class="err">No se ha podido confirmar ahora. Inténtalo de nuevo en unos minutos o contesta al email de la propuesta.</div>'; });
+  });
+})();
+</script>
+</body>
+</html>

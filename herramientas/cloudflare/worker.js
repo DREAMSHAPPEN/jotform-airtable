@@ -48,6 +48,7 @@ const REGLAS = {
 "INQUILINO_A_LA_AGENCIA":{"CARTERA INMUEBLES":["DIRECCIÓN","EMAIL P1","EMAIL P2","EMAIL P3","NAME P1","NAME P2","NAME P3","NOMBRE AGENTE","REFERENCIA"]},
 "LIQUIDACION":{"CARTERA INMUEBLES":["DIRECCIÓN","EMAIL P1","EMAIL P2","EMAIL P3","NAME P1","NAME P2","NAME P3","NOMBRE AGENTE","REFERENCIA"]},
 "LIQUIDACION_CHECK-IN_PROPIETARIO":{"CARTERA INMUEBLES":["ALQUILER","DIRECCIÓN","EMAIL P1","EMAIL P2","EMAIL P3","FIANZA","FIANZA PENDIENTE","Fecha CHECK IN","Fecha CHECK OUT","HON","IMPORTE RESERVA","MODALIDAD","NAME P1","NAME P2","NAME P3","NOMBRE AGENTE","REFERENCIA"]},
+"PROPUESTA_PROPIETARIO":{"CARTERA INMUEBLES":["ALQUILER","AUTORIZACION FIRMADA","DIRECCIÓN","EMAIL P1","EMAIL P2","EMAIL P3","Fecha CHECK OUT","HON","NAME P1","NAME P2","NAME P3","NO RENOVAR","Nº HAB","REFERENCIA"]},
 "MODIFICAR_DATOS":{"CARTERA INMUEBLES":["DIRECCIÓN","REFERENCIA"]},
 "PAGO_RESERVA":{"CARTERA INMUEBLES":["AGENTE","ALQUILER","AUTORIZACION FIRMADA","BANCO AGENCIA","BANCO","CERTIFICADO TITULARIDAD","DIRECCIÓN","EMAIL P1","EMAIL P2","EMAIL P3","FIRMANTE AUTORIZACION","FOTO ANUNCIO","IBAN AGENCIA","IBAN","IMPORTE RESERVA","MODALIDAD","NAME P1","NAME P2","NAME P3","NOMBRE AGENTE","NOMBRE P1","REFERENCIA","RESERVA BLOQUEADA","ADMITE RESERVA","SWIFT/BIC AGENCIA","SWIFT/BIC","TITULAR PROPIEDAD","URL ANUNCIO"]},
 "RESCISION":{"CARTERA INMUEBLES":["DIRECCIÓN","DNI P1","DNI P2","DNI P3","EMAIL P1","EMAIL P2","EMAIL P3","NAME P1","NAME P2","NAME P3","NOMBRE AGENTE","NOMBRE P1","NOMBRE P2","NOMBRE P3","REFERENCIA"]},
@@ -288,7 +289,7 @@ async function mipropiedad(url, env, ip) {
   const piso = await at(env, "CARTERA INMUEBLES", "UPPER(TRIM({REFERENCIA}))='" + ref + "'",
     ["REFERENCIA", "DIRECCIÓN", "EMAIL P1", "EMAIL P2", "EMAIL P3", "NAME P1", "NAME P2", "NAME P3", "MODALIDAD", "HON", "BAJA",
      "CÓDIGO ENTRADA", "CÓDIGO SALIDA", "Fecha CHECK IN", "Fecha CHECK OUT", "Fecha CHECK OUT ANTERIOR", "CONFIRMACION FECHA SALIDA",
-     "NO RENOVAR", "CONTRATO", "EMAIL INQUILINO", "ESTANCIA MÍNIMA", "ADMITE RESERVA", "FECHA REVISIÓN SALIDA", "AUTORIZACION FIRMADA", "Nº CUPS LUZ", "URL ANUNCIO", "URL INSTAGRAM", "URL TIKTOK"]);
+     "FECHA ENVÍO PROPUESTA", "FECHA RENTA CONFIRMADA", "NO RENOVAR", "CONTRATO", "EMAIL INQUILINO", "ESTANCIA MÍNIMA", "ADMITE RESERVA", "FECHA REVISIÓN SALIDA", "AUTORIZACION FIRMADA", "Nº CUPS LUZ", "URL ANUNCIO", "URL INSTAGRAM", "URL TIKTOK"]);
   if (piso.length !== 1) return resp(404, { error: "noref" });
   const p = piso[0], hoy = hoyMadrid();
   let n = 0;
@@ -364,6 +365,8 @@ async function mipropiedad(url, env, ip) {
 
   // Lo que necesitamos del propietario (solo lo que consta en Airtable)
   const pendientes = [];
+  const fEP = String(p["FECHA ENVÍO PROPUESTA"] || "").slice(0, 10), fRC = String(p["FECHA RENTA CONFIRMADA"] || "").slice(0, 10), desde = dmas(hoy, -120);
+  const proximoContrato = (actual && !larga && salidaPrevista && salidaPrevista >= hoy && salidaPrevista <= dmas(hoy, 90)) ? { fin: salidaPrevista, consulta: dmas(salidaPrevista, -60), propuesta: fEP >= desde ? fEP : null, renta: fRC >= desde ? fRC : null } : null;
   if (estadoPiso !== "baja") {
     if (!(p["AUTORIZACION FIRMADA"] || []).length) pendientes.push("autorizacion");
     if (!String(p["Nº CUPS LUZ"] || "").trim()) pendientes.push("suministros");
@@ -372,7 +375,7 @@ async function mipropiedad(url, env, ip) {
   return resp(200, { ref: p["REFERENCIA"], direccion: (p["DIRECCIÓN"] || "").split("\n")[0].trim(), nombre, hoy, maestra: !!maestra,
     estado: estadoPiso, salidaPrevista: estadoPiso === "larga" ? null : salidaPrevista, contratoHasta: actual ? actual.fin : null,
     fidelidad: ["V1", "V2"].includes(sel(p["HON"])), easyLiving: sel(p["MODALIDAD"]) === "EASY LIVING",
-    entrada, salida, renovacion, comercializacion, pendientes,
+    entrada, salida, renovacion, comercializacion, pendientes, autorizacion: (p["AUTORIZACION FIRMADA"] || []).length > 0, proximoContrato,
     instagram: redSocial(p["URL INSTAGRAM"], "instagram.com"), tiktok: redSocial(p["URL TIKTOK"], "tiktok.com"),
     contratos: contratos.map(c => Object.assign(c, { actual: c === actual, proximo: c === proximo })) });
 }
