@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Revisar y enviar «Tu piso ya está alquilado» · DreamsHappen</title>
+<!-- DH (27/12/2026): página interna para revisar y enviar al propietario el email «Tu piso ya está alquilado»
+     (en renovaciones, «Tu piso, un año más»). Se abre desde el aviso que llega a reservas@ el día siguiente
+     al check-in o al inicio del contrato renovado (Make 05B.DL), con
+     ?ref=REF&tipo=N|R&chk=AAAA-MM-DD&fir=DD-MM-AAAA&vac=N&prox=DD-MM-AAAA&c=FIRMA.
+     Abrir la página no envía nada. Al pulsar «ENVIAR AL PROPIETARIO» se manda a Make (16E.-) el email tal como
+     se ve en la vista previa; Make comprueba la firma del enlace, busca a los propietarios en Airtable y lo envía
+     a EMAIL P1-P3 poniendo el nombre de cada uno. No se envía en larga estancia (el aviso no llega). -->
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#EFEAE0;color:#13294B;font:16px/1.55 Arial,Helvetica,sans-serif}
+.w{max-width:700px;margin:24px auto;padding:0 12px}
+.c{background:#fff;border-radius:14px;overflow:hidden}
+.hd{background:#13294B;padding:22px 28px;display:flex;justify-content:space-between;align-items:center;gap:10px}
+.hd b{font:bold 22px Georgia,'Book Antiqua',serif;color:#fff;letter-spacing:1px}
+.hd span{font-weight:bold;font-size:13px;color:#F2B48F}
+.bar{height:5px;background:#C84E16}
+.in{padding:24px 28px 28px}
+.k{font-weight:bold;font-size:13px;color:#C84E16;letter-spacing:1px}
+h1{font:bold 26px/32px Georgia,'Book Antiqua',serif;margin:8px 0 12px}
+h2{font:bold 19px/24px Georgia,'Book Antiqua',serif;margin:24px 0 10px;color:#13294B}
+p{margin:0 0 14px}
+label{display:block;font-weight:bold;font-size:14px;margin:12px 0 4px}
+input[type=text],textarea{width:100%;border:2px solid #13294B;border-radius:8px;padding:10px 12px;font:16px Arial,Helvetica,sans-serif;color:#13294B;background:#fff}
+textarea{min-height:80px;resize:vertical}
+input:focus-visible,textarea:focus-visible{outline:3px solid #F2B48F;outline-offset:1px}
+.fila{display:grid;grid-template-columns:28px 1fr 150px;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid #D9D2C5}
+.fila input[type=checkbox],.ck input{width:22px;height:22px;accent-color:#C84E16}
+.fila span{font-size:15px}
+.ck{display:flex;gap:10px;align-items:center;padding:7px 0;font-size:15px;font-weight:normal;margin:0}
+.btn{display:block;width:100%;border:0;cursor:pointer;text-align:center;background:#C84E16;color:#fff;font:bold 18px Arial,Helvetica,sans-serif;padding:18px 20px;border-radius:10px;margin-top:18px}
+.btn:hover{filter:brightness(1.08)}.btn:focus-visible{outline:3px solid #F2B48F;outline-offset:2px}.btn[disabled]{opacity:.55;cursor:wait}
+.nota{font-size:14px;line-height:21px;color:#13294B;margin-top:10px}
+.err{background:#FDECEA;border-left:6px solid #B3261E;border-radius:10px;padding:14px 18px;color:#8C1D18;font-weight:bold;margin-top:16px}
+.ok{background:#EAF4EC;border-left:6px solid #1F6B3A;border-radius:10px;padding:16px 20px;color:#14502B;font-weight:bold}
+.pv{border:2px dashed #13294B;border-radius:12px;overflow:hidden;margin-top:8px}
+.as{background:#F3F6FB;padding:10px 14px;font-size:14px;font-weight:bold;color:#13294B}
+.ft{background:#13294B;text-align:center;padding:18px 28px;color:#CFE0F7;font-size:12px}
+</style>
+</head>
+<body>
+<div class="w"><div class="c">
+  <div class="hd"><b>DREAMSHAPPEN</b><span>Uso interno</span></div>
+  <div class="bar" id="bar"></div>
+  <div class="in" id="in"></div>
+  <div class="ft">DreamsHappen · Gestión Inmobiliaria · Madrid</div>
+</div></div>
+<script>
+(function () {
+  var HOOK = "https://hook.eu2.make.com/uci5gvxn9ft2li0vlu81d25gnys1ni9o";   // Make 16E.- (10413187)
+  var q = new URLSearchParams(location.search);
+  var ref = (q.get("ref") || "").replace(/\s+/g, "").toUpperCase().replace(/[^A-Z0-9_\-]/g, "");
+  var tipo = (q.get("tipo") || "N").toUpperCase() === "R" ? "R" : "N";
+  var chk = (q.get("chk") || "").replace(/[^0-9\-]/g, ""), c = (q.get("c") || "").replace(/[^a-f0-9]/gi, "");
+  function fecha(s) { s = (s || "").replace(/[^0-9\-\/]/g, "").replace(/-/g, "/"); var m = s.match(/^(\d{4})\/(\d{2})\/(\d{2})$/); return m ? m[3] + "/" + m[2] + "/" + m[1] : s; }
+  var d0 = { chk: fecha(chk), fir: fecha(q.get("fir")), prox: fecha(q.get("prox")), vac: (q.get("vac") || "").replace(/[^0-9]/g, "") };
+  var el = document.getElementById("in"), bar = document.getElementById("bar");
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (x) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[x]; }); }
+  if (!ref || !/^\d{4}-\d{2}-\d{2}$/.test(chk) || c.length < 32) {
+    el.innerHTML = '<div class="k">TU PISO YA ESTÁ ALQUILADO</div><h1>El enlace no está completo</h1><p>Ábrelo de nuevo desde el botón del aviso que llegó a reservas@.</p>'; return;
+  }
+  var REN = tipo === "R";
+  var FILAS = REN
+    ? [["res", "Renovación pagada", ""], ["fir", "Contrato firmado", d0.fir], ["chk", "Inicio del contrato nuevo", d0.chk]]
+    : [["res", "Reserva pagada", ""], ["sol", "Informe de solvencia enviado", ""], ["fir", "Contrato firmado", d0.fir], ["chk", "Check-in", d0.chk], ["sum", "Cambio de suministros", "En marcha"]];
+  var vacOk = !REN && d0.vac !== "" && +d0.vac <= 15;
+  var h = '<div class="k">USO INTERNO · REF. ' + esc(ref) + (REN ? " · RENOVACIÓN" : " · INQUILINO NUEVO") + '</div><h1>Revisar y enviar «' + (REN ? "Tu piso, un año más" : "Tu piso ya está alquilado") + '»</h1>' +
+    '<p>Revisa el email según cómo haya ido. No se envía nada hasta que pulses el botón del final.</p>' +
+    '<label for="per">Frase personal tuya (opcional; si la dejas vacía, no sale)</label><textarea id="per" placeholder="Por ejemplo: me alegro de que hayan entrado tan rápido…"></textarea>' +
+    '<h2>Resumen de lo hecho</h2><p class="nota" style="margin:0 0 6px">Marca las líneas que salen. Si una línea no lleva fecha, sale con «Hecho».</p>';
+  FILAS.forEach(function (f) { h += '<div class="fila"><input type="checkbox" id="k_' + f[0] + '" checked aria-label="Incluir ' + esc(f[1]) + '"><span>' + esc(f[1]) + '</span><input type="text" id="v_' + f[0] + '" value="' + esc(f[2]) + '" placeholder="dd/mm/aaaa" aria-label="Fecha de ' + esc(f[1]) + '"></div>'; });
+  if (!REN) h += '<div class="fila"><input type="checkbox" id="k_vac"' + (vacOk ? " checked" : "") + ' aria-label="Incluir días con el piso vacío"><span><b>Días con el piso vacío</b></span><input type="text" id="v_vac" value="' + esc(d0.vac) + '" placeholder="nº de días" aria-label="Días con el piso vacío"></div>';
+  h += '<h2>Bloques del email</h2>' +
+    '<label class="ck"><input type="checkbox" id="k_verde" checked> Recuadro verde «No tienes que hacer nada hasta el…»</label>' +
+    '<div class="fila" style="grid-template-columns:28px 1fr 150px;border:0"><span></span><span>Fecha del recuadro verde (75 días antes del fin de contrato)</span><input type="text" id="v_prox" value="' + esc(d0.prox) + '" placeholder="dd/mm/aaaa" aria-label="Fecha del recuadro verde"></div>' +
+    '<label class="ck"><input type="checkbox" id="k_p1" checked> Petición 1: «…conoces a alguien con un piso para alquilar»</label>' +
+    '<label class="ck"><input type="checkbox" id="k_p2" checked> Petición 2: «…tienes otro piso para alquilar»</label>' +
+    '<label class="ck"><input type="checkbox" id="k_p3" checked> Petición 3: «…piensas vender alguna de tus propiedades»</label>' +
+    '<h2>Así le llega al propietario</h2><div class="pv"><div class="as" id="as"></div><div id="pv"></div></div>' +
+    '<button class="btn" id="env" type="button">ENVIAR AL PROPIETARIO</button><div class="nota">Se envía a todos los propietarios del piso (EMAIL P1, P2 y P3), cada uno con su nombre, con firma de Juan. Queda copia en «Elementos enviados» de reservas@.</div><div id="msg"></div>';
+  el.innerHTML = h;
+  function $(id) { return document.getElementById(id); }
+  function on(id) { var e = $(id); return !!(e && e.checked); }
+  function val(id) { var e = $(id); return e ? e.value.trim() : ""; }
+
+  // ---------- Email en tablas (comillas simples; [[NOMBRE]] lo sustituye Make por el nombre de cada propietario) ----------
+  var F = "font-family:Arial,Helvetica,sans-serif;", G = "font-family:Georgia,Book Antiqua,serif;";
+  var P = "padding:0 36px 16px;" + F + "font-size:16px;line-height:26px;color:#1E2A3A;";
+  function fila(a, b, fuerte) {
+    var s = "padding:10px 8px 10px 0;" + F + "font-size:" + (fuerte ? 16 : 15) + "px;line-height:22px;color:" + (fuerte ? "#13294B" : "#1E2A3A") + ";border-bottom:1px solid #D9D2C5;" + (fuerte ? "font-weight:bold;" : "");
+    return "<tr><td style='" + s + "'>" + esc(a) + "</td><td align='right' style='" + s.replace("10px 8px 10px 0", "10px 0 10px 8px") + "white-space:nowrap;font-weight:bold;'>" + esc(b) + "</td></tr>";
+  }
+  function pet(n, t, x, enlace, url, ultima) {
+    return "<tr><td width='42' valign='top' style='padding:12px 0;border-top:1px solid #E6C9B4;'><table role='presentation' cellpadding='0' cellspacing='0' border='0'><tr><td width='28' height='28' align='center' bgcolor='#C84E16' style='background:#C84E16;border-radius:999px;" + F + "font-size:14px;font-weight:bold;color:#FFFFFF;'>" + n + "</td></tr></table></td>" +
+      "<td valign='top' style='padding:12px 0;border-top:1px solid #E6C9B4;" + F + "font-size:15px;line-height:23px;color:#1E2A3A;'><span style='font-size:16px;font-weight:bold;color:#13294B;'>" + esc(t) + "</span><br>" + esc(x) + " <a href='" + url + "' target='_blank' style='font-weight:bold;color:#C84E16;white-space:nowrap;'>" + esc(enlace) + " &rsaquo;</a></td></tr>";
+  }
+  function email() {
+    var per = val("per"), filas = "", pets = "", n = 0;
+    FILAS.forEach(function (f) { if (on("k_" + f[0])) filas += fila(f[1], val("v_" + f[0]) || "Hecho"); });
+    if (on("k_vac") && val("v_vac") !== "") filas += fila("Días con el piso vacío", val("v_vac"), true);
+    var wa = "https://wa.me/?text=" + encodeURIComponent("Te recomiendo DreamsHappen para alquilar tu piso: se ocupan de todo, de principio a fin. https://alquiler.dreamshappen.es/propietarios/");
+    var m = "mailto:juancampos@dreamshappen.es?subject=";
+    if (on("k_p1")) pets += pet(++n, "…conoces a alguien con un piso para alquilar", "Recomiéndanos: le enseñamos cómo trabajamos con el mismo cuidado que ponemos en el tuyo.", "Recomendar DreamsHappen", wa);
+    if (on("k_p2")) pets += pet(++n, "…tienes otro piso para alquilar", "Lo ponemos en marcha igual que este.", "Cuéntamelo", m + encodeURIComponent(ref + " - Tengo otro piso para alquilar"));
+    if (on("k_p3")) pets += pet(++n, "…piensas vender alguna de tus propiedades", "Te preparo un estudio de valoración sin compromiso.", "Pedir valoración", m + encodeURIComponent(ref + " - Me interesa un estudio de valoración"));
+    var e = "<table role='presentation' width='100%' cellpadding='0' cellspacing='0' border='0' bgcolor='#F2EFE9' style='background:#F2EFE9;'><tr><td align='center' style='padding:20px 12px 28px;'><table role='presentation' width='600' cellpadding='0' cellspacing='0' border='0' bgcolor='#FFFFFF' style='width:600px;max-width:100%;background:#FFFFFF;border-radius:12px;border-top:5px solid #13294B;'>" +
+      "<tr><td style='padding:22px 36px 6px;" + G + "font-size:15px;font-weight:bold;letter-spacing:2px;color:#13294B;'>DREAMSHAPPEN <span style='" + F + "font-size:12px;letter-spacing:0;color:#C84E16;'>&middot; Ref. " + esc(ref) + "</span></td></tr>" +
+      "<tr><td style='padding:18px 36px 16px;" + F + "font-size:16px;line-height:26px;color:#1E2A3A;'>Hola [[NOMBRE]]:</td></tr>" +
+      (per ? "<tr><td style='" + P + "'>" + esc(per).replace(/\n/g, "<br>") + "</td></tr>" : "") +
+      "<tr><td style='" + P + "'>" + (REN ? "Tus inquilinos siguen en tu piso con el contrato renovado." : "Tu piso ya está alquilado.") + (filas ? " Te resumo lo que hemos hecho:" : "") + "</td></tr>" +
+      (filas ? "<tr><td style='padding:0 36px 18px;'><table role='presentation' width='100%' cellpadding='0' cellspacing='0' border='0' style='border-top:2px solid #13294B;'>" + filas + "</table></td></tr>" : "") +
+      (on("k_verde") && val("v_prox") ? "<tr><td style='padding:0 36px 18px;'><table role='presentation' width='100%' cellpadding='0' cellspacing='0' border='0' bgcolor='#EAF4EC' style='background:#EAF4EC;border-radius:8px;border-left:5px solid #1F6B3A;'><tr><td style='padding:16px 20px;" + F + "font-size:15px;line-height:24px;color:#14502B;'><span style='" + G + "font-size:19px;font-weight:bold;'>No tienes que hacer nada hasta el " + esc(val("v_prox")) + "</span><br>Durante el alquiler nos ocupamos de los inquilinos y de las incidencias. 75 días antes del fin de contrato te escribo con la propuesta para el siguiente.</td></tr></table></td></tr>" : "") +
+      "<tr><td style='" + P + "'>Gracias por confiar en nosotros.</td></tr>" +
+      "<tr><td style='padding:0 36px 18px;'><table role='presentation' width='100%' cellpadding='0' cellspacing='0' border='0' bgcolor='#F3F6FB' style='background:#F3F6FB;border-radius:10px;border-left:6px solid #13294B;'><tr><td style='padding:18px 22px;" + F + "color:#13294B;'><div style='" + G + "font-size:19px;font-weight:bold;color:#13294B;'>Tu piso, siempre a mano: Mi propiedad</div><div style='font-size:15px;line-height:23px;color:#1E2A3A;padding:6px 0 12px;'>En un único enlace ves en qué punto está la gestión de tu piso: inquilinos, fechas de entrada y salida, renovación y lo que necesitamos de ti.</div><table role='presentation' cellpadding='0' cellspacing='0' border='0'><tr><td bgcolor='#13294B' style='background:#13294B;border-radius:999px;'><a href='https://alquiler.dreamshappen.es/mipropiedad/?referencia=" + encodeURIComponent(ref) + "' target='_blank' style='display:inline-block;padding:12px 24px;font-size:15px;font-weight:bold;color:#FFFFFF;text-decoration:none;'>ABRIR MI PROPIEDAD</a></td></tr></table></td></tr></table></td></tr>" +
+      (pets ? "<tr><td style='padding:0 36px 18px;'><table role='presentation' width='100%' cellpadding='0' cellspacing='0' border='0' bgcolor='#FBF4EE' style='background:#FBF4EE;border-radius:12px;'><tr><td style='padding:18px 22px 6px;'><div style='" + G + "font-size:19px;font-weight:bold;color:#C84E16;padding-bottom:8px;'>Y si en algún momento…</div><table role='presentation' width='100%' cellpadding='0' cellspacing='0' border='0'>" + pets + "</table></td></tr></table></td></tr>" : "") +
+      "<tr><td style='padding:4px 36px 28px;" + F + "font-size:16px;line-height:24px;color:#1E2A3A;'>Un abrazo,<br><br><span style='" + G + "font-size:19px;font-weight:bold;color:#13294B;'>Juan Campos</span><br><span style='font-size:14px;color:#C84E16;font-weight:bold;'>Dirección &middot; DreamsHappen</span><br><span style='font-size:14px;line-height:22px;color:#13294B;'>Tel. 696 996 350 &middot; <a href='mailto:juancampos@dreamshappen.es' style='color:#13294B;'>juancampos@dreamshappen.es</a><br><a href='https://www.dreamshappen.es' style='color:#13294B;'>www.dreamshappen.es</a></span></td></tr></table></td></tr></table>";
+    return e;
+  }
+  function pinta() {
+    $("as").textContent = "Asunto: " + ref + " - " + (REN ? "Tu piso, un año más" : "Tu piso ya está alquilado");
+    $("pv").innerHTML = email().replace("[[NOMBRE]]", "(nombre del propietario)");
+  }
+  el.addEventListener("input", pinta); el.addEventListener("change", pinta); pinta();
+
+  $("env").addEventListener("click", function () {
+    var b = this, msg = $("msg"); b.disabled = true; b.textContent = "Enviando…"; msg.innerHTML = "";
+    fetch(HOOK, { method: "POST", body: new URLSearchParams({ ref: ref, tipo: tipo, chk: chk, c: c, html: email() }) })
+      .then(function (r) { return r.json(); })
+      .then(function (j) {
+        if (j && j.ok) { bar.style.background = "#1F7A4D"; b.style.display = "none"; msg.innerHTML = '<div class="ok" style="margin-top:16px" role="status">Enviado al propietario de ' + esc(ref) + '. Tienes la copia en «Elementos enviados» de reservas@.</div>'; }
+        else throw new Error("firma");
+      })
+      .catch(function (e) { b.disabled = false; b.textContent = "ENVIAR AL PROPIETARIO"; msg.innerHTML = '<div class="err" role="alert">' + (e && e.message === "firma" ? "El enlace ya no es válido (puede que haya cambiado la fecha de check-in del piso). No se ha enviado nada." : "No se ha podido enviar. Comprueba la conexión y vuelve a pulsar; si sigue fallando, avisa.") + '</div>'; });
+  });
+})();
+</script>
+</body>
+</html>
