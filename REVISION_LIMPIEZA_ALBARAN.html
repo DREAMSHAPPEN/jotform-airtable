@@ -1274,8 +1274,8 @@ window.DH_PROXY="https://dh-datos.curly-math-056c.workers.dev/f/REVISION_LIMPIEZ
 })();
 </script>
 <script>
-/* DH EXTRA - IMPORTE A PAGAR OBLIGATORIO DE VERDAD (27/12/2026): IMPORTE A PAGAR es un campo calculado (suma de
-   los importes) que, sin ningún importe escrito, vale «€». JotForm lo daba por relleno y el formulario se enviaba
+/* DH EXTRA - IMPORTE A PAGAR OBLIGATORIO DE VERDAD (27/12/2026): IMPORTE A PAGAR lo escribe la agencia a mano
+   (no suma nada: su fórmula solo pone «€»), y vacío vale «€». JotForm lo daba por relleno y el formulario se enviaba
    vacío. Ahora no deja enviar mientras el total no tenga ninguna cifra (un 0 escrito a propósito sí vale).
    Va ANTES del bloque de la fecha de la revisión para que ese no avise a Make de un envío que no sale. */
 (function () {

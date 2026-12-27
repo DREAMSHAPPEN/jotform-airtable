@@ -1476,6 +1476,6 @@ Decisiones de Juan del 25/12/2026.
 
 ## 27/12/2026 — REVISIÓN, LIMPIEZA Y ALBARÁN: IMPORTE A PAGAR obliga de verdad
 
-- `REVISION_LIMPIEZA_ALBARAN.html`, bloque «DH EXTRA - IMPORTE A PAGAR OBLIGATORIO DE VERDAD», antes del bloque de la fecha de la revisión. IMPORTE A PAGAR (`input_428`, `q428_importeA`) es un campo calculado que, sin ningún importe escrito, vale «€»: JotForm lo daba por relleno y el formulario se enviaba vacío.
+- `REVISION_LIMPIEZA_ALBARAN.html`, bloque «DH EXTRA - IMPORTE A PAGAR OBLIGATORIO DE VERDAD», antes del bloque de la fecha de la revisión. IMPORTE A PAGAR (`input_428`, `q428_importeA`) lo escribe la agencia a mano (su fórmula no suma nada, solo pone «€») y vacío vale «€»: JotForm lo daba por relleno y el formulario se enviaba vacío.
 - Ahora el envío se para (escucha `submit` en `window`, en captura) mientras el total no tenga ninguna cifra, marca el campo en rojo y dice «Escribe al menos un importe (pon 0 si no hay nada que cobrar).». Un 0 escrito a propósito sí vale.
 - Solo en la versión de GitHub (alquiler.dreamshappen.es). El formulario abierto directamente en JotForm sigue como antes.
