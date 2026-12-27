@@ -209,13 +209,13 @@ subHtml(D.sub) +
     return '<div class="sub">' + it("loc", loc) + it("metro", metro.join(" · ")) + it("viv", viv.join(" · ")) + '</div>';
   }
   var av, b;
-  // VISTA DEL PROPIETARIO (27/12/2026): «Quiero reservar», «Cómo reservar» y «Preguntas frecuentes» se ven pero no llevan a
-  // ningún sitio; «Todos los pisos» y «otros pisos» abren también la versión propietario (sin honorarios ni precios de Easy Living).
+  // VISTA DEL PROPIETARIO (27/12/2026): «Cómo reservar» y «Preguntas frecuentes» se ven pero no llevan a
+  // ningún sitio (el botón QUIERO RESERVAR funciona como siempre, desde el 27/12 tarde); «Todos los pisos» y «otros pisos» abren también la versión propietario (sin honorarios ni precios de Easy Living).
   var ES_PROP = /[?&]propietario=1/.test(location.search);
   function nada(e) { e.preventDefault(); e.stopImmediatePropagation(); }
   function vistaProp() {
     if (!ES_PROP) return;
-    [].forEach.call(document.querySelectorAll('a.dh-res, a[href*="quiero-reservar"], a[href*="preguntas-frecuentes"], a[href*="faq.html"], a[href*="DATOS_RESERVA"]'), function (a) {
+    [].forEach.call(document.querySelectorAll('a[href*="quiero-reservar"], a[href*="preguntas-frecuentes"], a[href*="faq.html"]'), function (a) {
       a.removeAttribute("href"); a.removeAttribute("target"); a.style.cursor = "default";
       if (!a.dhNada) { a.dhNada = true; a.addEventListener("click", nada, true); }
     });
