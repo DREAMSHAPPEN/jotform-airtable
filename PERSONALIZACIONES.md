@@ -1443,3 +1443,11 @@ Decisiones de Juan del 25/12/2026.
 ## 27/12/2026 — PROPUESTA PROPIETARIO en Our App › Formularios
 
 - `herramientas/whatsapp/enlaces.py`: grupo nuevo «Próximo contrato» en Agencia (después de «Entrada») con `PROPUESTA_PROPIETARIO`; `wa_data.py` con su tarjeta (📈 «Propuesta propietario»). `build_our.py` regenera `our.html` (53 enlaces) y `panel_forms.json`; la pestaña Formularios del PANEL POR REFERENCIA lleva el mismo grupo.
+
+## 27/12/2026 — CIERRE_PROPIETARIO.html: revisar y enviar «Tu piso ya está alquilado» al propietario
+
+- **Qué es**: página interna (no es exportación de JotForm; no tiene formulario en JotForm) para revisar y enviar el email de fidelización al propietario, firma Juan. Asunto «REF - Tu piso ya está alquilado»; en renovaciones «REF - Tu piso, un año más».
+- **Cómo se abre**: solo desde el botón del aviso que llega a reservas@ el día siguiente a Fecha CHECK IN (Make 05B.DL, 10413193, diario 04:25; también renovaciones, porque Fecha CHECK IN pasa a ser el inicio del contrato renovado; no en larga estancia ni BAJA). El enlace lleva `?ref=&tipo=N|R&chk=AAAA-MM-DD&fir=&vac=&prox=&c=FIRMA`; la firma es el HMAC de `REF|Fecha CHECK IN` con la misma clave que CONFIRMAR_RENTA. Sin enlace firmado la página no hace nada, así que no se enlaza desde Our App ni desde el PANEL POR REFERENCIA.
+- **Qué se revisa**: frase personal (opcional), líneas del resumen (casilla + fecha; sin fecha sale «Hecho»), «Días con el piso vacío» (marcado por defecto solo si son 15 o menos), recuadro verde con su fecha (Fecha CHECK OUT − 75 días) y las tres peticiones de «Y si en algún momento…». La vista previa es el email tal cual.
+- **Envío**: el botón manda a Make 16E.- (10413187, webhook `uci5gvxn…`) el HTML de la vista previa; Make comprueba la firma, busca el piso en CARTERA INMUEBLES y lo envía a EMAIL P1-P3 sustituyendo `[[NOMBRE]]` por el nombre de cada propietario. «Reserva pagada» e «Informe de solvencia enviado» no llegan con fecha (no están en CARTERA): se escriben a mano o salen con «Hecho».
+
