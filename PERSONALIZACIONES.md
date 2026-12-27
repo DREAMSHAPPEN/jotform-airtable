@@ -1473,3 +1473,9 @@ Decisiones de Juan del 25/12/2026.
 - **pisos/index.html**: `?propietario=1` abre cada ficha en versión propietario y deja sin enlace la cabecera; `&hab=N` enseña solo los pisos de N dormitorios (dato sacado del texto del índice), con enlace «Ver todos los pisos»; si no hay ninguno de ese tamaño, se enseñan todos.
 - **propietarios/index.html**: «Ver cómo se anuncian nuestros pisos» enlaza a `pisos/?propietario=1`.
 - Uso: recorrido del email masivo de enero (Make 10411315), botón a `pisos/?propietario=1&hab={Nº HAB}`.
+
+## 27/12/2026 — REVISIÓN, LIMPIEZA Y ALBARÁN: IMPORTE A PAGAR obliga de verdad
+
+- `REVISION_LIMPIEZA_ALBARAN.html`, bloque «DH EXTRA - IMPORTE A PAGAR OBLIGATORIO DE VERDAD», antes del bloque de la fecha de la revisión. IMPORTE A PAGAR (`input_428`, `q428_importeA`) es un campo calculado que, sin ningún importe escrito, vale «€»: JotForm lo daba por relleno y el formulario se enviaba vacío.
+- Ahora el envío se para (escucha `submit` en `window`, en captura) mientras el total no tenga ninguna cifra, marca el campo en rojo y dice «Escribe al menos un importe (pon 0 si no hay nada que cobrar).». Un 0 escrito a propósito sí vale.
+- Solo en la versión de GitHub (alquiler.dreamshappen.es). El formulario abierto directamente en JotForm sigue como antes.

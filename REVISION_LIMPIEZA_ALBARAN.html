@@ -1274,6 +1274,37 @@ window.DH_PROXY="https://dh-datos.curly-math-056c.workers.dev/f/REVISION_LIMPIEZ
 })();
 </script>
 <script>
+/* DH EXTRA - IMPORTE A PAGAR OBLIGATORIO DE VERDAD (27/12/2026): IMPORTE A PAGAR es un campo calculado (suma de
+   los importes) que, sin ningún importe escrito, vale «€». JotForm lo daba por relleno y el formulario se enviaba
+   vacío. Ahora no deja enviar mientras el total no tenga ninguna cifra (un 0 escrito a propósito sí vale).
+   Va ANTES del bloque de la fecha de la revisión para que ese no avise a Make de un envío que no sale. */
+(function () {
+  var ID = "261296771911362";
+  function campo() { return document.querySelector('input[name="q428_importeA"]'); }
+  function quitar() { var li = document.getElementById("id_428"); if (!li) return; li.classList.remove("form-line-error"); var m = li.querySelector(".dh-importe-error"); if (m) m.parentNode.removeChild(m); }
+  window.addEventListener("submit", function (e) {
+    var f = document.getElementById(ID), c = campo();
+    if (!f || e.target !== f || !c) return;
+    if (/\d/.test(c.value || "")) { quitar(); return; }
+    e.preventDefault(); e.stopImmediatePropagation();
+    var li = document.getElementById("id_428"), en = /^en/i.test(document.documentElement.lang || "");
+    if (li) {
+      li.classList.add("form-line-error");
+      if (!li.querySelector(".dh-importe-error")) {
+        var d = document.createElement("div"); d.className = "form-error-message dh-importe-error"; d.setAttribute("role", "alert");
+        d.style.cssText = "display:block;margin-top:6px;color:#b3261e;font-weight:600";
+        d.textContent = en ? "Enter at least one amount (write 0 if there is nothing to charge)." : "Escribe al menos un importe (pon 0 si no hay nada que cobrar).";
+        (document.getElementById("cid_428") || li).appendChild(d);
+      }
+      try { li.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (x) {}
+    }
+    var bs = f.querySelectorAll(".form-submit-button");
+    for (var i = 0; i < bs.length; i++) { bs[i].disabled = false; bs[i].classList.remove("lastDisabled"); }
+  }, true);
+  document.addEventListener("input", function () { var c = campo(); if (c && /\d/.test(c.value || "")) quitar(); }, true);
+  document.addEventListener("change", function () { setTimeout(function () { var c = campo(); if (c && /\d/.test(c.value || "")) quitar(); }, 300); }, true);
+})();
+
 /* DH EXTRA - FECHA DE LA REVISIÓN (23/12/2026, MI PROPIEDAD): al enviarse el formulario avisa a Make
    («REVISIÓN, LIMPIEZA Y ALBARÁN · fecha en Airtable»), que escribe la fecha de hoy en FECHA REVISIÓN SALIDA
    (CARTERA INMUEBLES). Mi propiedad la enseña como «Revisión del piso hecha el X». Solo manda la referencia.
