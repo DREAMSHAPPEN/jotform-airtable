@@ -127,7 +127,7 @@ input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px soli
         "Si entra un inquilino nuevo: honorarios " + (i.fid ? "con el 30 % de descuento Fidelidad" : "sin descuento") + " − " + eur(i.honN) + " € → resultado <b style='color:" + col(i.netoN) + "'>" + eur(i.netoN) + " €</b><br>" +
         "Si los inquilinos renuevan: honorarios al 50 % − " + eur(i.honR) + " € → resultado <b style='color:" + col(i.netoR) + "'>" + eur(i.netoR) + " €</b>";
       if (i.netoN < 0) h += "<br><b style='color:#B3261E'>Con inquilino nuevo sale negativo: valora no incluir el cuadro de impacto.</b>";
-      if (i.dif <= 0) h += "<br>La renta no sube: el email no llevará ni el recuadro verde de más ingresos ni el cuadro de impacto" + (i.prop === i.act ? ", ni el botón «Confirmo la renta propuesta»." : ".");
+      if (i.dif <= 0) h += "<br>La renta no sube: el email no llevará ni el recuadro verde de más ingresos ni el cuadro de impacto" + (i.prop === i.act ? "; el botón dirá «Confirmo la renta»." : ".");
     }
     if (D["NO RENOVAR"]) h += "<br><b style='color:#C84E16'>NO RENOVAR está marcada en este piso.</b>";
     $("calc").innerHTML = h;
