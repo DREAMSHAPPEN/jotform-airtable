@@ -8,7 +8,7 @@
 <!-- DH (27/12/2026): página interna para revisar y enviar al propietario el email «Tu piso ya está alquilado»
      (en renovaciones, «Tu piso, un año más»). Se abre desde el aviso que llega a reservas@ el día siguiente
      al check-in o al inicio del contrato renovado (Make 05B.DL), con
-     ?ref=REF&tipo=N|R&chk=AAAA-MM-DD&fir=DD-MM-AAAA&vac=N&prox=DD-MM-AAAA&c=FIRMA.
+     ?ref=REF&tipo=N|R&chk=AAAA-MM-DD&lla=DD-MM-AAAA|igual|(vacío)&fir=DD-MM-AAAA&vac=N&prox=DD-MM-AAAA&c=FIRMA.
      Abrir la página no envía nada. Al pulsar «ENVIAR AL PROPIETARIO» se manda a Make (16E.-) el email tal como
      se ve en la vista previa; Make comprueba la firma del enlace, busca a los propietarios en Airtable y lo envía
      a EMAIL P1-P3 poniendo el nombre de cada uno. No se envía en larga estancia (el aviso no llega). -->
@@ -59,6 +59,8 @@ input:focus-visible,textarea:focus-visible{outline:3px solid #F2B48F;outline-off
   var tipo = (q.get("tipo") || "N").toUpperCase() === "R" ? "R" : "N";
   var chk = (q.get("chk") || "").replace(/[^0-9\-]/g, ""), c = (q.get("c") || "").replace(/[^a-f0-9]/gi, "");
   function fecha(s) { s = (s || "").replace(/[^0-9\-\/]/g, "").replace(/-/g, "/"); var m = s.match(/^(\d{4})\/(\d{2})\/(\d{2})$/); return m ? m[3] + "/" + m[2] + "/" + m[1] : s; }
+  // lla: fecha de entrega de llaves si es POSTERIOR al inicio del contrato; "igual" si es el mismo día; vacío si la ficha no la tiene.
+  var llaQ = (q.get("lla") || "").toLowerCase(), LLA = llaQ === "igual" ? "igual" : fecha(llaQ);
   var d0 = { chk: fecha(chk), fir: fecha(q.get("fir")), prox: fecha(q.get("prox")), vac: (q.get("vac") || "").replace(/[^0-9]/g, "") };
   var el = document.getElementById("in"), bar = document.getElementById("bar");
   function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (x) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[x]; }); }
@@ -68,12 +70,12 @@ input:focus-visible,textarea:focus-visible{outline:3px solid #F2B48F;outline-off
   var REN = tipo === "R";
   var FILAS = REN
     ? [["res", "Renovación pagada", ""], ["fir", "Contrato firmado", d0.fir], ["chk", "Inicio del contrato nuevo", d0.chk]]
-    : [["res", "Reserva pagada", ""], ["sol", "Informe de solvencia enviado", ""], ["fir", "Contrato firmado", d0.fir], ["chk", "Check-in", d0.chk], ["sum", "Cambio de suministros", "En marcha"]];
+    : [["res", "Reserva pagada", ""], ["sol", "Informe de solvencia enviado", ""], ["fir", "Contrato firmado", d0.fir]].concat(LLA === "igual" ? [["chk", "Check-in", d0.chk]] : [["chk", "Inicio del contrato (desde cuándo cobras la renta)", d0.chk], ["lla", "Entrega de llaves", LLA]]).concat([["sum", "Cambio de suministros", "En marcha"]]);
   var vacOk = !REN && d0.vac !== "" && +d0.vac <= 15;
   var h = '<div class="k">USO INTERNO · REF. ' + esc(ref) + (REN ? " · RENOVACIÓN" : " · INQUILINO NUEVO") + '</div><h1>Revisar y enviar «' + (REN ? "Tu piso, un año más" : "Tu piso ya está alquilado") + '»</h1>' +
     '<p>Revisa el email según cómo haya ido. No se envía nada hasta que pulses el botón del final.</p>' +
     '<label for="per">Frase personal tuya (opcional; si la dejas vacía, no sale)</label><textarea id="per" placeholder="Por ejemplo: me alegro de que hayan entrado tan rápido…"></textarea>' +
-    '<h2>Resumen de lo hecho</h2><p class="nota" style="margin:0 0 6px">Marca las líneas que salen. Si una línea no lleva fecha, sale con «Hecho».</p>';
+    '<h2>Resumen de lo hecho</h2><p class="nota" style="margin:0 0 6px">Marca las líneas que salen. Si una línea no lleva fecha, sale con «Hecho» (la de entrega de llaves, si no lleva fecha, no sale).</p>';
   FILAS.forEach(function (f) { h += '<div class="fila"><input type="checkbox" id="k_' + f[0] + '" checked aria-label="Incluir ' + esc(f[1]) + '"><span>' + esc(f[1]) + '</span><input type="text" id="v_' + f[0] + '" value="' + esc(f[2]) + '" placeholder="dd/mm/aaaa" aria-label="Fecha de ' + esc(f[1]) + '"></div>'; });
   if (!REN) h += '<div class="fila"><input type="checkbox" id="k_vac"' + (vacOk ? " checked" : "") + ' aria-label="Incluir días con el piso vacío"><span><b>Días con el piso vacío</b></span><input type="text" id="v_vac" value="' + esc(d0.vac) + '" placeholder="nº de días" aria-label="Días con el piso vacío"></div>';
   h += '<h2>Bloques del email</h2>' +
@@ -103,7 +105,7 @@ input:focus-visible,textarea:focus-visible{outline:3px solid #F2B48F;outline-off
   }
   function email() {
     var per = val("per"), filas = "", pets = "", n = 0;
-    FILAS.forEach(function (f) { if (on("k_" + f[0])) filas += fila(f[1], val("v_" + f[0]) || "Hecho"); });
+    FILAS.forEach(function (f) { if (!on("k_" + f[0]) || (f[0] === "lla" && !val("v_lla"))) return; filas += fila(f[1], val("v_" + f[0]) || "Hecho"); });
     if (on("k_vac") && val("v_vac") !== "") filas += fila("Días con el piso vacío", val("v_vac"), true);
     var wa = "https://wa.me/?text=" + encodeURIComponent("Te recomiendo DreamsHappen para alquilar tu piso: se ocupan de todo, de principio a fin. https://alquiler.dreamshappen.es/propietarios/");
     var m = "mailto:juancampos@dreamshappen.es?subject=";
