@@ -1459,3 +1459,9 @@ Decisiones de Juan del 25/12/2026.
 - **Vista previa y envío por Make 16C.- (10411310)**, que sigue montando el email. La página le manda lo mismo que mandaba JotForm (`formID` + `rawRequest` con q2, q11, q12, q14 y q15) y `modo`: `preview` devuelve el HTML del email (módulo 14, sin enviar ni anotar nada: los emails 10-12 y el módulo 13 llevan el filtro «no es vista previa»); `enviar` lo manda a EMAIL P1-P3, anota FECHA ENVÍO PROPUESTA y responde `{"ok":true}` (módulo 15).
 - **Seguro**: cualquier cambio en renta, Fidelidad, impacto o comentario invalida la vista previa y bloquea «ENVIAR AL PROPIETARIO» hasta volver a verla.
 
+## 27/12/2026 — CONFIRMAR_RENTA.html: botón siempre y «otra renta»
+
+- El email de la propuesta (Make 16C.-, módulo 8) lleva **siempre** el botón: «CONFIRMO LA RENTA PROPUESTA», o «CONFIRMO LA RENTA» si la propuesta es la renta actual. El enlace añade `act` (renta actual); la firma no cambia.
+- La página muestra «Mantener la renta actual» + «MANTENER ESTA RENTA» cuando `act` = `renta`, y siempre un campo «¿Prefieres otra renta?» con su botón. Otra renta (100–20.000) viaja a Make 16D.- en `otra`, con la misma firma de la renta propuesta.
+- Make 16D.- (10411306): `fin` = `otra` si viene, si no `renta`. Si `fin` ≠ ALQUILER: cambia ALQUILER, guarda ALQUILER ANTERIOR, anota FECHA RENTA CONFIRMADA y avisa (con «OJO… HA PUESTO OTRA RENTA» si no es la propuesta). Si `fin` = ALQUILER y no hay confirmación de los últimos 150 días: anota la fecha, pone ALQUILER ANTERIOR = ALQUILER, avisa «MANTIENE LA RENTA» y responde `mantiene`. Si ya estaba confirmada: responde `ya` sin tocar nada.
+
