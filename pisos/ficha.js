@@ -209,6 +209,18 @@ subHtml(D.sub) +
     return '<div class="sub">' + it("loc", loc) + it("metro", metro.join(" · ")) + it("viv", viv.join(" · ")) + '</div>';
   }
   var av, b;
+  // VISTA DEL PROPIETARIO (27/12/2026): «Quiero reservar», «Cómo reservar» y «Preguntas frecuentes» se ven pero no llevan a
+  // ningún sitio; «Todos los pisos» y «otros pisos» abren también la versión propietario (sin honorarios ni precios de Easy Living).
+  var ES_PROP = /[?&]propietario=1/.test(location.search);
+  function nada(e) { e.preventDefault(); e.stopImmediatePropagation(); }
+  function vistaProp() {
+    if (!ES_PROP) return;
+    [].forEach.call(document.querySelectorAll('a.dh-res, a[href*="quiero-reservar"], a[href*="preguntas-frecuentes"], a[href*="faq.html"], a[href*="DATOS_RESERVA"]'), function (a) {
+      a.removeAttribute("href"); a.removeAttribute("target"); a.style.cursor = "default";
+      if (!a.dhNada) { a.dhNada = true; a.addEventListener("click", nada, true); }
+    });
+    [].forEach.call(document.querySelectorAll('a[href*="#Tipos-de-alojamientos"]'), function (a) { a.setAttribute("href", "./?propietario=1"); });
+  }
   function abrirAviso(e) { e.preventDefault(); av.classList.add("on"); otros(); }
   // Pisos disponibles para el aviso de piso no disponible (se cargan al abrirlo, una sola vez)
   var otrosHecho = false;
@@ -223,7 +235,7 @@ subHtml(D.sub) +
       L.sort(function (a, c) { return k(a) < k(c) ? -1 : k(a) > k(c) ? 1 : 0; });
       if (!L.length) return;
       document.getElementById("otrosLista").innerHTML = L.slice(0, 4).map(function (o) {
-        return '<a class="otro" href="' + esc(o.r) + '.html"><img loading="lazy" alt="" src="' + esc(o.i.f) + '"><span><strong>' + esc(o.i.t) + '</strong>' +
+        return '<a class="otro" href="' + esc(o.r) + '.html' + (ES_PROP ? '?propietario=1' : '') + '"><img loading="lazy" alt="" src="' + esc(o.i.f) + '"><span><strong>' + esc(o.i.t) + '</strong>' +
           '<em>' + esc(o.v.t.charAt(0) + o.v.t.slice(1).toLowerCase()) + (o.v.p ? ' · ' + eur(o.v.p) + '/mes' : '') + '</em></span></a>';
       }).join("");
       document.getElementById("avisoOtros").hidden = false;
@@ -283,6 +295,7 @@ subHtml(D.sub) +
       if (conCal) { b.href = CAL; b.target = "_blank"; b.rel = "noopener"; } else { b.href = MAIL; b.removeAttribute("target"); }
       document.getElementById("lnkOtra").hidden = !conCal;   // sin calendario el botón ya lleva a «Propón una fecha»
     }
+    vistaProp();
   }
   function prueba() {
     var m = location.search.match(/[?&]prueba=([a-z,]+)/); if (!m) return;

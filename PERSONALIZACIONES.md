@@ -1465,3 +1465,11 @@ Decisiones de Juan del 25/12/2026.
 - La página muestra «Mantener la renta actual» + «MANTENER ESTA RENTA» cuando `act` = `renta`, y siempre un campo «¿Prefieres otra renta?» con su botón. Otra renta (100–20.000) viaja a Make 16D.- en `otra`, con la misma firma de la renta propuesta.
 - Make 16D.- (10411306): `fin` = `otra` si viene, si no `renta`. Si `fin` ≠ ALQUILER: cambia ALQUILER, guarda ALQUILER ANTERIOR, anota FECHA RENTA CONFIRMADA y avisa (con «OJO… HA PUESTO OTRA RENTA» si no es la propuesta). Si `fin` = ALQUILER y no hay confirmación de los últimos 150 días: anota la fecha, pone ALQUILER ANTERIOR = ALQUILER, avisa «MANTIENE LA RENTA» y responde `mantiene`. Si ya estaba confirmada: responde `ya` sin tocar nada.
 
+
+
+## 27/12/2026 · Versión propietario en fichas, listado y página Propietarios
+
+- **pisos/ficha.js (v=48)**: con `?propietario=1`, además de ocultar honorarios y precios de Easy Living y Wi-Fi, los botones «QUIERO RESERVAR», «Cómo reservar» y «Preguntas frecuentes» se ven pero no llevan a ningún sitio (función `vistaProp`); «← Todos los pisos» abre `pisos/?propietario=1` y los «otros pisos» del aviso abren su ficha con `?propietario=1`.
+- **pisos/index.html**: `?propietario=1` abre cada ficha en versión propietario y deja sin enlace la cabecera; `&hab=N` enseña solo los pisos de N dormitorios (dato sacado del texto del índice), con enlace «Ver todos los pisos»; si no hay ninguno de ese tamaño, se enseñan todos.
+- **propietarios/index.html**: «Ver cómo se anuncian nuestros pisos» enlaza a `pisos/?propietario=1`.
+- Uso: recorrido del email masivo de enero (Make 10411315), botón a `pisos/?propietario=1&hab={Nº HAB}`.

@@ -64,6 +64,7 @@ footer a{color:#fff}
 <button type="button" data-f="ya" aria-pressed="false">Libres ya</button>
 <button type="button" data-f="pronto" aria-pressed="false">Quedan libres más adelante</button>
 </div>
+<p id="habAviso" class="intro" hidden></p>
 <div id="lista" class="grid"><p class="msg">Cargando los pisos…</p></div>
 </main>
 <footer><div class="wrap">DreamsHappen · alquiler temporal en Madrid · <a href="https://www.dreamshappen.es/">www.dreamshappen.es</a></div></footer>
@@ -71,13 +72,22 @@ footer a{color:#fff}
 <script>
 (function () {
   var IDX = window.DH_INDICE || {}, L = [], filtro = "todos";
+  // VISTA DEL PROPIETARIO (27/12/2026): ?propietario=1 abre cada ficha en versión propietario y deja sin enlace «Cómo reservar»
+  // y «Preguntas frecuentes»; &hab=N enseña solo los pisos de N dormitorios (recorrido del email de enero).
+  var PROP = /[?&]propietario=1/.test(location.search), SUF = PROP ? "?propietario=1" : "";
+  var HAB = parseInt(((location.search.match(/[?&]hab=([^&]*)/) || [])[1] || "").replace(/\D/g, ""), 10) || 0;
+  function dorm(o) { var m = String(o.i.s + " " + o.i.t).match(/(\d+)\s+dormitorio/i); return m ? parseInt(m[1], 10) : 0; }
+  if (PROP) [].forEach.call(document.querySelectorAll("header nav a"), function (a) { a.removeAttribute("href"); a.style.cursor = "default"; });
   function esc(t) { return String(t == null ? "" : t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function eur(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ".") + " €"; }
   function clave(t) { var m = t.match(/(\d{2})-(\d{2})-(\d{4})/); return m ? m[3] + m[2] + m[1] : "00000000"; }
   function pintar() {
-    var V = L.filter(function (o) { return filtro === "todos" || (filtro === "ya" ? o.ya : !o.ya); });
+    var V = L.filter(function (o) { return (!HAB || dorm(o) === HAB) && (filtro === "todos" || (filtro === "ya" ? o.ya : !o.ya)); });
+    var ha = document.getElementById("habAviso");
+    if (HAB) { ha.hidden = false; ha.innerHTML = '<b>Pisos de ' + HAB + (HAB === 1 ? ' dormitorio' : ' dormitorios') + ', como el tuyo.</b> <a href="#" id="habTodos" style="font-weight:700">Ver todos los pisos</a>';
+      document.getElementById("habTodos").onclick = function (e) { e.preventDefault(); HAB = 0; pintar(); }; } else ha.hidden = true;
     document.getElementById("lista").innerHTML = V.length ? V.map(function (o) {
-      return '<a class="card" href="' + esc(o.r) + '.html"><img loading="lazy" alt="" src="' + esc(o.i.f) + '"><div class="b">' +
+      return '<a class="card" href="' + esc(o.r) + '.html' + SUF + '"><img loading="lazy" alt="" src="' + esc(o.i.f) + '"><div class="b">' +
         '<span class="ref">Ref. ' + esc(o.r) + '</span><h2>' + esc(o.i.t) + '</h2><p class="s">' + esc(String(o.i.s).split(" · ")[0]) + '</p>' +
         '<div class="pie"><span class="chip ' + (o.v.e === "D" ? "ok" : "no") + '">' + esc(o.v.t) + '</span>' +
         (o.v.p ? '<span class="precio">' + eur(o.v.p) + '/mes</span>' : '') + '</div></div></a>';
@@ -94,6 +104,7 @@ footer a{color:#fff}
       L.push({ r: r, v: v, i: IDX[r], ya: v.t === "DISPONIBILIDAD INMEDIATA", k: v.t === "DISPONIBILIDAD INMEDIATA" ? "00000000" : clave(v.t) });
     });
     L.sort(function (a, b) { return a.k < b.k ? -1 : a.k > b.k ? 1 : a.r < b.r ? -1 : 1; });
+    if (HAB && !L.some(function (o) { return dorm(o) === HAB; })) HAB = 0;   // sin pisos de ese tamaño: se enseñan todos
     pintar();
   }).catch(function () {
     document.getElementById("lista").innerHTML = '<p class="msg">No se pudo cargar la disponibilidad. Vuelve a intentarlo en unos minutos o mira los pisos en <a href="https://www.dreamshappen.es/viviendas-de-alquiler/">www.dreamshappen.es</a>.</p>';
