@@ -1439,3 +1439,7 @@ Decisiones de Juan del 25/12/2026.
 - **Mi propiedad (`mipropiedad/index.html`):** `autorizada()` y `bloqueProximos()`. «Autorización enviada» en Inicio (recuadro verde en lugar del naranja) y en «Todo en orden»; tarjeta «PRÓXIMOS PASOS DE TU PISO» (propuesta, renta, consulta a los inquilinos 60 días antes, fin de contrato) en Inicio y en Situación, cuando dh-datos `/mipropiedad` devuelve `proximoContrato` (piso alquilado, no larga estancia, salida prevista en 90 días o menos). Las fechas de propuesta y renta solo cuentan si son de los últimos 120 días. Sin importes.
 - **Ficha pública (`pisos/`):** comprobado que no recibe ni muestra AUTORIZACION FIRMADA ni CERTIFICADO TITULARIDAD (no están en la regla `FICHA` de dh-datos).
 - **Pruebas (TEST1, 26/12/2026):** formulario con `?referencia=TEST1` (autorrelleno y cálculo), envío → 3 emails a info@ y FECHA ENVÍO PROPUESTA; confirmar renta → ALQUILER 1.500 → 1.700 y aviso a reservas@; enlace con la renta cambiada → rechazado; 00B.DL con TEST1 a 75 días → aviso. TEST1 devuelto a 1.500 € y 15/11/2027, fechas nuevas vacías. «Próximos pasos» probado solo con datos de ejemplo (TEST1 no tiene contrato en curso).
+
+## 27/12/2026 — PROPUESTA PROPIETARIO en Our App › Formularios
+
+- `herramientas/whatsapp/enlaces.py`: grupo nuevo «Próximo contrato» en Agencia (después de «Entrada») con `PROPUESTA_PROPIETARIO`; `wa_data.py` con su tarjeta (📈 «Propuesta propietario»). `build_our.py` regenera `our.html` (53 enlaces) y `panel_forms.json`; la pestaña Formularios del PANEL POR REFERENCIA lleva el mismo grupo.
