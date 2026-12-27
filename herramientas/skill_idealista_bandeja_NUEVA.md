@@ -1,7 +1,7 @@
 # /IDEALISTA-BANDEJA (DreamsHappen)
 
 Tres usos:
-- LECTURA (tarea programada de las 5:42, o a mano con «/idealista-bandeja lectura»): lee las conversaciones pendientes de Idealista y rellena la Bandeja Idealista con un resumen y una respuesta ya redactada. NUNCA envía nada a Idealista.
+- LECTURA (a mano con «/idealista-bandeja lectura»; no hay tarea programada): lee las conversaciones pendientes de Idealista y rellena la Bandeja Idealista con un resumen y una respuesta ya redactada. NUNCA envía nada a Idealista.
 - SINCRONIZACIÓN (solo cuando Juan u Olga lo piden en el chat, con «/idealista-bandeja sincronizar» o «sincroniza la bandeja», normalmente antes de revisar la bandeja): pone la bandeja al día con lo que se haya contestado o escrito en Idealista desde la última lectura. NUNCA envía nada a Idealista.
 - ENVÍO (solo cuando Juan u Olga lo piden en el chat, por ejemplo con el botón «Enviar las aprobadas ahora» de la bandeja o escribiendo «envía las aprobadas»): envía a Idealista las respuestas aprobadas en la bandeja, y por email las de la pestaña Web.
 
