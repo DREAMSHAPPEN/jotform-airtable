@@ -15,6 +15,7 @@ body{margin:0;background:var(--cream);color:var(--ink);font-family:var(--body);f
 h1,h2,h3{font-family:var(--disp);text-wrap:balance;margin:0;line-height:1.15}a{color:inherit}
 .wrap{max-width:1080px;margin:0 auto;padding:0 22px}a:focus-visible,summary:focus-visible{outline:3px solid var(--or);outline-offset:3px;border-radius:6px}
 .btn{display:inline-block;background:var(--or);color:#fff;font-weight:700;text-decoration:none;padding:14px 24px;border-radius:999px;letter-spacing:.02em}
+.btn.go{padding:10px 18px;font-size:15px}.card .go{margin-top:18px}
 .btn.alt{background:var(--navy)}.btn.line{background:transparent;color:#fff;border:2px solid #fff}
 .eyebrow{font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--or)}
 section{padding:72px 0}section h2{font-size:clamp(28px,4vw,40px);margin:10px 0 14px}.lead{font-size:19px;max-width:62ch}
@@ -74,7 +75,7 @@ section{padding:72px 0}section h2{font-size:clamp(28px,4vw,40px);margin:10px 0 1
 .steps>li{counter-increment:s;background:var(--paper);border-radius:16px;padding:24px 24px 26px;position:relative}
 .steps>li::before{content:counter(s);font-family:var(--disp);font-weight:700;font-size:22px;color:#fff;background:var(--or);width:42px;height:42px;border-radius:50%;display:grid;place-items:center;margin-bottom:12px}
 .steps>li:nth-child(odd)::before{background:var(--navy)}
-.steps h3{font-size:21px;margin-bottom:8px}.steps ul{margin:0;padding-left:18px}.steps ul li{font-size:16px;margin:3px 0}
+.steps>li{display:flex;flex-direction:column;align-items:flex-start}.steps .go{margin-top:auto}.steps ul{padding-bottom:18px}.steps h3{font-size:21px;margin-bottom:8px}.steps ul{margin:0;padding-left:18px}.steps ul li{font-size:16px;margin:3px 0}
 .note{font-size:15px;margin-top:18px}
 @media (max-width:900px){.steps{grid-template-columns:1fr 1fr}}@media (max-width:600px){.steps{grid-template-columns:1fr}}
 </style>
@@ -83,11 +84,11 @@ section{padding:72px 0}section h2{font-size:clamp(28px,4vw,40px);margin:10px 0 1
 <h2>De principio a fin, en seis pasos</h2>
 <p class="lead">Este es el recorrido completo de un piso con nosotros, del anuncio a la salida.</p>
 <ol class="steps">
-<li><h3>Antes de alquilar</h3><ul><li>Ficha propia con fotos, vídeo y plano 3D</li><li>Anuncio en Idealista</li><li>Reserva online</li></ul></li>
-<li><h3>Selección</h3><ul><li>Informe de solvencia de cada inquilino</li><li>Contrato</li><li>Firma digital</li></ul></li>
+<li><h3>Antes de alquilar</h3><ul><li>Ficha propia con fotos, vídeo y plano 3D</li><li>Anuncio en Idealista</li><li>Reserva online</li></ul><a class="btn go" href="#mi-propiedad">Ver Mi propiedad</a></li>
+<li><h3>Selección</h3><ul><li>Informe de solvencia de cada inquilino</li><li>Contrato</li><li>Firma digital</li></ul><a class="btn go" href="#seguridad">Ver Seguridad</a></li>
 <li><h3>Entrada</h3><ul><li>Entrega de llaves y check-in con fotos</li><li>Cambio de titular de suministros</li><li>Liquidación clara</li></ul></li>
 <li><h3>Durante el alquiler</h3><ul><li>Atención directa a los inquilinos</li><li>Incidencias resueltas sin molestarte</li><li>Arreglos de bajo coste</li><li>Solo te consultamos lo que requiere tu decisión</li></ul></li>
-<li><h3>Renovación</h3><ul><li>Consulta a los inquilinos 60 días antes</li><li>Actualización de la renta por escrito</li><li>Contrato nuevo a firma</li><li>Visita al piso (*)</li></ul></li>
+<li><h3>Renovación o nuevo contrato</h3><ul><li>Consulta a los inquilinos 60 días antes</li><li>Actualización de la renta por escrito</li><li>Contrato nuevo a firma</li><li>Visita al piso (*)</li></ul><a class="btn go" href="#rentabilidad">Ver Rentabilidad</a></li>
 <li><h3>Salida</h3><ul><li>Revisión del piso, limpieza y albarán</li><li>Liquidación de la fianza</li><li>Nuevos inquilinos buscados antes de la salida</li></ul></li>
 </ol>
 <p class="note">(*) Siempre que los inquilinos acepten la visita; no están obligados.</p>
@@ -134,7 +135,7 @@ section{padding:72px 0}section h2{font-size:clamp(28px,4vw,40px);margin:10px 0 1
 <h2>Antes de firmar, sabes a quién alquilas</h2>
 <p class="lead">Con la normativa actual, elegir bien al inquilino importa más que nunca. Por eso la selección se hace con documentos, no con impresiones.</p>
 <div class="two">
-<div class="card"><h3>Informe de solvencia</h3><p>Revisamos la documentación de cada inquilino y, cuando lo hay, la de su avalista. Te enviamos el informe antes de la firma.</p></div>
+<div class="card"><h3>Informe de solvencia</h3><p>Revisamos la documentación de cada inquilino y, cuando lo hay, la de su avalista. Te enviamos el informe antes de la firma.</p><a class="btn go" href="https://alquiler.dreamshappen.es/INFORME_SOLVENCIA.html?ejemplo">Ver un informe de ejemplo</a></div>
 <div class="card"><h3>Garantías según el inquilino</h3><p>Los estudiantes entran con un avalista cuya solvencia hemos comprobado. Los profesionales acreditan la suya propia.</p></div>
 <div class="card"><h3>Contrato y firma digital</h3><p>Preparamos el contrato, lo firman todas las partes a distancia y recibes tu copia firmada.</p></div>
 <div class="card"><h3>Entrada y salida documentadas</h3><p>Check-in con fotos, revisión del piso a la salida y liquidación de la fianza con su albarán.</p></div>
@@ -148,7 +149,7 @@ section{padding:72px 0}section h2{font-size:clamp(28px,4vw,40px);margin:10px 0 1
 <h2>Que tu piso no pase un mes vacío</h2>
 <p class="lead">Empezamos a buscar al siguiente inquilino mientras el actual todavía vive en el piso, y revisamos la renta en cada renovación.</p>
 <div class="two">
-<div class="card"><h3>Reserva online a cualquier hora</h3><p>Tu piso tiene ficha propia con fotos, vídeo y plano. El interesado reserva desde la web, también desde fuera de Madrid.</p></div>
+<div class="card"><h3>Reserva online a cualquier hora</h3><p>Tu piso tiene ficha propia con fotos, vídeo y plano. El interesado reserva desde la web, también desde fuera de Madrid.</p><a class="btn go" href="https://alquiler.dreamshappen.es/pisos/BAR15.html?propietario=1">Ver una ficha de ejemplo</a></div>
 <div class="card"><h3>Preguntamos 60 días antes</h3><p>Dos meses antes del fin de contrato consultamos a tus inquilinos si renuevan o dejan el piso. Tú no tienes que llamar a nadie.</p></div>
 <div class="card"><h3>Renta al día</h3><p>Calculamos la actualización de la renta y os la comunicamos por escrito, a ellos y a ti.</p></div>
 <div class="card"><h3>Anuncio antes de la salida</h3><p>Si se van, el piso ya está anunciado en nuestra web y en Idealista con reserva abierta.</p></div>
