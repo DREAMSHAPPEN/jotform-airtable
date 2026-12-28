@@ -10,7 +10,7 @@ window.MP_CONTENIDO = {
   novedades: [
     { fecha: "2026-12-23",
       titulo: "Nueva normativa de vivienda: cómo protegemos tu piso",
-      texto: "Los últimos cambios en la normativa de vivienda dejan al propietario más desprotegido frente al inquilino y en un escenario de más incertidumbre. Por eso hemos reforzado nuestro servicio. Hacemos contratos temporales solo con causa acreditada y guardamos la documentación que exige la ley. Verificamos aún más a fondo la solvencia de cada inquilino y de su avalista. Hacemos reservas anticipadas para que tu piso pase el menor tiempo posible sin ingresos. Y tenemos un modelo que compensa los nuevos honorarios al propietario. Nuestra prioridad, tu vivienda.",
+      texto: "Los últimos cambios en la normativa de vivienda dejan al propietario más desprotegido frente al inquilino y en un escenario de más incertidumbre. Por eso hemos reforzado nuestro servicio. Hacemos contratos temporales solo con causa acreditada y guardamos la documentación que exige la ley. Verificamos aún más a fondo la solvencia de cada inquilino y de su avalista. Y hacemos reservas anticipadas para que tu piso pase el menor tiempo posible sin ingresos. Nuestra prioridad, tu vivienda.",
       enlace: "https://alquiler.dreamshappen.es/propietarios/#seguridad",
       boton: "Conoce cómo te protegemos",
       enlace2: "https://alquiler.dreamshappen.es/propietarios/#rentabilidad",
