@@ -121,7 +121,7 @@ La garantía, explicada: https://alquiler.dreamshappen.es/GARANTIA.html
 Cómo reservar: https://www.dreamshappen.es/viviendas-de-alquiler/quiero-reservar/
 
 ### 04 CONDICIONES Y PAGOS
-Te resumo lo que se paga y cuándo:
+Te resumimos lo que se paga y cuándo:
 • Al reservar: la fianza (una mensualidad), por transferencia directa al propietario. El piso queda bloqueado para ti.
 • En la entrega de llaves: el mes en curso y lo que indica la ficha del piso en «Lo que pagas».
 • Cada mes: la renta y la cuota fija de agua (20 € al mes por piso, salvo excepciones). Luz y gas, a vuestro nombre.
@@ -162,17 +162,17 @@ Al reservar la cita te llega un email con la confirmación; si es presencial, co
 Es normal preguntarlo: hay anuncios falsos que copian pisos reales. Nunca te pediremos pagar antes de confirmar la disponibilidad, ni Western Union, criptomonedas o tarjetas regalo; la reserva se paga siempre al propietario, con su certificado de titularidad. En la ficha tienes cómo comprobarlo: https://alquiler.dreamshappen.es/pisos/[REF].html
 
 ### 12 SEGUIMIENTO
-¿Pudiste ver la información? El piso sigue disponible por ahora, pero en temporada alta se reservan rápido. Si quieres reservarlo o tienes cualquier duda, dímelo por aquí.
+¿Pudiste ver la información? El piso sigue disponible por ahora, pero en temporada alta se reservan rápido. Si quieres reservarlo o tienes cualquier duda, dínoslo por aquí.
 
 ### 13 MÁS DUDAS
 En las preguntas frecuentes tienes todo el proceso, de la reserva a la salida: https://alquiler.dreamshappen.es/faq.html
 Si tu duda no está ahí, pregúntanos por aquí y te contestamos en el día.
 
 ### 14 CONTACTO OLGA
-Si prefieres hablarlo, puedes llamarme o escribirme por WhatsApp al +34 675 89 87 93. Olga · DreamsHappen
+Si prefieres hablarlo, puedes llamarnos o escribirnos por WhatsApp al +34 675 89 87 93. Olga · DreamsHappen
 
 ### 15 CONTACTO JUAN
-Si prefieres hablarlo, puedes llamarme o escribirme por WhatsApp al +34 696 99 63 50. Juan · DreamsHappen
+Si prefieres hablarlo, puedes llamarnos o escribirnos por WhatsApp al +34 696 99 63 50. Juan · DreamsHappen
 
 ### 16 CONTACTO AGENCIA
 Si prefieres hablarlo, puedes llamarnos o escribirnos por WhatsApp al +34 604 20 50 83. DreamsHappen
@@ -241,17 +241,17 @@ After booking you get a confirmation email; for an in-person viewing, with the a
 It's normal to ask: there are fake ads copying real flats. We will never ask you to pay before confirming availability, nor by Western Union, crypto or gift cards; the booking is always paid to the owner, with their account ownership certificate. The flat's page shows how to check it: https://alquiler.dreamshappen.es/pisos/[REF].html
 
 ### EN 12 FOLLOW-UP
-Did you get a chance to look at the information? The flat is still available for now, but in high season they get booked quickly. If you want to book it or have any question, just tell me here.
+Did you get a chance to look at the information? The flat is still available for now, but in high season they get booked quickly. If you want to book it or have any question, just tell us here.
 
 ### EN 13 MORE QUESTIONS
 Our FAQ covers the whole process, from booking to moving out: https://alquiler.dreamshappen.es/faq.html?lang=en
 If your question isn't there, ask us here and we'll reply the same day.
 
 ### EN 14 CONTACT OLGA
-If you'd rather talk, you can call me or message me on WhatsApp at +34 675 89 87 93. Olga · DreamsHappen
+If you'd rather talk, you can call us or message us on WhatsApp at +34 675 89 87 93. Olga · DreamsHappen
 
 ### EN 15 CONTACT JUAN
-If you'd rather talk, you can call me or message me on WhatsApp at +34 696 99 63 50. Juan · DreamsHappen
+If you'd rather talk, you can call us or message us on WhatsApp at +34 696 99 63 50. Juan · DreamsHappen
 
 ### EN 16 CONTACT AGENCY
 If you'd rather talk, you can call us or message us on WhatsApp at +34 604 20 50 83. DreamsHappen
