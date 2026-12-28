@@ -107,7 +107,7 @@ input:focus-visible,textarea:focus-visible{outline:3px solid #F2B48F;outline-off
     var per = val("per"), filas = "", pets = "", n = 0;
     FILAS.forEach(function (f) { if (!on("k_" + f[0]) || (f[0] === "lla" && !val("v_lla"))) return; filas += fila(f[1], val("v_" + f[0]) || "Hecho"); });
     if (on("k_vac") && val("v_vac") !== "") filas += fila("Días con el piso vacío", val("v_vac"), true);
-    var wa = "https://wa.me/?text=" + encodeURIComponent("Te recomiendo DreamsHappen para alquilar tu piso: se ocupan de todo, de principio a fin. https://alquiler.dreamshappen.es/propietarios/");
+    var wa = "mailto:info@dreamshappen.es?subject=" + encodeURIComponent(ref + " - Os recomiendo a un conocido con un piso para alquilar") + "&body=" + encodeURIComponent("Hola:\n\nConozco a alguien con un piso para alquilar.\n\nNombre:\nTeléfono o email:\n");   // antes abría WhatsApp para reenviar una recomendación (28/12/2026)
     var m = "mailto:juancampos@dreamshappen.es?subject=";
     if (on("k_p1")) pets += pet(++n, "…conoces a alguien con un piso para alquilar", "Recomiéndanos: le enseñamos cómo trabajamos con el mismo cuidado que ponemos en el tuyo.", "RECOMENDAR DREAMSHAPPEN", wa, n === 1);
     if (on("k_p2")) pets += pet(++n, "…tienes otro piso para alquilar", "Lo ponemos en marcha igual que este.", "CUÉNTANOSLO", m + encodeURIComponent(ref + " - Tengo otro piso para alquilar"), n === 1);
