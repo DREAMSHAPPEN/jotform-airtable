@@ -1487,3 +1487,5 @@ Decisiones de Juan del 25/12/2026.
 - **28/12/2026** · `CONFIRMAR_RENTA.html`: el párrafo «Por qué esta renta» va destacado en un recuadro naranja claro (fondo #FBF4EE, borde izquierdo #C84E16).
 
 - **28/12/2026** · `CIERRE_PROPIETARIO.html`: el botón «RECOMENDAR DREAMSHAPPEN» de los emails «Tu piso, un año más» y «Tu piso ya está alquilado» abre un email a info@dreamshappen.es (asunto «REF - Os recomiendo a un conocido con un piso para alquilar», con nombre y contacto para rellenar); antes abría WhatsApp con un texto de recomendación.
+
+- **28/12/2026** · mipropiedad/index.html: en «El anuncio de tu piso», la cabecera (foto y título) también abre la ficha del piso en versión propietario (`?propietario=1`), igual que el botón «Ver la ficha de tu piso». Solo si el piso tiene ficha en `pisos/`.

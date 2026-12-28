@@ -592,6 +592,9 @@ input:focus{outline:none;border-color:var(--n)}
     if (ff) fetch(GH + "pisos/" + encodeURIComponent(D.ref) + ".html").then(function (r) { return r.ok ? r.text() : ""; }).then(function (h) {
       if (!h) return;
       ff.style.display = "";
+      // 28/12/2026: la cabecera «El anuncio de tu piso» (foto y título) también abre la ficha en versión propietario
+      var cabA = document.getElementById("fotoPiso"); cabA = cabA && cabA.parentNode;
+      if (cabA) { cabA.style.cursor = "pointer"; cabA.title = "Ver la ficha de tu piso"; cabA.onclick = function () { window.open(ff.href, "_blank", "noopener"); }; }
       var m = h.match(/<meta property="og:image" content="(https:\/\/[^"]+)"/), fp = document.getElementById("fotoPiso");
       if (m && fp) {
         var im = new Image();
