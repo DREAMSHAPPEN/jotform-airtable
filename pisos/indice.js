@@ -310,6 +310,11 @@ window.DH_INDICE = {
 "s": "Peñagrande (Fuencarral), Madrid · Metro La Coma en la puerta · 2 dormitorios · 2 baños · 95 m² útiles",
 "f": "https://img4.idealista.com/blur/WEB_DETAIL/0/id.pro.es.image.master/92/18/eb/1396233913.jpg"
 },
+"S44B1": {
+"t": "Piso de 3 dormitorios y 2 baños en Calle de Sambara",
+"s": "Quintana, Madrid · Metro Quintana · 3 dormitorios · 2 baños · 70 m² útiles",
+"f": "https://img4.idealista.com/blur/WEB_DETAIL/0/id.pro.es.image.master/51/8f/db/1422955289.jpg"
+},
 "S44B4": {
 "t": "Piso de 2 dormitorios en 3 plantas con entrada independiente",
 "s": "Quintana (Ciudad Lineal), Madrid · Cerca de la calle Alcalá y Las Ventas · 2 dormitorios · 2 baños y aseo · 70 m² útiles",
@@ -319,11 +324,6 @@ window.DH_INDICE = {
 "t": "Piso reformado de 2 dormitorios con patio",
 "s": "Bellas Vistas (Tetuán), Madrid · Metro Estrecho y Francos Rodríguez · 2 dormitorios · 1 baño · 60 m² útiles",
 "f": "https://img4.idealista.com/blur/WEB_DETAIL/0/id.pro.es.image.master/f4/38/71/1269757806.jpg"
-},
-"SAM44B1": {
-"t": "Piso de 3 dormitorios y 2 baños en Calle de Sambara",
-"s": "Quintana, Madrid · Metro Quintana · 3 dormitorios · 2 baños · 70 m² útiles",
-"f": "https://img4.idealista.com/blur/WEB_DETAIL/0/id.pro.es.image.master/51/8f/db/1422955289.jpg"
 },
 "SB3": {
 "t": "Piso de diseño de 2 dormitorios con terraza y garaje",

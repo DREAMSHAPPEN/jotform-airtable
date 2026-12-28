@@ -235,7 +235,7 @@ subHtml(D.sub) +
   function otros() {
     if (otrosHecho) return; otrosHecho = true;
     var cargaIdx = window.DH_INDICE ? Promise.resolve() : new Promise(function (ok) {
-      var sc = document.createElement("script"); sc.src = "indice.js?v=1"; sc.onload = ok; sc.onerror = ok; document.head.appendChild(sc); });
+      var sc = document.createElement("script"); sc.src = "indice.js?v=2"; sc.onload = ok; sc.onerror = ok; document.head.appendChild(sc); });
     Promise.all([cargaIdx, fetch(DISP).then(function (r) { return r.json(); })]).then(function (x) {
       var idx = window.DH_INDICE || {}, ps = (x[1] && x[1].pisos) || {}, L = [];
       Object.keys(ps).forEach(function (r) { var v = ps[r]; if (v.e === "D" && r !== String(REF).toUpperCase() && idx[r]) L.push({ r: r, v: v, i: idx[r] }); });
