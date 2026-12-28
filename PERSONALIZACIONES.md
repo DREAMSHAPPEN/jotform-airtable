@@ -1483,3 +1483,5 @@ Decisiones de Juan del 25/12/2026.
 - **27/12/2026 (tarde)** · pisos/ficha.js: en versión propietario el botón «QUIERO RESERVAR» vuelve a funcionar como en la ficha normal (lo pidió Juan); siguen sin enlace «Cómo reservar» y «Preguntas frecuentes».
 
 - **28/12/2026** · Make 16C.- (módulo 7): en el cuadro «El impacto en tus cuentas» del email de la propuesta, el rótulo del resultado es «SALDO A FAVOR» si es positivo y «SALDO» si es negativo o cero (antes «TE QUEDA A FAVOR», «DIFERENCIA EL PRIMER AÑO» y «LOS HONORARIOS QUEDAN CUBIERTOS»); con cero se muestra «0,00 €».
+
+- **28/12/2026** · `CONFIRMAR_RENTA.html`: el párrafo «Por qué esta renta» va destacado en un recuadro naranja claro (fondo #FBF4EE, borde izquierdo #C84E16).
