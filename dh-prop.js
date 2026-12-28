@@ -1,4 +1,4 @@
-/* DH VERSIÓN PROPIETARIO (28/12/2026, v=1). Solo actúa si la página se abre con ?propietario=1
+/* DH VERSIÓN PROPIETARIO (28/12/2026, v=2). Solo actúa si la página se abre con ?propietario=1
    (así llegan los propietarios desde su ficha, el listado y los emails). No cambia campos ni envíos.
    1) Los enlaces a la web pública (www.dreamshappen.es) pasan a la página Propietarios; «Todos los pisos»
       abre el listado en versión propietario; «Cómo reservar», «Quiero reservar» de la web y «Preguntas
@@ -31,11 +31,11 @@
     L.forEach(function (t) {
       var e = t.parentElement; if (!e || /^(SCRIPT|STYLE|TEXTAREA|OPTION)$/.test(e.tagName)) return;
       var b = e.closest("li.form-line, #dh-el-precio, details") || e.closest("p, li, section, div");
-      if (b && b !== document.body && !b.dhOculto) { b.dhOculto = true; b.style.setProperty("display", "none", "important"); }
+      if (b && b !== document.body) { b.dhOculto = true; b.style.setProperty("display", "none", "important"); }   // se repite: otros bloques de la página reescriben estilos
     });
   }
   function pasar() { try { enlaces(); ocultar(); } catch (e) {} }
   if (/CAMBIO_SUMINISTROS/i.test(location.pathname)) { try { localStorage.setItem("dhPropSum", String(Date.now())); } catch (e) {} }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", pasar); else pasar();
-  var k = 0, iv = setInterval(function () { pasar(); if (++k > 40) clearInterval(iv); }, 500);   // los formularios pintan texto y enlaces después de cargar
+  var k = 0, iv = setInterval(function () { pasar(); if (++k > 40) { clearInterval(iv); setInterval(pasar, 2000); } }, 500);   // los formularios pintan texto y enlaces después de cargar
 })();
