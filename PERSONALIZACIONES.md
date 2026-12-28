@@ -1481,3 +1481,5 @@ Decisiones de Juan del 25/12/2026.
 - Solo en la versión de GitHub (alquiler.dreamshappen.es). El formulario abierto directamente en JotForm sigue como antes.
 
 - **27/12/2026 (tarde)** · pisos/ficha.js: en versión propietario el botón «QUIERO RESERVAR» vuelve a funcionar como en la ficha normal (lo pidió Juan); siguen sin enlace «Cómo reservar» y «Preguntas frecuentes».
+
+- **28/12/2026** · Make 16C.- (módulo 7): en el cuadro «El impacto en tus cuentas» del email de la propuesta, «TE QUEDA A FAVOR» pasa a «SALDO A FAVOR».
