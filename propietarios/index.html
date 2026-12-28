@@ -32,7 +32,7 @@ section{padding:72px 0}section h2{font-size:clamp(28px,4vw,40px);margin:10px 0 1
 </style>
 <header class="top"><div class="wrap">
 <a class="brand" href="#inicio">DREAMSHAPPEN</a>
-<nav aria-label="Secciones"><a href="#servicio">1 Qué hacemos</a><a href="#seguridad">2 Seguridad</a><a href="#rentabilidad">3 Rentabilidad</a><a href="#mi-propiedad">4 Mi propiedad</a><a href="#dudas">5 Dudas</a><a href="#contacto">6 Contacto</a></nav>
+<nav aria-label="Secciones"><a href="#servicio">1 Qué hacemos</a><a href="#mi-propiedad">2 Mi propiedad</a><a href="#seguridad">3 Seguridad</a><a href="#rentabilidad">4 Rentabilidad</a><a href="#dudas">5 Dudas</a><a href="#contacto">6 Contacto</a></nav>
 </div></header>
 
 <style>
@@ -61,9 +61,9 @@ section{padding:72px 0}section h2{font-size:clamp(28px,4vw,40px);margin:10px 0 1
 <nav class="menu" id="menu" aria-label="Qué quieres ver">
 <div class="menu-t">¿Qué quieres ver?</div>
 <a href="#servicio"><i>1</i><span><b>Qué hacemos</b>El servicio completo, en seis pasos</span></a>
-<a href="#seguridad"><i>2</i><span><b>Seguridad</b>Cómo elegimos al inquilino</span></a>
-<a href="#rentabilidad"><i>3</i><span><b>Rentabilidad</b>Cómo evitamos meses vacíos</span></a>
-<a href="#mi-propiedad"><i>4</i><span><b>Mi propiedad</b>Tu piso en un único enlace</span></a>
+<a href="#mi-propiedad"><i>2</i><span><b>Mi propiedad</b>Tu piso en un único enlace</span></a>
+<a href="#seguridad"><i>3</i><span><b>Seguridad</b>Cómo elegimos al inquilino</span></a>
+<a href="#rentabilidad"><i>4</i><span><b>Rentabilidad</b>Cómo evitamos meses vacíos</span></a>
 <a href="#dudas"><i>5</i><span><b>Dudas habituales</b>Respuestas cortas</span></a>
 <a href="#contacto"><i>6</i><span><b>Contacto</b>Habla con Juan o con Olga</span></a>
 </nav>
@@ -92,6 +92,33 @@ section{padding:72px 0}section h2{font-size:clamp(28px,4vw,40px);margin:10px 0 1
 </ol>
 <p class="note">(*) Siempre que los inquilinos acepten la visita; no están obligados.</p>
 <a class="back" href="#menu">↑ Volver al menú</a>
+</div></section>
+
+<style>
+#mi-propiedad{background:var(--navy);color:#fff}#mi-propiedad .eyebrow{color:#FFB48A}
+.mp{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
+.mock{background:#fff;color:var(--ink);border-radius:18px;padding:22px 24px}
+.mock .tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.12em;background:var(--peach);color:var(--or);padding:4px 10px;border-radius:999px}
+.mock h3{font-size:22px;margin:10px 0 12px}.row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid #D5DEEC;font-size:16px}
+.row b{text-align:right}.ok{color:#1F7A45}
+@media (max-width:820px){.mp{grid-template-columns:1fr}}
+</style>
+<section id="mi-propiedad"><div class="wrap mp">
+<div>
+<div class="eyebrow">Mi propiedad</div>
+<h2>La situación de tu piso, en un único enlace</h2>
+<p class="lead">Inquilinos, fechas de entrada y salida, renovación y lo que necesitamos de ti. Sin llamadas ni buscar emails antiguos.</p>
+<p><a class="btn" href="https://alquiler.dreamshappen.es/mipropiedad">Abrir Mi propiedad</a></p><a class="back" href="#menu" style="color:#fff">↑ Volver al menú</a>
+</div>
+<div class="mock" aria-label="Ejemplo de la página Mi propiedad">
+<span class="tag">EJEMPLO</span>
+<h3>Piso de 3 habitaciones · Ref. REF</h3>
+<div class="row"><span>Inquilinos</span><b>3 inquilinos</b></div>
+<div class="row"><span>Contrato</span><b>01/09/2026 – 30/06/2027</b></div>
+<div class="row"><span>Informe de solvencia</span><b class="ok">Enviado</b></div>
+<div class="row"><span>Renovación</span><b>Consulta a los inquilinos 60 días antes</b></div>
+<div class="row"><span>Pendiente de ti</span><b class="ok">Nada</b></div>
+</div>
 </div></section>
 
 <style>
@@ -129,33 +156,6 @@ section{padding:72px 0}section h2{font-size:clamp(28px,4vw,40px);margin:10px 0 1
 <a class="more" href="https://www.dreamshappen.es/propietarios/rentabilidadalquiler/">Ver el detalle de cómo cuidamos tu rentabilidad →</a>
 <a class="more" href="https://alquiler.dreamshappen.es/pisos/?propietario=1">Ver cómo se anuncian nuestros pisos →</a>
 <a class="back" href="#menu">↑ Volver al menú</a>
-</div></section>
-
-<style>
-#mi-propiedad{background:var(--navy);color:#fff}#mi-propiedad .eyebrow{color:#FFB48A}
-.mp{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
-.mock{background:#fff;color:var(--ink);border-radius:18px;padding:22px 24px}
-.mock .tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.12em;background:var(--peach);color:var(--or);padding:4px 10px;border-radius:999px}
-.mock h3{font-size:22px;margin:10px 0 12px}.row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid #D5DEEC;font-size:16px}
-.row b{text-align:right}.ok{color:#1F7A45}
-@media (max-width:820px){.mp{grid-template-columns:1fr}}
-</style>
-<section id="mi-propiedad"><div class="wrap mp">
-<div>
-<div class="eyebrow">Mi propiedad</div>
-<h2>La situación de tu piso, en un único enlace</h2>
-<p class="lead">Inquilinos, fechas de entrada y salida, renovación y lo que necesitamos de ti. Sin llamadas ni buscar emails antiguos.</p>
-<p><a class="btn" href="https://alquiler.dreamshappen.es/mipropiedad">Abrir Mi propiedad</a></p><a class="back" href="#menu" style="color:#fff">↑ Volver al menú</a>
-</div>
-<div class="mock" aria-label="Ejemplo de la página Mi propiedad">
-<span class="tag">EJEMPLO</span>
-<h3>Piso de 3 habitaciones · Ref. REF</h3>
-<div class="row"><span>Inquilinos</span><b>3 inquilinos</b></div>
-<div class="row"><span>Contrato</span><b>01/09/2026 – 30/06/2027</b></div>
-<div class="row"><span>Informe de solvencia</span><b class="ok">Enviado</b></div>
-<div class="row"><span>Renovación</span><b>Consulta a los inquilinos 60 días antes</b></div>
-<div class="row"><span>Pendiente de ti</span><b class="ok">Nada</b></div>
-</div>
 </div></section>
 
 <style>

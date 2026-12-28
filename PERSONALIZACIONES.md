@@ -1472,7 +1472,7 @@ Decisiones de Juan del 25/12/2026.
 - **pisos/ficha.js (v=48)**: con `?propietario=1`, además de ocultar honorarios y precios de Easy Living y Wi-Fi, los botones «QUIERO RESERVAR», «Cómo reservar» y «Preguntas frecuentes» se ven pero no llevan a ningún sitio (función `vistaProp`); «← Todos los pisos» abre `pisos/?propietario=1` y los «otros pisos» del aviso abren su ficha con `?propietario=1`.
 - **pisos/index.html**: `?propietario=1` abre cada ficha en versión propietario y deja sin enlace la cabecera; `&hab=N` enseña solo los pisos de N dormitorios (dato sacado del texto del índice), con enlace «Ver todos los pisos»; si no hay ninguno de ese tamaño, se enseñan todos.
 - **propietarios/index.html**: «Ver cómo se anuncian nuestros pisos» enlaza a `pisos/?propietario=1`.
-- **propietarios/index.html** (28/12/2026): orden de secciones y menús: 1 Qué hacemos, 2 Seguridad, 3 Rentabilidad, 4 Mi propiedad, 5 Dudas, 6 Contacto. El email de marzo abre `#servicio`.
+- **propietarios/index.html** (28/12/2026): orden de secciones y menús: 1 Qué hacemos, 2 Mi propiedad, 3 Seguridad, 4 Rentabilidad, 5 Dudas, 6 Contacto. El email de marzo abre `#servicio`.
 - Uso: recorrido del email masivo de enero (Make 10411315), botón a `pisos/?propietario=1&hab={Nº HAB}`.
 
 ## 27/12/2026 — REVISIÓN, LIMPIEZA Y ALBARÁN: IMPORTE A PAGAR obliga de verdad
