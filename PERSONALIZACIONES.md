@@ -1489,3 +1489,13 @@ Decisiones de Juan del 25/12/2026.
 - **28/12/2026** · `CIERRE_PROPIETARIO.html`: el botón «RECOMENDAR DREAMSHAPPEN» de los emails «Tu piso, un año más» y «Tu piso ya está alquilado» abre un email a info@dreamshappen.es (asunto «REF - Os recomiendo a un conocido con un piso para alquilar», con nombre y contacto para rellenar); antes abría WhatsApp con un texto de recomendación.
 
 - **28/12/2026** · mipropiedad/index.html: en «El anuncio de tu piso», la cabecera (foto y título) también abre la ficha del piso en versión propietario (`?propietario=1`), igual que el botón «Ver la ficha de tu piso». Solo si el piso tiene ficha en `pisos/`.
+
+
+## 28/12/2026 · Versión propietario cerrada en formularios, confirmación y firmas
+
+- **dh-prop.js (nuevo, v=1)**: bloque común que solo actúa con `?propietario=1`. Pasa los enlaces a www.dreamshappen.es a la página Propietarios, deja sin enlace «Cómo reservar», «Quiero reservar» de la web y «Preguntas frecuentes», conserva `?propietario=1` en enlaces a fichas, listado, garantía, reserva y visita/duda, y oculta los bloques de texto con honorarios o Easy Living. Incluido al final de DATOS_RESERVA.html, PROPONER_O_PREGUNTAR.html, GARANTIA.html, CAMBIO_SUMINISTROS.html y faq.html (**al reexportar un formulario de JotForm hay que volver a pegar la línea `<script src="dh-prop.js?v=1">`**).
+- **pisos/ficha.js (v=50)**: en versión propietario «QUIERO RESERVAR», visita/duda y garantía se abren con `?propietario=1`; el logo y los enlaces a la web pública van a la página Propietarios; se ocultan «Ver este anuncio en Idealista» y «Ver un ejemplo» de Mi alquiler.
+- **pisos/index.html**: en versión propietario el logo y el pie van a la página Propietarios.
+- **CONFIRMACION.html**: clave nueva `sumprop` (propietario). Si CAMBIO_SUMINISTROS se abrió con `?propietario=1` (email 11.DL), dh-prop.js deja la marca `dhPropSum` en el navegador y la confirmación `p=suministros` enseña Mi propiedad en vez de My Home (la marca vale 2 horas).
+- **ALTA_PROPIEDAD.html, AUTORIZACION_COMERCIALIZACION.html, encargo-tratamiento.html**: el enlace de protección de datos abre `faq.html?propietario=1#privacidad` (preguntas frecuentes sin honorarios ni Easy Living). Al reexportar, volver a cambiarlo.
+- **CIERRE_PROPIETARIO.html** y **Make**: la firma de los emails a propietarios enlaza a `alquiler.dreamshappen.es/propietarios` en vez de www.dreamshappen.es (escenarios 02, 05, 06, 08, 09, 10, 12, 13, 04.DL, 11.DL, 15B, 16, 16B, 16C, 18, informe de solvencia y los masivos de enero a abril; hecho con el escenario temporal 10418686). 11.DL enlaza a `CAMBIO_SUMINISTROS.html?propietario=1&ref=…`.

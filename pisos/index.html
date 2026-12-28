@@ -78,6 +78,7 @@ footer a{color:#fff}
   var HAB = parseInt(((location.search.match(/[?&]hab=([^&]*)/) || [])[1] || "").replace(/\D/g, ""), 10) || 0;
   function dorm(o) { var m = String(o.i.s + " " + o.i.t).match(/(\d+)\s+dormitorio/i); return m ? parseInt(m[1], 10) : 0; }
   if (PROP) [].forEach.call(document.querySelectorAll("header nav a"), function (a) { a.removeAttribute("href"); a.style.cursor = "default"; });
+  if (PROP) [].forEach.call(document.querySelectorAll('a[href*="www.dreamshappen.es"]'), function (a) { a.setAttribute("href", "https://alquiler.dreamshappen.es/propietarios/"); if (/www\.dreamshappen\.es/.test(a.textContent)) a.textContent = "alquiler.dreamshappen.es/propietarios"; });
   function esc(t) { return String(t == null ? "" : t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function eur(n) { return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ".") + " €"; }
   function clave(t) { var m = t.match(/(\d{2})-(\d{2})-(\d{4})/); return m ? m[3] + m[2] + m[1] : "00000000"; }
@@ -107,7 +108,7 @@ footer a{color:#fff}
     if (HAB && !L.some(function (o) { return dorm(o) === HAB; })) HAB = 0;   // sin pisos de ese tamaño: se enseñan todos
     pintar();
   }).catch(function () {
-    document.getElementById("lista").innerHTML = '<p class="msg">No se pudo cargar la disponibilidad. Vuelve a intentarlo en unos minutos o mira los pisos en <a href="https://www.dreamshappen.es/viviendas-de-alquiler/">www.dreamshappen.es</a>.</p>';
+    document.getElementById("lista").innerHTML = '<p class="msg">No se pudo cargar la disponibilidad. Vuelve a intentarlo en unos minutos ' + (PROP ? "" : 'o mira los pisos en <a href="https://www.dreamshappen.es/viviendas-de-alquiler/">www.dreamshappen.es</a>') + '.</p>';
   });
 })();
 </script>

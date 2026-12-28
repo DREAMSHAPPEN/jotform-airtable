@@ -220,6 +220,14 @@ subHtml(D.sub) +
       if (!a.dhNada) { a.dhNada = true; a.addEventListener("click", nada, true); }
     });
     [].forEach.call(document.querySelectorAll('a[href*="#Tipos-de-alojamientos"]'), function (a) { a.setAttribute("href", "./?propietario=1"); });
+    // 28/12/2026: reserva, visita/duda y garantía se abren también en versión propietario (dh-prop.js); el logo y el resto de
+    // enlaces a la web pública van a la página Propietarios; se ocultan el anuncio de Idealista y el ejemplo de «Mi alquiler».
+    [].forEach.call(document.querySelectorAll("a[href]"), function (a) {
+      var h = a.getAttribute("href") || "";
+      if (/www\.dreamshappen\.es/i.test(h)) { a.setAttribute("href", "https://alquiler.dreamshappen.es/propietarios/"); return; }
+      if (/(DATOS_RESERVA|PROPONER_O_PREGUNTAR|GARANTIA)\.html/.test(h) && !/[?&]propietario=1/.test(h)) a.setAttribute("href", h + (h.indexOf("?") >= 0 ? "&" : "?") + "propietario=1");
+    });
+    ["lnkIdealista", "lnkDemo"].forEach(function (id) { var e = document.getElementById(id); if (e) e.style.setProperty("display", "none", "important"); });
   }
   function abrirAviso(e) { e.preventDefault(); av.classList.add("on"); otros(); }
   // Pisos disponibles para el aviso de piso no disponible (se cargan al abrirlo, una sola vez)

@@ -60,6 +60,8 @@ ol.st li:nth-child(2) i{background:#13294B}ol.st li:nth-child(3) i{background:#C
   var g=function(k){var v=(q.get(k)||'').trim();return /^\{.*\}$/.test(v)?'':v;};
   var ref=(g('ref')||g('referencia')).replace(/\s+/g,'').toUpperCase().replace(/[^A-Z0-9\-]/g,'');
   var p=(g('p')||'').toLowerCase();
+  // 28/12/2026: CAMBIO SUMINISTROS rellenado por el propietario (llega con ?propietario=1 desde el email 11.DL; dh-prop.js deja la marca): confirmación de propietario
+  try{var ps=+localStorage.getItem('dhPropSum')||0;if(p==='suministros'&&ps&&Date.now()-ps<7200000){p='sumprop';localStorage.removeItem('dhPropSum');}}catch(e){}
   var H='https://alquiler.dreamshappen.es/';
   var R=ref?encodeURIComponent(ref):'';
   var mi=R?H+'MI_ALQUILER.html?ref='+R:H+'MI_ALQUILER.html';
@@ -122,6 +124,8 @@ ol.st li:nth-child(2) i{background:#13294B}ol.st li:nth-child(3) i{background:#C
       s:['Tu inquilino las recibe <b>por email</b> para que pueda abonarlas.']},
     liquidacion:{own:1,k:'LIQUIDACIÓN DE LA FIANZA',t:'Liquidación de la fianza recibida',i:'Gracias. Hemos recibido la liquidación de la fianza y el justificante de tu transferencia.',
       s:['Enviamos a tu inquilino la <b>liquidación</b> con el justificante.','Con esto queda <b>cerrada la salida</b> del inquilino.']},
+    sumprop:{own:1,k:'SUMINISTROS',t:'Cambio de suministros recibido',i:'Gracias. Hemos recibido el justificante del cambio de titular de los suministros.',
+      s:['Lo revisamos y, si falta algo, <b>te escribimos</b>.'],a:''},
     valoracion:{own:1,nomip:1,k:'VALORACIÓN',t:'Hemos recibido tu solicitud de valoración',i:'Gracias por confiar en DreamsHappen.',
       s:['Estudiamos tu inmueble con los datos que nos has enviado.','<b>En breve te contactamos</b> para comentarte la valoración.']},
     def:{k:'RECIBIDO',t:'¡Recibido, gracias!',i:'Hemos recibido tu formulario correctamente.',s:[],a:''}
