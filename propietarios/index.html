@@ -98,6 +98,10 @@ section{padding:72px 0}section h2{font-size:clamp(28px,4vw,40px);margin:10px 0 1
 <style>
 #mi-propiedad{background:var(--navy);color:#fff}#mi-propiedad .eyebrow{color:#FFB48A}
 .mp{display:grid;grid-template-columns:1fr 1fr;gap:44px;align-items:center}
+.acc label{display:block;font-weight:700;font-size:18px;margin-bottom:8px}.acc-f{display:flex;gap:10px;flex-wrap:wrap}
+.acc input{flex:1 1 170px;min-width:0;font:700 18px var(--body);color:var(--ink);background:#fff;border:2px solid #fff;border-radius:999px;padding:12px 20px;text-transform:uppercase;letter-spacing:.05em}.acc input::placeholder{color:#4A5F82;text-transform:none;letter-spacing:0;font-weight:600}
+.acc input:focus-visible{outline:3px solid #FFB48A;outline-offset:2px}.acc button{border:0;font:700 17px var(--body);cursor:pointer}.acc small{display:block;font-size:15px;margin-top:10px;color:#E4EAF3}
+.acc-e{margin:22px 0 0}.acc-e a{color:#FFB48A;font-weight:700}
 .mock{background:#fff;color:var(--ink);border-radius:18px;padding:22px 24px}
 .mock .tag{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.12em;background:var(--peach);color:var(--or);padding:4px 10px;border-radius:999px}
 .mock h3{font-size:22px;margin:10px 0 12px}.row{display:flex;justify-content:space-between;gap:12px;padding:10px 0;border-top:1px solid #D5DEEC;font-size:16px}
@@ -109,7 +113,12 @@ section{padding:72px 0}section h2{font-size:clamp(28px,4vw,40px);margin:10px 0 1
 <div class="eyebrow">Mi propiedad</div>
 <h2>La situación de tu piso, en un único enlace</h2>
 <p class="lead">Inquilinos, fechas de entrada y salida, renovación y lo que necesitamos de ti. Sin llamadas ni buscar emails antiguos.</p>
-<p><a class="btn" href="https://alquiler.dreamshappen.es/mipropiedad">Abrir Mi propiedad</a></p><a class="back" href="#menu" style="color:#fff">↑ Volver al menú</a>
+<form class="acc" action="https://alquiler.dreamshappen.es/mipropiedad/" method="get">
+<label for="ref-mp">¿Ya gestionamos tu piso? Escribe su referencia</label>
+<div class="acc-f"><input id="ref-mp" name="referencia" required autocomplete="off" autocapitalize="characters" placeholder="Referencia"><button class="btn" type="submit">Ver mi piso</button></div>
+<small>La tienes en el asunto de nuestros emails. La primera vez te pediremos también tu email.</small>
+</form>
+<p class="acc-e"><b>¿Todavía no trabajas con nosotros?</b> <a href="https://alquiler.dreamshappen.es/mipropiedad/?ejemplo">Ver un ejemplo completo →</a></p><a class="back" href="#menu" style="color:#fff">↑ Volver al menú</a>
 </div>
 <div class="mock" aria-label="Ejemplo de la página Mi propiedad">
 <span class="tag">EJEMPLO</span>
@@ -119,6 +128,7 @@ section{padding:72px 0}section h2{font-size:clamp(28px,4vw,40px);margin:10px 0 1
 <div class="row"><span>Informe de solvencia</span><b class="ok">Enviado</b></div>
 <div class="row"><span>Renovación</span><b>Consulta a los inquilinos 60 días antes</b></div>
 <div class="row"><span>Pendiente de ti</span><b class="ok">Nada</b></div>
+<a class="btn go" style="margin-top:14px" href="https://alquiler.dreamshappen.es/mipropiedad/?ejemplo">Ver el ejemplo completo</a>
 </div>
 </div></section>
 
