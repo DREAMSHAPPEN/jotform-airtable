@@ -124,6 +124,8 @@ input:focus{outline:none;border-color:var(--n)}
   var CLAVE = "dh_myhome";
   var qs = new URLSearchParams(location.search);
   var lang = "es"; try { lang = localStorage.getItem("dh_lang") || (navigator.language || "es").slice(0, 2); } catch (e) {}
+  /* DH (30/12/2026): ?lang=en / ?lang=es en el enlace (botones «I HAVE A QUESTION» / «TENGO UNA DUDA» de los emails) manda sobre el idioma guardado */
+  var qlang = (qs.get("lang") || "").slice(0, 2).toLowerCase(); if (qlang === "en" || qlang === "es") { lang = qlang; try { localStorage.setItem("dh_lang", lang); } catch (e) {} }
   if (lang !== "en") lang = "es";
   var D = null, acceso = null, vista = qs.get("v") === "dudas" ? "dudas" : "inicio", errLogin = "", cargando = false, problema = "luz";
 
