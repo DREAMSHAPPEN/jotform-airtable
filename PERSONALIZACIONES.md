@@ -1504,3 +1504,8 @@ Decisiones de Juan del 25/12/2026.
 - **CIERRE_PROPIETARIO.html** y **Make**: la firma de los emails a propietarios enlaza a `alquiler.dreamshappen.es/propietarios` en vez de www.dreamshappen.es (escenarios 02, 05, 06, 08, 09, 10, 12, 13, 04.DL, 11.DL, 15B, 16, 16B, 16C, 18, informe de solvencia y los masivos de enero a abril; hecho con el escenario temporal 10418686). 11.DL enlaza a `CAMBIO_SUMINISTROS.html?propietario=1&ref=…`.
 
 - **28/12/2026** · Ficha de Sambara 44 B1: la referencia correcta es **S44B1** (como en Airtable). `pisos/SAM44B1.html` pasa a `pisos/S44B1.html`, con la referencia corregida dentro (antes no leía los datos de Airtable ni salía en el listado); `SAM44B1.html` queda como redirección que conserva `?propietario=1`. El ALIAS `SAM44B1 → S44B1` de los módulos de IONOS se mantiene mientras la tarjeta de la web diga SAM44B1.
+
+## 30/12/2026 — CALCULAR DEVOLUCIÓN FIANZA y My Home con idioma en el enlace
+
+- `CALCULAR_DEVOLUCION_FIANZA.html` (commit 2cfc825): diseño DH de propietario (fondo crema, azul marino, títulos Georgia, botón azul), solo con CSS; caja roja nueva justo tras «DOCUMENTACIÓN A ADJUNTAR» (no adjuntar el albarán, que es solo para el propietario, ni la liquidación o el informe de revisión, que envía la agencia); descripción de TASA GESTIÓN RESIDUOS: «POR CONTRATO debes descontarle la parte proporcional correspondiente a los meses de alquiler devengados.». Los mismos textos están en el formulario de JotForm 261166944755366.
+- `myhome/index.html` (commit 80d9163): `?lang=en` o `?lang=es` en el enlace fija el idioma de My Home y lo guarda. Lo usan los botones TENGO UNA DUDA / I HAVE A QUESTION de los emails (`myhome/?v=dudas&ref=REF&lang=…`).
